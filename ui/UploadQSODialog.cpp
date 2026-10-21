@@ -756,7 +756,7 @@ void UploadQSODialog::executeQuery()
             {
             case EQSLID: forUploadMarked = eqslUploadStatus; break;
             case LOTWID: forUploadMarked = lotwUploadStatus; break;
-            case CLUBLOGID: forUploadMarked = lotwUploadStatus || rec->value("status_" + QString::number(taskID)).toBool(); break; // depends on the LoTW Receive field
+            case CLUBLOGID: forUploadMarked = rec->value("status_" + QString::number(taskID)).toBool(); break;
             case HRDLOGID: forUploadMarked = eqslUploadStatus || lotwUploadStatus || rec->value("status_" + QString::number(taskID)).toBool(); break; //depends on EQSL and LoTW fields
             case QRZCOMID: forUploadMarked = (! serviceNames.empty()) || rec->value("status_" + QString::number(taskID)).toBool(); break; // all fields are sent
             case WAVELOGID: forUploadMarked = rec->value("status_" + QString::number(taskID)).toBool(); break;
