@@ -440,7 +440,7 @@
          </sizepolicy>
         </property>
         <property name="toolTip">
-         <string>This option deletes all QSOs in the Clublog&lt;br&gt;and based on filter, it uploads all QSOs regardless of their status.</string>
+         <string>Deletes all QSOs from the Club Log logbook for the selected callsign, then reuploads only QSOs matching the current filters and status options, including previously uploaded QSOs. QSOs outside this selection are not restored.</string>
         </property>
         <property name="text">
          <string notr="true"/>
