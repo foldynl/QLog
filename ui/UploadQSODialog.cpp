@@ -630,6 +630,11 @@ void UploadQSODialog::executeQuery()
 
             if ( !task.isChecked() ) continue;
 
+            const QString statusField = task.getDBUploadStatusFieldName().section('.', -1);
+            const QString uploadStatus = rec->value(statusField).toString().toUpper();
+            if ( uploadStatus == "N" && !ui->includeStatusNoCheckbox->isChecked() )
+                continue;
+
             ServiceID taskID = task.getServiceID();
             bool forUploadMarked = false;
 
