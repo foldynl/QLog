@@ -14,6 +14,7 @@ SUBDIRS += CallsignTest \
            LOVDatabaseTest \
            DxccConfirmationTest \
            DxccLogStatusTest \
+           EQSLUploaderTest \
            FileCompressorTest \
            CabrilloFormatTest \
            FreqQSpinBoxTest \

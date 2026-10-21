@@ -133,6 +133,7 @@ private:
     Ui::UploadQSODialog *ui;
     LogLocale locale;
     QList<UploadTask> uploadTaskQueue;
+    QStringList uploadErrors;
     QStandardItemModel *detailQSOsModel;
     UploadTask currentTask;
     QMap<uint, CloudlogUploader::StationProfile> availableWavelogStationIDs;

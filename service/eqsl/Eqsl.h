@@ -43,8 +43,12 @@ public:
     explicit EQSLUploader(QObject *parent = nullptr);
     virtual ~EQSLUploader();
 
-    void uploadAdif(const QByteArray&);
     virtual void uploadQSOList(const QList<QSqlRecord>& qsos, const QVariantMap &addlParams) override;
+    const QString &getUploadSummary() const {return uploadSummary;}
+    const QStringList &getUploadDetails() const {return uploadDetails;}
+
+signals:
+    void uploadProgress(int processed);
 
 public slots:
     virtual void abortRequest() override;
@@ -53,10 +57,31 @@ protected:
     virtual const QSqlRecord stripRecord(const QSqlRecord &record) override;
 
 private:
+    enum UploadResult
+    {
+        ACCEPTED,
+        DUPLICATE,
+        REJECTED,
+        FAILED
+    };
+
     const QString UPLOAD_ADIF_PAGE = "https://www.eQSL.cc/qslcard/ImportADIF.cfm";
     QNetworkReply *currentReply;
     bool commentAsQSLMSG;
     bool disableqslmsg;
+    QList<QSqlRecord> queuedContacts;
+    int currentContactIndex = -1;
+    int uploadedCount = 0;
+    int duplicateCount = 0;
+    int rejectedCount = 0;
+    QString uploadUsername;
+    QString uploadPassword;
+    QString qthProfile;
+    QString uploadSummary;
+    QStringList uploadDetails;
+    void uploadNextQSO();
+    void finishUpload(const QString &error = QString());
+    static UploadResult parseUploadResponse(QString response, QStringList &messages);
     virtual void processReply(QNetworkReply*) override;
 };
 

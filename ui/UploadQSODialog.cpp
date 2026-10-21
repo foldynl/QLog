@@ -256,8 +256,9 @@ void UploadQSODialog::processNextUploader()
 
     if ( !uploader )
     {
-        qWarning() << "Uploader is null - skipping";
-        uploadFinished();
+        qCWarning(runtime) << "Uploader is null - skipping";
+        uploadErrors.append(tr("%1: uploader is unavailable").arg(currentTask.getServiceName()));
+        processNextUploader();
         return;
     }
 
@@ -271,7 +272,7 @@ void UploadQSODialog::processNextUploader()
     dialog->setAttribute(Qt::WA_DeleteOnClose, true);
     dialog->show();
 
-    connect(uploader, &GenericQSOUploader::uploadedQSO, this, [this, dialog, uploader](qulonglong qsoID)
+    connect(uploader, &GenericQSOUploader::uploadedQSO, dialog, [this, dialog, uploader](qulonglong qsoID, bool updateUploadDate)
     {
         // this part updates one QSO - it is use in case of services when a batch upload
         // is not supported
@@ -291,52 +292,80 @@ void UploadQSODialog::processNextUploader()
         }
 
         const QString &statement = QString("UPDATE %1 "
-                                          "SET %2='Y', %3 = strftime('%Y-%m-%d',DATETIME('now', 'utc')) "
+                                          "SET %2='Y', %3 = CASE WHEN :updateUploadDate THEN strftime('%Y-%m-%d',DATETIME('now', 'utc')) ELSE %3 END "
                                           "WHERE %4 = :qsoID").arg(tableName, statusField, dateField, contactIDField);
 
         qCDebug(runtime) << statement;
 
         // update in-DB record
         QSqlQuery updateQuery;
-        updateQuery.prepare(statement);
-        updateQuery.bindValue(":qsoID", qsoID);
-
-        if ( ! updateQuery.exec() )
+        bool updated = updateQuery.prepare(statement);
+        if ( updated )
         {
-            const QString &taskName = currentTask.getServiceName();
-            qWarning() << "Cannot Update" << taskName
-                       << "Upload status for QSO number " << qsoID
-                       << updateQuery.lastError().text();
+            updateQuery.bindValue(":qsoID", qsoID);
+            updateQuery.bindValue(":updateUploadDate", updateUploadDate);
+            updated = updateQuery.exec() && updateQuery.numRowsAffected() == 1;
+        }
+
+        QSqlRecord savedRecord;
+        if ( updated && currentTask.getServiceID() == EQSLID )
+        {
+            // AFTER triggers can invalidate downstream upload statuses in the same record.
+            updated = updateQuery.prepare("SELECT contacts.*, contacts_autovalue.* FROM contacts "
+                                          "INNER JOIN contacts_autovalue ON contacts.id = contacts_autovalue.contactid "
+                                          "WHERE contacts.id = :qsoID");
+            if ( updated )
+            {
+                updateQuery.bindValue(":qsoID", qsoID);
+                updated = updateQuery.exec() && updateQuery.next();
+                if ( updated )
+                    savedRecord = updateQuery.record();
+            }
+        }
+
+        if ( !updated )
+        {
+            const QString taskName = currentTask.getServiceName();
+            qCWarning(runtime) << "Cannot update" << taskName << "upload status for QSO" << qsoID << updateQuery.lastError();
+            uploadErrors.append(tr("Cannot update %1 status for QSO %2").arg(taskName).arg(qsoID));
+            disconnect(uploader, nullptr, dialog, nullptr);
             uploader->abortRequest();
             dialog->done(QDialog::Accepted);
-            QMessageBox::warning(this, tr("QLog Warning - %1").arg(taskName), tr("Cannot update QSO Status"));
-            processNextUploader();
+            uploadTaskQueue.clear();
+            uploadFinished();
+            return;
         }
 
         // update in-memory record
         auto recordRef = allSelectedQSOs.value(qsoID);
         if ( !recordRef.isNull() )
         {
-            recordRef->setValue(statusField, "Y");
-
-            // I don't know but it seems that RETURNING clause does not work under QT.
-            // So I'll set it to the current QT date.
-            recordRef->setValue(dateField, QDateTime::currentDateTimeUtc().date().toString(Qt::ISODate));
+            if ( currentTask.getServiceID() == EQSLID )
+                *recordRef = savedRecord;
+            else
+            {
+                recordRef->setValue(statusField, "Y");
+                if ( updateUploadDate )
+                    recordRef->setValue(dateField, QDateTime::currentDateTimeUtc().date().toString(Qt::ISODate));
+            }
         }
 
-        dialog->setValue(dialog->value() + 1);
+        if ( currentTask.getServiceID() != EQSLID )
+            dialog->setValue(dialog->value() + 1);
     });
 
-    connect(uploader, &GenericQSOUploader::uploadFinished, this, [dialog, this]()
+    connect(uploader, &GenericQSOUploader::uploadFinished, dialog, [dialog, this, uploader]()
     {
         qCDebug(runtime) << "signal uploadFinished";
 
         // this part updates all uploaded QSOs - it is use in case of services when a batch upload
         // is supported
 
+        disconnect(uploader, nullptr, dialog, nullptr);
         dialog->done(QDialog::Accepted);
         if ( currentTask.getServiceID() != HRDLOGID
              && currentTask.getServiceID() != QRZCOMID
+             && currentTask.getServiceID() != EQSLID
              && currentTask.getServiceID() != WAVELOGID )
         {
 
@@ -354,11 +383,12 @@ void UploadQSODialog::processNextUploader()
                                         "WHERE id IN (%3) ").arg(statusField, dateField, idStrings.join(","));
 
             QSqlQuery updateQuery;
-            updateQuery.prepare(statement);
-
-            if ( !updateQuery.exec() )
-                qWarning() << "Cannot update" << currentTask.getServiceName()
-                           << "Upload status in DB" << updateQuery.lastError().text();
+            if ( !updateQuery.prepare(statement) || !updateQuery.exec() )
+            {
+                qCWarning(runtime) << "Cannot update" << currentTask.getServiceName()
+                                   << "upload status in DB" << updateQuery.lastError();
+                uploadErrors.append(tr("Cannot update %1 upload status").arg(currentTask.getServiceName()));
+            }
             else
                 currentTask.updateAllDBFieldValue(statusField, "Y",
                                                   dateField, QDateTime::currentDateTimeUtc().date().toString(Qt::ISODate));
@@ -366,19 +396,19 @@ void UploadQSODialog::processNextUploader()
         processNextUploader();
     });
 
-    connect(uploader, &GenericQSOUploader::uploadError, this, [this, dialog](const QString &msg)
+    connect(uploader, &GenericQSOUploader::uploadError, dialog, [this, dialog, uploader](const QString &msg)
     {
-        qWarning() <<  currentTask.getServiceName() << "Upload Error: " << msg;
+        qCWarning(runtime) << currentTask.getServiceName() << "Upload error:" << msg;
+        uploadErrors.append(tr("%1: %2").arg(currentTask.getServiceName(), msg));
+        disconnect(uploader, nullptr, dialog, nullptr);
         dialog->done(QDialog::Accepted);
-        QMessageBox::warning(this, tr("QLog Warning - %1").arg(currentTask.getServiceName()),
-                             tr("Cannot upload the QSO(s): ") + msg);
         processNextUploader();
     });
 
     connect(dialog, &QProgressDialog::canceled, this, [this, uploader]()
     {
         qCDebug(runtime)<< "Operation canceled";
-        disconnect(uploader, nullptr, this, nullptr);
+        disconnect(uploader, nullptr, nullptr, nullptr);
         uploader->abortRequest();
         reject();
     });
@@ -396,6 +426,9 @@ void UploadQSODialog::processNextUploader()
         break;
     }
     case EQSLID:
+        dialog->setAutoClose(false);
+        dialog->setAutoReset(false);
+        connect(qobject_cast<EQSLUploader *>(uploader), &EQSLUploader::uploadProgress, dialog, &QProgressDialog::setValue);
         uploadConfig = EQSLUploader::generateUploadConfigMap(ui->eqslQTHProfileEdit->text(),
                                                              ui->eqslQSLNone->isChecked(),
                                                              ui->eqslQSLComment->isChecked());
@@ -418,6 +451,7 @@ void UploadQSODialog::processNextUploader()
     // set progress bar range for services that do not support the batch upload
     if ( currentTask.getServiceID() == HRDLOGID
          || currentTask.getServiceID() == QRZCOMID
+         || currentTask.getServiceID() == EQSLID
          || currentTask.getServiceID() == WAVELOGID )
         dialog->setRange(0, list.size());
 
@@ -429,6 +463,7 @@ void UploadQSODialog::startUploadQueue()
     FCT_IDENTIFICATION;
 
     saveDialogState();
+    uploadErrors.clear();
 
     for ( auto it = onlineServices.begin(); it != onlineServices.end(); ++it )
         if ( !it.value().isQSOListEmpty() )
@@ -447,7 +482,23 @@ void UploadQSODialog::uploadFinished()
 {
     FCT_IDENTIFICATION;
 
-    QMessageBox::information(this, tr("QLog Information"), tr("QSO(s) were uploaded to the selected services"));
+    QString text = uploadErrors.isEmpty() ? tr("QSO(s) were uploaded to the selected services")
+                                         : tr("QSO upload completed with errors. Some QSOs may not have been uploaded.");
+    QStringList details(uploadErrors);
+    const EQSLUploader *eqsl = qobject_cast<EQSLUploader *>(onlineServices.value(EQSLID).getUploader());
+    if ( eqsl && !eqsl->getUploadSummary().isEmpty() )
+    {
+        text += "\n\n" + eqsl->getUploadSummary();
+        details.append(eqsl->getUploadDetails());
+    }
+
+    QMessageBox result(uploadErrors.isEmpty() ? QMessageBox::Information : QMessageBox::Warning,
+                       uploadErrors.isEmpty() ? tr("QLog Information") : tr("QLog Warning"),
+                       text, QMessageBox::Ok, this);
+    result.setTextFormat(Qt::PlainText);
+    if ( !details.isEmpty() )
+        result.setDetailedText(details.join("\n\n"));
+    result.exec();
     accept();
 }
 

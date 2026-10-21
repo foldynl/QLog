@@ -16,7 +16,7 @@ public:
 signals:
     void uploadFinished();
     void uploadError(QString);
-    void uploadedQSO(qulonglong);
+    void uploadedQSO(qulonglong qsoID, bool updateUploadDate = true);
 
 public slots:
     virtual void abortRequest() = 0;
