@@ -751,14 +751,27 @@ void UploadQSODialog::executeQuery()
             ServiceID taskID = task.getServiceID();
             bool forUploadMarked = false;
 
-            // set forUploadMarked according to service dependency.
+            // Selection: [QSO IDs per service] ---------------- fixed for this run
+            // Updates:   [upload] -> [DB + triggers] -> [refresh shared states]
+            // Consumers must be preselected even at Y: refreshing does not add IDs.
+            //
+            //   LoTW ---- sent state/date ---+
+            //                                +--> HRDLog ----+
+            //   eQSL ---- sent state/date ---+               |
+            //                                                +-- full ADIF --> QRZ
+            //   LoTW/eQSL/Club Log --------------------------+
+            //
+            // QRZ includes upload metadata that the DB trigger does not fully track.
+            // No upload dependency:
+            //   QSL download -- LOTW_QSL_RCVD --> Club Log
+            //   Wavelog: own selection only (new QSOs by default).
             switch (taskID)
             {
             case EQSLID: forUploadMarked = eqslUploadStatus; break;
             case LOTWID: forUploadMarked = lotwUploadStatus; break;
             case CLUBLOGID: forUploadMarked = rec->value("status_" + QString::number(taskID)).toBool(); break;
-            case HRDLOGID: forUploadMarked = eqslUploadStatus || lotwUploadStatus || rec->value("status_" + QString::number(taskID)).toBool(); break; //depends on EQSL and LoTW fields
-            case QRZCOMID: forUploadMarked = (! serviceNames.empty()) || rec->value("status_" + QString::number(taskID)).toBool(); break; // all fields are sent
+            case HRDLOGID: forUploadMarked = eqslUploadStatus || lotwUploadStatus || rec->value("status_" + QString::number(taskID)).toBool(); break;
+            case QRZCOMID: forUploadMarked = (! serviceNames.empty()) || rec->value("status_" + QString::number(taskID)).toBool(); break;
             case WAVELOGID: forUploadMarked = rec->value("status_" + QString::number(taskID)).toBool(); break;
             default: forUploadMarked = false;
             }

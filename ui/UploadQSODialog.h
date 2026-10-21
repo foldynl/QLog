@@ -39,17 +39,17 @@ private slots:
 
 private:
 
-    // The order is important here, because some services
-    // send fields from other services.
+    // Numeric IDs determine iteration and upload order through onlineServices (QMap).
+    // Keep producers before consumers; executeQuery() documents the upload dependencies.
     enum ServiceID
     {
         UNKNOWN = 0,
         LOTWID = 1,     // independent
         EQSLID = 2,     // independent
-        CLUBLOGID = 3,  // depends on the LoTW Receive field
+        CLUBLOGID = 3,  // independent of uploads; sends LoTW received confirmation
         HRDLOGID = 4,   // depends on EQSL and LoTW fields
         QRZCOMID = 5,   // all fields are sent
-        WAVELOGID = 6,    // all fiedls are sent
+        WAVELOGID = 6,  // independent; imports new QSOs by default
     };
 
     class UploadTask
