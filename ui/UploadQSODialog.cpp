@@ -401,7 +401,9 @@ void UploadQSODialog::processNextUploader()
                                                              ui->eqslQSLComment->isChecked());
         break;
     case CLUBLOGID:
-        uploadConfig = ClubLogUploader::generateUploadConfigMap(ui->myCallsignCombo->currentText(),
+        uploadConfig = ClubLogUploader::generateUploadConfigMap(ui->myCallsignCheckbox->isChecked()
+                                                                ? ui->myCallsignCombo->currentText()
+                                                                : StationProfilesManager::instance()->getProfile(ui->myStationProfileCombo->currentText()).callsign,
                                                                 ui->clublogClearCheckbox->isChecked());
         break;
     case WAVELOGID:
