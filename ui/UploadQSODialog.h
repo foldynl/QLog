@@ -101,20 +101,6 @@ private:
         void updateQSONumberLabel() {qsoNumberLabel->setText((isChecked()) ? "(" + QString::number(qsoRefs.size()) + ")"
                                                                          : "");};
         bool isQSOListEmpty() const {return qsoRefs.isEmpty(); };
-        void updateAllDBFieldValue(const QString &column1, const QVariant &value1,
-                                   const QString &column2, const QVariant &value2) const
-        {
-            const QList<QWeakPointer<QSqlRecord>> localRefs = qsoRefs;
-            for ( const QWeakPointer<QSqlRecord>& weak : localRefs )
-            {
-                QSharedPointer<QSqlRecord> shared = weak.toStrongRef();
-                if ( shared )
-                {
-                    shared->setValue(column1, value1);
-                    shared->setValue(column2, value2);
-                }
-            }
-        };
 
     private:
         ServiceID serviceID;
@@ -143,6 +129,7 @@ private:
     void setQSODetailVisible(bool visible);
     void loadDialogState();
     void saveDialogState();
+    bool refreshUploadStates(const QList<qulonglong> &qsoIDs);
     void processNextUploader();
     void uploadFinished();
     void updateQSONumbers();

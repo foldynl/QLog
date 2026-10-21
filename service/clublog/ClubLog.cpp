@@ -20,7 +20,7 @@ const QString ClubLogBase::API_KEY = "7a45c2b20f932ca8908b975a60f0a78a7602f65a";
 
 REGISTRATION_SECURE_SERVICE(ClubLogBase);
 
-// https://clublog.freshdesk.com/support/solutions/articles/53202-which-adif-fields-does-club-log-use-
+// https://clublog.org/support/knowledgebase/faqs/general-faqs/which-adif-fields-does-club-log-use/
 QStringList ClubLogUploader::uploadedFields =
 {
     "start_time",

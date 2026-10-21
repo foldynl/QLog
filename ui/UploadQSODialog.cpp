@@ -307,21 +307,8 @@ void UploadQSODialog::processNextUploader()
             updated = updateQuery.exec() && updateQuery.numRowsAffected() == 1;
         }
 
-        QSqlRecord savedRecord;
-        if ( updated && currentTask.getServiceID() == EQSLID )
-        {
-            // AFTER triggers can invalidate downstream upload statuses in the same record.
-            updated = updateQuery.prepare("SELECT contacts.*, contacts_autovalue.* FROM contacts "
-                                          "INNER JOIN contacts_autovalue ON contacts.id = contacts_autovalue.contactid "
-                                          "WHERE contacts.id = :qsoID");
-            if ( updated )
-            {
-                updateQuery.bindValue(":qsoID", qsoID);
-                updated = updateQuery.exec() && updateQuery.next();
-                if ( updated )
-                    savedRecord = updateQuery.record();
-            }
-        }
+        if ( updated )
+            updated = refreshUploadStates({qsoID});
 
         if ( !updated )
         {
@@ -334,20 +321,6 @@ void UploadQSODialog::processNextUploader()
             uploadTaskQueue.clear();
             uploadFinished();
             return;
-        }
-
-        // update in-memory record
-        auto recordRef = allSelectedQSOs.value(qsoID);
-        if ( !recordRef.isNull() )
-        {
-            if ( currentTask.getServiceID() == EQSLID )
-                *recordRef = savedRecord;
-            else
-            {
-                recordRef->setValue(statusField, "Y");
-                if ( updateUploadDate )
-                    recordRef->setValue(dateField, QDateTime::currentDateTimeUtc().date().toString(Qt::ISODate));
-            }
         }
 
         if ( currentTask.getServiceID() != EQSLID )
@@ -383,15 +356,16 @@ void UploadQSODialog::processNextUploader()
                                         "WHERE id IN (%3) ").arg(statusField, dateField, idStrings.join(","));
 
             QSqlQuery updateQuery;
-            if ( !updateQuery.prepare(statement) || !updateQuery.exec() )
+            if ( !updateQuery.prepare(statement) || !updateQuery.exec()
+                 || !refreshUploadStates(idsToUpdate) )
             {
                 qCWarning(runtime) << "Cannot update" << currentTask.getServiceName()
                                    << "upload status in DB" << updateQuery.lastError();
                 uploadErrors.append(tr("Cannot update %1 upload status").arg(currentTask.getServiceName()));
+                uploadTaskQueue.clear();
+                uploadFinished();
+                return;
             }
-            else
-                currentTask.updateAllDBFieldValue(statusField, "Y",
-                                                  dateField, QDateTime::currentDateTimeUtc().date().toString(Qt::ISODate));
         }
         processNextUploader();
     });
@@ -456,6 +430,92 @@ void UploadQSODialog::processNextUploader()
         dialog->setRange(0, list.size());
 
     uploader->uploadQSOList(list, uploadConfig);
+}
+
+bool UploadQSODialog::refreshUploadStates(const QList<qulonglong> &qsoIDs)
+{
+    FCT_IDENTIFICATION;
+    qCDebug(function_parameters) << qsoIDs.size();
+
+    if ( qsoIDs.isEmpty() )
+        return true;
+
+    const auto firstRecord = allSelectedQSOs.value(qsoIDs.first());
+    if ( firstRecord.isNull() )
+    {
+        qCWarning(runtime) << "Cannot find QSO for upload state refresh" << qsoIDs.first();
+        return false;
+    }
+
+    QStringList fields;
+    QList<int> fieldIndexes;
+    for ( const UploadTask &task : onlineServices )
+    {
+        const QStringList taskFields = {task.getDBUploadStatusFieldName(), task.getDBUploadDateFieldName()};
+        for ( const QString &field : taskFields )
+        {
+            const int index = firstRecord->indexOf(field.section('.', -1));
+            if ( index < 0 )
+            {
+                qCWarning(runtime) << "Missing upload state field in selected QSO" << field;
+                return false;
+            }
+            fields.append(field);
+            fieldIndexes.append(index);
+        }
+    }
+
+    const int qsoCount = qsoIDs.size();
+    const int batchSize = qMin(500, qsoCount);
+    QString placeholders = QString("?,").repeated(batchSize);
+    placeholders.chop(1);
+
+    QSqlQuery query;
+    query.setForwardOnly(true);
+    // Read AFTER-trigger results by primary key without repeating the dialog filters.
+    if ( !query.prepare(QString("SELECT contacts.id, %1 FROM contacts "
+                                "INNER JOIN contacts_autovalue ON contacts.id = contacts_autovalue.contactid "
+                                "WHERE contacts.id IN (%2)").arg(fields.join(','), placeholders)) )
+    {
+        qCWarning(runtime) << "Cannot prepare upload state refresh" << query.lastError();
+        return false;
+    }
+
+    for ( int offset = 0; offset < qsoCount; offset += batchSize )
+    {
+        const int count = qMin(batchSize, qsoCount - offset);
+        for ( int i = 0; i < batchSize; ++i )
+            query.bindValue(i, i < count ? QVariant::fromValue(qsoIDs.at(offset + i)) : QVariant());
+
+        if ( !query.exec() )
+        {
+            qCWarning(runtime) << "Cannot refresh upload states" << query.lastError();
+            return false;
+        }
+
+        int received = 0;
+        while ( query.next() )
+        {
+            const auto record = allSelectedQSOs.constFind(query.value(0).toULongLong());
+            if ( record == allSelectedQSOs.constEnd() || record.value().isNull() )
+            {
+                qCWarning(runtime) << "Cannot find selected QSO during upload state refresh" << query.value(0);
+                return false;
+            }
+
+            // Selected records share one column layout; resolve field positions once per refresh.
+            for ( int i = 0; i < fieldIndexes.size(); ++i )
+                record.value()->setValue(fieldIndexes.at(i), query.value(i + 1));
+            ++received;
+        }
+
+        if ( query.lastError().isValid() || received != count )
+        {
+            qCWarning(runtime) << "Incomplete upload state refresh" << received << "of" << count << query.lastError();
+            return false;
+        }
+    }
+    return true;
 }
 
 void UploadQSODialog::startUploadQueue()
