@@ -2,6 +2,7 @@ TEMPLATE = subdirs
 CONFIG += ordered
 SUBDIRS += CallsignTest \
            AdiFormatTest \
+           ClubLogUploaderTest \
            AdiImportBenchmark \
            AdxFormatTest \
            AdifRecoveryTest \

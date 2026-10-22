@@ -38,6 +38,8 @@ private slots:
     void sqlFunctionsRejectActiveReplacement();
     void foreignKeyModeRejectsActiveTransaction();
     void missingMigrationSqlFails();
+    void clubLogStationChanges_data();
+    void clubLogStationChanges();
 
 private:
     QScopedPointer<QTemporaryDir> tempDir;
@@ -444,6 +446,56 @@ void MigrationSqlTest::missingMigrationSqlFails()
     DBSchemaMigration migration;
     QVERIFY(!MigrationSqlTest_FriendAccessor::runSqlFile(migration, QStringLiteral(":/res/sql/missing_migration.sql")));
     QCOMPARE(currentVersion(), 42);
+}
+
+void MigrationSqlTest::clubLogStationChanges_data()
+{
+    QTest::addColumn<QString>("initialStatus");
+    QTest::addColumn<QString>("field");
+    QTest::addColumn<QString>("expectedStatus");
+    QTest::newRow("station-Y") << "Y" << "station_callsign" << "M";
+    QTest::newRow("station-M") << "M" << "station_callsign" << "M";
+    QTest::newRow("station-N") << "N" << "station_callsign" << "N";
+    QTest::newRow("operator-Y") << "Y" << "operator" << "M";
+    QTest::newRow("operator-N") << "N" << "operator" << "N";
+}
+
+void MigrationSqlTest::clubLogStationChanges()
+{
+    QFETCH(QString, initialStatus);
+    QFETCH(QString, field);
+    QFETCH(QString, expectedStatus);
+    createDatabase(44);
+    if ( QTest::currentTestFailed() )
+        return;
+    {
+        // Represent a deployed version-44 trigger that does not track station_callsign.
+        QSqlQuery query;
+        QVERIFY(query.exec("DROP TRIGGER update_contacts_upload_status"));
+        QVERIFY(query.exec("CREATE TRIGGER update_contacts_upload_status AFTER UPDATE OF callsign,operator ON contacts "
+                           "WHEN OLD.clublog_qso_upload_status='Y' "
+                           "AND (OLD.callsign IS NOT NEW.callsign OR OLD.operator IS NOT NEW.operator) "
+                           "BEGIN UPDATE contacts SET clublog_qso_upload_status='M' WHERE id=NEW.id; END"));
+        QVERIFY(query.prepare("INSERT INTO contacts(id,callsign,station_callsign,operator,clublog_qso_upload_status) "
+                              "VALUES(1,'W1AW','OK1ABC','OK2ABC',?)"));
+        query.addBindValue(initialStatus);
+        QVERIFY2(query.exec(), qPrintable(query.lastError().text()));
+        QVERIFY(query.exec("PRAGMA foreign_keys=ON"));
+    }
+    DBSchemaMigration migration;
+    QVERIFY(migration.run());
+    QCOMPARE(currentVersion(), MigrationSqlTest_FriendAccessor::latestVersion());
+    QSqlQuery query;
+    QVERIFY(query.exec("SELECT clublog_qso_upload_status FROM contacts WHERE id=1"));
+    QVERIFY(query.next());
+    QCOMPARE(query.value(0).toString(), initialStatus);
+    query.finish();
+    QVERIFY(query.exec(field == "station_callsign"
+                       ? "UPDATE contacts SET station_callsign='OK3ABC' WHERE id=1"
+                       : "UPDATE contacts SET operator='OK3ABC' WHERE id=1"));
+    QVERIFY(query.exec("SELECT clublog_qso_upload_status FROM contacts WHERE id=1"));
+    QVERIFY(query.next());
+    QCOMPARE(query.value(0).toString(), expectedStatus);
 }
 
 QTEST_MAIN(MigrationSqlTest)

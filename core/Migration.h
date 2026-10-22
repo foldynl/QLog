@@ -13,7 +13,7 @@ public:
     DBSchemaMigration(QObject *parent = nullptr) : QObject(parent) {}
     bool run(QString *backupSnapshot = nullptr);
 
-    static constexpr int latestVersion = 44;
+    static constexpr int latestVersion = 45;
 
 private:
     bool setForeignKeysEnabled(bool enabled);

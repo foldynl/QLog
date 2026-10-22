@@ -117,23 +117,12 @@ ClubLogUploader::~ClubLogUploader()
 {
     FCT_IDENTIFICATION;
 
-    if ( activeReplies.count() > 0 )
-    {
-        QMutableListIterator<QNetworkReply*> i(activeReplies);
-
-        while ( i.hasNext() )
-        {
-            QNetworkReply* curr = i.next();
-            curr->abort();
-            curr->deleteLater();
-            i.remove();
-        }
-    }
+    abortRequest();
 }
 
-void ClubLogUploader::sendRealtimeRequest(const OnlineUploadCommand command,
-                                          const QSqlRecord &record,
-                                          const QString &uploadCallsign)
+bool ClubLogUploader::sendRealtimeRequest(const OnlineUploadCommand command,
+                                         const QSqlRecord &record,
+                                         const QString &uploadCallsign)
 {
     FCT_IDENTIFICATION;
 
@@ -142,14 +131,14 @@ void ClubLogUploader::sendRealtimeRequest(const OnlineUploadCommand command,
     if ( !isUploadImmediatelyEnabled() )
     {
         qCDebug(runtime) << "Instant Upload is disabled, no action";
-        return;
+        return false;
     }
 
     const QString &email = getEmail();
     const QString &password = getPasswd();
 
     if ( email.isEmpty() || uploadCallsign.isEmpty() || password.isEmpty() )
-        return;
+        return false;
 
     QUrl url;
     QUrlQuery query;
@@ -178,7 +167,7 @@ void ClubLogUploader::sendRealtimeRequest(const OnlineUploadCommand command,
         break;
     default:
         qCWarning(runtime) << "Unsupported RT Command" << command;
-        return;
+        return false;
     }
 
     qCDebug(runtime) << Data::safeQueryString(query);
@@ -191,12 +180,17 @@ void ClubLogUploader::sendRealtimeRequest(const OnlineUploadCommand command,
     switch ( command )
     {
     case ClubLogUploader::INSERT_QSO:
+    {
         messageType = "realtimeInsert";
-        currentReply->setProperty("dxcall", record.value("callsign"));
+        QVariantMap uploadedValues;
+        for ( const QString &field : uploadedFields + QStringList{"station_callsign"} )
+            uploadedValues.insert(field, record.value(field));
+        currentReply->setProperty("uploadedValues", uploadedValues);
+        currentReply->setProperty("replacement", RTupdatesInProgress.contains(record.value("id").toULongLong()));
         break;
+    }
     case ClubLogUploader::UPDATE_QSO:
         messageType = "realtimeUpdate";
-        RTupdatesInProgress.insert(record.value("id").toULongLong(), record);
         break;
     case ClubLogUploader::DELETE_QSO:
         messageType = "realtimeDelete";
@@ -207,6 +201,7 @@ void ClubLogUploader::sendRealtimeRequest(const OnlineUploadCommand command,
     currentReply->setProperty("messageType", messageType);
     currentReply->setProperty("uploadCallsign", uploadCallsign);
     activeReplies << currentReply;
+    return true;
 }
 
 void ClubLogUploader::uploadQSOList(const QList<QSqlRecord> &qsos, const QVariantMap &addlParams)
@@ -287,25 +282,25 @@ void ClubLogUploader::processReply(QNetworkReply* reply)
     activeReplies.removeAll(reply);
 
     int replyStatusCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+    const QString messageType = reply->property("messageType").toString();
+    const qulonglong contactID = reply->property("contactID").toULongLong();
 
     if ( reply->error() != QNetworkReply::NoError
          || replyStatusCode < 200
          || replyStatusCode >= 300)
     {
+        if ( messageType == "realtimeUpdate" || reply->property("replacement").toBool() )
+            RTupdatesInProgress.remove(contactID);
         qCDebug(runtime) << "Clublog error URL " << reply->request().url().toString();
         qCDebug(runtime) << "Clublog error" << reply->errorString();
         qCDebug(runtime) << "HTTP Status Code" << replyStatusCode;
 
         if ( reply->error() != QNetworkReply::OperationCanceledError )
-        {
             emit uploadError(tr("Clublog Operation for Callsign %1 failed.<br>%2").arg(reply->property("uploadCallsign").toString(),
                                                                                     reply->errorString()));
-            reply->deleteLater();
-        }
+        reply->deleteLater();
         return;
     }
-
-    const QString &messageType = reply->property("messageType").toString();
 
     qCDebug(runtime) << "Received Message Type: " << messageType;
 
@@ -321,28 +316,36 @@ void ClubLogUploader::processReply(QNetworkReply* reply)
     /******************/
     else if ( messageType == "realtimeInsert" )
     {
-        query_updateRT.bindValue(":id", reply->property("contactID"));
-        query_updateRT.bindValue(":callsign", reply->property("dxcall")); //to be sure that the QSO with the ID is still the same sa before sending
-        if ( !query_updateRT.exec() )
-            qCWarning(runtime) << "RT Response: SQL Error" << query_updateRT.lastError();
-        else
-            emit uploadedQSO(reply->property("contactID").toULongLong());
+        if ( !updateRealtimeUploadStatus(contactID, reply->property("uploadedValues").toMap()) )
+            RTupdatesInProgress.remove(contactID);
+        else if ( reply->property("replacement").toBool() )
+        {
+            auto pending = RTupdatesInProgress.find(contactID);
+            if ( pending != RTupdatesInProgress.end() )
+            {
+                const QSqlRecord uploaded = pending.value().takeFirst();
+                if ( pending.value().isEmpty() )
+                    RTupdatesInProgress.erase(pending);
+                // The next replacement deletes the version just inserted remotely.
+                else if ( !sendRealtimeRequest(UPDATE_QSO, uploaded, generateUploadCallsign(uploaded)) )
+                    RTupdatesInProgress.remove(contactID);
+            }
+        }
     }
     /******************/
     /* realtimeUpdate */
     /******************/
     else if ( messageType == "realtimeUpdate")
     {
-        QSqlRecord insertRecord = RTupdatesInProgress.take(reply->property("contactID").toULongLong());
-
-        if ( insertRecord != QSqlRecord() )
+        const auto pending = RTupdatesInProgress.constFind(contactID);
+        if ( pending != RTupdatesInProgress.constEnd() && !pending.value().isEmpty() )
         {
-            sendRealtimeRequest(ClubLogUploader::INSERT_QSO,
-                                insertRecord,
-                                reply->property("uploadCallsign").toString());
+            const QSqlRecord insertRecord = pending.value().first();
+            if ( !sendRealtimeRequest(INSERT_QSO, insertRecord, generateUploadCallsign(insertRecord)) )
+                RTupdatesInProgress.remove(contactID);
         }
         else
-            qWarning() << "Cannot find record for update in Update In-Progress Table";
+            qCWarning(runtime) << "Cannot find record for realtime update" << contactID;
     }
     /******************/
     /* realtimeDelete */
@@ -360,23 +363,73 @@ void ClubLogUploader::processReply(QNetworkReply* reply)
     reply->deleteLater(); 
 }
 
+bool ClubLogUploader::updateRealtimeUploadStatus(qulonglong contactID, const QVariantMap &uploadedValues)
+{
+    FCT_IDENTIFICATION;
+    qCDebug(function_parameters) << contactID;
+
+    QSqlQuery current;
+    if ( !current.prepare("SELECT * FROM contacts WHERE id = :id") )
+    {
+        qCWarning(runtime) << "Cannot prepare realtime QSO check" << current.lastError();
+        emit uploadError(tr("Cannot update Club Log upload status for QSO %1").arg(contactID));
+        return false;
+    }
+    current.bindValue(":id", contactID);
+    if ( !current.exec() )
+    {
+        qCWarning(runtime) << "Cannot check realtime QSO" << current.lastError();
+        emit uploadError(tr("Cannot update Club Log upload status for QSO %1").arg(contactID));
+        return false;
+    }
+    if ( !current.next() )
+        return true;
+
+    const QSqlRecord stored = current.record();
+    // A later edit must remain M even if an earlier request has just succeeded.
+    for ( auto field = uploadedValues.constBegin(); field != uploadedValues.constEnd(); ++field )
+    {
+        const QVariant actual = stored.value(field.key());
+        const QVariant expected = field.value();
+        if ( field.key() == "start_time" )
+        {
+            if ( actual.toDateTime() != expected.toDateTime() )
+                return true;
+        }
+        else if ( field.key() == "qsl_rdate" || field.key() == "qsl_sdate" )
+        {
+            if ( actual.toDate() != expected.toDate() )
+                return true;
+        }
+        else if ( actual.toString() != expected.toString() )
+            return true;
+    }
+    current.finish();
+
+    query_updateRT.bindValue(":id", contactID);
+    query_updateRT.bindValue(":callsign", stored.value("callsign"));
+    if ( !query_updateRT.exec() || query_updateRT.numRowsAffected() != 1 )
+    {
+        qCWarning(runtime) << "RT Response: SQL Error" << query_updateRT.lastError();
+        emit uploadError(tr("Cannot update Club Log upload status for QSO %1").arg(contactID));
+        return false;
+    }
+    emit uploadedQSO(contactID);
+    return true;
+}
+
 void ClubLogUploader::abortRequest()
 {
     FCT_IDENTIFICATION;
 
-    if ( activeReplies.count() > 0 )
-    {
-        QMutableListIterator<QNetworkReply*> i(activeReplies);
-
-        while ( i.hasNext() )
-        {
-            QNetworkReply* curr = i.next();
-            curr->abort();
-            //curr->deleteLater(); // pointer is deleted later in processReply
-            i.remove();
-        }
-    }
     RTupdatesInProgress.clear();
+    // abort() can synchronously finish the reply and re-enter processReply().
+    while ( !activeReplies.isEmpty() )
+    {
+        QNetworkReply *reply = activeReplies.takeFirst();
+        reply->abort();
+        reply->deleteLater();
+    }
 }
 
 void ClubLogUploader::insertQSOImmediately(const QSqlRecord &record)
@@ -392,6 +445,9 @@ void ClubLogUploader::updateQSOImmediately(const QSqlRecord &record)
 {
     FCT_IDENTIFICATION;
 
+    if ( !isUploadImmediatelyEnabled() )
+        return;
+
     const QString &uploadStatus = record.value("clublog_qso_upload_status").toString();
 
     if ( uploadStatus.isEmpty() || uploadStatus == "N" )
@@ -399,9 +455,37 @@ void ClubLogUploader::updateQSOImmediately(const QSqlRecord &record)
         qCDebug(runtime) << "QSO would not be uploaded to Clublog - nothing to do";
         return;
     }
-    sendRealtimeRequest(ClubLogUploader::UPDATE_QSO,
-                        record,
-                        generateUploadCallsign(record));
+    // This notification is emitted from beforeUpdate: the DB still holds the old identity.
+    QSqlQuery previous;
+    if ( !previous.prepare("SELECT id, callsign, start_time, band, mode, station_callsign, operator FROM contacts WHERE id = :id") )
+    {
+        qCWarning(runtime) << "Cannot prepare original Club Log QSO query" << previous.lastError();
+        emit uploadError(tr("Cannot read the original QSO for Club Log update"));
+        return;
+    }
+    const qulonglong contactID = record.value("id").toULongLong();
+    previous.bindValue(":id", contactID);
+    if ( !previous.exec() || !previous.next() )
+    {
+        qCWarning(runtime) << "Cannot read original Club Log QSO" << contactID << previous.lastError();
+        emit uploadError(tr("Cannot read the original QSO for Club Log update"));
+        return;
+    }
+    const QSqlRecord oldRecord = previous.record();
+    const bool identityChanged = oldRecord.value("callsign") != record.value("callsign")
+                                 || oldRecord.value("start_time").toDateTime() != record.value("start_time").toDateTime()
+                                 || oldRecord.value("band") != record.value("band")
+                                 || oldRecord.value("mode") != record.value("mode")
+                                 || generateUploadCallsign(oldRecord) != generateUploadCallsign(record);
+    if ( !identityChanged )
+        return; // Ordinary edits remain M for a subsequent batch merge.
+
+    // Keep replacements ordered when the same QSO is edited again.
+    auto &pending = RTupdatesInProgress[contactID];
+    pending.append(record);
+    if ( pending.size() == 1
+         && !sendRealtimeRequest(UPDATE_QSO, oldRecord, generateUploadCallsign(oldRecord)) )
+        RTupdatesInProgress.remove(contactID);
 }
 
 void ClubLogUploader::deleteQSOImmediately(const QSqlRecord &record)
@@ -425,16 +509,7 @@ const QString ClubLogUploader::generateUploadCallsign(const QSqlRecord &record) 
 {
     FCT_IDENTIFICATION;
 
-#if 0
-    //for cases when QSOs are uploaded to the Clublog log with QSO's station_callsign without the prefix
-    Callsign uploadCallsign(record.value("station_callsign").toString());
-
-    if ( !uploadCallsign.isValid() )
-        qCWarning(runtime) << "Station callsign is not valid" << record.value("station_callsign").toString();
-
-    // QSOs are uploaded to the Clublog log with a name such
-    // as QSO's station_callsign without the prefix
-    return uploadCallsign.getHostPrefixWithDelimiter() + uploadCallsign.getBase();
-#endif
-    return record.value("station_callsign").toString();
+    // ADIF uses OPERATOR as the station callsign when STATION_CALLSIGN is absent.
+    const QString callsign = record.value("station_callsign").toString().trimmed();
+    return (callsign.isEmpty() ? record.value("operator").toString().trimmed() : callsign).toUpper();
 }

@@ -56,7 +56,7 @@ public:
     void uploadAdif(const QByteArray &data,
                     const QString &uploadCallsign,
                     bool clearFlag = false);
-    void sendRealtimeRequest(const OnlineUploadCommand command,
+    bool sendRealtimeRequest(const OnlineUploadCommand command,
                              const QSqlRecord &record,
                              const QString &uploadCallsign);
     virtual void uploadQSOList(const QList<QSqlRecord>& qsos, const QVariantMap &addlParams) override;
@@ -77,9 +77,10 @@ private:
 
     QList<QNetworkReply*> activeReplies;
     QSqlQuery query_updateRT;
-    QHash<qulonglong, QSqlRecord> RTupdatesInProgress;
+    QHash<qulonglong, QList<QSqlRecord>> RTupdatesInProgress;
     QRegularExpression rx;
 
+    bool updateRealtimeUploadStatus(qulonglong contactID, const QVariantMap &uploadedValues);
     const QString generateUploadCallsign(const QSqlRecord &record) const;
 };
 
