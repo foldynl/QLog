@@ -47,6 +47,8 @@
 #include "data/BandPlan.h"
 #include "ui/DownloadQSLDialog.h"
 #include "ui/UploadQSODialog.h"
+#include "ui/component/UploadStatusWidget.h"
+#include "service/UploadStatusMonitor.h"
 #include "ui/QSLImportStatDialog.h"
 #include "service/lotw/Lotw.h"
 #include "service/pskreporter/PSKReporter.h"
@@ -207,6 +209,7 @@ MainWindow::MainWindow(QWidget* parent) :
     ui->statusBar->addWidget(locatorLabel);
     ui->statusBar->addWidget(contestLabel);
     ui->statusBar->addWidget(conditionsLabel);
+    ui->statusBar->addWidget(ui->uploadStatusArea);
 
     ui->backupWarningButton->setIcon(style()->standardIcon(QStyle::SP_MessageBoxWarning));
     ui->backupWarningButton->hide();
@@ -214,6 +217,16 @@ MainWindow::MainWindow(QWidget* parent) :
     ui->statusBar->addPermanentWidget(alertTextButton);
     ui->statusBar->addPermanentWidget(alertButton);
     ui->statusBar->addPermanentWidget(themeButton);
+
+    uploadStatusMonitor = new UploadStatusMonitor(this);
+    uploadStatusMonitor->reloadConfiguration();
+    ui->uploadStatusWidget->setSnapshot(uploadStatusMonitor->snapshot());
+    connect(uploadStatusMonitor, &UploadStatusMonitor::snapshotChanged,
+            ui->uploadStatusWidget, &UploadStatusWidget::setSnapshot);
+    connect(ui->logbookWidget, &LogbookWidget::logbookUpdated,
+            uploadStatusMonitor, &UploadStatusMonitor::requestRefresh);
+    connect(this, &MainWindow::importedEntities, uploadStatusMonitor, &UploadStatusMonitor::requestRefresh);
+    connect(this, &MainWindow::settingsChanged, uploadStatusMonitor, &UploadStatusMonitor::reloadConfiguration);
 
     setContestMode(LogParam::getContestID());
 
@@ -1256,6 +1269,8 @@ void MainWindow::showServiceUpload()
     FCT_IDENTIFICATION;
 
     UploadQSODialog dialog(this);
+    connect(&dialog, &UploadQSODialog::monitoringConfigurationChanged,
+            uploadStatusMonitor, &UploadStatusMonitor::reloadConfiguration);
     dialog.exec();
     ui->logbookWidget->updateTable();
 }

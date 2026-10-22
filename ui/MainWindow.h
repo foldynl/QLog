@@ -20,6 +20,7 @@ class MainWindow;
 class QLabel;
 class WsjtxUDPReceiver;
 class AdifRecoveryManager;
+class UploadStatusMonitor;
 
 class MainWindow : public QMainWindow {
     Q_OBJECT
@@ -130,6 +131,7 @@ private:
     bool isFusionStyle;
     ClubLogUploader* clublogRT;
     AdifRecoveryManager* adifRecoveryManager;
+    UploadStatusMonitor *uploadStatusMonitor;
     WsjtxUDPReceiver* wsjtx;
     QActionGroup *seqGroup;
     QActionGroup *dupeGroup;

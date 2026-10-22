@@ -2389,6 +2389,33 @@ bool LogParam::setParam(const QString &name, const QVariant &value)
     return true;
 }
 
+bool LogParam::getUploadMonitorConfig(QVariantMap &config)
+{
+    FCT_IDENTIFICATION;
+    const QByteArray value = getParam("uploadqso/monitoring/config").toByteArray();
+    if ( value.isEmpty() )
+    {
+        config.clear();
+        return true;
+    }
+    QJsonParseError error;
+    const QJsonDocument document = QJsonDocument::fromJson(value, &error);
+    if ( error.error != QJsonParseError::NoError || !document.isObject() || document.object().isEmpty() )
+    {
+        qCWarning(runtime) << "Invalid upload monitoring configuration" << error.errorString();
+        return false;
+    }
+    config = document.object().toVariantMap();
+    return true;
+}
+
+bool LogParam::setUploadMonitorConfig(const QVariantMap &config)
+{
+    FCT_IDENTIFICATION;
+    return setParam("uploadqso/monitoring/config",
+                    QJsonDocument::fromVariant(config).toJson(QJsonDocument::Compact));
+}
+
 QVariant LogParam::getParam(const QString &name, const QVariant &defaultValue)
 {
     FCT_IDENTIFICATION;

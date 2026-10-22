@@ -120,6 +120,8 @@ public:
      * UploadQSO Dialog
      *******************/
     static QString getUploadQSOLastCall();
+    static bool getUploadMonitorConfig(QVariantMap &config);
+    static bool setUploadMonitorConfig(const QVariantMap &config);
     static void setUploadQSOLastCall(const QString &call);
     static bool getUploadeqslQSLComment();
     static void setUploadeqslQSLComment(const bool state);

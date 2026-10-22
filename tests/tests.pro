@@ -1,6 +1,8 @@
 TEMPLATE = subdirs
 CONFIG += ordered
-SUBDIRS += CallsignTest \
+SUBDIRS += UploadStatusMonitorTest \
+           UploadSelectionTest \
+           CallsignTest \
            AdiFormatTest \
            ClubLogUploaderTest \
            AdiImportBenchmark \

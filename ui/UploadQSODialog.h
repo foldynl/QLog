@@ -8,9 +8,11 @@
 #include <QSqlQuery>
 #include <QStandardItemModel>
 #include <QLabel>
+#include <QMenu>
 
 #include "core/LogLocale.h"
 #include "service/GenericQSOUploader.h"
+#include "service/UploadSelection.h"
 #include "service/cloudlog/Cloudlog.h"
 #include "service/lotw/Lotw.h"
 
@@ -26,6 +28,9 @@ public:
     explicit UploadQSODialog(QWidget *parent = nullptr);
     ~UploadQSODialog();
 
+signals:
+    void monitoringConfigurationChanged();
+
 private slots:
     void showQSODetails();
     void setEQSLSettingVisible(bool visible);
@@ -39,23 +44,12 @@ private slots:
 
 private:
 
-    // Numeric IDs determine iteration and upload order through onlineServices (QMap).
-    // Keep producers before consumers; executeQuery() documents the upload dependencies.
-    enum ServiceID
-    {
-        UNKNOWN = 0,
-        LOTWID = 1,     // independent
-        EQSLID = 2,     // independent
-        CLUBLOGID = 3,  // independent of uploads; sends LoTW received confirmation
-        HRDLOGID = 4,   // depends on EQSL and LoTW fields
-        QRZCOMID = 5,   // all fields are sent
-        WAVELOGID = 6,  // independent; imports new QSOs by default
-    };
+    using ServiceID = UploadSelection::ServiceID;
 
     class UploadTask
     {
     public:
-        UploadTask() : serviceID(UNKNOWN), uploader(nullptr), controElement(nullptr),
+        UploadTask() : serviceID(ServiceID::UNKNOWN), uploader(nullptr), controElement(nullptr),
                        qsoNumberLabel(nullptr) {};
 
         UploadTask(ServiceID id,
@@ -125,6 +119,11 @@ private:
     QMap<uint, CloudlogUploader::StationProfile> availableWavelogStationIDs;
     QList<TQSLStationLocation> tqslLocations;
     bool executeQueryEnabled;
+    QMenu *monitoringMenu;
+    QLabel *monitoringSummary;
+    QString monitoringError;
+    void updateMonitoringMenu();
+    void saveMonitoring(bool unrestricted, bool stop);
     void updateLotwLocationWarning();
     void setQSODetailVisible(bool visible);
     void loadDialogState();

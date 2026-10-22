@@ -12,6 +12,7 @@
 #include "data/ProfileManager.h"
 
 class RuntimeProvider;
+class QSqlRecord;
 
 class StationProfile
 {
@@ -44,6 +45,7 @@ public:
 
     QString toHTMLString() const;
     QString getContactInnerJoin() const;
+    static StationProfile fromRecord(const QSqlRecord &record);
 
 private:
     friend QDataStream& operator<<(QDataStream& out, const StationProfile& v);

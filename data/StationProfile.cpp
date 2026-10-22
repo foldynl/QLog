@@ -6,6 +6,7 @@
 #include <QVariant>
 #include <QSqlQuery>
 #include <QSqlError>
+#include <QSqlRecord>
 
 MODULE_IDENTIFICATION("qlog.data.stationprofile");
 
@@ -62,27 +63,7 @@ StationProfilesManager::StationProfilesManager() :
     {
         while (profileQuery.next())
         {
-            StationProfile profileDB;
-            profileDB.profileName = profileQuery.value(0).toString();
-            profileDB.callsign =  profileQuery.value(1).toString();
-            profileDB.locator =  profileQuery.value(2).toString();
-            profileDB.operatorName =  profileQuery.value(3).toString();
-            profileDB.qthName =  profileQuery.value(4).toString();
-            profileDB.iota =  profileQuery.value(5).toString();
-            profileDB.sota =  profileQuery.value(6).toString();
-            profileDB.sig =  profileQuery.value(7).toString();
-            profileDB.sigInfo =  profileQuery.value(8).toString();
-            profileDB.vucc =  profileQuery.value(9).toString();
-            profileDB.pota = profileQuery.value(10).toString();
-            profileDB.ituz = profileQuery.value(11).toInt();
-            profileDB.cqz = profileQuery.value(12).toInt();
-            profileDB.dxcc = profileQuery.value(13).toInt();
-            profileDB.country = profileQuery.value(14).toString();
-            profileDB.county = profileQuery.value(15).toString();
-            profileDB.operatorCallsign = profileQuery.value(16).toString();
-            profileDB.darcDOK = profileQuery.value(17).toString();
-            profileDB.wwff = profileQuery.value(18).toString();
-
+            const StationProfile profileDB = StationProfile::fromRecord(profileQuery.record());
             addProfile(profileDB.profileName, profileDB);
         }
     }
@@ -237,25 +218,52 @@ bool StationProfile::operator!=(const StationProfile &profile)
 
 QString StationProfile::toHTMLString() const
 {
-    QString ret = "<b>" + QObject::tr("Logging Station Callsign") + ":</b> " + callsign + "<br/>" +
-                  ((!locator.isEmpty()) ? "<b>" + QObject::tr("My Gridsquare") + ":</b> " + locator + "<br/>" : "") +
-                  ((!operatorName.isEmpty()) ? "<b>" + QObject::tr("Operator Name") + ":</b> " + operatorName + "<br/>" : "") +
-                  ((!operatorCallsign.isEmpty()) ? "<b>" + QObject::tr("Operator Callsign") + ":</b> " + operatorCallsign + "<br/>" : "") +
-                  ((!qthName.isEmpty()) ? "<b>" + QObject::tr("My City") + ":</b> " + qthName + "<br/>" : "") +
-                  ((!country.isEmpty()) ? "<b>" + QObject::tr("My Country") + ":</b> " + country + "<br/>" : "") +
-                  ((!county.isEmpty()) ? "<b>" + QObject::tr("My County") + ":</b> " + county + "<br/>" : "") +
-                  ((!iota.isEmpty()) ? "<b>" + QObject::tr("My IOTA") + ":</b> " + iota + "<br/>" : "") +
-                  ((!sota.isEmpty()) ? "<b>" + QObject::tr("My SOTA") + ":</b> " + sota + "<br/>" : "" ) +
-                  ((!sig.isEmpty()) ? "<b>" + QObject::tr("My Special Interest Activity") + ":</b> " + sig + "<br/>" : "" )+
-                  ((!sigInfo.isEmpty()) ? "<b>" + QObject::tr("My Spec. Interes Activity Info") + ":</b> " + sigInfo + "<br/>" : "" )+
-                  ((!vucc.isEmpty()) ? "<b>" + QObject::tr("My VUCC Grids") + ":</b> " + vucc + "<br/>" : "") +
-                  ((!wwff.isEmpty()) ? "<b>" + QObject::tr("My WWFF") + ":</b> " + wwff + "<br/>" : "") +
-                  ((!pota.isEmpty()) ? "<b>" + QObject::tr("My POTA Ref") + ":</b> " + pota : "") +
-                  ((!pota.isEmpty()) ? "<b>" + QObject::tr("My DARC DOK") + ":</b> " + darcDOK : "") +
-                  ((ituz != 0) ? "<b>" + QObject::tr("My ITU") + ":</b> " + QString::number(ituz) : "") + " " +
-                  ((cqz != 0) ? "<b>" + QObject::tr("My CQZ") + ":</b> " + QString::number(cqz) : "") + " " +
+    FCT_IDENTIFICATION;
+    QString ret = "<b>" + QObject::tr("Logging Station Callsign") + ":</b> " + callsign.toHtmlEscaped() + "<br/>" +
+                  ((!locator.isEmpty()) ? "<b>" + QObject::tr("My Gridsquare") + ":</b> " + locator.toHtmlEscaped() + "<br/>" : "") +
+                  ((!operatorName.isEmpty()) ? "<b>" + QObject::tr("Operator Name") + ":</b> " + operatorName.toHtmlEscaped() + "<br/>" : "") +
+                  ((!operatorCallsign.isEmpty()) ? "<b>" + QObject::tr("Operator Callsign") + ":</b> " + operatorCallsign.toHtmlEscaped() + "<br/>" : "") +
+                  ((!qthName.isEmpty()) ? "<b>" + QObject::tr("My City") + ":</b> " + qthName.toHtmlEscaped() + "<br/>" : "") +
+                  ((!country.isEmpty()) ? "<b>" + QObject::tr("My Country") + ":</b> " + country.toHtmlEscaped() + "<br/>" : "") +
+                  ((!county.isEmpty()) ? "<b>" + QObject::tr("My County") + ":</b> " + county.toHtmlEscaped() + "<br/>" : "") +
+                  ((!iota.isEmpty()) ? "<b>" + QObject::tr("My IOTA") + ":</b> " + iota.toHtmlEscaped() + "<br/>" : "") +
+                  ((!sota.isEmpty()) ? "<b>" + QObject::tr("My SOTA") + ":</b> " + sota.toHtmlEscaped() + "<br/>" : "" ) +
+                  ((!sig.isEmpty()) ? "<b>" + QObject::tr("My Special Interest Activity") + ":</b> " + sig.toHtmlEscaped() + "<br/>" : "" )+
+                  ((!sigInfo.isEmpty()) ? "<b>" + QObject::tr("My Spec. Interes Activity Info") + ":</b> " + sigInfo.toHtmlEscaped() + "<br/>" : "" )+
+                  ((!vucc.isEmpty()) ? "<b>" + QObject::tr("My VUCC Grids") + ":</b> " + vucc.toHtmlEscaped() + "<br/>" : "") +
+                  ((!wwff.isEmpty()) ? "<b>" + QObject::tr("My WWFF") + ":</b> " + wwff.toHtmlEscaped() + "<br/>" : "") +
+                  ((!pota.isEmpty()) ? "<b>" + QObject::tr("My POTA Ref") + ":</b> " + pota.toHtmlEscaped() + "<br/>" : "") +
+                  ((!darcDOK.isEmpty()) ? "<b>" + QObject::tr("My DARC DOK") + ":</b> " + darcDOK.toHtmlEscaped() + "<br/>" : "") +
+                  ((ituz != 0) ? "<b>" + QObject::tr("My ITU") + ":</b> " + QString::number(ituz) + "<br/>" : "") +
+                  ((cqz != 0) ? "<b>" + QObject::tr("My CQZ") + ":</b> " + QString::number(cqz) + "<br/>" : "") +
                   ((dxcc != 0) ? "<b>" + QObject::tr("My DXCC") + ":</b> " + QString::number(dxcc) : "");
     return ret;
+}
+
+StationProfile StationProfile::fromRecord(const QSqlRecord &record)
+{
+    FCT_IDENTIFICATION;
+    StationProfile profile;
+    profile.profileName = record.value("profile_name").toString();
+    profile.callsign = record.value("callsign").toString();
+    profile.locator = record.value("locator").toString();
+    profile.operatorName = record.value("operator_name").toString();
+    profile.qthName = record.value("qth_name").toString();
+    profile.iota = record.value("iota").toString();
+    profile.sota = record.value("sota").toString();
+    profile.sig = record.value("sig").toString();
+    profile.sigInfo = record.value("sig_info").toString();
+    profile.vucc = record.value("vucc").toString();
+    profile.pota = record.value("pota").toString();
+    profile.ituz = record.value("ituz").toInt();
+    profile.cqz = record.value("cqz").toInt();
+    profile.dxcc = record.value("dxcc").toInt();
+    profile.country = record.value("country").toString();
+    profile.county = record.value("county").toString();
+    profile.operatorCallsign = record.value("operator_callsign").toString();
+    profile.darcDOK = record.value("darc_dok").toString();
+    profile.wwff = record.value("wwff").toString();
+    return profile;
 }
 
 QString StationProfile::getContactInnerJoin() const
