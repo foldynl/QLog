@@ -180,7 +180,6 @@ private:
     QTimer *update_timer;
     QPropertyAnimation *scrollAnimation;
     QList<QGraphicsLineItem *> lineItemList;
-    QList<QGraphicsTextItem *> textItemList;
     QGraphicsPolygonItem* rxMark;
     QGraphicsPolygonItem* txMark;
     bool keepRXCenter;

@@ -2,6 +2,7 @@
 #include <QApplication>
 #include <QPropertyAnimation>
 #include <QGraphicsTextItem>
+#include <QtMath>
 #include <QMutableMapIterator>
 #include <QMenu>
 #include <QTextDocument>
@@ -26,6 +27,55 @@
 #include "ui/BandmapGuideDialog.h"
 
 MODULE_IDENTIFICATION("qlog.ui.bandmapwidget");
+
+class BandmapSpotItem : public QGraphicsTextItem
+{
+public:
+    BandmapSpotItem(const QString &text, QGraphicsLineItem *connection);
+
+protected:
+    bool sceneEvent(QEvent *event) override;
+
+private:
+    static constexpr qreal HOVER_LINE_WIDTH = 2.0;
+    const QFont normalFont;
+    const qreal normalLineWidth;
+};
+
+BandmapSpotItem::BandmapSpotItem(const QString &text, QGraphicsLineItem *connection) :
+    QGraphicsTextItem(text, connection),
+    normalFont(font()),
+    normalLineWidth(connection->pen().widthF())
+{
+    FCT_IDENTIFICATION;
+
+    document()->setDocumentMargin(0);
+    QFont boldFont = normalFont;
+    boldFont.setBold(true);
+    // Reserve the bold width so hovering does not resize the scene or wrap the text.
+    setTextWidth(qMax(boundingRect().width(),
+                      qreal(qCeil(QFontMetricsF(boldFont).size(Qt::TextSingleLine, text).width()))));
+}
+
+bool BandmapSpotItem::sceneEvent(QEvent *event)
+{
+    FCT_IDENTIFICATION;
+
+    if ( event->type() == QEvent::GraphicsSceneHoverEnter || event->type() == QEvent::GraphicsSceneHoverLeave )
+    {
+        const bool highlighted = event->type() == QEvent::GraphicsSceneHoverEnter;
+        QFont textFont = normalFont;
+        if ( highlighted )
+            textFont.setBold(true);
+        setFont(textFont);
+
+        QGraphicsLineItem *connection = static_cast<QGraphicsLineItem *>(parentItem());
+        QPen pen = connection->pen();
+        pen.setWidthF(highlighted ? HOVER_LINE_WIDTH : normalLineWidth);
+        connection->setPen(pen);
+    }
+    return QGraphicsTextItem::sceneEvent(event);
+}
 
 #define WIDGET_CENTER ( height()/2 - 50 )
 
@@ -262,13 +312,13 @@ void BandmapWidget::updateStations()
         /*************************
          * Draw Line to Callsign *
          *************************/
-        lineItemList.append(bandmapScene->addLine(17, freq_y, 40, text_y, QPen(lineColor)));
+        QGraphicsLineItem *connection = bandmapScene->addLine(17, freq_y, 40, text_y, QPen(lineColor));
+        lineItemList.append(connection);
 
         const QString &callsignTmp = spot.callsign;
         const QString &timeTmp = locale.toString(spot.dateTime, timeFormat);
 
-        QGraphicsTextItem* text = bandmapScene->addText(callsignTmp + " @ " + timeTmp);
-        text->document()->setDocumentMargin(0);
+        QGraphicsTextItem *text = new BandmapSpotItem(callsignTmp + " @ " + timeTmp, connection);
         text->setCursor(Qt::PointingHandCursor);
         text->setAcceptedMouseButtons(Qt::NoButton);
 
@@ -296,7 +346,6 @@ void BandmapWidget::updateStations()
                                                       spot.dupeCount,
                                                       defaultTextColor));
 
-        textItemList.append(text);
         ++lower;
     }
 
@@ -312,6 +361,18 @@ void BandmapWidget::updateStations()
     if ( atLeftEdge )
         horizontal->setValue(isRightToLeft() ? horizontal->maximum() : horizontal->minimum());
     restoreZoomAnchor();
+
+    // Rebuild Qt hover tracking after replacing the spot items.
+    QWidget *viewport = ui->graphicsView->viewport();
+    if ( viewport->underMouse() && QApplication::mouseButtons() == Qt::NoButton )
+    {
+        const QPoint globalPosition = QCursor::pos();
+        QMouseEvent mouseMove(QEvent::MouseMove,
+                              QPointF(viewport->mapFromGlobal(globalPosition)),
+                              QPointF(globalPosition), Qt::NoButton, Qt::NoButton,
+                              QApplication::keyboardModifiers());
+        QCoreApplication::sendEvent(viewport, &mouseMove);
+    }
 
     pendingSpots = 0;
     lastStationUpdate = QDateTime::currentMSecsSinceEpoch();
@@ -395,17 +456,6 @@ void BandmapWidget::clearAllCallsignFromScene()
     }
 
     lineItemList.clear();
-
-    QMutableListIterator<QGraphicsTextItem*> textIterator(textItemList);
-
-    while ( textIterator.hasNext() )
-    {
-        textIterator.next();
-        bandmapScene->removeItem(textIterator.value());
-        delete textIterator.value();
-    }
-
-    textItemList.clear();
 }
 
 void BandmapWidget::clearFreqMark(QGraphicsPolygonItem **currentPolygon)
