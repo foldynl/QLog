@@ -1,14 +1,16 @@
 #include <QGraphicsScene>
+#include <QApplication>
+#include <QPropertyAnimation>
 #include <QGraphicsTextItem>
 #include <QMutableMapIterator>
 #include <QMenu>
 #include <QTextDocument>
 #include <QScrollBar>
-#include <QGraphicsSceneMouseEvent>
 #include <QLinearGradient>
 #include <QPainterPath>
 #include <algorithm>
 #include <QWheelEvent>
+#include <QMouseEvent>
 #include <QFontMetrics>
 
 #include "BandmapWidget.h"
@@ -39,8 +41,9 @@ BandmapWidget::BandmapWidget(const QString &widgetID,
     ui(new Ui::BandmapWidget),
     rx_freq(0.0),
     tx_freq(0.0),
-    bandmapScene(new GraphicsScene(this)),
+    bandmapScene(new QGraphicsScene(this)),
     update_timer(new QTimer(this)),
+    scrollAnimation(new QPropertyAnimation(this)),
     rxMark(nullptr),
     txMark(nullptr),
     keepRXCenter(true),
@@ -48,13 +51,15 @@ BandmapWidget::BandmapWidget(const QString &widgetID,
     showIBPMarkers(true),
     pendingSpots(0),
     lastStationUpdate(0),
-    bandmapAnimation(true),
     isNonVfo(!widgetID.isEmpty()),
     isActive(false)
 {
     FCT_IDENTIFICATION;
 
     ui->setupUi(this);
+    scrollAnimation->setTargetObject(ui->graphicsView->verticalScrollBar());
+    scrollAnimation->setPropertyName("value");
+    scrollAnimation->setDuration(300);
     setObjectName((isNonVfo) ? widgetID : MAIN_WIDGET_OBJECT_NAME);
 
     double newContactFreq = (lastSeenVFOFreq == 0.0 ) ? LogParam::getNewContactFreq()
@@ -86,18 +91,16 @@ BandmapWidget::BandmapWidget(const QString &widgetID,
 
     bandmapScene->setFocusOnTouch(false);
 
-    connect(bandmapScene, &GraphicsScene::spotClicked,
+    connect(ui->graphicsView, &BandmapView::spotClicked,
             this, &BandmapWidget::spotClicked);
-    connect(bandmapScene, &GraphicsScene::markerClicked,
+    connect(ui->graphicsView, &BandmapView::markerClicked,
             this, &BandmapWidget::markerClicked);
-    connect(ui->scrollArea->verticalScrollBar(), &QScrollBar::rangeChanged,
-            this, &BandmapWidget::focusZoomFreq);
     connect(BandmapGuide::instance(), &BandmapGuide::changed,
             this, [this]() { update(); });
 
     ui->graphicsView->setScene(bandmapScene);
-    ui->graphicsView->installEventFilter(this);
-    //ui->scrollArea->verticalScrollBar()->setSingleStep(5);
+    ui->graphicsView->viewport()->installEventFilter(this);
+    //ui->graphicsView->verticalScrollBar()->setSingleStep(5);
 
     connect(update_timer, &QTimer::timeout, this, &BandmapWidget::updateStationTimer);
     update_timer->start(BANDMAP_MAX_REFRESH_TIME);
@@ -142,7 +145,6 @@ void BandmapWidget::update()
     const QString endFreqDigits = QString::number(currentBand.end + step * steps, 'f', digits);
 
     minHeight = steps * PIXELSPERSTEP + 30;
-    ui->graphicsView->setFixedSize(270, minHeight);
 
     /****************/
     /* Draw bandmap */
@@ -174,11 +176,6 @@ void BandmapWidget::update()
             text->setPos(-rect.width() - 5, y - (rect.height() / 2));
         }
     }
-
-    bandmapScene->setSceneRect(135 - (endFreqDigits.size() * PIXELSPERSTEP),
-                               0,
-                               0,
-                               steps * PIXELSPERSTEP + 10);
 
     /************************/
     /* Draw TX and RX Marks */
@@ -273,6 +270,7 @@ void BandmapWidget::updateStations()
         QGraphicsTextItem* text = bandmapScene->addText(callsignTmp + " @ " + timeTmp);
         text->document()->setDocumentMargin(0);
         text->setCursor(Qt::PointingHandCursor);
+        text->setAcceptedMouseButtons(Qt::NoButton);
 
         qreal halfHeight = text->boundingRect().height() / 2;
         text->setPos(40, text_y - halfHeight);
@@ -302,14 +300,18 @@ void BandmapWidget::updateStations()
         ++lower;
     }
 
-    // Resize scene and view dynamically
+    // Include all labels and spots in the native scrollable scene.
     const QRectF &itemsRect = bandmapScene->itemsBoundingRect();
-    QRectF sceneRect = bandmapScene->sceneRect();
+    QRectF sceneRect = itemsRect.adjusted(-5, -5, 5, 10);
 
     double resultHeight = qMax(itemsRect.bottom(), minHeight);
     sceneRect.setBottom(resultHeight + 10);
-    ui->graphicsView->setFixedSize(270, resultHeight + 30);
+    QScrollBar *horizontal = ui->graphicsView->horizontalScrollBar();
+    const bool atLeftEdge = horizontal->value() == (isRightToLeft() ? horizontal->maximum() : horizontal->minimum());
     bandmapScene->setSceneRect(sceneRect);
+    if ( atLeftEdge )
+        horizontal->setValue(isRightToLeft() ? horizontal->maximum() : horizontal->minimum());
+    restoreZoomAnchor();
 
     pendingSpots = 0;
     lastStationUpdate = QDateTime::currentMSecsSinceEpoch();
@@ -547,9 +549,10 @@ void BandmapWidget::setMarkerTuneData(QGraphicsItem *item,
         return;
 
     item->setCursor(Qt::PointingHandCursor);
-    item->setData(GraphicsScene::MarkerFrequencyRole, frequency);
-    item->setData(GraphicsScene::MarkerModeRole, mode);
-    item->setData(GraphicsScene::MarkerSubmodeRole, submode);
+    item->setAcceptedMouseButtons(Qt::NoButton);
+    item->setData(BandmapView::MarkerFrequencyRole, frequency);
+    item->setData(BandmapView::MarkerModeRole, mode);
+    item->setData(BandmapView::MarkerSubmodeRole, submode);
 }
 
 QColor BandmapWidget::readableMarkerTextColor(const QColor &background) const
@@ -744,15 +747,6 @@ void BandmapWidget::updateNearestSpot(bool force)
     }
 }
 
-void BandmapWidget::setBandmapAnimation(bool isEnable)
-{
-    FCT_IDENTIFICATION;
-
-    qCDebug(function_parameters) << isEnable;
-
-    bandmapAnimation = isEnable;
-}
-
 void BandmapWidget::setCurrentBand(const QString &bandName)
 {
     FCT_IDENTIFICATION;
@@ -773,6 +767,7 @@ void BandmapWidget::setBand(const Band &newBand, bool savePrevBandZoom)
 
     if ( savePrevBandZoom ) saveState();
 
+    scrollAnimation->stop();
     currentBand = newBand;
     zoom = getSavedZoom(newBand);
     zoomFreq = getSavedScrollFreq(newBand);
@@ -821,7 +816,7 @@ double BandmapWidget::visibleCentreFreq() const
 {
     FCT_IDENTIFICATION;
 
-    QPoint point(0,ui->scrollArea->verticalScrollBar()->value() + WIDGET_CENTER);
+    QPoint point(0, WIDGET_CENTER);
     double ret = ScenePos2Freq(ui->graphicsView->mapToScene(point));
     qCDebug(runtime) << "Centre freq" << ret;
     return ret;
@@ -868,14 +863,10 @@ void BandmapWidget::setZoom(int zoomParam)
     FCT_IDENTIFICATION;
 
     zoomWidgetYOffset = WIDGET_CENTER;
-    zoomFreq = ( keepRXCenter ) ? rx_freq
-                              : visibleCentreFreq();
+    zoomFreq = keepRXCenter ? rx_freq : visibleCentreFreq();
 
     zoom = static_cast<BandmapZoom>(static_cast<int>(zoomParam));
-    setBandmapAnimation(false);
     update();
-    scrollToFreq(zoomFreq);
-    setBandmapAnimation(true);
 }
 
 void BandmapWidget::updateSpotsStatusWhenQSOAdded(const QSqlRecord &record)
@@ -1066,15 +1057,17 @@ void BandmapWidget::recalculateDupe()
     updateStations();
 }
 
-void BandmapWidget::focusZoomFreq(int, int)
+void BandmapWidget::restoreZoomAnchor()
 {
     FCT_IDENTIFICATION;
 
     if ( zoomFreq > 0.0 )
     {
-        int newScrollValue = qMin(qMax(Freq2ScenePos(zoomFreq).y() - ( zoomWidgetYOffset ), 0.0),
-                                  (double)ui->scrollArea->verticalScrollBar()->maximum());
-        ui->scrollArea->verticalScrollBar()->setValue(newScrollValue);
+        scrollAnimation->stop();
+        int newScrollValue = qBound(ui->graphicsView->verticalScrollBar()->minimum(),
+                                    qRound(Freq2ScenePos(zoomFreq).y() - zoomWidgetYOffset),
+                                    ui->graphicsView->verticalScrollBar()->maximum());
+        ui->graphicsView->verticalScrollBar()->setValue(newScrollValue);
         zoomFreq = 0.0;
     }
 }
@@ -1409,41 +1402,29 @@ bool BandmapWidget::eventFilter(QObject *, QEvent *event)
 {
     FCT_IDENTIFICATION;
 
-    if (event->type() == QEvent::Wheel)
-    {
-        QWheelEvent *wheelEvent = dynamic_cast<QWheelEvent*>(event);
+    if ( event->type() == QEvent::MouseButtonPress
+         && static_cast<QMouseEvent *>(event)->button() == Qt::LeftButton )
+        scrollAnimation->stop();
 
-        if ( wheelEvent )
-        {
-            if ( QApplication::keyboardModifiers() == Qt::ControlModifier )
-            {
-                /*
-                 * CRTL + Mouse Wheel
-                 *
-                 * Zoom In/Out
-                 */
+    if ( event->type() != QEvent::Wheel )
+        return false;
+    QWheelEvent *wheelEvent = static_cast<QWheelEvent *>(event);
+    if ( wheelEvent->modifiers() != Qt::ControlModifier )
+        return false;
 
-                QPoint zoomViewPoint = ui->graphicsView->mapFromGlobal(QCursor::pos());
-                zoomWidgetYOffset = zoomViewPoint.y() - ui->scrollArea->verticalScrollBar()->value();
-                zoomFreq = ScenePos2Freq(ui->graphicsView->mapToScene(zoomViewPoint));
+    event->accept();
+    const int delta = wheelEvent->angleDelta().y();
+    if ( delta == 0 )
+        return true;
+    const int currentZoom = ui->zoomSlider->value();
+    const int nextZoom = qBound(ui->zoomSlider->minimum(),
+                                currentZoom + (delta > 0 ? 1 : -1) * ui->zoomSlider->singleStep(),
+                                ui->zoomSlider->maximum());
+    if ( nextZoom == currentZoom )
+        return true;
 
-                QPoint wheelDelta(wheelEvent->angleDelta());
-                int delta = (wheelDelta.y() > 0) ? 1 : -1;
-                ui->zoomSlider->setValue(ui->zoomSlider->value() + delta * ui->zoomSlider->singleStep());
-
-                /*
-                 * DO NOT focus zoomed Freq here because the scrollbar
-                 * is not resized yet and it is not possible to compute
-                 * a correct value for scrollbar value (scrollbar min/max
-                 * is recomputed later and it emits RangeChanged signal).
-                 * SO focus zoomed Freq in SLOT for RangeChanged signal.
-                 */
-                event->accept();
-                return true;
-            }
-        }
-    }
-    return false;
+    ui->zoomSlider->setValue(nextZoom);
+    return true;
 }
 
 void BandmapWidget::scrollToFreq(double freq)
@@ -1452,36 +1433,35 @@ void BandmapWidget::scrollToFreq(double freq)
 
     qreal freqScenePos = Freq2ScenePos(freq).y();
 
-    QPropertyAnimation *anim = new QPropertyAnimation(ui->scrollArea->verticalScrollBar(), "value", this);
-    anim->setDuration((bandmapAnimation) ? 300 : 0);
-    anim->setStartValue(ui->scrollArea->verticalScrollBar()->value());
+    scrollAnimation->stop();
+    scrollAnimation->setStartValue(ui->graphicsView->verticalScrollBar()->value());
 
     if ( keepRXCenter )
     {
         /* If RX freq should be center then center it */
-        anim->setEndValue(freqScenePos - (WIDGET_CENTER));
+        scrollAnimation->setEndValue(freqScenePos - (WIDGET_CENTER));
     }
     else
     {
         /* If RX freq is out-of-scene then keep the RX mark visible - this is not centering !!! */
-        int sceneSize = height() - 60;
-        int sliderSceneMin = ui->scrollArea->verticalScrollBar()->value();
-        int sliderSceneMax = ui->scrollArea->verticalScrollBar()->value() + sceneSize;
+        int sceneSize = ui->graphicsView->viewport()->height();
+        int sliderSceneMin = ui->graphicsView->verticalScrollBar()->value();
+        int sliderSceneMax = ui->graphicsView->verticalScrollBar()->value() + sceneSize;
 
         if ( freqScenePos < sliderSceneMin )
         {
-            anim->setEndValue(sliderSceneMin - (sliderSceneMin - freqScenePos) - 40);
+            scrollAnimation->setEndValue(sliderSceneMin - (sliderSceneMin - freqScenePos) - 40);
         }
         else if ( freqScenePos > sliderSceneMax - 20 ) //asymetric becuase possible slider below
         {
-            anim->setEndValue(sliderSceneMin + (freqScenePos - sliderSceneMax) + 60);
+            scrollAnimation->setEndValue(sliderSceneMin + (freqScenePos - sliderSceneMax) + 60);
         }
         else
         {
-            anim->setEndValue(ui->scrollArea->verticalScrollBar()->value());
+            scrollAnimation->setEndValue(ui->graphicsView->verticalScrollBar()->value());
         }
     }
-    anim->start(QAbstractAnimation::DeleteWhenStopped);
+    scrollAnimation->start();
 }
 
 QPointF BandmapWidget::Freq2ScenePos(const double freq) const
@@ -1587,38 +1567,109 @@ void BandmapWidget::refreshAllBandmaps()
 }
 
 
-void GraphicsScene::mousePressEvent(QGraphicsSceneMouseEvent *evt)
+QPoint BandmapView::mousePosition(const QMouseEvent *event)
 {
     FCT_IDENTIFICATION;
 
-    if ( evt->button() & Qt::LeftButton )
-    {
-        QGraphicsItem *item = itemAt(evt->scenePos(), QTransform());
-
-        if ( item && item->data(MarkerFrequencyRole).isValid() )
-        {
-            emit markerClicked(item->data(MarkerFrequencyRole).toDouble(),
-                               item->data(MarkerModeRole).toString(),
-                               item->data(MarkerSubmodeRole).toString());
-        }
-        else
-        {
-            QGraphicsTextItem *focusedSpot = dynamic_cast<QGraphicsTextItem*>(item);
-
-            if ( focusedSpot && focusedSpot->property("freq").isValid() )
-                emit spotClicked(focusedSpot->toPlainText().split(" ").first(),
-                                 focusedSpot->property("freq").toDouble(),
-                                 static_cast<BandPlan::BandPlanMode>(focusedSpot->property("bandmode").toInt()));
-        }
-    }
-    evt->accept();
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    return event->position().toPoint();
+#else
+    return event->pos();
+#endif
 }
 
-void GraphicsScene::mouseDoubleClickEvent(QGraphicsSceneMouseEvent *evt)
+void BandmapView::mousePressEvent(QMouseEvent *event)
 {
     FCT_IDENTIFICATION;
 
-    evt->accept();
+    clickPending = event->button() == Qt::LeftButton;
+    if ( clickPending )
+    {
+        pressPosition = mousePosition(event);
+        pressedTargetKey = clickTargetKey(itemAt(pressPosition));
+    }
+    QGraphicsView::mousePressEvent(event);
+}
+
+void BandmapView::mouseMoveEvent(QMouseEvent *event)
+{
+    FCT_IDENTIFICATION;
+
+    if ( clickPending )
+    {
+        if ( (mousePosition(event) - pressPosition).manhattanLength() < qMax(1, QApplication::startDragDistance()) )
+        {
+            event->accept();
+            return;
+        }
+        clickPending = false;
+    }
+    QGraphicsView::mouseMoveEvent(event);
+}
+
+void BandmapView::mouseReleaseEvent(QMouseEvent *event)
+{
+    FCT_IDENTIFICATION;
+
+    const QPoint position = mousePosition(event);
+    const bool clicked = clickPending && event->button() == Qt::LeftButton
+                         && (position - pressPosition).manhattanLength() < qMax(1, QApplication::startDragDistance());
+    clickPending = false;
+    QGraphicsView::mouseReleaseEvent(event);
+    if ( !clicked )
+        return;
+
+    // A refresh may replace or move scene items between press and release.
+    QGraphicsItem *item = itemAt(position);
+    if ( clickTargetKey(item) != pressedTargetKey )
+        return;
+    if ( item && item->data(MarkerFrequencyRole).isValid() )
+    {
+        emit markerClicked(item->data(MarkerFrequencyRole).toDouble(),
+                           item->data(MarkerModeRole).toString(),
+                           item->data(MarkerSubmodeRole).toString());
+    }
+    else
+    {
+        QGraphicsTextItem *spot = dynamic_cast<QGraphicsTextItem *>(item);
+        if ( spot && spot->property("freq").isValid() )
+            emit spotClicked(spot->toPlainText().split(" ").first(),
+                             spot->property("freq").toDouble(),
+                             static_cast<BandPlan::BandPlanMode>(spot->property("bandmode").toInt()));
+    }
+}
+
+QVariant BandmapView::clickTargetKey(const QGraphicsItem *item) const
+{
+    FCT_IDENTIFICATION;
+
+    if ( !item )
+        return QVariant();
+    const QVariant markerFrequency = item->data(MarkerFrequencyRole);
+    if ( markerFrequency.isValid() )
+        return markerFrequency;
+
+    const QGraphicsTextItem *spot = dynamic_cast<const QGraphicsTextItem *>(item);
+    if ( spot && spot->property("freq").isValid() )
+        return QVariantList{spot->toPlainText().split(" ").first(), spot->property("freq")};
+    return QVariant();
+}
+
+void BandmapView::mouseDoubleClickEvent(QMouseEvent *event)
+{
+    FCT_IDENTIFICATION;
+
+    clickPending = false;
+    event->accept();
+}
+
+bool BandmapView::viewportEvent(QEvent *event)
+{
+    FCT_IDENTIFICATION;
+
+    if ( event->type() == QEvent::UngrabMouse )
+        clickPending = false;
+    return QGraphicsView::viewportEvent(event);
 }
 
 #undef WIDGET_CENTER

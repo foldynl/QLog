@@ -5,7 +5,7 @@
 #include <QMap>
 #include <QTimer>
 #include <QGraphicsItem>
-#include <QGraphicsScene>
+#include <QGraphicsView>
 #include <QMutex>
 #include <QColor>
 #include <QSqlRecord>
@@ -21,13 +21,14 @@ class BandmapWidget;
 }
 
 class QGraphicsScene;
+class QPropertyAnimation;
 
-class GraphicsScene : public QGraphicsScene
+class BandmapView : public QGraphicsView
 {
-    Q_OBJECT;
+    Q_OBJECT
 
 public:
-    explicit GraphicsScene(QObject *parent = nullptr) : QGraphicsScene(parent){};
+    explicit BandmapView(QWidget *parent = nullptr) : QGraphicsView(parent) {};
     enum
     {
         MarkerFrequencyRole = Qt::UserRole + 1,
@@ -40,8 +41,18 @@ signals:
     void markerClicked(double frequency, const QString &mode, const QString &submode);
 
 protected:
-    void mousePressEvent (QGraphicsSceneMouseEvent *evt) override;
-    void mouseDoubleClickEvent(QGraphicsSceneMouseEvent *evt) override;
+    void mousePressEvent(QMouseEvent *event) override;
+    void mouseMoveEvent(QMouseEvent *event) override;
+    void mouseReleaseEvent(QMouseEvent *event) override;
+    void mouseDoubleClickEvent(QMouseEvent *event) override;
+    bool viewportEvent(QEvent *event) override;
+
+private:
+    bool clickPending = false;
+    QPoint pressPosition;
+    QVariant pressedTargetKey;
+    QVariant clickTargetKey(const QGraphicsItem *item) const;
+    static QPoint mousePosition(const QMouseEvent *event);
 };
 
 class BandmapWidget : public QWidget, public ShutdownAwareWidget
@@ -133,11 +144,11 @@ private:
     double ScenePos2Freq(const QPointF &point) const;
     DxSpot nearestSpot(const double) const;
     void updateNearestSpot(bool force = false);
-    void setBandmapAnimation(bool);
     void setBand(const Band &newBand, bool savePrevBandZoom = true);
     void saveCurrentZoom();
     BandmapWidget::BandmapZoom getSavedZoom(const Band &);
     void saveCurrentScrollFreq();
+    void restoreZoomAnchor();
     double getSavedScrollFreq(const Band &);
     double visibleCentreFreq() const;
     bool isAlreadyOpened(const Band &band) const;
@@ -152,7 +163,6 @@ private slots:
     void markerClicked(double frequency, const QString &mode, const QString &submode);
     void showContextMenu(const QPoint&);
     void updateStationTimer();
-    void focusZoomFreq(int, int);
     void clickNewBandmapWindow();
 
 private:
@@ -162,12 +172,13 @@ private:
     double tx_freq;
     Band currentBand;
     BandmapZoom zoom;
-    GraphicsScene* bandmapScene;
+    QGraphicsScene* bandmapScene;
     static QMap<double, DxSpot> spots;
     static QList<BandmapWidget *> nonVfoWidgets;
     static BandmapWidget* vfoWidget;
     static double lastSeenVFOFreq;
     QTimer *update_timer;
+    QPropertyAnimation *scrollAnimation;
     QList<QGraphicsLineItem *> lineItemList;
     QList<QGraphicsTextItem *> textItemList;
     QGraphicsPolygonItem* rxMark;
@@ -180,7 +191,6 @@ private:
     qint64 lastStationUpdate;
     double zoomFreq;
     int zoomWidgetYOffset;
-    bool bandmapAnimation;
     QString currBandMode;
     bool isNonVfo;
     bool isActive;
