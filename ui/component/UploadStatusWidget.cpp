@@ -1,7 +1,6 @@
 #include <QPainter>
 #include <QStyle>
-#include <QStyleOptionButton>
-#include <QStyleOptionFocusRect>
+#include <QStyleOptionToolButton>
 #include <QTextDocumentFragment>
 #include <QEvent>
 #include "UploadStatusWidget.h"
@@ -9,11 +8,23 @@
 
 MODULE_IDENTIFICATION("qlog.ui.component.uploadstatuswidget");
 
-UploadStatusWidget::UploadStatusWidget(QWidget *parent) : QAbstractButton(parent)
+static constexpr int MIN_INDICATOR_DIAMETER = 8;
+static constexpr int INDICATOR_SPACING = 4;
+static constexpr int SIDE_PADDING = 8;
+static constexpr int VERTICAL_PADDING = 3;
+static constexpr int LABEL_INSET = 4;
+static constexpr int TEXT_INDICATOR_SPACING = 8;
+static constexpr qreal SYMBOL_INSET = 1;
+static constexpr qreal OUTLINE_WIDTH = 1.5;
+static constexpr qreal CROSS_WIDTH = 2;
+
+UploadStatusWidget::UploadStatusWidget(QWidget *parent) : QToolButton(parent)
 {
     FCT_IDENTIFICATION;
 
     setText(tr("Uploads"));
+    setToolButtonStyle(Qt::ToolButtonTextOnly);
+    setAutoRaise(true);
     setAccessibleName(text());
     setFocusPolicy(Qt::StrongFocus);
     setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Preferred);
@@ -31,35 +42,34 @@ void UploadStatusWidget::setSnapshot(const UploadStatusMonitor::Snapshot &snapsh
     updatePresentation();
 }
 
-QColor UploadStatusWidget::statusColor(const UploadStatusMonitor::ServiceStatus &status, const QColor &background) const
+QColor UploadStatusWidget::statusColor(const UploadStatusMonitor::ServiceStatus &status) const
 {
     FCT_IDENTIFICATION;
-    const bool dark = background.lightness() < 128;
+
     if ( status.state == UploadStatusMonitor::UNAVAILABLE )
-        return dark ? QColor("#f87171") : QColor("red");
+        return QColor("red");
 
     if ( status.state == UploadStatusMonitor::UPDATING )
-        return dark ? QColor("#b8c2ce") : QColor("#5b6573");
+        return QColor("gray");
 
     if ( status.pending )
-        return dark ? QColor("#fbbf24") : QColor("orange");
+        return QColor("orange");
 
-    return dark ? QColor("#4ade80") : QColor("green");
+    return QColor("green");
 }
 
 void UploadStatusWidget::updatePresentation()
 {
     FCT_IDENTIFICATION;
 
-    // The application tooltip style uses the same Base/Text roles.
-    const QColor background = palette().color(QPalette::Base);
-    QString tooltip = QString("<table width=\"%1\" cellspacing=\"0\" cellpadding=\"4\">").arg(fontMetrics().averageCharWidth() * 38);
+    QString tooltip = "<table cellspacing=\"0\" cellpadding=\"2\">";
     tooltip += "<tr><td colspan=\"2\" style=\"padding-bottom:8px\"><big><b>"
                + tr("QSO to upload").toHtmlEscaped() + "</b></big></td></tr>";
     const int separator = current.scopeDescription.indexOf("<br/>");
     const QString summary = separator < 0 ? current.scopeDescription : current.scopeDescription.left(separator);
     const QString details = separator < 0 ? QString() : current.scopeDescription.mid(separator + 5);
     tooltip += "<tr><td colspan=\"2\" style=\"padding-bottom:8px\">" + summary + "</td></tr>";
+    tooltip += "<tr><td colspan=\"2\"><table cellspacing=\"0\" cellpadding=\"2\">";
     QString description = QTextDocumentFragment::fromHtml(current.scopeDescription).toPlainText();
     QStringList reasons;
 
@@ -69,19 +79,19 @@ void UploadStatusWidget::updatePresentation()
         const QString value = status.state == UploadStatusMonitor::READY ? locale().toString(status.pending)
                                                                          : status.state == UploadStatusMonitor::UPDATING ? tr("Updating")
                                                                                                                          : tr("Unavailable");
-        const QString color = statusColor(status, background).name();
+        const QString color = statusColor(status).name();
         const QString symbol = status.state == UploadStatusMonitor::READY ? QString::fromUtf8("●")
                                                                           : status.state == UploadStatusMonitor::UPDATING ? QString::fromUtf8("○")
                                                                                                                           : QString::fromUtf8("×");
         QString valueHtml = value.toHtmlEscaped();
         if ( status.state == UploadStatusMonitor::READY && status.pending )
-            valueHtml = "<big><b>" + valueHtml + "</b></big>";
+            valueHtml = "<b>" + valueHtml + "</b>";
 
         if ( status.state != UploadStatusMonitor::READY || status.pending )
             valueHtml = "<font color=\"" + color + "\">" + valueHtml + "</font>";
 
         tooltip += "<tr><td><font color=\"" + color + "\">" + symbol
-                   + "</font>&nbsp;&nbsp;" + name.toHtmlEscaped() + "</td><td align=\"right\">"
+                   + "</font>&nbsp;&nbsp;" + name.toHtmlEscaped() + "</td><td align=\"right\" style=\"padding-left:12px\">"
                    + valueHtml + "</td></tr>";
 
         if ( status.state == UploadStatusMonitor::UNAVAILABLE && !status.reason.isEmpty() )
@@ -89,6 +99,7 @@ void UploadStatusWidget::updatePresentation()
 
         description += tr("; %1: %2").arg(name, value);
     }
+    tooltip += "</table></td></tr>";
     reasons.removeDuplicates();
     for ( const QString &reason : reasons )
     {
@@ -111,8 +122,11 @@ QSize UploadStatusWidget::sizeHint() const
 
     const QFontMetrics metrics(font());
     const int count = static_cast<int>(current.services.size());
-    const int barsWidth = count * qMax(18, metrics.averageCharWidth() * 3) + qMax(0, count - 1) * 3;
-    return QSize(metrics.horizontalAdvance(text()) + barsWidth + 24, metrics.height() + 6);
+    const int diameter = qMax(MIN_INDICATOR_DIAMETER, metrics.height() / 2);
+    const int indicatorsWidth = count * diameter + qMax(0, count - 1) * INDICATOR_SPACING;
+    const int menuIndicatorWidth = style()->pixelMetric(QStyle::PM_MenuButtonIndicator, nullptr, this);
+    return QSize(metrics.horizontalAdvance(text()) + indicatorsWidth + 2 * SIDE_PADDING + TEXT_INDICATOR_SPACING + menuIndicatorWidth,
+                 metrics.height() + 2 * VERTICAL_PADDING);
 }
 
 void UploadStatusWidget::paintEvent(QPaintEvent *)
@@ -123,58 +137,64 @@ void UploadStatusWidget::paintEvent(QPaintEvent *)
         return;
 
     QPainter painter(this);
-    QStyleOptionButton option;
-    option.initFrom(this);
-    option.features = QStyleOptionButton::Flat;
-    option.text = text();
-    if ( isDown() )
-        option.state |= QStyle::State_Sunken;
+    QStyleOptionToolButton option;
+    initStyleOption(&option);
+    option.state &= ~(QStyle::State_MouseOver | QStyle::State_Raised);
+    option.text.clear();
+    style()->drawComplexControl(QStyle::CC_ToolButton, &option, &painter, this);
 
-    style()->drawControl(QStyle::CE_PushButtonBevel, &option, &painter, this);
+    // Keep the native dropdown indicator centered like the other status bar buttons.
+    const int menuIndicatorWidth = style()->pixelMetric(QStyle::PM_MenuButtonIndicator, nullptr, this);
+    const int arrowSize = qMax(1, menuIndicatorWidth / 2);
+    QRect arrowRect(0, 0, arrowSize, arrowSize);
+    arrowRect.moveCenter(QRect(width() - menuIndicatorWidth, 0, menuIndicatorWidth, height()).center());
+    QStyleOptionToolButton arrowOption(option);
+    arrowOption.rect = QStyle::visualRect(layoutDirection(), rect(), arrowRect);
+    style()->drawPrimitive(QStyle::PE_IndicatorArrowDown, &arrowOption, &painter, this);
 
     const int textWidth = fontMetrics().horizontalAdvance(text());
-    option.rect = QStyle::visualRect(layoutDirection(), rect(), QRect(4, 0, textWidth + 8, height()));
-    style()->drawControl(QStyle::CE_PushButtonLabel, &option, &painter, this);
-    const QColor background = palette().color(QPalette::Window);
+    QStyleOptionToolButton labelOption(option);
+    labelOption.text = text();
+    labelOption.rect = QStyle::visualRect(layoutDirection(), rect(), QRect(LABEL_INSET, 0, textWidth + 2 * LABEL_INSET, height()));
+    style()->drawControl(QStyle::CE_ToolButtonLabel, &labelOption, &painter, this);
     const int count = static_cast<int>(current.services.size());
-    const int barsLeft = textWidth + 16;
-    const int barsWidth = width() - barsLeft - 8;
+    const int indicatorsLeft = textWidth + SIDE_PADDING + TEXT_INDICATOR_SPACING;
+    const int diameter = qMax(MIN_INDICATOR_DIAMETER, fontMetrics().height() / 2);
+    painter.setRenderHint(QPainter::Antialiasing);
     for ( int index = 0; index < count; ++index )
     {
         const auto &status = current.services.at(index);
-        const QColor color = statusColor(status, background);
-        const int left = barsLeft + index * (barsWidth + 3) / count;
-        const int right = barsLeft + (index + 1) * (barsWidth + 3) / count - 3;
-        const QRect bar = QStyle::visualRect(layoutDirection(), rect(), QRect(left, (height() - 4) / 2, right - left, 4));
+        const QColor color = statusColor(status);
+        const int left = indicatorsLeft + index * (diameter + INDICATOR_SPACING);
+        const QRectF indicator = QStyle::visualRect(layoutDirection(), rect(),
+                                                   QRect(left, (height() - diameter) / 2, diameter, diameter));
         if ( status.state == UploadStatusMonitor::READY )
-            painter.fillRect(bar, color);
+        {
+            painter.setPen(Qt::NoPen);
+            painter.setBrush(color);
+            painter.drawEllipse(indicator);
+        }
         else if ( status.state == UploadStatusMonitor::UPDATING )
         {
-            painter.setPen(color);
+            painter.setPen(QPen(color, OUTLINE_WIDTH));
             painter.setBrush(Qt::NoBrush);
-            painter.drawRect(bar.adjusted(0, 0, -1, -1));
+            painter.drawEllipse(indicator.adjusted(SYMBOL_INSET, SYMBOL_INSET, -SYMBOL_INSET, -SYMBOL_INSET));
         }
         else
         {
-            QPen pen(color, 4, Qt::DashLine, Qt::FlatCap);
-            pen.setDashPattern({1, 1});
-            painter.setPen(pen);
-            painter.drawLine(bar.left(), bar.top() + 2, bar.right() + 1, bar.top() + 2);
+            painter.setPen(QPen(color, CROSS_WIDTH, Qt::SolidLine, Qt::RoundCap));
+            const QRectF cross = indicator.adjusted(SYMBOL_INSET, SYMBOL_INSET, -SYMBOL_INSET, -SYMBOL_INSET);
+            painter.drawLine(cross.topLeft(), cross.bottomRight());
+            painter.drawLine(cross.topRight(), cross.bottomLeft());
         }
-    }
-    if ( hasFocus() )
-    {
-        QStyleOptionFocusRect focus;
-        focus.initFrom(this);
-        focus.rect = style()->subElementRect(QStyle::SE_PushButtonFocusRect, &option, this);
-        style()->drawPrimitive(QStyle::PE_FrameFocusRect, &focus, &painter, this);
     }
 }
 
 void UploadStatusWidget::changeEvent(QEvent *event)
 {
     FCT_IDENTIFICATION;
-    QAbstractButton::changeEvent(event);
+
+    QToolButton::changeEvent(event);
     if ( event->type() == QEvent::PaletteChange
          || event->type() == QEvent::FontChange
          || event->type() == QEvent::LocaleChange )

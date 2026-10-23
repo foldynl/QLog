@@ -1,10 +1,10 @@
 #ifndef QLOG_UI_UPLOADSTATUSWIDGET_H
 #define QLOG_UI_UPLOADSTATUSWIDGET_H
 
-#include <QAbstractButton>
+#include <QToolButton>
 #include "service/UploadStatusMonitor.h"
 
-class UploadStatusWidget : public QAbstractButton
+class UploadStatusWidget : public QToolButton
 {
     Q_OBJECT
 public:
@@ -19,7 +19,7 @@ protected:
 private:
     UploadStatusMonitor::Snapshot current;
     void updatePresentation();
-    QColor statusColor(const UploadStatusMonitor::ServiceStatus &status, const QColor &background) const;
+    QColor statusColor(const UploadStatusMonitor::ServiceStatus &status) const;
 };
 
 #endif

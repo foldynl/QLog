@@ -190,7 +190,7 @@
       <number>0</number>
      </property>
      <item>
-      <widget class="UploadStatusWidget" name="uploadStatusWidget" native="true"/>
+      <widget class="UploadStatusWidget" name="uploadStatusWidget"/>
      </item>
     </layout>
    </widget>
@@ -208,6 +208,9 @@
       <weight>75</weight>
       <bold>true</bold>
      </font>
+    </property>
+    <property name="cursor">
+     <cursorShape>PointingHandCursor</cursorShape>
     </property>
     <property name="toolTip">
      <string>Backup could not be completed. Check Settings → Backup.</string>
@@ -1299,7 +1302,7 @@ QPushButton#backupWarningButton:pressed {
   </customwidget>
   <customwidget>
    <class>UploadStatusWidget</class>
-   <extends>QWidget</extends>
+   <extends>QToolButton</extends>
    <header>ui/component/UploadStatusWidget.h</header>
   </customwidget>
  </customwidgets>

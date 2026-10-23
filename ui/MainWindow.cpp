@@ -130,6 +130,7 @@ MainWindow::MainWindow(QWidget* parent) :
     else
     {
         isFusionStyle = true;
+        themeButton->setCursor(Qt::PointingHandCursor);
     }
 
     /* the block below is present because the main window
@@ -168,6 +169,7 @@ MainWindow::MainWindow(QWidget* parent) :
 
     activityButton = new QPushButton("", ui->statusBar);
     activityButton->setFlat(true);
+    activityButton->setCursor(Qt::PointingHandCursor);
     activityButton->setFocusPolicy(Qt::NoFocus);
     activityButton->setObjectName("activityButton");
     QMenu *activityMenu = new QMenu(activityButton);
@@ -185,6 +187,7 @@ MainWindow::MainWindow(QWidget* parent) :
     alertButton = new QPushButton("0", ui->statusBar);
     alertButton->setIcon(QIcon(":/icons/alert.svg"));
     alertButton->setFlat(true);
+    alertButton->setCursor(Qt::PointingHandCursor);
     alertButton->setFocusPolicy(Qt::NoFocus);
     QMenu *menuAlert = new QMenu(this);
     menuAlert->addAction(ui->actionShowAlerts);
@@ -1185,6 +1188,7 @@ void MainWindow::processSpotAlert(SpotAlert alert)
     ui->alertsWidget->addAlert(alert);
     alertButton->setText(QString::number(ui->alertsWidget->alertCount()));
     alertTextButton->setText(alert.ruleNameList.join(", ") + ": " + alert.spot.callsign + ", " + alert.spot.band + ", " + alert.spot.modeGroupString);
+    alertTextButton->setCursor(Qt::PointingHandCursor);
     displayedAlert = alert;
     hasDisplayedAlert = true;
     if (alertTextButtonConn) QObject::disconnect(alertTextButtonConn);
@@ -1210,6 +1214,7 @@ void MainWindow::clearAlertEvent()
          || ( hasDisplayedAlert && !ui->alertsWidget->containsAlert(displayedAlert) ) )
     {
         alertTextButton->setText(" ");
+        alertTextButton->unsetCursor();
         if (alertTextButtonConn) QObject::disconnect(alertTextButtonConn);
         hasDisplayedAlert = false;
     }
