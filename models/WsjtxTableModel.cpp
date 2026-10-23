@@ -53,12 +53,14 @@ QVariant WsjtxTableModel::data(const QModelIndex& index, int role) const
     }
     else if ( index.column() == COLUMN_ACTIVITY && role == Qt::ToolTipRole )
     {
-        QStringList lines;
+        QString lines;
         const int period = periodMilliseconds(entry);
         const QDateTime sourcePeriod = referencePeriod(row);
 
-        for ( const WsjtxActivity::Sample &sample : row.activity.samples() )
+        const QList<WsjtxActivity::Sample> &samples = row.activity.samples();
+        for ( auto it = samples.crbegin(); it != samples.crend(); ++it )
         {
+            const WsjtxActivity::Sample &sample = *it;
             const qint64 elapsed = sample.decodedAt.msecsTo(sourcePeriod);
             const qint64 periodOffset = (elapsed + period / 2) / period;
             if ( elapsed < 0 || periodOffset >= WsjtxActivity::HISTORY_LENGTH )
@@ -66,12 +68,20 @@ QVariant WsjtxTableModel::data(const QModelIndex& index, int role) const
                 continue;
             }
 
-            lines.append(tr("%1 UTC: %2 dB")
-                         .arg(sample.decodedAt.time().toString("HH:mm:ss.zzz"))
-                         .arg(sample.snr));
+            const bool latest = lines.isEmpty();
+            const QString time = sample.decodedAt.time().toString("HH:mm:ss.zzz");
+            const QString snr = tr("%1 dB").arg(sample.snr).toHtmlEscaped();
+            lines += QString("<tr><td>%1</td><td align='right' style='padding-left:12px'>%2</td></tr>")
+                     .arg(latest ? "<b>" + time + "</b>" : time,
+                          latest ? "<b>" + snr + "</b>" : snr);
         }
 
-        return lines.join('\n');
+        if ( lines.isEmpty() )
+            return QString();
+
+        return QString("<table cellspacing='0' cellpadding='2'><tr><td><b>%1</b></td>"
+                       "<td align='right'><b>%2</b></td></tr>%3</table>")
+               .arg(tr("UTC").toHtmlEscaped(), tr("SNR").toHtmlEscaped(), lines);
     }
     else if ( index.column() == COLUMN_ACTIVITY && role == ACTIVITY_HISTORY_ROLE )
     {

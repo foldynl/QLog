@@ -1,3 +1,10 @@
+QToolTip {
+        background-color: palette(base);
+        color: palette(text);
+        border: 1px solid palette(mid);
+        padding: 1px;
+}
+
 QLineEdit#callsignEdit {
         text-transform: uppercase;
 }

@@ -190,17 +190,7 @@
       <number>0</number>
      </property>
      <item>
-      <widget class="UploadStatusWidget" name="uploadStatusWidget" native="true">
-       <property name="styleSheet">
-        <string notr="true">QToolTip {
- background-color: palette(base);
- color: palette(text);
- border: 1px solid palette(mid);
- border-radius: 6px;
- padding: 6px;
-}</string>
-       </property>
-      </widget>
+      <widget class="UploadStatusWidget" name="uploadStatusWidget" native="true"/>
      </item>
     </layout>
    </widget>

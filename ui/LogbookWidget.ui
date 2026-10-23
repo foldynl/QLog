@@ -227,6 +227,9 @@
      </item>
      <item>
       <widget class="QTableQSOView" name="contactTable">
+       <property name="styleSheet">
+        <string notr="true">QToolTip {}</string>
+       </property>
        <property name="focusPolicy">
         <enum>Qt::ClickFocus</enum>
        </property>

@@ -285,12 +285,23 @@ void BandmapWidget::updateStations()
         QString unit;
         unsigned char decP;
         double spotFreq = Data::MHz2UserFriendlyFreq(lower.key(), unit, decP);
-        text->setToolTip(QString("<b>%1</b> de %2<br/>%3 %4; %5<br/>%6").arg(callsignTmp,
-                                                             spot.spotter,
-                                                             QString::number(spotFreq, 'f', decP),
-                                                             unit,
-                                                             spot.modeGroupString,
-                                                             spot.comment));
+        QString tooltip = tr("<b>%1</b> de %2").arg(callsignTmp.toHtmlEscaped(), spot.spotter.toHtmlEscaped());
+        tooltip += "<br/>" + QString::number(spotFreq, 'f', decP) + " " + unit.toHtmlEscaped();
+        if ( !spot.modeGroupString.isEmpty() )
+            tooltip += " &middot; " + spot.modeGroupString.toHtmlEscaped();
+        if ( !spot.comment.isEmpty() )
+        {
+            QString comment = spot.comment.toHtmlEscaped();
+            comment.replace('\n', "<br/>");
+            const QFontMetrics metrics(text->font());
+            const int commentWidth = metrics.averageCharWidth() * 38;
+            if ( metrics.horizontalAdvance(spot.comment) > commentWidth )
+                tooltip += QString("<table width='%1' cellspacing='0' cellpadding='0'><tr><td>%2</td></tr></table>")
+                           .arg(commentWidth).arg(comment);
+            else
+                tooltip += "<br/>" + comment;
+        }
+        text->setToolTip(tooltip);
 
         min_y = text_y + halfHeight;
 

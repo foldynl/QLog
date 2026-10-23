@@ -51,7 +51,7 @@ void UploadStatusWidget::updatePresentation()
 {
     FCT_IDENTIFICATION;
 
-    // The scoped tooltip style in MainWindow.ui uses the same Base/Text roles.
+    // The application tooltip style uses the same Base/Text roles.
     const QColor background = palette().color(QPalette::Base);
     QString tooltip = QString("<table width=\"%1\" cellspacing=\"0\" cellpadding=\"4\">").arg(fontMetrics().averageCharWidth() * 38);
     tooltip += "<tr><td colspan=\"2\" style=\"padding-bottom:8px\"><big><b>"

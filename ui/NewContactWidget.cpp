@@ -881,8 +881,8 @@ void NewContactWidget::setMembershipList(const QString &in_callsign,
         return;
 
     memberListHtmlItems.clear();
-    QString memberListToolTip = QString("<qt><b>%1</b><table cellspacing='2' cellpadding='0'>")
-                                .arg(tr("Member").toHtmlEscaped());
+    QString memberListToolTip = QString("<qt><b>%1</b><table cellspacing='0' cellpadding='2'>")
+                                .arg(tr("Memberships").toHtmlEscaped());
 
     QMapIterator<QString, ClubStatusQuery::ClubInfo> clubs(data);
 
@@ -896,12 +896,12 @@ void NewContactWidget::setMembershipList(const QString &in_callsign,
                                  : clubName;
 
         memberListHtmlItems << clubHtml;
-        memberListToolTip += QString("<tr><td>%1</td>").arg(clubHtml);
+        memberListToolTip += QString("<tr><td>%1</td><td align='right' style='padding-left:12px'>").arg(clubHtml);
 
         if ( !clubs.value().membershipID.isEmpty() )
-            memberListToolTip += QString("<td>&nbsp;&nbsp;#%1</td>").arg(clubs.value().membershipID.toHtmlEscaped());
+            memberListToolTip += "#" + clubs.value().membershipID.toHtmlEscaped();
 
-        memberListToolTip += "</tr>";
+        memberListToolTip += "</td></tr>";
 
         if ( clubs.key().toUpper() == "SKCC"
              && uiDynamic->skccEdit->text().isEmpty()
