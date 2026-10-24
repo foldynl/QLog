@@ -137,6 +137,7 @@ private:
     void updateAppearance();
     const QFont normalFont;
     const QPen normalPen;
+    const qreal normalOpacity;
     BandmapNoteItem *noteButton;
     bool hovered = false;
     bool tuned = false;
@@ -149,6 +150,7 @@ BandmapSpotItem::BandmapSpotItem(const DxSpot &spot, const QString &text, QGraph
     id(spot.localId),
     normalFont(font()),
     normalPen(connection->pen()),
+    normalOpacity(connection->opacity()),
     noteButton(nullptr)
 {
     FCT_IDENTIFICATION;
@@ -226,6 +228,7 @@ void BandmapSpotItem::updateAppearance()
     else if ( hovered )
         pen.setWidthF(HOVER_LINE_WIDTH);
     connection->setPen(pen);
+    connection->setOpacity(highlighted ? 1.0 : normalOpacity);
     noteButton->setVisible(noteButton->hasNote || hovered);
 }
 
@@ -456,6 +459,13 @@ void BandmapWidget::updateStations()
     QMap<double, DxSpot>::iterator lower = spots.lowerBound(currentBand.start);
     QMap<double, DxSpot>::iterator upper = spots.upperBound(currentBand.end);
 
+    const qreal DIMMED_SPOT_OPACITY = 0.35;
+    const bool focusNotes = ui->focusNotesAction->isChecked()
+                            && std::any_of(lower, upper, [](const DxSpot &spot)
+    {
+        return !spot.localNote.isEmpty();
+    });
+
     while ( lower != upper )
     {
         DxSpot &spot = lower.value();
@@ -467,6 +477,8 @@ void BandmapWidget::updateStations()
          * Draw Line to Callsign *
          *************************/
         QGraphicsLineItem *connection = bandmapScene->addLine(17, freq_y, 40, text_y, QPen(lineColor));
+        if ( focusNotes && spot.localNote.isEmpty() )
+            connection->setOpacity(DIMMED_SPOT_OPACITY);
 
         const QString &callsignTmp = spot.callsign;
         const QString &timeTmp = locale.toString(spot.dateTime, timeFormat);
@@ -1452,6 +1464,8 @@ void BandmapWidget::showContextMenu(const QPoint &point)
             QAction *removeNote = contextMenu.addAction(tr("Remove note"));
             connect(removeNote, &QAction::triggered, this, [this, id]() { setSpotNote(id, QString()); });
         }
+        contextMenu.addSeparator();
+        contextMenu.addAction(ui->focusNotesAction);
         contextMenu.exec(ui->graphicsView->viewport()->mapToGlobal(point));
         return;
     }
@@ -1540,6 +1554,7 @@ void BandmapWidget::showContextMenu(const QPoint &point)
 
     contextMenu.addMenu(&bandsMenu);
     contextMenu.addAction(centerRXAction);
+    contextMenu.addAction(ui->focusNotesAction);
     contextMenu.addAction(emergencyAction);
     contextMenu.addAction(ibpAction);
     contextMenu.addSeparator();
