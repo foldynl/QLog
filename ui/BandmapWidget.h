@@ -22,6 +22,7 @@ class BandmapWidget;
 
 class QGraphicsScene;
 class QPropertyAnimation;
+class BandmapSpotItem;
 
 class BandmapView : public QGraphicsView
 {
@@ -106,6 +107,9 @@ signals:
     void requestNewNonVfoBandmapWindow(const QString &id, const QString &bandName);
 
 private:
+    // Align the labels and guide while reserving a separate lane for both tuning markers.
+    static constexpr qreal FREQUENCY_LABEL_RIGHT = -12.0;
+
     void removeDuplicates(DxSpot &spot);
     void spotAging();
 
@@ -120,8 +124,8 @@ private:
 
     void determineStepDigits(double &step, int &digits) const;
     void clearAllCallsignFromScene();
-    void clearFreqMark(QGraphicsPolygonItem **);
-    void drawFreqMark(const double, const double, const QColor&, QGraphicsPolygonItem **);
+    void clearFreqMark(QGraphicsPathItem **);
+    void drawFreqMark(const double, const double, const QColor&, QGraphicsPathItem **);
     void drawTXRXMarks(double);
     void drawLabeledFrequencyMarker(double frequency,
                                     double step,
@@ -144,6 +148,7 @@ private:
     double ScenePos2Freq(const QPointF &point) const;
     DxSpot nearestSpot(const double) const;
     void updateNearestSpot(bool force = false);
+    void updateTunedSpot(const DxSpot &spot);
     void setBand(const Band &newBand, bool savePrevBandZoom = true);
     void saveCurrentZoom();
     BandmapWidget::BandmapZoom getSavedZoom(const Band &);
@@ -179,9 +184,10 @@ private:
     static double lastSeenVFOFreq;
     QTimer *update_timer;
     QPropertyAnimation *scrollAnimation;
-    QList<QGraphicsLineItem *> lineItemList;
-    QGraphicsPolygonItem* rxMark;
-    QGraphicsPolygonItem* txMark;
+    QMap<double, BandmapSpotItem *> spotItems;
+    BandmapSpotItem *tunedSpot = nullptr;
+    QGraphicsPathItem* rxMark;
+    QGraphicsPathItem* txMark;
     bool keepRXCenter;
     bool showEmergencyMarkers;
     bool showIBPMarkers;
