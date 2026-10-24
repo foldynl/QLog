@@ -34,6 +34,7 @@ BandmapSpotNoteDialog::BandmapSpotNoteDialog(const DxSpot &spot, QWidget *parent
     const double frequency = Data::MHz2UserFriendlyFreq(spot.freq, unit, decimals);
     ui->frequencyLabel->setText(QStringLiteral("%1 %2").arg(QString::number(frequency, 'f', decimals), unit));
     ui->noteEdit->setPlainText(spot.localNote);
+    ui->clearButton->setEnabled(!spot.localNote.isEmpty());
     ui->noteEdit->setMinimumHeight(ui->noteEdit->fontMetrics().lineSpacing() * 4
                                   + 2 * ui->noteEdit->frameWidth());
     ui->warningLabel->hide();
@@ -87,9 +88,17 @@ void BandmapSpotNoteDialog::showUnavailableSpot()
     FCT_IDENTIFICATION;
 
     ui->warningLabel->show();
+    ui->clearButton->setEnabled(false);
     ui->buttonBox->button(QDialogButtonBox::Save)->setEnabled(false);
     ui->saveNoteAction->setEnabled(false);
     showAt(frameGeometry().topRight());
+}
+
+void BandmapSpotNoteDialog::clearNote()
+{
+    FCT_IDENTIFICATION;
+
+    emit saveRequested(QString());
 }
 
 void BandmapSpotNoteDialog::saveNote()

@@ -141,11 +141,28 @@ QPlainTextEdit#noteEdit {
        </widget>
       </item>
       <item>
-       <widget class="QDialogButtonBox" name="buttonBox">
-        <property name="standardButtons">
-         <set>QDialogButtonBox::Cancel|QDialogButtonBox::Save</set>
-        </property>
-       </widget>
+       <layout class="QHBoxLayout" name="buttonsLayout">
+        <item>
+         <widget class="QPushButton" name="clearButton">
+          <property name="toolTip">
+           <string>Remove the note from this spot and close the editor.</string>
+          </property>
+          <property name="text">
+           <string>Remove Note</string>
+          </property>
+          <property name="autoDefault">
+           <bool>false</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QDialogButtonBox" name="buttonBox">
+          <property name="standardButtons">
+           <set>QDialogButtonBox::Cancel|QDialogButtonBox::Save</set>
+          </property>
+         </widget>
+        </item>
+       </layout>
       </item>
      </layout>
     </widget>
@@ -166,10 +183,17 @@ QPlainTextEdit#noteEdit {
  </widget>
  <tabstops>
   <tabstop>noteEdit</tabstop>
+  <tabstop>clearButton</tabstop>
   <tabstop>buttonBox</tabstop>
  </tabstops>
  <resources/>
  <connections>
+  <connection>
+   <sender>clearButton</sender>
+   <signal>clicked()</signal>
+   <receiver>BandmapSpotNoteDialog</receiver>
+   <slot>clearNote()</slot>
+  </connection>
   <connection>
    <sender>buttonBox</sender>
    <signal>accepted()</signal>
@@ -190,6 +214,7 @@ QPlainTextEdit#noteEdit {
   </connection>
  </connections>
  <slots>
+  <slot>clearNote()</slot>
   <slot>saveNote()</slot>
  </slots>
 </ui>

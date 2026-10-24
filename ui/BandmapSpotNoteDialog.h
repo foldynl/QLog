@@ -30,6 +30,7 @@ protected:
 #endif
 
 private slots:
+    void clearNote();
     void saveNote();
 
 private:
