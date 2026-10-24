@@ -270,6 +270,7 @@ SOURCES += \
         ui/WsjtxFilterDialog.cpp \
         ui/WsjtxWidget.cpp \
         ui/component/BaseDoubleSpinBox.cpp \
+        ui/component/BandmapLabelLayout.cpp \
         ui/component/EditLine.cpp \
         ui/component/DxCommandEdit.cpp \
         ui/component/SuggestionEdit.cpp \
@@ -520,6 +521,7 @@ HEADERS += \
         i18n/dbstrings.tri \
         i18n/datastrings.tri \
         ui/component/BaseDoubleSpinBox.h \
+        ui/component/BandmapLabelLayout.h \
         ui/component/ButtonStyle.h \
         ui/component/EditLine.h \
         ui/component/DxCommandEdit.h \

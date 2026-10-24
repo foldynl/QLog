@@ -2,6 +2,7 @@
 #include <QApplication>
 #include <QPropertyAnimation>
 #include <QGraphicsTextItem>
+#include <QHash>
 #include <QPainter>
 #include <QStyleOptionGraphicsItem>
 #include <QtMath>
@@ -28,6 +29,7 @@
 #include "core/IBPBeacon.h"
 #include "ui/BandmapGuideDialog.h"
 #include "ui/BandmapSpotNoteDialog.h"
+#include "ui/component/BandmapLabelLayout.h"
 
 MODULE_IDENTIFICATION("qlog.ui.bandmapwidget");
 
@@ -440,6 +442,30 @@ void BandmapWidget::updateStations()
      ****************/
     update_timer->setInterval(BANDMAP_MAX_REFRESH_TIME);
 
+    QWidget *viewport = ui->graphicsView->viewport();
+    const bool preserveView = !spotItems.isEmpty();
+    const QRectF visibleRect = ui->graphicsView->mapToScene(viewport->rect()).boundingRect();
+    QHash<quint64, qreal> previousPositions;
+    previousPositions.reserve(spotItems.size());
+    for ( const BandmapSpotItem *item : spotItems )
+        previousPositions.insert(item->id, item->sceneBoundingRect().center().y());
+
+    quint64 hoveredId = 0;
+    if ( preserveView && viewport->underMouse() )
+    {
+        QGraphicsItem *item = ui->graphicsView->itemAt(viewport->mapFromGlobal(QCursor::pos()));
+        while ( item )
+        {
+            const BandmapSpotItem *spot = dynamic_cast<BandmapSpotItem *>(item);
+            if ( spot )
+            {
+                hoveredId = spot->id;
+                break;
+            }
+            item = item->parentItem();
+        }
+    }
+
     clearAllCallsignFromScene();
 
     spotAging();
@@ -449,13 +475,15 @@ void BandmapWidget::updateStations()
 
     double step;
     int digits;
-    double min_y = 0;
     const QColor lineColor(192,192,192);
     const QColor defaultTextColor = qApp->palette().color(QPalette::Text);
     const QString timeFormat = locale.formatTimeShort();
 
     determineStepDigits(step, digits);
 
+    QVector<BandmapLabelLayout::Label> labels;
+    labels.reserve(previousPositions.size());
+    int anchorIndex = -1;
     QMap<double, DxSpot>::iterator lower = spots.lowerBound(currentBand.start);
     QMap<double, DxSpot>::iterator upper = spots.upperBound(currentBand.end);
 
@@ -471,12 +499,11 @@ void BandmapWidget::updateStations()
         DxSpot &spot = lower.value();
 
         double freq_y = ((lower.key() - currentBand.start) / step) * PIXELSPERSTEP;
-        double text_y = std::max(min_y + 5.0, freq_y);
 
         /*************************
          * Draw Line to Callsign *
          *************************/
-        QGraphicsLineItem *connection = bandmapScene->addLine(17, freq_y, 40, text_y, QPen(lineColor));
+        QGraphicsLineItem *connection = bandmapScene->addLine(17, freq_y, 40, freq_y, QPen(lineColor));
         if ( focusNotes && spot.localNote.isEmpty() )
             connection->setOpacity(DIMMED_SPOT_OPACITY);
 
@@ -484,25 +511,35 @@ void BandmapWidget::updateStations()
         const QString &timeTmp = locale.toString(spot.dateTime, timeFormat);
 
         BandmapSpotItem *text = new BandmapSpotItem(spot, callsignTmp + " @ " + timeTmp, connection);
-        spotItems.insert(lower.key(), text);
+        spotItems.insert(spotItems.end(), lower.key(), text);
         text->setCursor(Qt::PointingHandCursor);
         text->setAcceptedMouseButtons(Qt::NoButton);
 
-        qreal halfHeight = text->boundingRect().height() / 2;
-        text->setPos(40, text_y - halfHeight);
+        if ( hoveredId != 0 && spot.localId == hoveredId )
+            anchorIndex = labels.size();
+        labels.append({freq_y, text->boundingRect().height(), previousPositions.value(spot.localId, qQNaN())});
         text->setFlags(QGraphicsItem::ItemIsFocusable |
                        QGraphicsItem::ItemIsSelectable |
                        text->flags());
         text->setProperty("freq", lower.key());
         text->setProperty("bandmode", static_cast<int>(spot.bandPlanMode));
 
-        min_y = text_y + halfHeight;
-
         text->setDefaultTextColor(Data::statusToColor(spot.status,
                                                       spot.dupeCount,
                                                       defaultTextColor));
 
         ++lower;
+    }
+
+    BandmapLabelLayout::arrange(labels, anchorIndex);
+    auto item = spotItems.cbegin();
+    for ( const BandmapLabelLayout::Label &label : labels )
+    {
+        BandmapSpotItem *text = item.value();
+        text->setPos(40, label.y - text->boundingRect().height() / 2);
+        QGraphicsLineItem *connection = static_cast<QGraphicsLineItem *>(text->parentItem());
+        connection->setLine(17, label.idealY, 40, label.y);
+        ++item;
     }
 
     updateNearestSpot();
@@ -513,15 +550,23 @@ void BandmapWidget::updateStations()
 
     double resultHeight = qMax(itemsRect.bottom(), minHeight);
     sceneRect.setBottom(resultHeight + 10);
+    // Keep the visible frequency range fixed even when the mouse anchor makes
+    // labels grow above the scene origin or expired spots shrink its bounds.
+    if ( preserveView )
+        sceneRect = sceneRect.united(visibleRect);
     QScrollBar *horizontal = ui->graphicsView->horizontalScrollBar();
     const bool atLeftEdge = horizontal->value() == (isRightToLeft() ? horizontal->maximum() : horizontal->minimum());
     bandmapScene->setSceneRect(sceneRect);
     if ( atLeftEdge )
         horizontal->setValue(isRightToLeft() ? horizontal->maximum() : horizontal->minimum());
+    if ( preserveView )
+    {
+        QScrollBar *vertical = ui->graphicsView->verticalScrollBar();
+        vertical->setValue(vertical->value() + qRound(visibleRect.top() - ui->graphicsView->mapToScene(QPoint()).y()));
+    }
     restoreZoomAnchor();
 
     // Rebuild Qt hover tracking after replacing the spot items.
-    QWidget *viewport = ui->graphicsView->viewport();
     if ( viewport->underMouse() && QApplication::mouseButtons() == Qt::NoButton )
     {
         const QPoint globalPosition = QCursor::pos();
