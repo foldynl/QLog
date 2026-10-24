@@ -24,6 +24,9 @@ public:
     BandPlan::BandPlanMode bandPlanMode;
     QString spotter;
     QString comment;
+    // Transient Bandmap annotations, independent of the spotter's comment.
+    quint64 localId = 0;
+    QString localNote;
     qulonglong dupeCount = 0;
     QString wwffRef;
     QString potaRef;

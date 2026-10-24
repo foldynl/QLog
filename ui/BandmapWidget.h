@@ -34,12 +34,14 @@ public:
     {
         MarkerFrequencyRole = Qt::UserRole + 1,
         MarkerModeRole,
-        MarkerSubmodeRole
+        MarkerSubmodeRole,
+        NoteIdRole
     };
 
 signals:
     void spotClicked(QString, double, BandPlan::BandPlanMode mode);
     void markerClicked(double frequency, const QString &mode, const QString &submode);
+    void noteClicked(quint64 id);
 
 protected:
     void mousePressEvent(QMouseEvent *event) override;
@@ -149,6 +151,8 @@ private:
     DxSpot nearestSpot(const double) const;
     void updateNearestSpot(bool force = false);
     void updateTunedSpot(const DxSpot &spot);
+    static QMap<double, DxSpot>::iterator findSpotById(quint64 id);
+    bool setSpotNote(quint64 id, const QString &note);
     void setBand(const Band &newBand, bool savePrevBandZoom = true);
     void saveCurrentZoom();
     BandmapWidget::BandmapZoom getSavedZoom(const Band &);
@@ -166,6 +170,7 @@ private slots:
     void editGuide();
     void spotClicked(const QString&, double, BandPlan::BandPlanMode);
     void markerClicked(double frequency, const QString &mode, const QString &submode);
+    void editSpotNote(quint64 id);
     void showContextMenu(const QPoint&);
     void updateStationTimer();
     void clickNewBandmapWindow();

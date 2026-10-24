@@ -27,6 +27,7 @@
 #include "core/EmergencyFrequency.h"
 #include "core/IBPBeacon.h"
 #include "ui/BandmapGuideDialog.h"
+#include "ui/BandmapSpotNoteDialog.h"
 
 MODULE_IDENTIFICATION("qlog.ui.bandmapwidget");
 
@@ -60,12 +61,72 @@ void BandmapFrequencyMarker::paint(QPainter *painter, const QStyleOptionGraphics
     painter->restore();
 }
 
+class BandmapNoteItem : public QGraphicsRectItem
+{
+public:
+    BandmapNoteItem(qreal size, bool notePresent, quint64 id, QGraphicsItem *parent);
+    void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
+    const bool hasNote;
+};
+
+BandmapNoteItem::BandmapNoteItem(qreal size, bool notePresent, quint64 id, QGraphicsItem *parent) :
+    QGraphicsRectItem(0, 0, size, size, parent),
+    hasNote(notePresent)
+{
+    FCT_IDENTIFICATION;
+
+    setPen(QPen(Qt::NoPen));
+    setAcceptedMouseButtons(Qt::NoButton);
+    setAcceptHoverEvents(true);
+    setCursor(Qt::PointingHandCursor);
+    setData(BandmapView::NoteIdRole, id);
+}
+
+void BandmapNoteItem::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *)
+{
+    FCT_IDENTIFICATION;
+
+    const bool dark = qApp->palette().color(QPalette::Window).lightness() < 128;
+    const bool hovered = option->state & QStyle::State_MouseOver;
+    QColor accent = dark ? QColor(238, 184, 73) : QColor(153, 99, 12);
+    QColor background(255, 191, 64);
+    background.setAlpha(hovered ? 64 : (hasNote ? 40 : 18));
+
+    if ( !hasNote && !hovered )
+        accent.setAlpha(150);
+
+    painter->save();
+    painter->setRenderHint(QPainter::Antialiasing);
+    painter->setPen(Qt::NoPen);
+    painter->setBrush(background);
+    const qreal size = rect().height();
+    const qreal radius = size * 0.2;
+    painter->drawRoundedRect(rect(), radius, radius);
+
+    const QRectF icon(size * 0.32, size * 0.23, size * 0.36, size * 0.55);
+    const qreal corner = size * 0.07;
+    QPainterPath bookmark;
+    bookmark.moveTo(icon.left(), icon.top() + corner);
+    bookmark.quadTo(icon.left(), icon.top(), icon.left() + corner, icon.top());
+    bookmark.lineTo(icon.right() - corner, icon.top());
+    bookmark.quadTo(icon.right(), icon.top(), icon.right(), icon.top() + corner);
+    bookmark.lineTo(icon.right(), icon.bottom());
+    bookmark.lineTo(icon.center().x(), icon.bottom() - icon.height() * 0.2);
+    bookmark.lineTo(icon.left(), icon.bottom());
+    bookmark.closeSubpath();
+    painter->setPen(QPen(accent, 1.4, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+    painter->setBrush(Qt::NoBrush);
+    painter->drawPath(bookmark);
+    painter->restore();
+}
+
 class BandmapSpotItem : public QGraphicsTextItem
 {
 public:
     static const QColor RX_COLOR;
-    BandmapSpotItem(const QString &text, QGraphicsLineItem *connection);
+    BandmapSpotItem(const DxSpot &spot, const QString &text, QGraphicsLineItem *connection);
     void setTuned(bool state);
+    const quint64 id;
 
 protected:
     bool sceneEvent(QEvent *event) override;
@@ -76,25 +137,51 @@ private:
     void updateAppearance();
     const QFont normalFont;
     const QPen normalPen;
+    BandmapNoteItem *noteButton;
     bool hovered = false;
     bool tuned = false;
 };
 
 const QColor BandmapSpotItem::RX_COLOR(30, 180, 30);
 
-BandmapSpotItem::BandmapSpotItem(const QString &text, QGraphicsLineItem *connection) :
+BandmapSpotItem::BandmapSpotItem(const DxSpot &spot, const QString &text, QGraphicsLineItem *connection) :
     QGraphicsTextItem(text, connection),
+    id(spot.localId),
     normalFont(font()),
-    normalPen(connection->pen())
+    normalPen(connection->pen()),
+    noteButton(nullptr)
 {
     FCT_IDENTIFICATION;
 
     document()->setDocumentMargin(0);
     QFont boldFont = normalFont;
     boldFont.setBold(true);
+
     // Reserve the bold width so hovering does not resize the scene or wrap the text.
-    setTextWidth(qMax(boundingRect().width(),
-                      qreal(qCeil(QFontMetricsF(boldFont).size(Qt::TextSingleLine, text).width()))));
+    const qreal textWidth = qMax(boundingRect().width(),
+                                 qreal(qCeil(QFontMetricsF(boldFont).size(Qt::TextSingleLine, text).width())));
+    const qreal MIN_NOTE_BUTTON_SIZE = 16.0;
+    const qreal NOTE_BUTTON_GAP = 4.0;
+    const qreal buttonSize = qMax(MIN_NOTE_BUTTON_SIZE, QFontMetricsF(normalFont).height());
+
+    // Keep the button inside the hover area so it remains reachable across the gap.
+    setTextWidth(textWidth + NOTE_BUTTON_GAP + buttonSize);
+    noteButton = new BandmapNoteItem(buttonSize, !spot.localNote.isEmpty(), id, this);
+    noteButton->setPos(textWidth + NOTE_BUTTON_GAP, (boundingRect().height() - buttonSize) / 2.0);
+    noteButton->setVisible(noteButton->hasNote);
+
+    QString unit;
+    unsigned char decimals;
+    const double frequency = Data::MHz2UserFriendlyFreq(spot.freq, unit, decimals);
+    QString tooltip = QStringLiteral("<b>%1</b> de %2<br/>%3 %4; %5<br/>%6")
+                      .arg(spot.callsign.toHtmlEscaped(), spot.spotter.toHtmlEscaped(),
+                           QString::number(frequency, 'f', decimals), unit.toHtmlEscaped(),
+                           spot.modeGroupString.toHtmlEscaped(), spot.comment.toHtmlEscaped());
+    if ( !spot.localNote.isEmpty() )
+        tooltip += QStringLiteral("<hr/><b>%1</b><br/>%2").arg(BandmapWidget::tr("My note"),
+                                                               spot.localNote.toHtmlEscaped().replace(QLatin1Char('\n'), QStringLiteral("<br/>")));
+    setToolTip(tooltip);
+    noteButton->setToolTip(noteButton->hasNote ? tooltip : BandmapWidget::tr("Add a note"));
 }
 
 bool BandmapSpotItem::sceneEvent(QEvent *event)
@@ -139,6 +226,7 @@ void BandmapSpotItem::updateAppearance()
     else if ( hovered )
         pen.setWidthF(HOVER_LINE_WIDTH);
     connection->setPen(pen);
+    noteButton->setVisible(noteButton->hasNote || hovered);
 }
 
 #define WIDGET_CENTER ( height()/2 - 50 )
@@ -209,6 +297,8 @@ BandmapWidget::BandmapWidget(const QString &widgetID,
             this, &BandmapWidget::spotClicked);
     connect(ui->graphicsView, &BandmapView::markerClicked,
             this, &BandmapWidget::markerClicked);
+    connect(ui->graphicsView, &BandmapView::noteClicked,
+            this, &BandmapWidget::editSpotNote);
     connect(BandmapGuide::instance(), &BandmapGuide::changed,
             this, [this]() { update(); });
 
@@ -381,7 +471,7 @@ void BandmapWidget::updateStations()
         const QString &callsignTmp = spot.callsign;
         const QString &timeTmp = locale.toString(spot.dateTime, timeFormat);
 
-        BandmapSpotItem *text = new BandmapSpotItem(callsignTmp + " @ " + timeTmp, connection);
+        BandmapSpotItem *text = new BandmapSpotItem(spot, callsignTmp + " @ " + timeTmp, connection);
         spotItems.insert(lower.key(), text);
         text->setCursor(Qt::PointingHandCursor);
         text->setAcceptedMouseButtons(Qt::NoButton);
@@ -393,16 +483,6 @@ void BandmapWidget::updateStations()
                        text->flags());
         text->setProperty("freq", lower.key());
         text->setProperty("bandmode", static_cast<int>(spot.bandPlanMode));
-
-        QString unit;
-        unsigned char decP;
-        double spotFreq = Data::MHz2UserFriendlyFreq(lower.key(), unit, decP);
-        text->setToolTip(QString("<b>%1</b> de %2<br/>%3 %4; %5<br/>%6").arg(callsignTmp,
-                                                             spot.spotter,
-                                                             QString::number(spotFreq, 'f', decP),
-                                                             unit,
-                                                             spot.modeGroupString,
-                                                             spot.comment));
 
         min_y = text_y + halfHeight;
 
@@ -751,6 +831,7 @@ void BandmapWidget::removeDuplicates(DxSpot &spot)
 {
     FCT_IDENTIFICATION;
 
+    double closestDistance = qInf();
     QMap<double, DxSpot>::iterator lower = spots.lowerBound(spot.freq - 0.005);
     QMap<double, DxSpot>::iterator upper = spots.upperBound(spot.freq + 0.005);
 
@@ -758,6 +839,13 @@ void BandmapWidget::removeDuplicates(DxSpot &spot)
     {
         if ( lower.value().callsign.compare(spot.callsign, Qt::CaseInsensitive) == 0 )
         {
+            const double distance = qAbs(lower.key() - spot.freq);
+            if ( lower.value().band == spot.band && distance < closestDistance )
+            {
+                spot.localId = lower.value().localId;
+                spot.localNote = lower.value().localNote;
+                closestDistance = distance;
+            }
             lower = spots.erase(lower);
         }
         else
@@ -781,6 +869,12 @@ void BandmapWidget::addSpot(DxSpot spot)
     qCDebug(function_parameters) << spot.freq << spot.callsign;
 
     this->removeDuplicates(spot);
+    if ( spot.localId == 0 )
+    {
+        // IDs must remain unique across Clear All while note editors may still be open.
+        static quint64 nextSpotId = 0;
+        spot.localId = ++nextSpotId;
+    }
     spots.insert(spot.freq, spot);
 
     if ( spot.band == currentBand.name )
@@ -896,6 +990,76 @@ void BandmapWidget::updateTunedSpot(const DxSpot &spot)
     tunedSpot = newTunedSpot;
     if ( tunedSpot )
         tunedSpot->setTuned(true);
+}
+
+QMap<double, DxSpot>::iterator BandmapWidget::findSpotById(quint64 id)
+{
+    FCT_IDENTIFICATION;
+
+    if ( id == 0 )
+        return spots.end();
+
+    return std::find_if(spots.begin(), spots.end(), [id](const DxSpot &spot)
+    {
+        return spot.localId == id;
+    });
+}
+
+void BandmapWidget::editSpotNote(quint64 id)
+{
+    FCT_IDENTIFICATION;
+
+    qCDebug(function_parameters) << id;
+
+    const auto spot = findSpotById(id);
+    if ( spot == spots.end() )
+        return;
+
+    for ( BandmapSpotNoteDialog *editor : findChildren<BandmapSpotNoteDialog *>(QString(), Qt::FindDirectChildrenOnly) )
+    {
+        if ( editor->spotId == id )
+        {
+            editor->show();
+            editor->raise();
+            editor->activateWindow();
+            return;
+        }
+    }
+
+    BandmapSpotNoteDialog *editor = new BandmapSpotNoteDialog(spot.value(), this);
+    connect(editor, &BandmapSpotNoteDialog::saveRequested, this, [this, editor, id](const QString &note)
+    {
+        if ( setSpotNote(id, note) )
+            editor->accept();
+        else
+            editor->showUnavailableSpot();
+    });
+    const BandmapSpotItem *item = spotItems.value(spot.key(), nullptr);
+    const QPoint anchor = item ? ui->graphicsView->viewport()->mapToGlobal(ui->graphicsView->mapFromScene(item->sceneBoundingRect().bottomRight()))
+                               : QCursor::pos();
+    editor->showAt(anchor);
+}
+
+bool BandmapWidget::setSpotNote(quint64 id, const QString &note)
+{
+    FCT_IDENTIFICATION;
+    qCDebug(function_parameters) << id;
+
+    const auto spot = findSpotById(id);
+    if ( spot == spots.end() )
+        return false;
+
+    const QString localNote = note.trimmed().isEmpty() ? QString() : note;
+    if ( spot.value().localNote == localNote )
+        return true;
+    spot.value().localNote = localNote;
+
+    // Reuse the main bandmap's notification path to refresh all views of the shared spots.
+    if ( vfoWidget )
+        vfoWidget->updateStations();
+    else
+        updateStations();
+    return true;
 }
 
 void BandmapWidget::setCurrentBand(const QString &bandName)
@@ -1266,7 +1430,30 @@ void BandmapWidget::showContextMenu(const QPoint &point)
 {
     FCT_IDENTIFICATION;
 
-    if ( ui->graphicsView->itemAt(point) )
+    QGraphicsItem *item = ui->graphicsView->itemAt(point);
+    BandmapSpotItem *spotItem = nullptr;
+    for ( QGraphicsItem *parent = item; parent && !spotItem; parent = parent->parentItem() )
+        spotItem = dynamic_cast<BandmapSpotItem *>(parent);
+    if ( spotItem )
+    {
+        const quint64 id = spotItem->id;
+        const auto spot = findSpotById(id);
+        if ( spot == spots.end() )
+            return;
+
+        QMenu contextMenu(this);
+        QAction *editNote = contextMenu.addAction(spot.value().localNote.isEmpty()
+                                                ? tr("Add note…") : tr("Edit note…"));
+        connect(editNote, &QAction::triggered, this, [this, id]() { editSpotNote(id); });
+        if ( !spot.value().localNote.isEmpty() )
+        {
+            QAction *removeNote = contextMenu.addAction(tr("Remove note"));
+            connect(removeNote, &QAction::triggered, this, [this, id]() { setSpotNote(id, QString()); });
+        }
+        contextMenu.exec(ui->graphicsView->viewport()->mapToGlobal(point));
+        return;
+    }
+    if ( item )
     {
         return;
     }
@@ -1774,7 +1961,11 @@ void BandmapView::mouseReleaseEvent(QMouseEvent *event)
     QGraphicsItem *item = itemAt(position);
     if ( clickTargetKey(item) != pressedTargetKey )
         return;
-    if ( item && item->data(MarkerFrequencyRole).isValid() )
+    if ( item && item->data(NoteIdRole).isValid() )
+    {
+        emit noteClicked(item->data(NoteIdRole).toULongLong());
+    }
+    else if ( item && item->data(MarkerFrequencyRole).isValid() )
     {
         emit markerClicked(item->data(MarkerFrequencyRole).toDouble(),
                            item->data(MarkerModeRole).toString(),
@@ -1796,6 +1987,9 @@ QVariant BandmapView::clickTargetKey(const QGraphicsItem *item) const
 
     if ( !item )
         return QVariant();
+    const QVariant noteId = item->data(NoteIdRole);
+    if ( noteId.isValid() )
+        return QVariantList{noteId};
     const QVariant markerFrequency = item->data(MarkerFrequencyRole);
     if ( markerFrequency.isValid() )
         return markerFrequency;

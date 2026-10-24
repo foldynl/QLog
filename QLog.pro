@@ -218,6 +218,7 @@ SOURCES += \
         ui/DXCCSubmissionDialog.cpp \
         ui/BandmapWidget.cpp \
         ui/BandmapGuideDialog.cpp \
+        ui/BandmapSpotNoteDialog.cpp \
         ui/CWConsoleWidget.cpp \
         ui/ChatWidget.cpp \
         ui/ClockWidget.cpp \
@@ -463,6 +464,7 @@ HEADERS += \
         ui/DXCCSubmissionDialog.h \
         ui/BandmapWidget.h \
         ui/BandmapGuideDialog.h \
+        ui/BandmapSpotNoteDialog.h \
         ui/CWConsoleWidget.h \
         ui/ChatWidget.h \
         ui/ClockWidget.h \
@@ -550,6 +552,7 @@ FORMS += \
         ui/DXCCSubmissionDialog.ui \
         ui/BandmapWidget.ui \
         ui/BandmapGuideDialog.ui \
+        ui/BandmapSpotNoteDialog.ui \
         ui/CWConsoleWidget.ui \
         ui/ChatWidget.ui \
         ui/ClockWidget.ui \
