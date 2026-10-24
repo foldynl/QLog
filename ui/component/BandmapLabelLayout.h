@@ -14,7 +14,8 @@ public:
         qreal y;
     };
 
-    // Labels are in frequency order; anchorIndex pins an existing label.
+    // Labels are in frequency order. Previous rows follow that order except
+    // for anchorIndex, which pins an existing label. NaN rows get a new placement.
     static void arrange(QVector<Label> &labels, int anchorIndex = -1);
 
 private:

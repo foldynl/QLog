@@ -1,5 +1,6 @@
 #include <QtTest>
 #include <QtMath>
+#include <QMap>
 
 #include "ui/component/BandmapLabelLayout.h"
 
@@ -47,8 +48,8 @@ void BandmapLabelLayoutTest::layout_data()
                                           << QVector<qreal>{10, 11, 12} << -1 << QVector<qreal>{-5, 10, 25};
     QTest::newRow("new-anchor-ignored") << QVector<qreal>{100, fresh, 115}
                                       << QVector<qreal>{10, 11, 12} << 1 << QVector<qreal>{100, 115, 130};
-    QTest::newRow("reordered-frequency") << QVector<qreal>{100, 60, 140}
-                                       << QVector<qreal>{10, 11, 12} << -1 << QVector<qreal>{60, 100, 140};
+    QTest::newRow("anchor-crosses-rows") << QVector<qreal>{115, 100}
+                                       << QVector<qreal>{100, 101} << 0 << QVector<qreal>{115, 130};
     QTest::newRow("reordered-frequency-anchored") << QVector<qreal>{115, 100}
                                                 << QVector<qreal>{100, 101} << 1 << QVector<qreal>{85, 100};
 }
@@ -107,14 +108,12 @@ void BandmapLabelLayoutTest::frequencyChanges()
     for ( bool anchored : {false, true} )
     {
         qreal frequency[] = {100, 101};
-        qreal previous[] = {qQNaN(), qQNaN()};
         QVector<BandmapLabelLayout::Label> labels{{100, 20, qQNaN()}, {101, 20, qQNaN()}};
         BandmapLabelLayout::arrange(labels);
-        previous[0] = labels[0].y;
-        previous[1] = labels[1].y;
-        const qreal anchorY = previous[0];
-        const qreal minimumY = anchored ? anchorY - 15 : previous[0];
-        const qreal maximumY = previous[1];
+        QMap<qreal, qreal> rows{{frequency[0], labels[0].y}, {frequency[1], labels[1].y}};
+        const qreal anchorY = labels[0].y;
+        const qreal minimumY = anchored ? anchorY - 15 : labels[0].y;
+        const qreal maximumY = anchored ? labels[1].y : labels[1].y + 15;
 
         // Two stations repeatedly cross within the same three nearby frequencies.
         // The row positions must remain bounded even after hundreds of refreshes.
@@ -122,17 +121,18 @@ void BandmapLabelLayoutTest::frequencyChanges()
         {
             frequency[update % 2] = 100 + (update + 2) % 3;
             const int first = frequency[0] < frequency[1] ? 0 : 1;
-            labels = {{frequency[first], 20, previous[first]},
-                      {frequency[1 - first], 20, previous[1 - first]}};
+            labels = {{frequency[first], 20, anchored && first == 0 ? anchorY : rows.value(frequency[first], qQNaN())},
+                      {frequency[1 - first], 20, anchored && first == 1 ? anchorY : rows.value(frequency[1 - first], qQNaN())}};
             BandmapLabelLayout::arrange(labels, anchored ? first : -1);
-            previous[first] = labels[0].y;
-            previous[1 - first] = labels[1].y;
+            rows.clear();
+            rows.insert(frequency[first], labels[0].y);
+            rows.insert(frequency[1 - first], labels[1].y);
 
             QVERIFY(labels[0].y >= minimumY);
             QVERIFY(labels[1].y <= maximumY);
-            QCOMPARE(labels[1].y - labels[0].y, qreal(15));
+            QVERIFY(labels[1].y - labels[0].y >= 15);
             if ( anchored )
-                QCOMPARE(previous[0], anchorY);
+                QCOMPARE(labels[first].y, anchorY);
         }
     }
 }

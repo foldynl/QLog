@@ -68,7 +68,7 @@ class BandmapNoteItem : public QGraphicsRectItem
 public:
     BandmapNoteItem(qreal size, bool notePresent, quint64 id, QGraphicsItem *parent);
     void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
-    const bool hasNote;
+    bool hasNote;
 };
 
 BandmapNoteItem::BandmapNoteItem(qreal size, bool notePresent, quint64 id, QGraphicsItem *parent) :
@@ -127,6 +127,7 @@ class BandmapSpotItem : public QGraphicsTextItem
 public:
     static const QColor RX_COLOR;
     BandmapSpotItem(const DxSpot &spot, const QString &text, QGraphicsLineItem *connection);
+    void updateSpot(const DxSpot &spot, const QString &text, qreal opacity);
     void setTuned(bool state);
     const quint64 id;
 
@@ -139,7 +140,7 @@ private:
     void updateAppearance();
     const QFont normalFont;
     const QPen normalPen;
-    const qreal normalOpacity;
+    qreal normalOpacity;
     BandmapNoteItem *noteButton;
     bool hovered = false;
     bool tuned = false;
@@ -148,7 +149,7 @@ private:
 const QColor BandmapSpotItem::RX_COLOR(30, 180, 30);
 
 BandmapSpotItem::BandmapSpotItem(const DxSpot &spot, const QString &text, QGraphicsLineItem *connection) :
-    QGraphicsTextItem(text, connection),
+    QGraphicsTextItem(connection),
     id(spot.localId),
     normalFont(font()),
     normalPen(connection->pen()),
@@ -158,21 +159,47 @@ BandmapSpotItem::BandmapSpotItem(const DxSpot &spot, const QString &text, QGraph
     FCT_IDENTIFICATION;
 
     document()->setDocumentMargin(0);
-    QFont boldFont = normalFont;
-    boldFont.setBold(true);
-
-    // Reserve the bold width so hovering does not resize the scene or wrap the text.
-    const qreal textWidth = qMax(boundingRect().width(),
-                                 qreal(qCeil(QFontMetricsF(boldFont).size(Qt::TextSingleLine, text).width())));
     const qreal MIN_NOTE_BUTTON_SIZE = 16.0;
-    const qreal NOTE_BUTTON_GAP = 4.0;
     const qreal buttonSize = qMax(MIN_NOTE_BUTTON_SIZE, QFontMetricsF(normalFont).height());
-
-    // Keep the button inside the hover area so it remains reachable across the gap.
-    setTextWidth(textWidth + NOTE_BUTTON_GAP + buttonSize);
     noteButton = new BandmapNoteItem(buttonSize, !spot.localNote.isEmpty(), id, this);
-    noteButton->setPos(textWidth + NOTE_BUTTON_GAP, (boundingRect().height() - buttonSize) / 2.0);
-    noteButton->setVisible(noteButton->hasNote);
+    setCursor(Qt::PointingHandCursor);
+    setAcceptedMouseButtons(Qt::NoButton);
+    setFlags(flags() | QGraphicsItem::ItemIsFocusable | QGraphicsItem::ItemIsSelectable);
+    updateSpot(spot, text, connection->opacity());
+}
+
+void BandmapSpotItem::updateSpot(const DxSpot &spot, const QString &text, qreal opacity)
+{
+    FCT_IDENTIFICATION;
+
+    const bool hasNote = !spot.localNote.isEmpty();
+    const bool noteChanged = noteButton->hasNote != hasNote;
+    bool appearanceChanged = noteChanged || normalOpacity != opacity;
+
+    if ( textWidth() < 0 || toPlainText() != text )
+    {
+        // Measure unconstrained normal text even if this item is currently highlighted.
+        setFont(normalFont);
+        setTextWidth(-1);
+        setPlainText(text);
+        QFont boldFont = normalFont;
+        boldFont.setBold(true);
+        const qreal textWidth = qMax(boundingRect().width(),
+                                     qreal(qCeil(QFontMetricsF(boldFont).size(Qt::TextSingleLine, text).width())));
+        const qreal NOTE_BUTTON_GAP = 4.0;
+
+        // Reserve bold width and keep the button inside the hover area.
+        setTextWidth(textWidth + NOTE_BUTTON_GAP + noteButton->rect().height());
+        noteButton->setPos(textWidth + NOTE_BUTTON_GAP, (boundingRect().height() - noteButton->rect().height()) / 2.0);
+        appearanceChanged = true;
+    }
+
+    if ( noteChanged )
+    {
+        noteButton->hasNote = hasNote;
+        noteButton->update();
+    }
+    normalOpacity = opacity;
 
     QString unit;
     unsigned char decimals;
@@ -184,8 +211,13 @@ BandmapSpotItem::BandmapSpotItem(const DxSpot &spot, const QString &text, QGraph
     if ( !spot.localNote.isEmpty() )
         tooltip += QStringLiteral("<hr/><b>%1</b><br/>%2").arg(BandmapWidget::tr("My note"),
                                                                spot.localNote.toHtmlEscaped().replace(QLatin1Char('\n'), QStringLiteral("<br/>")));
-    setToolTip(tooltip);
-    noteButton->setToolTip(noteButton->hasNote ? tooltip : BandmapWidget::tr("Add a note"));
+    if ( toolTip() != tooltip )
+        setToolTip(tooltip);
+    const QString noteTooltip = hasNote ? tooltip : BandmapWidget::tr("Add a note");
+    if ( noteButton->toolTip() != noteTooltip )
+        noteButton->setToolTip(noteTooltip);
+    if ( appearanceChanged )
+        updateAppearance();
 }
 
 bool BandmapSpotItem::sceneEvent(QEvent *event)
@@ -445,12 +477,14 @@ void BandmapWidget::updateStations()
     QWidget *viewport = ui->graphicsView->viewport();
     const bool preserveView = !spotItems.isEmpty();
     const QRectF visibleRect = ui->graphicsView->mapToScene(viewport->rect()).boundingRect();
-    QHash<quint64, qreal> previousPositions;
+    // Rows belong to frequencies; a moving station must get a new placement.
+    QHash<double, qreal> previousPositions;
     previousPositions.reserve(spotItems.size());
-    for ( const BandmapSpotItem *item : spotItems )
-        previousPositions.insert(item->id, item->sceneBoundingRect().center().y());
+    for ( auto it = spotItems.cbegin(); it != spotItems.cend(); ++it )
+        previousPositions.insert(it.key(), it.value()->sceneBoundingRect().center().y());
 
     quint64 hoveredId = 0;
+    qreal hoveredY = qQNaN();
     if ( preserveView && viewport->underMouse() )
     {
         QGraphicsItem *item = ui->graphicsView->itemAt(viewport->mapFromGlobal(QCursor::pos()));
@@ -460,18 +494,38 @@ void BandmapWidget::updateStations()
             if ( spot )
             {
                 hoveredId = spot->id;
+                hoveredY = spot->sceneBoundingRect().center().y();
                 break;
             }
             item = item->parentItem();
         }
     }
 
-    clearAllCallsignFromScene();
-
     spotAging();
 
     // do not show bandmap for submm bands
-    if ( rx_freq > 250000.0 || currentBand.start >= 300000.0 )return;
+    if ( rx_freq > 250000.0 || currentBand.start >= 300000.0 )
+    {
+        clearAllCallsignFromScene();
+        return;
+    }
+
+    for ( auto it = spotItems.begin(); it != spotItems.end(); )
+    {
+        const auto spot = spots.constFind(it.key());
+        BandmapSpotItem *text = it.value();
+        if ( spot == spots.cend() || spot.value().localId != text->id )
+        {
+            if ( tunedSpot == text )
+                tunedSpot = nullptr;
+            QGraphicsItem *connection = text->parentItem();
+            bandmapScene->removeItem(connection);
+            delete connection;
+            it = spotItems.erase(it);
+        }
+        else
+            ++it;
+    }
 
     double step;
     int digits;
@@ -482,7 +536,7 @@ void BandmapWidget::updateStations()
     determineStepDigits(step, digits);
 
     QVector<BandmapLabelLayout::Label> labels;
-    labels.reserve(previousPositions.size());
+    labels.reserve(spotItems.size());
     int anchorIndex = -1;
     QMap<double, DxSpot>::iterator lower = spots.lowerBound(currentBand.start);
     QMap<double, DxSpot>::iterator upper = spots.upperBound(currentBand.end);
@@ -500,33 +554,30 @@ void BandmapWidget::updateStations()
 
         double freq_y = ((lower.key() - currentBand.start) / step) * PIXELSPERSTEP;
 
-        /*************************
-         * Draw Line to Callsign *
-         *************************/
-        QGraphicsLineItem *connection = bandmapScene->addLine(17, freq_y, 40, freq_y, QPen(lineColor));
-        if ( focusNotes && spot.localNote.isEmpty() )
-            connection->setOpacity(DIMMED_SPOT_OPACITY);
+        const qreal opacity = focusNotes && spot.localNote.isEmpty() ? DIMMED_SPOT_OPACITY : 1.0;
+        const QString label = spot.callsign + " @ " + locale.toString(spot.dateTime, timeFormat);
+        BandmapSpotItem *text = spotItems.value(lower.key(), nullptr);
+        if ( !text )
+        {
+            QGraphicsLineItem *connection = bandmapScene->addLine(17, freq_y, 40, freq_y, QPen(lineColor));
+            connection->setOpacity(opacity);
+            text = new BandmapSpotItem(spot, label, connection);
+            spotItems.insert(lower.key(), text);
+            text->setProperty("freq", lower.key());
+        }
+        else
+            text->updateSpot(spot, label, opacity);
 
-        const QString &callsignTmp = spot.callsign;
-        const QString &timeTmp = locale.toString(spot.dateTime, timeFormat);
-
-        BandmapSpotItem *text = new BandmapSpotItem(spot, callsignTmp + " @ " + timeTmp, connection);
-        spotItems.insert(spotItems.end(), lower.key(), text);
-        text->setCursor(Qt::PointingHandCursor);
-        text->setAcceptedMouseButtons(Qt::NoButton);
-
-        if ( hoveredId != 0 && spot.localId == hoveredId )
+        const bool anchored = hoveredId != 0 && spot.localId == hoveredId;
+        if ( anchored )
             anchorIndex = labels.size();
-        labels.append({freq_y, text->boundingRect().height(), previousPositions.value(spot.localId, qQNaN())});
-        text->setFlags(QGraphicsItem::ItemIsFocusable |
-                       QGraphicsItem::ItemIsSelectable |
-                       text->flags());
-        text->setProperty("freq", lower.key());
+        labels.append({freq_y, text->boundingRect().height(),
+                       anchored ? hoveredY : previousPositions.value(lower.key(), qQNaN())});
         text->setProperty("bandmode", static_cast<int>(spot.bandPlanMode));
 
-        text->setDefaultTextColor(Data::statusToColor(spot.status,
-                                                      spot.dupeCount,
-                                                      defaultTextColor));
+        const QColor textColor = Data::statusToColor(spot.status, spot.dupeCount, defaultTextColor);
+        if ( text->defaultTextColor() != textColor )
+            text->setDefaultTextColor(textColor);
 
         ++lower;
     }
@@ -566,7 +617,7 @@ void BandmapWidget::updateStations()
     }
     restoreZoomAnchor();
 
-    // Rebuild Qt hover tracking after replacing the spot items.
+    // Refresh Qt hover tracking after adding, removing or moving spot items.
     if ( viewport->underMouse() && QApplication::mouseButtons() == Qt::NoButton )
     {
         const QPoint globalPosition = QCursor::pos();

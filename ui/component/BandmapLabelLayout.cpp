@@ -15,39 +15,13 @@ void BandmapLabelLayout::arrange(QVector<Label> &labels, int anchorIndex)
 
     const qreal LABEL_GAP = 5.0;
     qreal minimumY = LABEL_GAP;
-    qreal previousY = -qInf();
-    bool reordered = false;
     QVector<qreal> offsets(labels.size());
     for ( int i = 0; i < labels.size(); ++i )
     {
         if ( i > 0 )
             offsets[i] = offsets[i - 1] + labels[i - 1].height / 2 + LABEL_GAP;
         if ( qIsFinite(labels[i].y) )
-        {
             minimumY = qMin(minimumY, labels[i].y);
-            reordered = reordered || labels[i].y < previousY;
-            previousY = labels[i].y;
-        }
-    }
-
-    if ( reordered )
-    {
-        // Reuse rows in frequency order when stations cross. Preserving each
-        // station's old row can accumulate downward shifts on repeated crossings.
-        QMap<qreal, int> positions;
-        for ( int i = 0; i < labels.size(); ++i )
-            if ( i != anchorIndex && qIsFinite(labels[i].y) )
-                ++positions[labels[i].y];
-
-        auto position = positions.begin();
-        for ( int i = 0; i < labels.size(); ++i )
-        {
-            if ( i == anchorIndex || !qIsFinite(labels[i].y) )
-                continue;
-            labels[i].y = position.key();
-            if ( --position.value() == 0 )
-                ++position;
-        }
     }
 
     // Subtracting the required row spacing turns layout into a monotonic sequence.
