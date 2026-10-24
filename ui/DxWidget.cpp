@@ -690,6 +690,7 @@ DxWidget::DxWidget(QWidget *parent) :
     mainWidgetMenu->addAction(ui->actionDeleteServer);
     mainWidgetMenu->addAction(ui->actionForgetPassword);
     mainWidgetMenu->addAction(ui->actionSpotComment);
+    mainWidgetMenu->addAction(ui->actionCommentTakeover);
     mainWidgetMenu->addSeparator();
     mainWidgetMenu->addAction(ui->actionConnectOnStartup);
     QMenu *trendContinentMenu = new QMenu(tr("My Continent"), mainWidgetMenu);
@@ -730,6 +731,7 @@ DxWidget::DxWidget(QWidget *parent) :
     restoreWidgetSetting();
 
     ui->actionConnectOnStartup->setChecked(getAutoconnectServer());
+    ui->actionCommentTakeover->setChecked(LogParam::getDXCCopyCommentToQSO());
     ui->actionKeepSpots->setChecked(getKeepQSOs());
     dxTableProxyModel->setSearchSkippedCols(dxcListHiddenCols());
 }
@@ -1614,6 +1616,15 @@ void DxWidget::actionSpotComment()
                                                     : MacroExpander::fromQSO(lastQSO);
     SpotCommentDialog dialog(context, currentQSO, this);
     dialog.exec();
+}
+
+void DxWidget::actionCommentTakeover(bool enabled)
+{
+    FCT_IDENTIFICATION;
+    qCDebug(function_parameters) << enabled;
+
+    if ( !LogParam::setDXCCopyCommentToQSO(enabled) )
+        ui->actionCommentTakeover->setChecked(LogParam::getDXCCopyCommentToQSO());
 }
 
 bool DxWidget::hasCurrentQSO() const

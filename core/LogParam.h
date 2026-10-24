@@ -433,6 +433,8 @@ public:
     static QStringList getDXCSpotCommentTemplateHistory();
     static bool setDXCSpotCommentTemplateHistory(const QStringList &history);
     static bool setDXCSpotCommentTemplate(const QString &text);
+    static bool getDXCCopyCommentToQSO();
+    static bool setDXCCopyCommentToQSO(bool enabled);
 
     /**************
      * Export ADIF

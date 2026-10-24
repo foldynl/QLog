@@ -1043,6 +1043,7 @@ void BandmapWidget::editSpotNote(quint64 id)
 bool BandmapWidget::setSpotNote(quint64 id, const QString &note)
 {
     FCT_IDENTIFICATION;
+
     qCDebug(function_parameters) << id;
 
     const auto spot = findSpotById(id);
@@ -1052,6 +1053,7 @@ bool BandmapWidget::setSpotNote(quint64 id, const QString &note)
     const QString localNote = note.trimmed().isEmpty() ? QString() : note;
     if ( spot.value().localNote == localNote )
         return true;
+
     spot.value().localNote = localNote;
 
     // Reuse the main bandmap's notification path to refresh all views of the shared spots.

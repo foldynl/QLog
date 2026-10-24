@@ -1597,6 +1597,21 @@ bool LogParam::setDXCSpotCommentTemplate(const QString &text)
     return setParam(QStringLiteral("dxc/spotcommenttemplate"), text);
 }
 
+bool LogParam::getDXCCopyCommentToQSO()
+{
+    FCT_IDENTIFICATION;
+
+    return getParam(QStringLiteral("dxc/copycommenttoqso"), false).toBool();
+}
+
+bool LogParam::setDXCCopyCommentToQSO(bool enabled)
+{
+    FCT_IDENTIFICATION;
+    qCDebug(function_parameters) << enabled;
+
+    return setParam(QStringLiteral("dxc/copycommenttoqso"), enabled);
+}
+
 QString LogParam::getDXCFilterModeRE()
 {
     QString defaultValue = "NOTHING|"

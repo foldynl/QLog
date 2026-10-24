@@ -646,6 +646,17 @@
     <string>Comment Template</string>
    </property>
   </action>
+  <action name="actionCommentTakeover">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Comment Takeover</string>
+   </property>
+   <property name="toolTip">
+    <string>Copy the DX Cluster comment into the new QSO when tuning a spot.</string>
+   </property>
+  </action>
   <action name="actionCommandWarning">
    <property name="icon">
     <iconset resource="../res/icons/icons.qrc">
@@ -772,6 +783,12 @@
   <include location="../res/icons/icons.qrc"/>
  </resources>
  <connections>
+  <connection>
+   <sender>actionCommentTakeover</sender>
+   <signal>triggered(bool)</signal>
+   <receiver>DxWidget</receiver>
+   <slot>actionCommentTakeover(bool)</slot>
+  </connection>
   <connection>
    <sender>connectButton</sender>
    <signal>clicked()</signal>
@@ -1154,6 +1171,7 @@
   <slot>serverSelectChanged()</slot>
   <slot>actionCommandSpotQSO()</slot>
   <slot>actionSpotComment()</slot>
+  <slot>actionCommentTakeover(bool)</slot>
   <slot>actionCommandShowHFStats()</slot>
   <slot>actionCommandShowVHFStats()</slot>
   <slot>actionCommandShowWCY()</slot>

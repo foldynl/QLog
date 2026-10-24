@@ -146,6 +146,7 @@ public slots:
 private slots:
     void actionCommandSpotQSO();
     void actionSpotComment();
+    void actionCommentTakeover(bool enabled);
     void actionCommandShowHFStats();
     void actionCommandShowVHFStats();
     void actionCommandShowWCY();
