@@ -1,0 +1,611 @@
+#include "QSOValidationInspector.h"
+#include "ui_QSOValidationInspector.h"
+#include "ui_QSOValidationFrequencyEditor.h"
+#include "ui_QSOValidationTextEditor.h"
+#include "ui/component/FreqQSpinBox.h"
+#include "ui/component/QSOValidationStyle.h"
+#include "validationEngine/QSOValidationEngine.h"
+#include "core/debug.h"
+#include "data/Callsign.h"
+#include "rig/macros.h"
+#include <QComboBox>
+#include <QDateTimeEdit>
+#include <QLineEdit>
+#include <QTextEdit>
+#include <QRegularExpressionValidator>
+#include <QSignalBlocker>
+#include <QScrollBar>
+#include <QTimeZone>
+#include <QPainter>
+#include <algorithm>
+
+MODULE_IDENTIFICATION("qlog.ui.qsovalidationinspector");
+
+QSOValidationInspector::QSOValidationInspector(const QSqlRecord &contactSchema,
+                                               const QHash<QString,QString> &fieldLabels,
+                                               QWidget *parent) :
+    QWidget(parent),
+    ui(new Ui::QSOValidationInspector),
+    schema(contactSchema),
+    labels(fieldLabels)
+{
+    FCT_IDENTIFICATION;
+
+    ui->setupUi(this);
+
+    connect(ui->previousIssue, &QToolButton::clicked, this, [this]() { emit navigationRequested(-1); });
+    connect(ui->nextIssue, &QToolButton::clicked, this, [this]() { emit navigationRequested(1); });
+
+    ui->duplicatePage->hide();
+
+    connect(ui->relatedButton, &QToolButton::clicked, this, [this]()
+    {
+        emit relatedRequested(ui->relatedCombo->currentData().toLongLong());
+    });
+    connect(ui->deleteCurrentButton, &QPushButton::clicked, this, [this]()
+    {
+        toggleDeletion(current.value("id").toLongLong());
+    });
+    connect(ui->deleteRelatedButton, &QPushButton::clicked, this, [this]()
+    {
+        toggleDeletion(ui->relatedCombo->currentData().toLongLong());
+    });
+
+    clear(tr("Select a QSO to review its findings."));
+}
+
+QSOValidationInspector::~QSOValidationInspector()
+{
+    FCT_IDENTIFICATION;
+    delete ui;
+}
+
+QString QSOValidationInspector::fieldLabel(const QString &field) const
+{
+    FCT_IDENTIFICATION;
+    return labels.value(field, field.toUpper());
+}
+
+QString QSOValidationInspector::qsoSummary(const QSqlRecord &record) const
+{
+    FCT_IDENTIFICATION;
+    return tr("#%1 · %2 · %3 · %4").arg(record.value("id").toString(),
+                                       QSOValidationModel::displayValue(record.value("start_time"), QSOValidationField::DATE_TIME, locale),
+                                       record.value("band").toString(),
+                                       QSOValidationModel::displayMode(record));
+}
+
+void QSOValidationInspector::clearEditors()
+{
+    FCT_IDENTIFICATION;
+
+    // Spin boxes can finish editing while their old page is being removed.
+    for ( QWidget *widget : findChildren<QWidget *>() )
+        if ( widget->property("validationEditor").toBool() )
+            disconnect(widget, nullptr, this, nullptr);
+
+    for ( int index = ui->fieldsLayout->count() - 1; index >= 0; --index )
+    {
+        int row, column, rowSpan, columnSpan;
+        ui->fieldsLayout->getItemPosition(index, &row, &column, &rowSpan, &columnSpan);
+        if ( row == 0 )
+            continue;
+        QLayoutItem *item = ui->fieldsLayout->takeAt(index);
+        delete item->widget();
+        delete item;
+    }
+}
+
+void QSOValidationInspector::clear(const QString &message)
+{
+    FCT_IDENTIFICATION;
+
+    clearEditors();
+
+    current = QSqlRecord();
+    issue = QSOValidationIssue();
+    comparisonGroup.clear();
+    comparisonRecords.clear();
+    comparisonUnavailable = false;
+    ui->emptyLabel->setText(message);
+    const int size = style()->pixelMetric(QStyle::PM_LargeIconSize, nullptr, this);
+    ui->emptyIcon->setPixmap(style()->standardIcon(QStyle::SP_FileDialogContentsView).pixmap(size, size));
+    ui->pages->setCurrentWidget(ui->emptyPage);
+}
+
+void QSOValidationInspector::setIssue(const QSqlRecord &record, const QSOValidationIssue &finding,
+                                      const QVariantMap &draftValues, const QStringList &bandChoices, const QStringList &modeChoices,
+                                      const QHash<qint64, QSqlRecord> &relatedRecords, bool allowEditing)
+{
+    FCT_IDENTIFICATION;
+
+    clearEditors();
+
+    QSet<qint64> group;
+
+    if ( !finding.relatedIds.isEmpty() )
+    {
+        group.insert(record.value("id").toLongLong());
+        for ( qint64 id : finding.relatedIds )
+            group.insert(id);
+    }
+
+    // Snapshots are invalidated explicitly; drafts and navigation reuse the group.
+    if ( group != comparisonGroup )
+    {
+        comparisonRecords.clear();
+        comparisonUnavailable = false;
+    }
+
+    comparisonGroup = group;
+    current = record;
+    issue = finding;
+    values = draftValues;
+    editable = allowEditing;
+
+    ui->pages->setCurrentWidget(ui->issuePage);
+    ui->callsignLabel->setText(record.value("callsign").toString());
+    ui->qsoLabel->setText(qsoSummary(record));
+    QString title = tr("Finding");
+
+    for ( const auto &rule : QSOValidationEngine::rules() )
+        if ( rule.id == issue.ruleId )
+            title = rule.name;
+
+    ui->titleLabel->setText(title);
+    ui->explanationLabel->setText(issue.messages.join("\n"));
+    ui->severityLabel->setText(QSOValidationEngine::severityName(issue.severity));
+
+    const int size = style()->pixelMetric(QStyle::PM_SmallIconSize, nullptr, this);
+    const qreal ratio = devicePixelRatioF();
+    QPixmap dot(qRound(size * ratio), qRound(size * ratio));
+    dot.setDevicePixelRatio(ratio);
+    dot.fill(Qt::transparent);
+    QPainter painter(&dot);
+    QSOValidationStyle::drawSeverityDot(painter, QRectF(0, 0, size, size), issue.severity);
+    painter.end();
+    ui->severityIcon->setPixmap(dot);
+    ui->fieldsPage->setVisible(issue.relatedIds.isEmpty());
+    ui->duplicatePage->setVisible(!issue.relatedIds.isEmpty());
+
+    if ( !issue.relatedIds.isEmpty() )
+    {
+        const qint64 previousPeer = ui->relatedCombo->currentData().toLongLong();
+        const QSignalBlocker blocker(ui->relatedCombo);
+        ui->relatedCombo->clear();
+
+        for ( qint64 id : issue.relatedIds )
+        {
+            if ( id == current.value("id").toLongLong() )
+                continue;
+
+            const QSqlRecord peer = relatedRecords.value(id);
+            ui->relatedCombo->addItem(peer.isEmpty() ? tr("QSO #%1").arg(id)
+                                                     : tr("%1 · %2").arg(peer.value("callsign").toString(),
+                                                                               qsoSummary(peer)),
+                                      id);
+        }
+        const int previousIndex = ui->relatedCombo->findData(previousPeer);
+
+        if ( previousIndex >= 0 )
+            ui->relatedCombo->setCurrentIndex(previousIndex);
+
+        showComparison();
+    }
+    else
+    {
+        QHash<QString, QSOValidationField::Type> types;
+        for ( const auto &field : QSOValidationEngine::editableFields(issue.ruleId) )
+            types.insert(schema.fieldName(field.column), field.type);
+
+        int row = 1;
+        for ( const QString &field : issue.fields )
+        {
+            const auto type = types.value(field, QSOValidationField::TEXT);
+            QLabel *caption = new QLabel(fieldLabel(field), ui->fieldsPage);
+            QLabel *original = new QLabel(QSOValidationModel::displayValue(record.value(field), type, locale), ui->fieldsPage);
+
+            original->setTextInteractionFlags(Qt::TextSelectableByMouse);
+            ui->fieldsLayout->addWidget(caption, row, 0, Qt::AlignTop);
+            ui->fieldsLayout->addWidget(original, row, 1, Qt::AlignTop);
+
+            if ( types.contains(field) )
+            {
+                QWidget *editor = createEditor(field, type, values.value(field, record.value(field)), bandChoices, modeChoices);
+                caption->setBuddy(editor);
+                ui->fieldsLayout->addWidget(editor, row, 2, Qt::AlignTop);
+            }
+            else
+            {
+                auto reason = new QLabel(tr("This value is managed by QLog and cannot be changed here."), ui->fieldsPage);
+                reason->setTextFormat(Qt::PlainText);
+                reason->setWordWrap(true);
+                ui->fieldsLayout->addWidget(reason, row, 2, Qt::AlignTop);
+            }
+            ++row;
+        }
+    }
+    ui->cardScroll->verticalScrollBar()->setValue(0);
+    setEditable(allowEditing);
+}
+
+void QSOValidationInspector::setIssuePosition(int position, int total)
+{
+    FCT_IDENTIFICATION;
+
+    ui->issuePosition->setText(total > 0 ? tr("Issue %1 of %2").arg(position + 1).arg(total) : QString());
+    ui->previousIssue->setEnabled(position > 0);
+    ui->nextIssue->setEnabled(position + 1 < total);
+    ui->previousIssue->setVisible(total > 1);
+    ui->nextIssue->setVisible(total > 1);
+}
+
+void QSOValidationInspector::changeValue(const QString &field, const QVariant &value)
+{
+    FCT_IDENTIFICATION;
+
+    values.insert(field, value);
+    emit valueChanged(field, value);
+}
+
+QWidget *QSOValidationInspector::createEditor(const QString &field, QSOValidationField::Type type,
+                                              const QVariant &value, const QStringList &bandChoices, const QStringList &modeChoices)
+{
+    FCT_IDENTIFICATION;
+
+    QWidget *widget = nullptr;
+    if ( type == QSOValidationField::DATE_TIME )
+    {
+        auto editor = new QDateTimeEdit(this);
+#if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
+        editor->setTimeZone(QTimeZone("UTC"));
+#else
+        editor->setTimeSpec(Qt::UTC);
+#endif
+        editor->setDisplayFormat(locale.formatDateShortWithYYYY() + " " + locale.formatTimeLongWithoutTZ());
+        editor->setCalendarPopup(true);
+        editor->setSpecialValueText(tr("Empty"));
+        const QDateTime time = QSOValidationEngine::qsoTime(value);
+        editor->setDateTime(time.isValid() ? time : editor->minimumDateTime());
+        connect(editor, &QDateTimeEdit::dateTimeChanged, this, [this, field, editor](const QDateTime &time)
+        {
+            changeValue(field, time == editor->minimumDateTime() ? QVariant() : QVariant(time.toUTC()));
+        });
+        widget = editor;
+    }
+    else if ( type == QSOValidationField::FREQUENCY )
+    {
+        // Field review needs numeric input only; band choices are loaded asynchronously.
+        auto editor = new FreqQSpinBox(this, false);
+        Ui::QSOValidationFrequencyEditor().setupUi(editor);
+        editor->setValue(value.toDouble());
+        connect(editor, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, [this, field](double number)
+        {
+            changeValue(field, number);
+        });
+        widget = editor;
+    }
+    else if ( type == QSOValidationField::BAND || type == QSOValidationField::MODE )
+    {
+        QComboBox *editor = new QComboBox(this);
+        editor->addItem(tr("Empty"), QString());
+
+        for ( const QString &choice : type == QSOValidationField::BAND ? bandChoices : modeChoices )
+            editor->addItem(choice, choice);
+
+        if ( editor->findData(value.toString()) < 0 )
+            editor->addItem(value.toString(), value.toString());
+
+        editor->setCurrentIndex(editor->findData(value.toString()));
+        connect(editor, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this, field, editor](int index)
+        {
+            changeValue(field, editor->itemData(index));
+        });
+        widget = editor;
+    }
+    else if ( field.contains("comment") || field.contains("address") || value.toString().contains('\n') )
+    {
+        auto editor = new QTextEdit(this);
+        Ui::QSOValidationTextEditor().setupUi(editor);
+        editor->setPlainText(value.toString());
+        editor->setMinimumHeight(fontMetrics().height() * 4);
+        connect(editor, &QTextEdit::textChanged, this, [this, field, editor]()
+        {
+            changeValue(field, editor->toPlainText());
+        });
+        widget = editor;
+    }
+    else
+    {
+        QLineEdit *editor = new QLineEdit(value.toString(), this);
+
+        if ( field == schema.fieldName(LogbookModel::COLUMN_CALL) )
+            editor->setValidator(new QRegularExpressionValidator(Callsign::callsignRegEx(), editor));
+
+        connect(editor, &QLineEdit::textChanged, this, [this, field](const QString &text)
+        {
+            changeValue(field, text);
+        });
+        widget = editor;
+    }
+    widget->setAccessibleName(fieldLabel(field));
+    widget->setProperty("validationEditor", true);
+    return widget;
+}
+
+void QSOValidationInspector::setEditable(bool allowEditing)
+{
+    FCT_IDENTIFICATION;
+
+    editable = allowEditing;
+
+    for ( QWidget *widget : findChildren<QWidget *>() )
+        if ( widget->property("validationEditor").toBool() )
+            widget->setEnabled(editable && !deletions.contains(current.value("id").toLongLong()));
+
+    updateDeletionButtons();
+}
+
+QList<qint64> QSOValidationInspector::comparisonIds() const
+{
+    FCT_IDENTIFICATION;
+
+    if ( comparisonUnavailable || comparisonGroup.isEmpty() || comparisonRecords.size() == comparisonGroup.size() )
+        return QList<qint64>();
+
+    QList<qint64> ids = comparisonGroup.values();
+    std::sort(ids.begin(), ids.end());
+    return ids;
+}
+
+void QSOValidationInspector::setComparisonRecords(const QHash<qint64, QSqlRecord> &records)
+{
+    FCT_IDENTIFICATION;
+
+    if ( comparisonGroup.isEmpty() || records.size() != comparisonGroup.size() )
+        return;
+
+    for ( qint64 id : comparisonGroup )
+    {
+        if ( !records.contains(id) || records.value(id).value("id").toLongLong() != id )
+            return;
+
+        const QSqlRecord &record = records[id];
+        for ( int column = 0; column < schema.count(); ++column )
+            if ( record.indexOf(schema.fieldName(column)) < 0 )
+                return;
+    }
+    comparisonRecords = records;
+    comparisonUnavailable = false;
+    showComparison();
+}
+
+void QSOValidationInspector::comparisonFailed()
+{
+    FCT_IDENTIFICATION;
+
+    if ( comparisonGroup.isEmpty() )
+        return;
+
+    comparisonUnavailable = true;
+    showComparison();
+}
+
+QSqlRecord QSOValidationInspector::comparisonRecord(qint64 id) const
+{
+    FCT_IDENTIFICATION;
+    return comparisonRecords.value(id);
+}
+
+void QSOValidationInspector::invalidateComparison()
+{
+    FCT_IDENTIFICATION;
+
+    if ( comparisonGroup.isEmpty() )
+        return;
+
+    comparisonRecords.clear();
+    comparisonUnavailable = false;
+    showComparison();
+}
+
+void QSOValidationInspector::invalidateComparison(const QList<qint64> &ids)
+{
+    FCT_IDENTIFICATION;
+
+    for ( qint64 id : ids )
+        if ( comparisonGroup.contains(id) )
+        {
+            invalidateComparison();
+            return;
+        }
+}
+
+QString QSOValidationInspector::comparisonValue(const QVariant &value, const QString &field) const
+{
+    FCT_IDENTIFICATION;
+
+    if ( value.isNull() )
+        return tr("Not set");
+
+    if ( value.toString().isEmpty() )
+        return tr("Empty");
+
+    if ( field == "start_time" || field == "end_time" || value.userType() == QMetaType::QDateTime )
+    {
+        const QDateTime time = QSOValidationEngine::qsoTime(value);
+        if ( time.isValid() )
+        {
+            QString timeFormat = locale.formatTimeLongWithoutTZ();
+            timeFormat.replace(QRegularExpression("(s+)"), "\\1.zzz");
+            return tr("%1 UTC").arg(locale.toString(time, locale.formatDateShortWithYYYY() + " " + timeFormat));
+        }
+    }
+
+    if ( field == "freq" || field == "freq_rx" )
+    {
+        bool numeric = false;
+        const double frequency = value.toDouble(&numeric);
+        return numeric ? tr("%1 MHz").arg(QSTRING_FREQ(frequency)) : value.toString();
+    }
+
+    if ( value.userType() == QMetaType::Double || value.userType() == QMetaType::Float )
+        return QString::number(value.toDouble(), 'g', 17);
+
+    if ( value.userType() == QMetaType::QDate )
+        return locale.toString(value.toDate(), locale.formatDateShortWithYYYY());
+
+    if ( value.userType() == QMetaType::QByteArray )
+        return QString::fromLatin1(value.toByteArray().toHex(' '));
+
+    return value.toString();
+}
+
+bool QSOValidationInspector::comparisonEqual(const QVariant &first, const QVariant &second, const QString &field)
+{
+    FCT_IDENTIFICATION;
+
+    if ( first.isNull() || second.isNull() )
+        return first.isNull() == second.isNull();
+
+    if ( field == "start_time" || field == "end_time"
+         || first.userType() == QMetaType::QDateTime || second.userType() == QMetaType::QDateTime )
+    {
+        const QDateTime firstTime = QSOValidationEngine::qsoTime(first);
+        const QDateTime secondTime = QSOValidationEngine::qsoTime(second);
+        if ( firstTime.isValid() && secondTime.isValid() )
+            return firstTime == secondTime;
+    }
+    return first == second;
+}
+
+void QSOValidationInspector::showComparison()
+{
+    FCT_IDENTIFICATION;
+
+    for ( int index = ui->comparisonLayout->count() - 1; index >= 0; --index )
+    {
+        int row, column, rowSpan, columnSpan;
+        ui->comparisonLayout->getItemPosition(index, &row, &column, &rowSpan, &columnSpan);
+
+        if ( row < 2 )
+            continue;
+
+        QLayoutItem *item = ui->comparisonLayout->takeAt(index);
+        delete item->widget();
+        delete item;
+    }
+    const qint64 currentId = current.value("id").toLongLong();
+    const qint64 peerId = ui->relatedCombo->currentData().toLongLong();
+    const QSqlRecord ours = comparisonRecord(currentId);
+    const QSqlRecord peer = comparisonRecord(peerId);
+    const bool ready = !ours.isEmpty() && !peer.isEmpty();
+    ui->comparisonTitle->setVisible(ready);
+    ui->comparisonStatus->show();
+    ui->comparisonStatus->setText(comparisonUnavailable ? tr("QSO details could not be loaded. Run the check again to retry.")
+                                                        : tr("Loading QSO details…"));
+    if ( ready )
+    {
+        QStringList differences;
+        for ( int column = 0; column < schema.count(); ++column )
+        {
+            const QString field = schema.fieldName(column);
+            if ( field == "id" )
+                continue;
+
+            if ( !comparisonEqual(values.value(field, ours.value(field)), peer.value(field), field) )
+                differences.append(field);
+        }
+        // Matching keys retain enough context when the records have no differing values.
+        const QStringList fields = differences.isEmpty() ? QStringList({"callsign", "start_time", "band", "mode", "submode", "station_callsign"})
+                                                         : differences;
+        ui->comparisonTitle->setText(differences.isEmpty() ? tr("No differences")
+                                                           : tr("Differences: %1").arg(differences.size()));
+        ui->comparisonStatus->setText(differences.isEmpty() ? tr("All compared QSO fields match.")
+                                                            : tr("Only differing fields are listed. All other compared QSO fields match."));
+        int row = 2;
+        for ( const QString &field : fields )
+        {
+            if ( ours.indexOf(field) < 0 )
+                continue;
+
+            auto caption = new QLabel(fieldLabel(field), ui->comparisonContainer);
+            caption->setTextFormat(Qt::PlainText);
+            caption->setWordWrap(true);
+            caption->setContentsMargins(0, 5, 0, 5);
+            ui->comparisonLayout->addWidget(caption, row, 0, Qt::AlignTop);
+
+            for ( int side = 1; side <= 2; ++side )
+            {
+                const QVariant value = side == 1 ? values.value(field, ours.value(field)) : peer.value(field);
+                auto label = new QLabel(comparisonValue(value, field), ui->comparisonContainer);
+                label->setTextFormat(Qt::PlainText);
+                label->setWordWrap(true);
+                label->setTextInteractionFlags(Qt::TextSelectableByMouse);
+
+                if ( !differences.isEmpty() )
+                {
+                    label->setProperty("validationDifference", true);
+                    // Keep finer stored precision accessible alongside the standard frequency format.
+                    label->setToolTip(field == "freq" || field == "freq_rx"
+                        ? tr("These values differ.<br>Stored value: %1").arg(value.toString().toHtmlEscaped())
+                        : tr("These values differ."));
+                }
+                ui->comparisonLayout->addWidget(label, row, side, Qt::AlignTop);
+            }
+            ++row;
+        }
+    }
+    updateDeletionButtons();
+}
+
+void QSOValidationInspector::setDeletionMarks(const QSet<qint64> &ids)
+{
+    FCT_IDENTIFICATION;
+
+    deletions = ids;
+    setEditable(editable);
+}
+
+void QSOValidationInspector::updateDeletionButtons()
+{
+    FCT_IDENTIFICATION;
+
+    const qint64 currentId = current.value("id").toLongLong();
+    const qint64 peerId = ui->relatedCombo->currentData().toLongLong();
+    const bool ready = comparisonRecords.size() == comparisonGroup.size() && !comparisonGroup.isEmpty();
+    ui->deleteCurrentButton->setText(deletions.contains(currentId) ? tr("Undo deletion") : tr("Mark for deletion"));
+    ui->deleteRelatedButton->setText(deletions.contains(peerId) ? tr("Undo deletion") : tr("Mark for deletion"));
+    int retained = 0;
+
+    for ( qint64 id : comparisonGroup )
+        retained += !deletions.contains(id);
+
+    ui->deleteCurrentButton->setEnabled(editable && ready && currentId > 0 && peerId > 0 && (deletions.contains(currentId) || retained > 1));
+    ui->deleteRelatedButton->setEnabled(editable && ready && peerId > 0 && (deletions.contains(peerId) || retained > 1));
+    ui->relatedButton->setEnabled(peerId > 0);
+}
+
+void QSOValidationInspector::toggleDeletion(qint64 id)
+{
+    FCT_IDENTIFICATION;
+
+    if ( !editable || comparisonRecords.size() != comparisonGroup.size() || !comparisonGroup.contains(id) )
+        return;
+
+    const bool remove = !deletions.contains(id);
+    qint64 keeper = current.value("id").toLongLong();
+
+    if ( keeper == id || deletions.contains(keeper) )
+    {
+        keeper = 0;
+        for ( qint64 candidate : comparisonGroup )
+            if ( candidate != id && !deletions.contains(candidate) )
+            {
+                keeper = candidate;
+                break;
+            }
+    }
+    if ( !remove || keeper > 0 )
+        emit deletionRequested(id, keeper, remove);
+}

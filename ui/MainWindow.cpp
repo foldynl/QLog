@@ -64,11 +64,15 @@
 #include "ui/QSLGalleryDialog.h"
 #include "ui/QSLPrintLabelDialog.h"
 #include "ui/AdifRecoveryManager.h"
+#include "ui/QSOValidationDialog.h"
+#include "validationEngine/QSOValidationEngine.h"
 #include <QFileDialog>
 #include "ui/QLogFileDialog.h"
 #include <QProcess>
 #include <QThread>
 #include <QTemporaryFile>
+#include <QMouseEvent>
+#include <QKeyEvent>
 
 MODULE_IDENTIFICATION("qlog.ui.mainwindow");
 
@@ -77,7 +81,8 @@ MainWindow::MainWindow(QWidget* parent) :
     ui(new Ui::MainWindow),
     stats(new StatisticsWidget),
     clublogRT(new ClubLogUploader(this)),
-    adifRecoveryManager(new AdifRecoveryManager(this))
+    adifRecoveryManager(new AdifRecoveryManager(this)),
+    validationEngine(new QSOValidationEngine(QSqlDatabase::database().databaseName(), this))
 {
     FCT_IDENTIFICATION;
 
@@ -211,6 +216,56 @@ MainWindow::MainWindow(QWidget* parent) :
 
     ui->backupWarningButton->setIcon(style()->standardIcon(QStyle::SP_MessageBoxWarning));
     ui->backupWarningButton->hide();
+    ui->statusBar->addPermanentWidget(ui->validationProgressBar);
+    ui->validationProgressBar->hide();
+    // QProgressBar's size hint does not account for its formatted status text.
+    const QFontMetrics progressMetrics = ui->validationProgressBar->fontMetrics();
+    int progressWidth = 0;
+    for ( const QString &text : {tr("Check: %p%").replace("%p", "100"), tr("Check finished"), tr("Check failed"), tr("Check stopped")} )
+        progressWidth = qMax(progressWidth, progressMetrics.horizontalAdvance(text));
+    ui->validationProgressBar->setFixedWidth(progressWidth + 2 * progressMetrics.height());
+    ui->validationProgressBar->installEventFilter(this);
+    connect(validationEngine, &QSOValidationEngine::stateChanged, this, &MainWindow::updateQSOValidationStatus);
+    connect(validationEngine, &QSOValidationEngine::resultsChanged, this, [this]()
+    {
+        validationResultsPending = !validationDialog || !validationDialog->isVisible();
+        updateQSOValidationStatus();
+    });
+    connect(validationEngine, &QSOValidationEngine::changesApplied, this, [this](const QVector<QSOValidationChange> &changes)
+    {
+        Data::instance()->clearDXCCStatusCache();
+        QSet<uint> removedEntities;
+        for ( const auto &change : changes )
+            if ( change.duplicateOf )
+                removedEntities.insert(change.before.value("dxcc").toUInt());
+        if ( !removedEntities.isEmpty() )
+            emit ui->logbookWidget->deletedEntities(removedEntities);
+        QHash<qint64, QSet<QString>> notifiedLogs;
+        for ( const auto &change : changes )
+        {
+            if ( !change.duplicateOf )
+            {
+                networknotification.QSOUpdated(change.after);
+                clublogRT->replaceQSOImmediately(change.before, change.after);
+                continue;
+            }
+            emit ui->logbookWidget->contactDeleted(change.before);
+            const QString removedStatus = change.before.value("clublog_qso_upload_status").toString();
+            const QString removedCall = clublogRT->generateUploadCallsign(change.before).toUpper();
+            if ( removedStatus.isEmpty() || removedStatus == "N" || notifiedLogs.value(change.duplicateOf).contains(removedCall) )
+                continue;
+            notifiedLogs[change.duplicateOf].insert(removedCall);
+            const QString keptStatus = change.after.value("clublog_qso_upload_status").toString();
+            // Restore a retained uploaded QSO only when both records belong
+            // to the same remote log. Other station logs need a plain deletion.
+            if ( !keptStatus.isEmpty() && keptStatus != "N"
+                 && removedCall == clublogRT->generateUploadCallsign(change.after).toUpper() )
+                clublogRT->replaceQSOImmediately(change.before, change.after);
+            else
+                clublogRT->deleteQSOImmediately(change.before);
+        }
+        ui->logbookWidget->updateTable();
+    });
     ui->statusBar->addPermanentWidget(ui->backupWarningButton);
     ui->statusBar->addPermanentWidget(alertTextButton);
     ui->statusBar->addPermanentWidget(alertButton);
@@ -2684,6 +2739,9 @@ MainWindow::~MainWindow()
 {
     FCT_IDENTIFICATION;
 
+    ui->validationProgressBar->removeEventFilter(this);
+    validationEngine->shutdown();
+
     //saveEquipmentConnOptions();
 
     // These singletons live on worker threads. Disconnect them before shutdown
@@ -2701,4 +2759,62 @@ MainWindow::~MainWindow()
     QSqlDatabase::database().close();
 
     delete ui;
+}
+
+
+void MainWindow::showQSOValidation()
+{
+    FCT_IDENTIFICATION;
+    if ( !validationDialog )
+    {
+        validationDialog = new QSOValidationDialog(validationEngine, this);
+        connect(validationDialog, &QDialog::finished, this, &MainWindow::updateQSOValidationStatus);
+    }
+    validationResultsPending = false;
+    validationDialog->show();
+    validationDialog->raise();
+    validationDialog->activateWindow();
+    updateQSOValidationStatus();
+}
+
+void MainWindow::updateQSOValidationStatus()
+{
+    FCT_IDENTIFICATION;
+    const bool background = !validationDialog || !validationDialog->isVisible();
+    ui->validationProgressBar->setVisible(background && (validationEngine->isChecking() || validationResultsPending));
+    if ( validationEngine->isChecking() )
+    {
+        const qint64 total = validationEngine->totalCount();
+        ui->validationProgressBar->setRange(0, total > 0 ? 1000 : 0);
+        if ( total > 0 )
+            ui->validationProgressBar->setValue(static_cast<int>(validationEngine->checkedCount() * 1000 / total));
+        ui->validationProgressBar->setFormat(tr("Check: %p%"));
+    }
+    else
+    {
+        ui->validationProgressBar->setRange(0, 1000);
+        ui->validationProgressBar->setValue(1000);
+        ui->validationProgressBar->setFormat(!validationEngine->results().error.isEmpty() ? tr("Check failed")
+            : validationEngine->results().cancelled ? tr("Check stopped") : tr("Check finished"));
+    }
+}
+
+bool MainWindow::eventFilter(QObject *watched, QEvent *event)
+{
+    FCT_IDENTIFICATION;
+    if ( watched == ui->validationProgressBar )
+    {
+        const bool clicked = event->type() == QEvent::MouseButtonRelease
+            && static_cast<QMouseEvent *>(event)->button() == Qt::LeftButton;
+        const bool activated = event->type() == QEvent::KeyPress
+            && (static_cast<QKeyEvent *>(event)->key() == Qt::Key_Return
+                || static_cast<QKeyEvent *>(event)->key() == Qt::Key_Enter
+                || static_cast<QKeyEvent *>(event)->key() == Qt::Key_Space);
+        if ( clicked || activated )
+        {
+            showQSOValidation();
+            return true;
+        }
+    }
+    return QMainWindow::eventFilter(watched, event);
 }

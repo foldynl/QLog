@@ -17,11 +17,14 @@
 
 MODULE_IDENTIFICATION("qlog.ui.component.freqqspinbox");
 
-FreqQSpinBox::FreqQSpinBox(QWidget *parent) :
+FreqQSpinBox::FreqQSpinBox(QWidget *parent, bool loadBandList) :
     BaseDoubleSpinBox(parent),
     selectionModeEnabled(true)
 {
-    loadBands();
+    FCT_IDENTIFICATION;
+
+    if ( loadBandList )
+        loadBands();
 
     debounceTimer.setSingleShot(true);
     connect(&debounceTimer, &QTimer::timeout,

@@ -1,0 +1,1757 @@
+#include <QtTest>
+#include <QSqlQuery>
+#include <QTemporaryDir>
+#include <QTimeZone>
+#include "validationEngine/QSOValidationEngine.h"
+#include "validationEngine/QSOValidationTask.h"
+#include "validationEngine/rules/QSODuplicateRule.h"
+#include "validationEngine/rules/QSOFrequencyRule.h"
+#include "core/LogParam.h"
+#include "models/QSOValidationModel.h"
+
+static QHash<QString, QVariant> settings;
+bool LogParam::qsoValidationRuleEnabled(const QString &id, bool fallback)
+{
+    return getParam(id, fallback).toBool();
+}
+
+bool LogParam::setQSOValidationRuleEnabled(const QString &id, bool enabled)
+{
+    return setParam(id, enabled);
+}
+
+QVariant LogParam::getParam(const QString &key, const QVariant &fallback)
+{
+    return settings.value(key, fallback);
+}
+
+bool LogParam::setParam(const QString &key, const QVariant &value)
+{
+    settings.insert(key, value);
+    return true;
+}
+
+class QSOValidationTest : public QObject
+{
+    Q_OBJECT
+private slots:
+    void initTestCase();
+    void cleanupTestCase();
+    void rulesAndPreferences();
+    void duplicateSubmodes_data();
+    void duplicateSubmodes();
+    void duplicateKeyBoundaries();
+    void frequencyOverlappingBands();
+    void projectedRuleRecords();
+    void validationModeDisplay();
+    void previewNoOpFields();
+    void previewReloadsBands();
+    void previewKeeperTargets_data();
+    void previewKeeperTargets();
+    void expectedSnapshotShapes_data();
+    void expectedSnapshotShapes();
+    void recheckPreservesInputResults();
+    void timeAndBand();
+    void exactDuplicates();
+    void explicitRepairs();
+    void asynchronousScan();
+    void batchConflictAndGuiWrites();
+    void batchRollback();
+    void cancellationBetweenBatches();
+    void groupedDuplicates();
+    void scanFailure();
+    void utcDuringLocalDstGap();
+    void standardEmptyValues();
+    void scanCancellation();
+    void dateTimeStorageDuplicate();
+    void groupedIssueFields();
+    void revertingInlineEditDiscardsDraft();
+    void duplicateDeletionPreview();
+    void duplicateDeletionConflict();
+    void duplicateDeletionRollback();
+    void duplicateQueueRecords();
+    void duplicateDeletionKeepsOtherFindings();
+    void duplicateDeletionRetargetsKeeper();
+    void duplicateDeletionPartialBatch();
+    void incrementalQueueUpdates();
+    void bulkQueueRemovals();
+    void queueFilteringAndSorting();
+    void queueSortingTies_data();
+    void queueSortingTies();
+    void queueRefreshDeduplicates();
+    void fullRefreshPreservesDrafts();
+    void guidedMultiFieldSave();
+    void guidedExpectedValueConflict();
+    void targetedDuplicateClosure();
+    void guidedDuplicateDeletion();
+    void asynchronousEditorChoices();
+    void editorChoicesFailure_data();
+    void editorChoicesFailure();
+    void concurrentPeerMergeNotifications();
+    void concurrentPeerMergeNotifications_data();
+    void asynchronousFullRecords();
+    void missingFullRecords();
+    void cancelledFullRecords();
+    void repeatedLogbookChanges();
+    void duplicateDeletionRequiresComparison();
+    void displayFormats();
+    void severityPriority();
+private:
+    QTemporaryDir directory;
+    QSqlDatabase db;
+    QSqlRecord record(qint64 id = 1) const;
+    QVector<QSOValidationChange> editRequests(const QList<qint64> &ids, const QString &field, const QVariant &value) const;
+    QSOValidationChange deletionRequest(qint64 id, qint64 keeper) const;
+};
+
+void QSOValidationTest::initTestCase()
+{
+    QLoggingCategory::setFilterRules("*.debug=false");
+    QCoreApplication::setOrganizationName("QLogTests");
+    QCoreApplication::setApplicationName("QSOValidationTest");
+    QSettings::setDefaultFormat(QSettings::IniFormat);
+    QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, directory.path());
+    db = QSqlDatabase::addDatabase("QSQLITE");
+    db.setDatabaseName(directory.filePath("log.sqlite"));
+    QVERIFY(db.open());
+    QSqlQuery query(db);
+    QVERIFY(query.exec("PRAGMA journal_mode=WAL"));
+    QStringList columns;
+    for ( int column = 0; column < LogbookModel::COLUMN_LAST_ELEMENT; ++column )
+        columns.append(QString("unused_%1 TEXT").arg(column));
+    columns[LogbookModel::COLUMN_ID] = "id INTEGER PRIMARY KEY";
+    columns[LogbookModel::COLUMN_TIME_ON] = "start_time TEXT";
+    columns[LogbookModel::COLUMN_TIME_OFF] = "end_time TEXT";
+    columns[LogbookModel::COLUMN_CALL] = "callsign TEXT";
+    columns[LogbookModel::COLUMN_FREQUENCY] = "freq REAL";
+    columns[LogbookModel::COLUMN_BAND] = "band TEXT";
+    columns[LogbookModel::COLUMN_FREQ_RX] = "freq_rx REAL";
+    columns[LogbookModel::COLUMN_BAND_RX] = "band_rx TEXT";
+    columns[LogbookModel::COLUMN_MODE] = "mode TEXT";
+    columns[LogbookModel::COLUMN_SUBMODE] = "submode TEXT";
+    columns[LogbookModel::COLUMN_SAT_NAME] = "sat_name TEXT";
+    columns[LogbookModel::COLUMN_STATION_CALLSIGN] = "station_callsign TEXT";
+    columns[LogbookModel::COLUMN_QSL_RCVD] = "qsl_rcvd TEXT";
+    columns[LogbookModel::COLUMN_QSL_SENT] = "qsl_sent TEXT";
+    columns[LogbookModel::COLUMN_LOTW_RCVD] = "lotw_qsl_rcvd TEXT";
+    columns[LogbookModel::COLUMN_LOTW_SENT] = "lotw_qsl_sent TEXT";
+    columns[LogbookModel::COLUMN_EQSL_QSL_RCVD] = "eqsl_qsl_rcvd TEXT";
+    columns[LogbookModel::COLUMN_EQSL_QSL_SENT] = "eqsl_qsl_sent TEXT";
+    columns[LogbookModel::COLUMN_COMMENT] = "comment TEXT";
+    QVERIFY(query.exec("CREATE TABLE contacts(" + columns.join(',') + ")"));
+    QVERIFY(query.exec("CREATE INDEX time_idx ON contacts(start_time)"));
+    QVERIFY(query.exec("CREATE TABLE bands(name TEXT, start_freq REAL, end_freq REAL, sat_designator TEXT)"));
+    QVERIFY(query.exec("INSERT INTO bands VALUES('20m',14,14.35,''),('40m',7,7.2,'')"));
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,end_time,callsign,freq,band,freq_rx,band_rx,mode,submode,sat_name) VALUES(1,'2026-01-01 12:00:00','2026-01-01 12:01:00','OK1ABC/P',14.1,'20m',0,'','SSB','','')"));
+}
+
+void QSOValidationTest::cleanupTestCase()
+{
+    db.close();
+    db = QSqlDatabase();
+    QSqlDatabase::removeDatabase(QSqlDatabase::defaultConnection);
+}
+
+QSqlRecord QSOValidationTest::record(qint64 id) const
+{
+    QSqlQuery query(db);
+    query.prepare("SELECT * FROM contacts WHERE id=?");
+    query.addBindValue(id);
+    query.exec();
+    query.next();
+    return query.record();
+}
+
+QVector<QSOValidationChange> QSOValidationTest::editRequests(const QList<qint64> &ids, const QString &field, const QVariant &value) const
+{
+    QVector<QSOValidationChange> requests;
+    for ( qint64 id : ids )
+    {
+        QSOValidationChange change;
+        change.before = change.after = record(id);
+        change.fields << field;
+        change.after.setValue(field, value);
+        requests.append(change);
+    }
+    return requests;
+}
+
+QSOValidationChange QSOValidationTest::deletionRequest(qint64 id, qint64 keeper) const
+{
+    QSOValidationChange change;
+    change.before = record(id);
+    change.after = record(keeper);
+    change.duplicateOf = keeper;
+    return change;
+}
+
+void QSOValidationTest::rulesAndPreferences()
+{
+    QCOMPARE(QSOValidationEngine::rules().size(), 3);
+    QVERIFY(QSOValidationEngine::enabledRules().contains("possible_duplicate"));
+    QVERIFY(QSOValidationEngine::setRuleEnabled("possible_duplicate", false));
+    QVERIFY(!QSOValidationEngine::enabledRules().contains("possible_duplicate"));
+    QVERIFY(QSOValidationEngine::setRuleEnabled("possible_duplicate", true));
+}
+
+void QSOValidationTest::timeAndBand()
+{
+    QSqlRecord qso = record();
+    auto result = QSOValidationEngine::validateQSO(qso, db);
+    QVERIFY2(result.error.isEmpty(), qPrintable(result.error));
+    QVERIFY(result.items.isEmpty());
+    qso.setValue("end_time", "2026-01-01 11:59:59");
+    qso.setValue("band", "40m");
+    result = QSOValidationEngine::validateQSO(qso, db);
+    QCOMPARE(result.items.size(), 1);
+    QCOMPARE(result.items.first().findings.size(), 2);
+    QVERIFY(QSOValidationEngine::validateQSO(qso, db, QStringList()).items.isEmpty());
+    qso.setValue("end_time", QVariant());
+    qso.setValue("band", "20m");
+    qso.setValue("freq", 14.3500001);
+    QVERIFY(QSOValidationEngine::validateQSO(qso, db).items.isEmpty());
+    qso.setValue("freq", 14.350001);
+    QVERIFY(!QSOValidationEngine::validateQSO(qso, db).items.isEmpty());
+}
+
+void QSOValidationTest::exactDuplicates()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,end_time,callsign,freq,band,freq_rx,band_rx,mode,submode,sat_name) SELECT 2,start_time,end_time,lower(callsign),freq,lower(band),freq_rx,band_rx,lower(mode),submode,NULL FROM contacts WHERE id=1"));
+    auto result = QSOValidationEngine::validateQSO(record(), db);
+    QCOMPARE(result.items.size(), 1);
+    QCOMPARE(result.groups.size(), 1);
+    QVERIFY(result.groups.first().contains(2));
+    QSqlRecord qso = record();
+    qso.setValue("start_time", "2026-01-01 12:00:01");
+    QVERIFY(QSOValidationEngine::validateQSO(qso, db).items.isEmpty());
+    qso = record();
+    qso.setValue("sat_name", "QO-100");
+    QVERIFY(QSOValidationEngine::validateQSO(qso, db).items.isEmpty());
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=2"));
+}
+
+void QSOValidationTest::explicitRepairs()
+{
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy preview(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges(editRequests({1}, "freq", 7.1));
+    QTRY_COMPARE(preview.count(), 1);
+    QCOMPARE(engine.preview().changes.size(), 1);
+    QCOMPARE(engine.preview().changes.first().after.value("band").toString(), QString("20m"));
+    QSignalSpy applied(&engine, &QSOValidationEngine::changesApplied);
+    engine.applyChanges();
+    QTRY_COMPARE(applied.count(), 1);
+    QCOMPARE(record().value("freq").toDouble(), 7.1);
+    QCOMPARE(record().value("band").toString(), QString("20m"));
+    QSqlQuery query(db);
+    QVERIFY(query.exec("UPDATE contacts SET freq=14.1 WHERE id=1"));
+    engine.prepareChanges(editRequests({1}, "band", "40m"));
+    QTRY_COMPARE(preview.count(), 3);
+    QVERIFY(query.exec("UPDATE contacts SET end_time='2026-01-01 12:02:00' WHERE id=1"));
+    QSignalSpy failed(&engine, &QSOValidationEngine::operationFailed);
+    engine.applyChanges();
+    QTRY_VERIFY(!failed.isEmpty());
+    QCOMPARE(record().value("band").toString(), QString("20m"));
+}
+
+void QSOValidationTest::asynchronousScan()
+{
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy finished(&engine, &QSOValidationEngine::resultsChanged);
+    engine.startCheck();
+    QTRY_COMPARE(finished.count(), 1);
+    QVERIFY(engine.results().error.isEmpty());
+    QCOMPARE(engine.results().checked, qint64(1));
+    QSqlQuery query(db);
+    QVERIFY(query.exec("UPDATE contacts SET end_time='2026-01-01 12:03:00'"));
+    QTRY_VERIFY(engine.isStale());
+}
+
+void QSOValidationTest::batchConflictAndGuiWrites()
+{
+    QSqlQuery query(db);
+    QVERIFY(db.transaction());
+    for ( int id = 1000; id < 1205; ++id )
+        QVERIFY(query.exec(QString("INSERT INTO contacts(id,start_time,end_time,callsign,freq,band,freq_rx,band_rx,mode,submode,sat_name) SELECT %1,start_time,end_time,callsign,freq,'40m',freq_rx,band_rx,mode,submode,sat_name FROM contacts WHERE id=1").arg(id)));
+    QVERIFY(db.commit());
+    QSOValidationEngine engine(db.databaseName());
+    QList<qint64> ids;
+    for ( int id = 1000; id < 1205; ++id )
+        ids << id;
+    QSignalSpy preview(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges(editRequests(ids, "band", "20m"));
+    QTRY_COMPARE(preview.count(), 1);
+    QCOMPARE(engine.preview().changes.size(), 205);
+    int batches = 0;
+    connect(&engine, &QSOValidationEngine::changesApplied, this, [&](const QVector<QSOValidationChange> &changes)
+    {
+        QCOMPARE(QThread::currentThread(), thread());
+        QCOMPARE(changes.size(), 100);
+        ++batches;
+        // Simulate a network insert after the commit, then a conflicting edit in
+        // the next batch. This transaction must not be nested in the repair.
+        QVERIFY(db.transaction());
+        QSqlQuery incoming(db);
+        QVERIFY(incoming.exec("INSERT INTO contacts(id,start_time,end_time,callsign,freq,band,freq_rx,band_rx,mode,submode,sat_name) SELECT 1500,start_time,end_time,callsign,freq,band,freq_rx,band_rx,mode,submode,sat_name FROM contacts WHERE id=1"));
+        QVERIFY(incoming.exec("UPDATE contacts SET end_time='2026-01-01 12:09:00' WHERE id=1150"));
+        QVERIFY(db.commit());
+    });
+    QSignalSpy finished(&engine, &QSOValidationEngine::applyFinished);
+    engine.applyChanges();
+    QTRY_COMPARE(finished.count(), 1);
+    QCOMPARE(finished.first().at(0).toInt(), 100);
+    QCOMPARE(batches, 1);
+    QCOMPARE(engine.preview().changes.size(), 105);
+    QVERIFY(query.exec("SELECT COUNT(*) FROM contacts WHERE id BETWEEN 1000 AND 1204 AND band='20m'"));
+    QVERIFY(query.next());
+    QCOMPARE(query.value(0).toInt(), 100);
+    query.finish();
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id BETWEEN 1000 AND 1500"));
+}
+
+void QSOValidationTest::batchRollback()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("CREATE TRIGGER fail_repair BEFORE UPDATE OF band ON contacts BEGIN SELECT RAISE(ABORT,'test failure'); END"));
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy preview(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges(editRequests({1}, "band", "40m"));
+    QTRY_COMPARE(preview.count(), 1);
+    QSignalSpy saved(&engine, &QSOValidationEngine::changesApplied);
+    QSignalSpy finished(&engine, &QSOValidationEngine::applyFinished);
+    engine.applyChanges();
+    QTRY_COMPARE(finished.count(), 1);
+    QCOMPARE(saved.count(), 0);
+    QCOMPARE(finished.first().at(0).toInt(), 0);
+    QCOMPARE(engine.preview().changes.size(), 1);
+    QCOMPARE(record().value("band").toString(), QString("20m"));
+    QVERIFY(query.exec("DROP TRIGGER fail_repair"));
+}
+
+void QSOValidationTest::cancellationBetweenBatches()
+{
+    QSqlQuery query(db);
+    QVERIFY(db.transaction());
+    for ( int id = 2000; id < 2105; ++id )
+        QVERIFY(query.exec(QString("INSERT INTO contacts(id,start_time,end_time,callsign,freq,band,freq_rx,band_rx,mode,submode,sat_name) SELECT %1,start_time,end_time,callsign,freq,'40m',freq_rx,band_rx,mode,submode,sat_name FROM contacts WHERE id=1").arg(id)));
+    QVERIFY(db.commit());
+    QSOValidationEngine engine(db.databaseName());
+    QList<qint64> ids;
+    for ( int id = 2000; id < 2105; ++id )
+        ids << id;
+    QSignalSpy preview(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges(editRequests(ids, "band", "20m"));
+    QTRY_COMPARE(preview.count(), 1);
+    connect(&engine, &QSOValidationEngine::changesApplied, &engine, &QSOValidationEngine::stopCheck);
+    QSignalSpy finished(&engine, &QSOValidationEngine::applyFinished);
+    engine.applyChanges();
+    QTRY_COMPARE(finished.count(), 1);
+    QCOMPARE(finished.first().at(0).toInt(), 100);
+    QCOMPARE(engine.preview().changes.size(), 5);
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id BETWEEN 2000 AND 2104"));
+}
+
+void QSOValidationTest::groupedDuplicates()
+{
+    QSqlQuery query(db);
+    QVERIFY(db.transaction());
+    for ( int id = 3000; id < 3300; ++id )
+        QVERIFY(query.exec(QString("INSERT INTO contacts(id,start_time,end_time,callsign,freq,band,freq_rx,band_rx,mode,submode,sat_name) SELECT %1,start_time,end_time,callsign,freq,band,freq_rx,band_rx,mode,submode,sat_name FROM contacts WHERE id=1").arg(id)));
+    QVERIFY(db.commit());
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy done(&engine, &QSOValidationEngine::resultsChanged);
+    engine.startCheck();
+    QTRY_COMPARE(done.count(), 1);
+    QCOMPARE(engine.results().items.size(), 301);
+    QCOMPARE(engine.results().groups.size(), 1);
+    QCOMPARE(engine.results().groups.first().size(), 301);
+    for ( const auto &item : engine.results().items )
+    {
+        QCOMPARE(item.findings.size(), 1);
+        QCOMPARE(item.findings.first().group, 0);
+    }
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id BETWEEN 3000 AND 3299"));
+}
+
+void QSOValidationTest::scanFailure()
+{
+    QSOValidationEngine engine(directory.filePath("missing.sqlite"));
+    QSignalSpy done(&engine, &QSOValidationEngine::resultsChanged);
+    engine.startCheck();
+    QTRY_COMPARE(done.count(), 1);
+    QVERIFY(!engine.results().error.isEmpty());
+    QCOMPARE(engine.results().checked, qint64(0));
+}
+
+void QSOValidationTest::utcDuringLocalDstGap()
+{
+    QSqlRecord qso = record();
+    qso.setValue("start_time", "2026-03-29 02:30:00");
+    qso.setValue("end_time", "2026-03-29 02:31:00");
+    const auto result = QSOValidationEngine::validateQSO(qso, db);
+    QVERIFY2(result.items.isEmpty(), "UTC timestamps must remain valid during a local DST gap");
+}
+
+void QSOValidationTest::standardEmptyValues()
+{
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy preview(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges(editRequests({1}, "freq", 0.0));
+    QTRY_COMPARE(preview.count(), 1);
+    QVERIFY(engine.preview().changes.first().after.value("freq").isNull());
+    engine.prepareChanges(editRequests({1}, "sat_name", QString()));
+    QTRY_COMPARE(preview.count(), 2);
+    QVERIFY(engine.preview().changes.first().after.value("sat_name").isNull());
+}
+
+void QSOValidationTest::scanCancellation()
+{
+    QSOValidationEngine engine(db.databaseName());
+    connect(&engine, &QSOValidationEngine::stateChanged, &engine, [&engine]()
+    {
+        if ( engine.isChecking() )
+            engine.stopCheck();
+    });
+    QSignalSpy done(&engine, &QSOValidationEngine::resultsChanged);
+    engine.startCheck();
+    QTRY_COMPARE(done.count(), 1);
+    QVERIFY(engine.results().cancelled);
+    QCOMPARE(engine.results().checked, qint64(0));
+    QVERIFY(!engine.isBusy());
+}
+
+void QSOValidationTest::dateTimeStorageDuplicate()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.prepare("INSERT INTO contacts(id,start_time,callsign,band,mode) VALUES(2,?,'OK1ABC/P','20m','SSB')"));
+    query.addBindValue(QDateTime(QDate(2026,1,1), QTime(12,0), QTimeZone("UTC")));
+    QVERIFY(query.exec());
+    QVERIFY(query.exec("SELECT start_time FROM contacts WHERE id=2"));
+    QVERIFY(query.next());
+    const QString stored = query.value(0).toString();
+    query.finish();
+    const auto result = QSOValidationEngine::validateQSO(record(), db);
+    QVERIFY2(result.items.size() == 1, qPrintable(stored));
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=2"));
+}
+
+
+void QSOValidationTest::groupedIssueFields()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("SELECT band,freq,id,start_time,callsign,mode FROM contacts WHERE id=1"));
+    QVERIFY(query.next());
+    QSOValidationItem item;
+    item.record = query.record();
+    QSOValidationFinding finding;
+    finding.ruleId = "xml_characters";
+    finding.message = "Invalid character in name";
+    finding.fields << "name_intl";
+    item.findings << finding;
+    finding.message = "Invalid character in comment and address";
+    finding.fields = QStringList({"comment", "address_intl", "name_intl"});
+    item.findings << finding;
+    finding.ruleId = "other_rule";
+    finding.message = "Another issue";
+    finding.severity = QSOValidationRuleInfo::ERROR;
+    item.findings << finding;
+    QSOValidationResult result;
+    result.items << item;
+    QSOValidationModel model;
+    model.setResults(result);
+    QCOMPARE(model.rowCount(), 1);
+    const QModelIndex index = model.indexForId(1);
+    QVERIFY(!model.flags(index).testFlag(Qt::ItemIsEditable));
+    QCOMPARE(model.rowCount(index), 0);
+    QCOMPARE(index.data(QSOValidationModel::ISSUE_COUNT_ROLE).toInt(), 2);
+    const auto issues = model.issues(1);
+    QCOMPARE(issues.size(), 2);
+    QCOMPARE(issues.first().fields, QStringList({"name_intl", "comment", "address_intl"}));
+    QCOMPARE(issues.first().messages.size(), 2);
+    QCOMPARE(model.item(1)->findings.size(), 3);
+    QVERIFY(!model.item(999));
+}
+
+void QSOValidationTest::incrementalQueueUpdates()
+{
+    QSqlRecord qso = record();
+    qso.setValue("band", "40m");
+    QSOValidationResult result = QSOValidationEngine::validateQSO(qso, db);
+    QVERIFY(!result.items.isEmpty());
+    QSOValidationItem second = result.items.first();
+    second.record.setValue("id", 2);
+    second.record.setValue("callsign", "SECOND");
+    result.items.prepend(second);
+    QSOValidationModel model;
+    model.setResults(result);
+    const QPersistentModelIndex kept = model.indexForId(1);
+    QSignalSpy resets(&model, &QAbstractItemModel::modelReset);
+    model.setDraft(1, true);
+    result.items.removeFirst();
+    result.items.first().record.setValue("callsign", "UPDATED");
+    model.updateResults(result, {1, 2});
+    QVERIFY(kept.isValid());
+    QCOMPARE(kept.row(), 0);
+    QCOMPARE(kept.data().toString(), QString("UPDATED"));
+    QCOMPARE(resets.size(), 0);
+    QCOMPARE(model.rowCount(), 1);
+    result.items.clear();
+    model.updateResults(result, {1});
+    QVERIFY(kept.isValid());
+    QVERIFY(kept.data(QSOValidationModel::DRAFT_ROLE).toBool());
+    QVERIFY(model.issues(1).isEmpty());
+    QCOMPARE(model.item(1)->record.value("callsign").toString(), QString("UPDATED"));
+    model.setDraft(1, false);
+    QVERIFY(!kept.isValid());
+    QCOMPARE(model.rowCount(), 0);
+    model.updateResults(QSOValidationEngine::validateQSO(qso, db), {1});
+    QCOMPARE(model.rowCount(), 1);
+    QCOMPARE(resets.size(), 0);
+}
+
+void QSOValidationTest::bulkQueueRemovals()
+{
+    QSOValidationResult result;
+    QSqlRecord qso = record();
+    QSOValidationFinding finding;
+    finding.ruleId = "test";
+    for ( int id = 1; id <= 100; ++id )
+    {
+        QSOValidationItem item;
+        item.record = qso;
+        item.record.setValue("id", id);
+        item.findings.append(finding);
+        result.items.append(item);
+    }
+    QSOValidationModel model;
+    model.setResults(result);
+    model.setDraft(1, true);
+    const QPersistentModelIndex retained = model.indexForId(100);
+    const QPersistentModelIndex removed = model.indexForId(3);
+    QPersistentModelIndex createdOnLayout;
+    connect(&model, &QAbstractItemModel::layoutAboutToBeChanged, this, [&]()
+    {
+        const QModelIndex index = model.indexForId(98);
+        createdOnLayout = index.sibling(index.row(), QSOValidationModel::TIME);
+    });
+    QSOValidationFilter filter;
+    filter.setSourceModel(&model);
+    QItemSelectionModel selection(&filter);
+    selection.select(filter.mapFromSource(model.indexForId(1)), QItemSelectionModel::Select);
+    selection.select(filter.mapFromSource(model.indexForId(2)), QItemSelectionModel::Select);
+    selection.select(filter.mapFromSource(model.indexForId(100)), QItemSelectionModel::Select);
+    const auto verifyRows = [&]()
+    {
+        for ( int row = 0; row < model.rowCount(); ++row )
+        {
+            const QModelIndex index = model.index(row, 0);
+            const qint64 id = index.data(QSOValidationModel::QSO_ID_ROLE).toLongLong();
+            QCOMPARE(model.indexForId(id), index);
+            QVERIFY(model.item(id));
+            QCOMPARE(model.item(id)->record.value("id").toLongLong(), id);
+        }
+    };
+    connect(&model, &QAbstractItemModel::layoutAboutToBeChanged, this, verifyRows);
+    connect(&model, &QAbstractItemModel::layoutChanged, this, verifyRows);
+    connect(&model, &QAbstractItemModel::rowsAboutToBeRemoved, this, verifyRows);
+    connect(&model, &QAbstractItemModel::rowsRemoved, this, verifyRows);
+    QSignalSpy resets(&model, &QAbstractItemModel::modelReset);
+    QSignalSpy removals(&model, &QAbstractItemModel::rowsRemoved);
+    QSOValidationResult remaining;
+    QList<qint64> ids;
+    for ( const auto &item : result.items )
+    {
+        const qint64 id = item.record.value("id").toLongLong();
+        if ( id % 2 )
+            ids.append(id);
+        else
+            remaining.items.append(item);
+    }
+    model.updateResults(remaining, ids);
+    QCOMPARE(removals.count(), 1);
+    QCOMPARE(resets.count(), 0);
+    QCOMPARE(model.rowCount(), 51);
+    QVERIFY(retained.isValid());
+    QCOMPARE(retained.row(), 50);
+    QCOMPARE(retained.data(QSOValidationModel::QSO_ID_ROLE).toLongLong(), qint64(100));
+    QVERIFY(!removed.isValid());
+    QVERIFY(createdOnLayout.isValid());
+    QCOMPARE(createdOnLayout.column(), int(QSOValidationModel::TIME));
+    QCOMPARE(createdOnLayout.data(QSOValidationModel::QSO_ID_ROLE).toLongLong(), qint64(98));
+    QSet<qint64> selected;
+    for ( const auto &index : selection.selectedIndexes() )
+        selected.insert(index.data(QSOValidationModel::QSO_ID_ROLE).toLongLong());
+    QCOMPARE(selected, (QSet<qint64>{1, 2, 100}));
+    QVERIFY(model.indexForId(1).data(QSOValidationModel::DRAFT_ROLE).toBool());
+    QVERIFY(model.issues(1).isEmpty());
+    QVERIFY(!model.indexForId(3).isValid());
+    QVERIFY(!model.item(3));
+}
+
+void QSOValidationTest::queueFilteringAndSorting()
+{
+    QSqlRecord qso = record();
+    qso.setValue("band", "40m");
+    qso.setValue("end_time", "2026-01-01 11:00:00");
+    QSOValidationResult result = QSOValidationEngine::validateQSO(qso, db);
+    QSOValidationItem warning = result.items.first();
+    warning.record.setValue("id", 2);
+    warning.record.setValue("callsign", "DL2ABC");
+    warning.record.setValue("start_time", "2026-01-02 12:00:00");
+    for ( int index = warning.findings.size() - 1; index >= 0; --index )
+        if ( warning.findings.at(index).severity != QSOValidationRuleInfo::WARNING )
+            warning.findings.removeAt(index);
+    result.items.prepend(warning);
+    QSOValidationModel model;
+    model.setResults(result);
+    QSOValidationFilter filter;
+    filter.setSourceModel(&model);
+    QCOMPARE(filter.rowCount(), 2);
+    QCOMPARE(filter.index(0, 0).data(QSOValidationModel::QSO_ID_ROLE).toLongLong(), qint64(1));
+    filter.setSeverity(QSOValidationRuleInfo::WARNING);
+    QCOMPARE(filter.rowCount(), 2);
+    filter.setSeverity(QSOValidationRuleInfo::ERROR);
+    QCOMPARE(filter.rowCount(), 1);
+    filter.setSeverity(QSOValidationRuleInfo::INFORMATION);
+    QCOMPARE(filter.rowCount(), 0);
+    model.setDraft(2, true);
+    QCOMPARE(filter.rowCount(), 1);
+    filter.setSearch("  dl2abc  ");
+    QCOMPARE(filter.rowCount(), 1);
+    filter.setSearch("missing");
+    QCOMPARE(filter.rowCount(), 0);
+    filter.setSearch(QString());
+    filter.setSeverity(-1);
+    filter.sort(QSOValidationModel::TIME, Qt::DescendingOrder);
+    QCOMPARE(filter.index(0, 0).data(QSOValidationModel::QSO_ID_ROLE).toLongLong(), qint64(2));
+}
+
+void QSOValidationTest::queueSortingTies_data()
+{
+    QTest::addColumn<int>("column");
+    QTest::addColumn<QList<qint64>>("expected");
+    QTest::newRow("severity") << int(QSOValidationModel::SEVERITY) << (QList<qint64>{5, 4, 1, 3, 6, 2});
+    QTest::newRow("time") << int(QSOValidationModel::TIME) << (QList<qint64>{1, 3, 4, 2, 5, 6});
+    QTest::newRow("callsign") << int(QSOValidationModel::CALL) << (QList<qint64>{6, 4, 1, 3, 2, 5});
+    QTest::newRow("band-mode") << int(QSOValidationModel::BAND_MODE) << (QList<qint64>{6, 4, 1, 3, 2, 5});
+    QTest::newRow("issues") << int(QSOValidationModel::ISSUES) << (QList<qint64>{4, 1, 3, 6, 2, 5});
+}
+
+void QSOValidationTest::queueSortingTies()
+{
+    QFETCH(int, column);
+    QFETCH(QList<qint64>, expected);
+
+    QSOValidationResult result;
+    for ( int id = 1; id <= 6; ++id )
+    {
+        QSOValidationItem item;
+        item.record = record();
+        item.record.setValue("id", id);
+        item.record.setValue("callsign", id == 5 ? "ZULU" : id == 6 ? "ALFA" : "SAME");
+        item.record.setValue("band", id == 5 ? "40m" : id == 6 ? "10m" : "20m");
+        const int day = id == 1 || id == 3 ? 1 : id == 5 ? 3 : id == 6 ? 4 : 2;
+        item.record.setValue("start_time", QString("2026-01-%1 12:00:00").arg(day, 2, 10, QLatin1Char('0')));
+        QSOValidationFinding finding;
+        finding.ruleId = "test";
+        finding.severity = id == 2 || id == 6 ? QSOValidationRuleInfo::WARNING : QSOValidationRuleInfo::ERROR;
+        item.findings.append(finding);
+        if ( id == 5 )
+        {
+            finding.ruleId = "second";
+            item.findings.append(finding);
+        }
+        result.items.append(item);
+    }
+    QSOValidationModel model;
+    model.setResults(result);
+    QSOValidationFilter filter;
+    filter.setSourceModel(&model);
+    for ( Qt::SortOrder order : {Qt::AscendingOrder, Qt::DescendingOrder} )
+    {
+        filter.sort(column, order);
+        for ( int row = 0; row < expected.size(); ++row )
+            QCOMPARE(filter.index(row, 0).data(QSOValidationModel::QSO_ID_ROLE).toLongLong(),
+                     expected.at(order == Qt::AscendingOrder ? row : expected.size() - row - 1));
+    }
+}
+
+void QSOValidationTest::queueRefreshDeduplicates()
+{
+    QSqlRecord qso = record();
+    qso.setValue("band", "40m");
+    QSOValidationResult initial = QSOValidationEngine::validateQSO(qso, db);
+    QSOValidationItem second = initial.items.first();
+    second.record.setValue("id", 2);
+    initial.items.append(second);
+    initial.items.append(initial.items.first());
+    QSOValidationModel model;
+    model.setResults(initial);
+    QCOMPARE(model.rowCount(), 2);
+    model.setDraft(1, true);
+    model.setDraft(2, true);
+
+    QSOValidationResult refreshed;
+    refreshed.items.append(initial.items.first());
+    refreshed.items.first().record.setValue("callsign", "REFRESHED");
+    QSOValidationItem added = second;
+    added.record.setValue("id", 4);
+    refreshed.items.append(added);
+    refreshed.items.append(added);
+    model.setResults(refreshed);
+    QCOMPARE(model.rowCount(), 3);
+    QCOMPARE(model.indexForId(1).data().toString(), QString("REFRESHED"));
+    QVERIFY(model.indexForId(1).data(QSOValidationModel::DRAFT_ROLE).toBool());
+    QVERIFY(model.indexForId(2).data(QSOValidationModel::DRAFT_ROLE).toBool());
+    QVERIFY(model.issues(2).isEmpty());
+    QCOMPARE(model.indexForId(4).row(), 1);
+
+    QSignalSpy resets(&model, &QAbstractItemModel::modelReset);
+    added.record.setValue("id", 5);
+    refreshed.items.append(added);
+    model.updateResults(refreshed, {4, 4, 5, 5, 99});
+    QCOMPARE(model.rowCount(), 4);
+    QCOMPARE(model.indexForId(5).row(), 3);
+    QVERIFY(!model.issues(4).isEmpty());
+    QCOMPARE(resets.count(), 0);
+    model.setDraft(2, false);
+    QCOMPARE(model.rowCount(), 3);
+    QVERIFY(!model.item(2));
+    QVERIFY(model.item(5));
+}
+
+void QSOValidationTest::revertingInlineEditDiscardsDraft()
+{
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy preview(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges(editRequests({1}, "band", "40m"));
+    QTRY_COMPARE(preview.count(), 1);
+    QCOMPARE(engine.preview().changes.size(), 1);
+    engine.prepareChanges(editRequests({1}, "band", "20m"));
+    QTRY_COMPARE(preview.count(), 2);
+    QVERIFY(engine.preview().changes.isEmpty());
+}
+
+void QSOValidationTest::duplicateDeletionPreview()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,callsign,band,mode) SELECT 2,start_time,callsign,band,mode FROM contacts WHERE id=1"));
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy done(&engine, &QSOValidationEngine::resultsChanged);
+    QSignalSpy preview(&engine, &QSOValidationEngine::previewReady);
+    QSignalSpy failed(&engine, &QSOValidationEngine::operationFailed);
+    engine.startCheck();
+    QTRY_COMPARE(done.size(), 1);
+    engine.prepareChanges({deletionRequest(2, 1)});
+    QTRY_COMPARE(preview.size(), 1);
+    QCOMPARE(engine.preview().changes.size(), 1);
+    QCOMPARE(engine.preview().changes.first().duplicateOf, qint64(1));
+    engine.discardPreview();
+    QVERIFY(engine.preview().changes.isEmpty());
+    engine.prepareChanges({deletionRequest(2, 1), deletionRequest(1, 2)});
+    QTRY_COMPARE(failed.size(), 1);
+    QVERIFY(engine.preview().changes.isEmpty());
+    engine.prepareChanges({deletionRequest(2, 1)});
+    QTRY_COMPARE(preview.size(), 3);
+    QVector<QSOValidationChange> saved;
+    connect(&engine, &QSOValidationEngine::changesApplied, &engine, [&](const QVector<QSOValidationChange> &changes)
+    {
+        QCOMPARE(QThread::currentThread(), QCoreApplication::instance()->thread());
+        saved += changes;
+    });
+    QSignalSpy applied(&engine, &QSOValidationEngine::applyFinished);
+    engine.applyChanges();
+    QTRY_COMPARE(applied.size(), 1);
+    QCOMPARE(saved.size(), 1);
+    QCOMPARE(saved.first().before.value("id").toLongLong(), qint64(2));
+    QCOMPARE(saved.first().after.value("id").toLongLong(), qint64(1));
+    QSignalSpy updated(&engine, &QSOValidationEngine::resultsUpdated);
+    engine.recheckQSOs(saved);
+    QTRY_COMPARE(updated.size(), 1);
+    QVERIFY(engine.results().items.isEmpty());
+    QVERIFY(engine.results().groups.isEmpty());
+    QVERIFY(query.exec("SELECT COUNT(*) FROM contacts WHERE id IN(1,2)"));
+    QVERIFY(query.next());
+    QCOMPARE(query.value(0).toInt(), 1);
+    QVERIFY(engine.preview().changes.isEmpty());
+}
+
+void QSOValidationTest::duplicateDeletionConflict()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,callsign,band,mode) SELECT 2,start_time,callsign,band,mode FROM contacts WHERE id=1"));
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy done(&engine, &QSOValidationEngine::resultsChanged);
+    QSignalSpy preview(&engine, &QSOValidationEngine::previewReady);
+    QSignalSpy failed(&engine, &QSOValidationEngine::operationFailed);
+    QSignalSpy applied(&engine, &QSOValidationEngine::changesApplied);
+    engine.startCheck();
+    QTRY_COMPARE(done.size(), 1);
+    engine.prepareChanges({deletionRequest(2, 1)});
+    QTRY_COMPARE(preview.size(), 1);
+    QVERIFY(query.exec("UPDATE contacts SET callsign='OTHER' WHERE id=1"));
+    engine.applyChanges();
+    QTRY_COMPARE(failed.size(), 1);
+    QCOMPARE(applied.size(), 0);
+    QVERIFY(query.exec("SELECT COUNT(*) FROM contacts WHERE id=2"));
+    QVERIFY(query.next());
+    QCOMPARE(query.value(0).toInt(), 1);
+    QVERIFY(query.exec("UPDATE contacts SET callsign='OK1ABC/P' WHERE id=1"));
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=2"));
+}
+
+void QSOValidationTest::duplicateDeletionRollback()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,callsign,band,mode) SELECT 2,start_time,callsign,band,mode FROM contacts WHERE id=1"));
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy done(&engine, &QSOValidationEngine::resultsChanged);
+    QSignalSpy preview(&engine, &QSOValidationEngine::previewReady);
+    QSignalSpy failed(&engine, &QSOValidationEngine::operationFailed);
+    QSignalSpy applied(&engine, &QSOValidationEngine::changesApplied);
+    engine.startCheck();
+    QTRY_COMPARE(done.size(), 1);
+    engine.prepareChanges({deletionRequest(2, 1)});
+    QTRY_COMPARE(preview.size(), 1);
+    QVERIFY(query.exec("CREATE TRIGGER refuse_delete BEFORE DELETE ON contacts WHEN OLD.id=2 BEGIN SELECT RAISE(ABORT,'test'); END"));
+    engine.applyChanges();
+    QTRY_COMPARE(failed.size(), 1);
+    QCOMPARE(applied.size(), 0);
+    QVERIFY(query.exec("SELECT COUNT(*) FROM contacts WHERE id IN(1,2)"));
+    QVERIFY(query.next());
+    QCOMPARE(query.value(0).toInt(), 2);
+    QVERIFY(query.exec("DROP TRIGGER refuse_delete"));
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=2"));
+}
+
+void QSOValidationTest::duplicateQueueRecords()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,callsign,band,mode,qsl_rcvd,station_callsign) SELECT 2,start_time,callsign,band,mode,'Y','MYCALL' FROM contacts WHERE id=1"));
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy done(&engine, &QSOValidationEngine::resultsChanged);
+    engine.startCheck();
+    QTRY_COMPARE(done.size(), 1);
+    QSOValidationModel model;
+    model.setResults(engine.results());
+    QCOMPARE(model.rowCount(), 2);
+    QVERIFY(model.indexForId(1).isValid());
+    QVERIFY(model.indexForId(2).isValid());
+    QVERIFY(model.indexForId(1) != model.indexForId(2));
+    for ( qint64 id : {qint64(1), qint64(2)} )
+    {
+        const QList<QSOValidationIssue> issues = model.issues(id);
+        QCOMPARE(issues.size(), 1);
+        QCOMPARE(issues.first().ruleId, QString("possible_duplicate"));
+        QCOMPARE(QSet<qint64>(issues.first().relatedIds.begin(), issues.first().relatedIds.end()), QSet<qint64>({1, 2}));
+    }
+    QSignalSpy loaded(&engine, &QSOValidationEngine::recordsReady);
+    engine.loadQSORecords({1, 2});
+    QTRY_COMPARE(loaded.count(), 1);
+    const QSOValidationRecords comparison = loaded.first().first().value<QSOValidationRecords>();
+    QCOMPARE(comparison.value(2).value("station_callsign").toString(), QString("MYCALL"));
+    QCOMPARE(comparison.value(2).value("qsl_rcvd").toString(), QString("Y"));
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=2"));
+}
+
+void QSOValidationTest::duplicateDeletionKeepsOtherFindings()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("UPDATE contacts SET freq=7.1 WHERE id=1"));
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,callsign,band,mode) SELECT 2,start_time,callsign,band,mode FROM contacts WHERE id=1"));
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy done(&engine, &QSOValidationEngine::resultsChanged);
+    QSignalSpy preview(&engine, &QSOValidationEngine::previewReady);
+    QSignalSpy saved(&engine, &QSOValidationEngine::applyFinished);
+    engine.startCheck();
+    QTRY_COMPARE(done.size(), 1);
+    engine.prepareChanges({deletionRequest(2, 1)});
+    QTRY_COMPARE(preview.size(), 1);
+    QVector<QSOValidationChange> committed;
+    connect(&engine, &QSOValidationEngine::changesApplied, this, [&](const QVector<QSOValidationChange> &changes) { committed += changes; });
+    engine.applyChanges();
+    QTRY_COMPARE(saved.size(), 1);
+    QSignalSpy updated(&engine, &QSOValidationEngine::resultsUpdated);
+    engine.recheckQSOs(committed);
+    QTRY_COMPARE(updated.size(), 1);
+    QCOMPARE(engine.results().items.size(), 1);
+    QCOMPARE(engine.results().items.first().record.value("id").toLongLong(), qint64(1));
+    QCOMPARE(engine.results().items.first().findings.size(), 1);
+    QCOMPARE(engine.results().items.first().findings.first().ruleId, QString("frequency_band_consistency"));
+    QVERIFY(query.exec("UPDATE contacts SET freq=14.1 WHERE id=1"));
+}
+
+void QSOValidationTest::duplicateDeletionRetargetsKeeper()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,callsign,band,mode) SELECT 2,start_time,callsign,band,mode FROM contacts WHERE id=1"));
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,callsign,band,mode) SELECT 3,start_time,callsign,band,mode FROM contacts WHERE id=1"));
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy preview(&engine, &QSOValidationEngine::previewReady);
+    QSignalSpy failed(&engine, &QSOValidationEngine::operationFailed);
+    QSignalSpy saved(&engine, &QSOValidationEngine::applyFinished);
+    engine.prepareChanges({deletionRequest(2, 1)});
+    QTRY_COMPARE(preview.size(), 1);
+    QCOMPARE(engine.preview().changes.first().duplicateOf, qint64(1));
+    engine.prepareChanges({deletionRequest(2, 3), deletionRequest(1, 3)});
+    QTRY_COMPARE(preview.size(), 2);
+    QCOMPARE(engine.preview().changes.size(), 2);
+    for ( const auto &change : engine.preview().changes )
+        QCOMPARE(change.duplicateOf, qint64(3));
+    engine.prepareChanges({deletionRequest(2, 3), deletionRequest(1, 3), deletionRequest(3, 1)});
+    QTRY_COMPARE(failed.size(), 1);
+    engine.applyChanges();
+    QTRY_COMPARE(saved.size(), 1);
+    QCOMPARE(saved.first().first().toInt(), 2);
+    QVERIFY(query.exec("SELECT id FROM contacts"));
+    QVERIFY(query.next());
+    QCOMPARE(query.value(0).toLongLong(), qint64(3));
+    QVERIFY(!query.next());
+    QVERIFY(query.exec("UPDATE contacts SET id=1,freq=14.1 WHERE id=3"));
+}
+
+void QSOValidationTest::duplicateDeletionPartialBatch()
+{
+    QSqlQuery query(db);
+    QVERIFY(db.transaction());
+    for ( int id = 2; id <= 103; ++id )
+        QVERIFY(query.exec(QString("INSERT INTO contacts(id,start_time,callsign,band,mode) SELECT %1,start_time,callsign,band,mode FROM contacts WHERE id=1").arg(id)));
+    QVERIFY(db.commit());
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy done(&engine, &QSOValidationEngine::resultsChanged);
+    QSignalSpy preview(&engine, &QSOValidationEngine::previewReady);
+    QSignalSpy saved(&engine, &QSOValidationEngine::applyFinished);
+    engine.startCheck();
+    QTRY_COMPARE(done.size(), 1);
+    QVector<QSOValidationChange> requests;
+    for ( int id = 2; id <= 103; ++id )
+        requests.append(deletionRequest(id, 1));
+    engine.prepareChanges(requests);
+    QTRY_COMPARE(preview.size(), 1);
+    QVector<QSOValidationChange> committed;
+    connect(&engine, &QSOValidationEngine::changesApplied, this, [&](const QVector<QSOValidationChange> &changes) { committed += changes; });
+    QVERIFY(query.exec("CREATE TRIGGER refuse_batch BEFORE DELETE ON contacts WHEN OLD.id=102 BEGIN SELECT RAISE(ABORT,'test'); END"));
+    engine.applyChanges();
+    QTRY_COMPARE(saved.size(), 1);
+    QCOMPARE(saved.first().at(0).toInt(), 100);
+    QCOMPARE(engine.preview().changes.size(), 2);
+    QSignalSpy updated(&engine, &QSOValidationEngine::resultsUpdated);
+    engine.recheckQSOs(committed);
+    QTRY_COMPARE(updated.size(), 1);
+    QCOMPARE(engine.results().items.size(), 3);
+    const auto group = engine.results().groups.first();
+    QCOMPARE(QSet<qint64>(group.begin(), group.end()), QSet<qint64>({1, 102, 103}));
+    for ( const auto &item : engine.results().items )
+        QVERIFY(item.record.value("id").toLongLong() == 1 || item.record.value("id").toLongLong() >= 102);
+    QVERIFY(query.exec("SELECT COUNT(*) FROM contacts"));
+    QVERIFY(query.next());
+    QCOMPARE(query.value(0).toInt(), 3);
+    QVERIFY(query.exec("DROP TRIGGER refuse_batch"));
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id>=2"));
+}
+
+void QSOValidationTest::fullRefreshPreservesDrafts()
+{
+    QSqlRecord qso = record();
+    qso.setValue("band", "40m");
+    QSOValidationModel model;
+    model.setResults(QSOValidationEngine::validateQSO(qso, db));
+    model.setDraft(1, true);
+    model.setResults(QSOValidationResult());
+    QCOMPARE(model.rowCount(), 1);
+    QVERIFY(model.indexForId(1).data(QSOValidationModel::DRAFT_ROLE).toBool());
+    QCOMPARE(model.item(1)->record.value("band").toString(), QString("40m"));
+    QVERIFY(model.issues(1).isEmpty());
+    model.setDraft(1, false);
+    QCOMPARE(model.rowCount(), 0);
+}
+
+void QSOValidationTest::guidedMultiFieldSave()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,end_time,callsign,freq,band,mode) VALUES(7001,'2026-01-01 20:00:00','2026-01-01 19:00:00','OK7TEST',7.1,'20m','SSB')"));
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy scanned(&engine, &QSOValidationEngine::resultsChanged);
+    engine.startCheck();
+    QTRY_COMPARE(scanned.count(), 1);
+    QVERIFY(query.exec("SELECT id,start_time,end_time,callsign,freq,band,mode FROM contacts WHERE id=7001"));
+    QVERIFY(query.next());
+    QSOValidationChange request;
+    request.before = request.after = query.record();
+    request.fields = QStringList{"end_time", "freq"};
+    request.after.setValue("end_time", "2026-01-01 20:01:00");
+    request.after.setValue("freq", 14.1);
+    QVector<QSOValidationChange> committed;
+    bool guiWrite = false;
+    connect(&engine, &QSOValidationEngine::changesApplied, this, [&](const QVector<QSOValidationChange> &changes)
+    {
+        guiWrite = QThread::currentThread() == thread();
+        committed += changes;
+    });
+    connect(&engine, &QSOValidationEngine::previewReady, &engine, &QSOValidationEngine::applyChanges);
+    connect(&engine, &QSOValidationEngine::applyFinished, this, [&](int, const QString &)
+    {
+        engine.recheckQSOs(committed);
+    });
+    QSignalSpy updated(&engine, &QSOValidationEngine::resultsUpdated);
+    engine.prepareChanges(QVector<QSOValidationChange>{request});
+    QTRY_COMPARE(updated.count(), 1);
+    QVERIFY(guiWrite);
+    QCOMPARE(committed.size(), 1);
+    QCOMPARE(scanned.count(), 1);
+    for ( const auto &item : engine.results().items )
+        QVERIFY(item.record.value("id").toLongLong() != 7001);
+    QVERIFY(query.exec("SELECT freq,end_time FROM contacts WHERE id=7001"));
+    QVERIFY(query.next());
+    QCOMPARE(query.value(0).toDouble(), 14.1);
+    QCOMPARE(query.value(1).toString(), QString("2026-01-01 20:01:00"));
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=7001"));
+}
+
+void QSOValidationTest::guidedExpectedValueConflict()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,callsign,freq,band,mode) VALUES(7001,'2026-01-01 20:00:00','OK7TEST',7.1,'20m','SSB')"));
+    QVERIFY(query.exec("SELECT id,freq FROM contacts WHERE id=7001"));
+    QVERIFY(query.next());
+    QSOValidationChange request;
+    request.before = request.after = query.record();
+    request.after.setValue("freq", 14.1);
+    request.fields = QStringList{"freq"};
+    QVERIFY(query.exec("UPDATE contacts SET freq=7.2 WHERE id=7001"));
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy failure(&engine, &QSOValidationEngine::operationFailed);
+    QSignalSpy prepared(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges(QVector<QSOValidationChange>{request});
+    QTRY_COMPARE(failure.count(), 1);
+    QCOMPARE(prepared.count(), 0);
+    QVERIFY(engine.preview().changes.isEmpty());
+    QVERIFY(query.exec("SELECT freq FROM contacts WHERE id=7001"));
+    QVERIFY(query.next());
+    QCOMPARE(query.value(0).toDouble(), 7.2);
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=7001"));
+}
+
+void QSOValidationTest::targetedDuplicateClosure()
+{
+    QSqlQuery query(db);
+    for ( int id = 7001; id <= 7005; ++id )
+    {
+        QVERIFY(query.prepare("INSERT INTO contacts(id,start_time,callsign,freq,band,mode) VALUES(?,?,'OK7TEST',14.1,'20m','SSB')"));
+        query.addBindValue(id);
+        query.addBindValue(id <= 7002 ? "2026-01-01 20:00:00" : id == 7003 ? "2026-01-01 21:00:00" : "2026-01-01 22:00:00");
+        QVERIFY(query.exec());
+    }
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy scanned(&engine, &QSOValidationEngine::resultsChanged);
+    engine.startCheck();
+    QTRY_COMPARE(scanned.count(), 1);
+    QVERIFY(query.exec("SELECT * FROM contacts WHERE id=7001"));
+    QVERIFY(query.next());
+    QSOValidationChange request;
+    request.before = request.after = query.record();
+    request.fields = QStringList{"start_time"};
+    request.after.setValue("start_time", "2026-01-01 21:00:00");
+    QSignalSpy prepared(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges(QVector<QSOValidationChange>{request});
+    QTRY_COMPARE(prepared.count(), 1);
+    QVector<QSOValidationChange> committed;
+    connect(&engine, &QSOValidationEngine::changesApplied, this, [&](const QVector<QSOValidationChange> &changes) { committed += changes; });
+    QSignalSpy applied(&engine, &QSOValidationEngine::applyFinished);
+    engine.applyChanges();
+    QTRY_COMPARE(applied.count(), 1);
+    QSignalSpy updated(&engine, &QSOValidationEngine::resultsUpdated);
+    engine.recheckQSOs(committed);
+    QTRY_COMPARE(updated.count(), 1);
+    const QList<qint64> affected = updated.first().first().value<QList<qint64>>();
+    QVERIFY(affected.contains(7001));
+    QVERIFY(affected.contains(7002));
+    QVERIFY(affected.contains(7003));
+    QVERIFY(!affected.contains(7004));
+    QSet<qint64> queued;
+    for ( const auto &item : engine.results().items )
+    {
+        queued.insert(item.record.value("id").toLongLong());
+        for ( const auto &finding : item.findings )
+            if ( finding.group >= 0 )
+                QVERIFY(engine.results().groups.value(finding.group).contains(item.record.value("id").toLongLong()));
+    }
+    QVERIFY(queued.contains(7001));
+    QVERIFY(!queued.contains(7002));
+    QVERIFY(queued.contains(7003));
+    QVERIFY(queued.contains(7004));
+    QVERIFY(queued.contains(7005));
+    QCOMPARE(scanned.count(), 1);
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id BETWEEN 7001 AND 7005"));
+}
+
+void QSOValidationTest::guidedDuplicateDeletion()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,callsign,freq,band,mode) VALUES(7001,'2026-01-01 20:00:00','OK7TEST',14.1,'20m','SSB'),(7002,'2026-01-01 20:00:00','OK7TEST',14.1,'20m','SSB')"));
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy scanned(&engine, &QSOValidationEngine::resultsChanged);
+    engine.startCheck();
+    QTRY_COMPARE(scanned.count(), 1);
+    QVERIFY(query.exec("SELECT * FROM contacts WHERE id=7001"));
+    QVERIFY(query.next());
+    QSOValidationChange request;
+    request.before = query.record();
+    request.duplicateOf = 7002;
+    QVERIFY(query.exec("SELECT * FROM contacts WHERE id=7002"));
+    QVERIFY(query.next());
+    request.after = query.record();
+    QSignalSpy prepared(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges(QVector<QSOValidationChange>{request});
+    QTRY_COMPARE(prepared.count(), 1);
+    QVERIFY(query.exec("UPDATE contacts SET comment='New comparison value' WHERE id=7002"));
+    QSignalSpy applied(&engine, &QSOValidationEngine::applyFinished);
+    engine.applyChanges();
+    QTRY_COMPARE(applied.count(), 1);
+    QCOMPARE(applied.first().first().toInt(), 0);
+    QVERIFY(query.exec("SELECT COUNT(*) FROM contacts WHERE id BETWEEN 7001 AND 7002"));
+    QVERIFY(query.next());
+    QCOMPARE(query.value(0).toInt(), 2);
+    engine.discardPreview();
+    QVERIFY(query.exec("SELECT * FROM contacts WHERE id=7002"));
+    QVERIFY(query.next());
+    request.after = query.record();
+    prepared.clear();
+    engine.prepareChanges(QVector<QSOValidationChange>{request});
+    QTRY_COMPARE(prepared.count(), 1);
+    QVector<QSOValidationChange> committed;
+    connect(&engine, &QSOValidationEngine::changesApplied, this, [&](const QVector<QSOValidationChange> &changes) { committed += changes; });
+    connect(&engine, &QSOValidationEngine::applyFinished, this, [&](int, const QString &) { engine.recheckQSOs(committed); });
+    QSignalSpy updated(&engine, &QSOValidationEngine::resultsUpdated);
+    engine.applyChanges();
+    QTRY_COMPARE(applied.count(), 2);
+    QTRY_COMPARE(updated.count(), 1);
+    QCOMPARE(applied.last().first().toInt(), 1);
+    QCOMPARE(updated.count(), 1);
+    const QList<qint64> affected = updated.first().first().value<QList<qint64>>();
+    QVERIFY(affected.contains(7001));
+    QVERIFY(affected.contains(7002));
+    for ( const auto &item : engine.results().items )
+        QVERIFY(item.record.value("id").toLongLong() < 7001 || item.record.value("id").toLongLong() > 7002);
+    QCOMPARE(scanned.count(), 1);
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=7002"));
+}
+
+void QSOValidationTest::asynchronousEditorChoices()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("CREATE TABLE modes(name TEXT)"));
+    QVERIFY(query.exec("INSERT INTO modes VALUES('SSB'),('CW')"));
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy choices(&engine, &QSOValidationEngine::editorChoicesReady);
+    engine.loadEditorChoices();
+    QTRY_COMPARE(choices.count(), 1);
+    QCOMPARE(choices.first().at(0).toStringList(), (QStringList{"40m", "20m"}));
+    QCOMPARE(choices.first().at(1).toStringList(), (QStringList{"CW", "SSB"}));
+    QVERIFY(query.exec("DROP TABLE modes"));
+}
+
+void QSOValidationTest::editorChoicesFailure_data()
+{
+    QTest::addColumn<QString>("missingTable");
+    QTest::newRow("missing-bands") << QString("bands");
+    QTest::newRow("missing-modes") << QString("modes");
+}
+
+void QSOValidationTest::editorChoicesFailure()
+{
+    QFETCH(QString, missingTable);
+
+    const QString path = directory.filePath("missing-" + missingTable + ".sqlite");
+    const QString connection = "EditorChoicesFailure";
+    {
+        QSqlDatabase fixture = QSqlDatabase::addDatabase("QSQLITE", connection);
+        fixture.setDatabaseName(path);
+        QVERIFY(fixture.open());
+        QSqlQuery query(fixture);
+        QVERIFY(query.exec(missingTable == "bands" ? "CREATE TABLE modes(name TEXT)"
+                                                   : "CREATE TABLE bands(name TEXT,start_freq REAL,end_freq REAL,sat_designator TEXT)"));
+        fixture.close();
+    }
+    QSqlDatabase::removeDatabase(connection);
+
+    QSOValidationEngine engine(path);
+    QSignalSpy choices(&engine, &QSOValidationEngine::editorChoicesReady);
+    QSignalSpy failure(&engine, &QSOValidationEngine::operationFailed);
+    engine.loadEditorChoices();
+    QTRY_COMPARE(failure.count(), 1);
+    QVERIFY(!failure.first().first().toString().isEmpty());
+    QCOMPARE(choices.count(), 0);
+    QVERIFY(!engine.isBusy());
+}
+
+void QSOValidationTest::concurrentPeerMergeNotifications_data()
+{
+    QTest::addColumn<int>("remainingPeers");
+    QTest::newRow("remove-singleton") << 1;
+    QTest::newRow("refresh-retained-group") << 2;
+}
+
+void QSOValidationTest::concurrentPeerMergeNotifications()
+{
+    QFETCH(int, remainingPeers);
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,callsign,freq,band,mode) VALUES(7001,'2026-01-01 20:00:00','OK7TEST',14.1,'20m','SSB'),(7002,'2026-01-01 20:00:00','OK7TEST',14.1,'20m','SSB'),(7003,'2026-01-01 21:00:00','OK7TEST',14.1,'20m','SSB'),(7004,'2026-01-01 21:00:00','OK7TEST',14.1,'20m','SSB')"));
+    if ( remainingPeers == 2 )
+        QVERIFY(query.exec("INSERT INTO contacts(id,start_time,callsign,freq,band,mode) VALUES(7005,'2026-01-01 21:00:00','OK7TEST',14.1,'20m','SSB')"));
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy scanned(&engine, &QSOValidationEngine::resultsChanged);
+    engine.startCheck();
+    QTRY_COMPARE(scanned.count(), 1);
+    QSOValidationModel model;
+    model.setResults(engine.results());
+    connect(&engine, &QSOValidationEngine::resultsUpdated, this, [&](const QList<qint64> &ids)
+    {
+        model.updateResults(engine.results(), ids);
+    });
+    QVERIFY(query.exec("SELECT * FROM contacts WHERE id=7001"));
+    QVERIFY(query.next());
+    QSOValidationChange snapshot;
+    snapshot.before = snapshot.after = query.record();
+    QVERIFY(query.exec("UPDATE contacts SET start_time='2026-01-01 20:00:00' WHERE id=7003"));
+    QSignalSpy updated(&engine, &QSOValidationEngine::resultsUpdated);
+    engine.recheckQSOs(QVector<QSOValidationChange>{snapshot});
+    QTRY_COMPARE(updated.count(), 1);
+    const QList<qint64> affected = updated.first().first().value<QList<qint64>>();
+    QVERIFY(affected.contains(7004));
+    if ( remainingPeers == 2 )
+    {
+        QVERIFY(affected.contains(7005));
+        const QList<qint64> related = model.issues(7004).first().relatedIds;
+        QCOMPARE(QSet<qint64>(related.begin(), related.end()), (QSet<qint64>{7004, 7005}));
+    }
+    else
+        QVERIFY(!model.indexForId(7004).isValid());
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id BETWEEN 7001 AND 7005"));
+}
+
+void QSOValidationTest::asynchronousFullRecords()
+{
+    QSqlQuery query(db);
+    QVERIFY(db.transaction());
+    const QString field = db.record("contacts").fieldName(LogbookModel::COLUMN_NAME);
+    QVERIFY(query.prepare("INSERT INTO contacts(id," + field + ") VALUES(?,?)"));
+    QList<qint64> ids;
+    for ( qint64 id = 8001; id <= 8405; ++id )
+    {
+        query.bindValue(0, id);
+        query.bindValue(1, QString("Full record %1").arg(id));
+        QVERIFY(query.exec());
+        ids.append(id);
+    }
+    QVERIFY(db.commit());
+    ids.append(8001);
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy preview(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges(editRequests({1}, "end_time", "2026-01-01 12:02:00"));
+    QTRY_COMPARE(preview.count(), 1);
+    QSignalSpy ready(&engine, &QSOValidationEngine::recordsReady);
+    QSignalSpy results(&engine, &QSOValidationEngine::resultsChanged);
+    QSignalSpy updated(&engine, &QSOValidationEngine::resultsUpdated);
+    QSignalSpy failed(&engine, &QSOValidationEngine::operationFailed);
+    QVERIFY(query.exec("PRAGMA data_version"));
+    QVERIFY(query.next());
+    const qint64 version = query.value(0).toLongLong();
+    engine.loadQSORecords(ids);
+    QTRY_COMPARE(ready.count(), 1);
+    const QSOValidationRecords records = ready.first().first().value<QSOValidationRecords>();
+    QCOMPARE(records.size(), 405);
+    const int columns = db.record("contacts").count();
+    for ( qint64 id = 8001; id <= 8405; ++id )
+    {
+        QCOMPARE(records.value(id).count(), columns);
+        QCOMPARE(records.value(id).value(field).toString(), QString("Full record %1").arg(id));
+    }
+    QVERIFY(query.exec("PRAGMA data_version"));
+    QVERIFY(query.next());
+    QCOMPARE(query.value(0).toLongLong(), version);
+    QCOMPARE(preview.count(), 1);
+    QCOMPARE(results.count(), 0);
+    QCOMPARE(updated.count(), 0);
+    QCOMPARE(failed.count(), 0);
+    QCOMPARE(engine.preview().changes.size(), 1);
+    QCOMPARE(engine.preview().changes.first().after.value("end_time").toString(), QString("2026-01-01 12:02:00"));
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id BETWEEN 8001 AND 8405"));
+}
+
+void QSOValidationTest::missingFullRecords()
+{
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy ready(&engine, &QSOValidationEngine::recordsReady);
+    QSignalSpy failed(&engine, &QSOValidationEngine::operationFailed);
+    QSignalSpy preview(&engine, &QSOValidationEngine::previewReady);
+    engine.loadQSORecords({1, 999999999});
+    QTRY_COMPARE(failed.count(), 1);
+    QVERIFY(!failed.first().first().toString().isEmpty());
+    QCOMPARE(ready.count(), 0);
+    QCOMPARE(preview.count(), 0);
+}
+
+void QSOValidationTest::cancelledFullRecords()
+{
+    QSOValidationTask task;
+    task.operation = QSOValidationTask::READ_RECORDS;
+    task.path = db.databaseName();
+    task.ids = {1};
+    task.cancelled.storeRelaxed(1);
+    task.start();
+    QVERIFY(task.wait(5000));
+    QVERIFY(task.result.error.contains("cancelled"));
+    QVERIFY(task.records.isEmpty());
+}
+
+void QSOValidationTest::duplicateDeletionRequiresComparison()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,callsign,band,mode) SELECT 2,start_time,callsign,band,mode FROM contacts WHERE id=1"));
+    QSOValidationChange request;
+    request.before = record(2);
+    request.duplicateOf = 1;
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy failed(&engine, &QSOValidationEngine::operationFailed);
+    QSignalSpy preview(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges({request});
+    QTRY_VERIFY(!engine.isBusy());
+    QCOMPARE(failed.size(), 1);
+    QCOMPARE(preview.size(), 0);
+    QVERIFY(engine.preview().changes.isEmpty());
+
+    request.after = record(1);
+    request.after.remove(request.after.indexOf("comment"));
+    engine.prepareChanges({request});
+    QTRY_VERIFY(!engine.isBusy());
+    QCOMPARE(failed.size(), 2);
+    QCOMPARE(preview.size(), 0);
+    QVERIFY(engine.preview().changes.isEmpty());
+
+    request.after = record(1);
+    QVERIFY(query.exec("UPDATE contacts SET comment='Changed outside the comparison' WHERE id=1"));
+    engine.prepareChanges({request});
+    QTRY_VERIFY(!engine.isBusy());
+    QCOMPARE(failed.size(), 3);
+    QCOMPARE(preview.size(), 0);
+    QVERIFY(engine.preview().changes.isEmpty());
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=2"));
+}
+
+void QSOValidationTest::repeatedLogbookChanges()
+{
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy changed(&engine, &QSOValidationEngine::logbookChanged);
+    QVERIFY(changed.isValid());
+    QSignalSpy scanned(&engine, &QSOValidationEngine::resultsChanged);
+    engine.startCheck();
+    QTRY_COMPARE(scanned.size(), 1);
+    QSqlQuery query(db);
+    QVERIFY(query.exec("UPDATE contacts SET comment='First external change' WHERE id=1"));
+    QTRY_COMPARE(changed.size(), 1);
+    QVERIFY(engine.isStale());
+    QVERIFY(query.exec("UPDATE contacts SET comment='Second external change' WHERE id=1"));
+    QTRY_COMPARE(changed.size(), 2);
+}
+
+void QSOValidationTest::displayFormats()
+{
+    const QLocale previousLocale;
+    QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
+    QSettings preferences;
+    preferences.setValue("usesystemdateformat", false);
+    preferences.setValue("customdateformatstring", "dd.MM.yyyy");
+    preferences.setValue("use24hformat", true);
+
+    QSOValidationItem item;
+    item.record = record();
+    item.record.setValue("start_time", "2026-02-03 13:04:05");
+    QSOValidationFinding finding;
+    finding.ruleId = "test";
+    item.findings.append(finding);
+    QSOValidationResult result;
+    result.items.append(item);
+    QSOValidationModel model;
+    model.setResults(result);
+    const QModelIndex index = model.index(0, QSOValidationModel::TIME);
+    const QString time24 = index.data().toString().simplified();
+    const LogLocale locale;
+    const QString date = QSOValidationModel::displayValue(QDate(2026, 2, 3), QSOValidationField::TEXT, locale);
+    const QString frequency = QSOValidationModel::displayValue(14.074123, QSOValidationField::FREQUENCY, locale);
+    const QString invalid = QSOValidationModel::displayValue("invalid time", QSOValidationField::DATE_TIME, locale);
+
+    preferences.setValue("use24hformat", false);
+    const QString time12 = index.data().toString().simplified();
+    preferences.setValue("usesystemdateformat", true);
+    const QString systemDate = index.data().toString().simplified();
+
+    preferences.remove("use24hformat");
+    preferences.remove("usesystemdateformat");
+    preferences.remove("customdateformatstring");
+    QLocale::setDefault(previousLocale);
+    QCOMPARE(time24, QString("03.02.2026 13:04:05"));
+    QCOMPARE(time12, QString("03.02.2026 1:04:05 PM"));
+    QCOMPARE(systemDate, QString("2/3/2026 1:04:05 PM"));
+    QCOMPARE(date, QString("03.02.2026"));
+    QCOMPARE(frequency, QString("14.07412 MHz"));
+    QCOMPARE(invalid, QString("invalid time"));
+}
+
+void QSOValidationTest::severityPriority()
+{
+    QSOValidationResult result;
+    const auto append = [&](qint64 id, const QList<QSOValidationRuleInfo::Severity> &severities)
+    {
+        QSOValidationItem item;
+        item.record = record();
+        item.record.setValue("id", id);
+        for ( auto severity : severities )
+        {
+            QSOValidationFinding finding;
+            finding.ruleId = QString::number(severity);
+            finding.severity = severity;
+            item.findings.append(finding);
+        }
+        result.items.append(item);
+    };
+    append(1, {QSOValidationRuleInfo::INFORMATION});
+    append(2, {QSOValidationRuleInfo::WARNING, QSOValidationRuleInfo::ERROR, QSOValidationRuleInfo::INFORMATION});
+    append(3, {QSOValidationRuleInfo::ERROR});
+    append(4, {QSOValidationRuleInfo::WARNING});
+    QSOValidationModel model;
+    model.setResults(result);
+    QCOMPARE(model.indexForId(1).data(QSOValidationModel::SEVERITY_PRIORITY_ROLE).toInt(), int(QSOValidationRuleInfo::INFORMATION));
+    QCOMPARE(model.indexForId(2).data(QSOValidationModel::SEVERITY_PRIORITY_ROLE).toInt(), int(QSOValidationRuleInfo::ERROR));
+    QCOMPARE(model.indexForId(4).data(QSOValidationModel::SEVERITY_PRIORITY_ROLE).toInt(), int(QSOValidationRuleInfo::WARNING));
+
+    model.setDraft(3, true);
+    result.items.removeAt(2);
+    model.updateResults(result, {3});
+    QVERIFY(model.indexForId(3).data(QSOValidationModel::SEVERITY_PRIORITY_ROLE).toInt() > QSOValidationRuleInfo::INFORMATION);
+    QSOValidationFilter filter;
+    filter.setSourceModel(&model);
+    const QList<qint64> ordered = {2, 4, 1, 3};
+    for ( int row = 0; row < ordered.size(); ++row )
+        QCOMPARE(filter.index(row, 0).data(QSOValidationModel::QSO_ID_ROLE).toLongLong(), ordered.at(row));
+    filter.setSeverity(QSOValidationRuleInfo::ERROR);
+    QCOMPARE(filter.rowCount(), 2);
+    filter.setSeverity(QSOValidationRuleInfo::WARNING);
+    QCOMPARE(filter.rowCount(), 3);
+    filter.setSeverity(QSOValidationRuleInfo::INFORMATION);
+    QCOMPARE(filter.rowCount(), 3);
+}
+
+void QSOValidationTest::previewNoOpFields()
+{
+    QSOValidationChange request;
+    request.before = request.after = record();
+    request.fields = QStringList{"band", "freq", "freq", "end_time", "freq_rx", "callsign"};
+    request.after.setValue("band", " 20M ");
+    request.after.setValue("freq", "14.1000");
+    request.after.setValue("end_time", "2026-01-01T12:01:00Z");
+    request.after.setValue("freq_rx", 0.0);
+    request.after.setValue("callsign", " ok1abc/p ");
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy ready(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges({request});
+    QTRY_COMPARE(ready.count(), 1);
+    QCOMPARE(engine.preview().changes.size(), 1);
+    const auto change = engine.preview().changes.first();
+    QCOMPARE(change.fields, QStringList{"freq_rx"});
+    QVERIFY(!change.before.isNull("freq_rx"));
+    QVERIFY(change.after.isNull("freq_rx"));
+    QVERIFY(change.warnings.isEmpty());
+}
+
+void QSOValidationTest::previewReloadsBands()
+{
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy ready(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges(editRequests({1}, "band", "40m"));
+    QTRY_COMPARE(ready.count(), 1);
+    QVERIFY(!engine.preview().changes.first().warnings.isEmpty());
+    engine.discardPreview();
+    QSqlQuery query(db);
+    QVERIFY(query.exec("UPDATE bands SET end_freq=15 WHERE name='40m'"));
+    engine.prepareChanges(editRequests({1}, "band", "40m"));
+    QTRY_COMPARE(ready.count(), 3);
+    const auto warnings = engine.preview().changes.first().warnings;
+    QVERIFY(query.exec("UPDATE bands SET end_freq=7.2 WHERE name='40m'"));
+    QVERIFY(warnings.isEmpty());
+}
+
+void QSOValidationTest::previewKeeperTargets_data()
+{
+    QTest::addColumn<int>("action");
+    QTest::addColumn<bool>("reverse");
+    QTest::newRow("unchanged-keeper-first") << 0 << false;
+    QTest::newRow("unchanged-keeper-last") << 0 << true;
+    QTest::newRow("edited-keeper-first") << 1 << false;
+    QTest::newRow("edited-keeper-last") << 1 << true;
+    QTest::newRow("deleted-keeper-first") << 2 << false;
+    QTest::newRow("deleted-keeper-last") << 2 << true;
+}
+
+void QSOValidationTest::previewKeeperTargets()
+{
+    QFETCH(int, action);
+    QFETCH(bool, reverse);
+
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,callsign,freq,band,mode) SELECT 9001,start_time,callsign,freq,band,mode FROM contacts WHERE id=1"));
+    QSOValidationChange keeper;
+    keeper.before = keeper.after = record();
+    if ( action == 1 )
+    {
+        keeper.fields << "freq";
+        keeper.after.setValue("freq", 14.2);
+    }
+    else if ( action == 2 )
+        keeper = deletionRequest(1, 9001);
+    const auto deletion = deletionRequest(9001, 1);
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy ready(&engine, &QSOValidationEngine::previewReady);
+    QSignalSpy failure(&engine, &QSOValidationEngine::operationFailed);
+    engine.prepareChanges(reverse ? QVector<QSOValidationChange>{deletion, keeper}
+                                   : QVector<QSOValidationChange>{keeper, deletion});
+    if ( action == 0 )
+    {
+        QTRY_COMPARE(ready.count(), 1);
+        QCOMPARE(engine.preview().changes.size(), 1);
+        QCOMPARE(engine.preview().changes.first().duplicateOf, qint64(1));
+    }
+    else
+    {
+        QTRY_COMPARE(failure.count(), 1);
+        QVERIFY(engine.preview().changes.isEmpty());
+    }
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=9001"));
+}
+
+void QSOValidationTest::expectedSnapshotShapes_data()
+{
+    QTest::addColumn<QString>("projection");
+    QTest::addColumn<bool>("stale");
+    QTest::newRow("full-current") << QString("*") << false;
+    QTest::newRow("full-stale") << QString("*") << true;
+    QTest::newRow("partial-current") << QString("id,freq") << false;
+    QTest::newRow("partial-stale") << QString("id,freq") << true;
+    QTest::newRow("reordered-current") << QString("freq,id") << false;
+    QTest::newRow("reordered-stale") << QString("freq,id") << true;
+    QTest::newRow("mixed-current") << QString("callsign,freq,id") << false;
+    QTest::newRow("mixed-stale") << QString("callsign,freq,id") << true;
+}
+
+void QSOValidationTest::expectedSnapshotShapes()
+{
+    QFETCH(QString, projection);
+    QFETCH(bool, stale);
+
+    QSqlQuery query(db);
+    QVERIFY(query.exec("SELECT " + projection + " FROM contacts WHERE id=1"));
+    QVERIFY(query.next());
+    QSOValidationChange request;
+    request.before = request.after = query.record();
+    request.fields << "freq";
+    request.after.setValue("freq", 14.2);
+    if ( stale )
+        request.before.setValue("freq", 14.0);
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy ready(&engine, &QSOValidationEngine::previewReady);
+    QSignalSpy failed(&engine, &QSOValidationEngine::operationFailed);
+    engine.prepareChanges({request});
+    if ( stale )
+    {
+        QTRY_COMPARE(failed.count(), 1);
+        QVERIFY(engine.preview().changes.isEmpty());
+        QCOMPARE(ready.count(), 0);
+    }
+    else
+    {
+        QTRY_COMPARE(ready.count(), 1);
+        QCOMPARE(engine.preview().changes.size(), 1);
+        QCOMPARE(engine.preview().changes.first().after.value("freq").toDouble(), 14.2);
+        QCOMPARE(failed.count(), 0);
+    }
+}
+
+void QSOValidationTest::recheckPreservesInputResults()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,callsign,freq,band,mode) VALUES"
+                       "(9101,'2026-01-05 12:00:00','OK1AAA',14.1,'20m','SSB'),"
+                       "(9102,'2026-01-05 12:00:00','OK1AAA',14.1,'20m','SSB'),"
+                       "(9103,'2026-01-05 12:01:00','OK1BBB',14.1,'20m','SSB'),"
+                       "(9104,'2026-01-05 12:01:00','OK1BBB',14.1,'20m','SSB')"));
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy scanned(&engine, &QSOValidationEngine::resultsChanged);
+    engine.startCheck();
+    QTRY_COMPARE(scanned.count(), 1);
+    const QSOValidationResult before = engine.results();
+    QCOMPARE(before.groups.size(), 2);
+
+    QSOValidationTask task;
+    task.path = db.databaseName();
+    task.enabled = QSOValidationEngine::enabledRules();
+    task.operation = QSOValidationTask::RECHECK;
+    task.previous = before;
+    task.requested = {deletionRequest(9102, 9101)};
+    task.ids = {9101, 9102};
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=9102"));
+    task.start();
+    QVERIFY(task.wait(5000));
+    QVERIFY2(task.result.error.isEmpty(), qPrintable(task.result.error));
+    QCOMPARE(task.result.groups.size(), 1);
+    QCOMPARE(task.result.items.size(), 2);
+    for ( const QSOValidationItem &item : task.result.items )
+    {
+        QVERIFY(item.record.value("id").toLongLong() >= 9103);
+        QCOMPARE(item.findings.first().group, 0);
+    }
+    QCOMPARE(task.previous.groups, before.groups);
+    QCOMPARE(task.previous.items.size(), before.items.size());
+    for ( int index = 0; index < before.items.size(); ++index )
+    {
+        const QSOValidationItem &original = before.items.at(index);
+        const QSOValidationItem &retained = task.previous.items.at(index);
+        QVERIFY(QSOValidationTask::sameRecord(retained.record, original.record));
+        QCOMPARE(retained.findings.size(), original.findings.size());
+        for ( int finding = 0; finding < original.findings.size(); ++finding )
+            QCOMPARE(retained.findings.at(finding).group, original.findings.at(finding).group);
+    }
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id BETWEEN 9101 AND 9104"));
+}
+
+void QSOValidationTest::duplicateSubmodes_data()
+{
+    QTest::addColumn<QString>("first");
+    QTest::addColumn<QString>("second");
+    QTest::addColumn<bool>("duplicate");
+    QTest::newRow("same") << QString("FT8") << QString("ft8") << true;
+    QTest::newRow("different") << QString("FT8") << QString("FT4") << false;
+    QTest::newRow("missing") << QString() << QString("FT8") << false;
+    QTest::newRow("both-empty") << QString("") << QString("") << true;
+    QTest::newRow("null-and-empty") << QString() << QString("") << true;
+}
+
+void QSOValidationTest::duplicateSubmodes()
+{
+    QFETCH(QString, first);
+    QFETCH(QString, second);
+    QFETCH(bool, duplicate);
+
+    QSqlQuery query(db);
+    QVERIFY(query.prepare("INSERT INTO contacts(id,start_time,callsign,freq,band,mode,submode) "
+                          "VALUES(?,'2026-02-01 12:00:00','OK2ABC',14.1,'20m','MFSK',?)"));
+    for ( int id = 9201; id <= 9202; ++id )
+    {
+        query.bindValue(0, id);
+        query.bindValue(1, id == 9201 ? first : second);
+        QVERIFY(query.exec());
+    }
+    const QSOValidationResult synchronous = QSOValidationEngine::validateQSO(record(9201), db, {"possible_duplicate"});
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy scanned(&engine, &QSOValidationEngine::resultsChanged);
+    engine.startCheck();
+    QTRY_COMPARE(scanned.count(), 1);
+    const int groups = engine.results().groups.size();
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id BETWEEN 9201 AND 9202"));
+    QVERIFY(synchronous.error.isEmpty());
+    QCOMPARE(synchronous.groups.size(), duplicate ? 1 : 0);
+    QCOMPARE(groups, duplicate ? 1 : 0);
+}
+
+void QSOValidationTest::duplicateKeyBoundaries()
+{
+    QSqlRecord first = record();
+    first.setValue("submode", "FT8|AO");
+    first.setValue("sat_name", "91");
+    QSqlRecord second = first;
+    second.setValue("submode", "FT8");
+    second.setValue("sat_name", "AO|91");
+    QVERIFY(QSODuplicateRule::duplicateKey(first) != QSODuplicateRule::duplicateKey(second));
+    for ( const QString &field : {QString("callsign"), QString("band"), QString("mode")} )
+    {
+        QSqlRecord incomplete = first;
+        incomplete.setValue(field, QVariant());
+        QVERIFY(QSODuplicateRule::duplicateKey(incomplete).isEmpty());
+    }
+}
+
+void QSOValidationTest::frequencyOverlappingBands()
+{
+    Band first;
+    first.name = "20m";
+    first.start = 14.0;
+    first.end = 14.35;
+    Band second = first;
+    second.name = "Custom";
+    QSOValidationContext context;
+    context.bands = {first, second};
+    QSqlRecord qso = record();
+    qso.setValue("band", "custom");
+    QSOFrequencyRule rule;
+    rule.check(qso, context);
+    QVERIFY(context.result.items.isEmpty());
+}
+
+void QSOValidationTest::projectedRuleRecords()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("SELECT mode,id,freq_rx,callsign,start_time,freq,submode,band,end_time,band_rx,sat_name FROM contacts WHERE id=1"));
+    QVERIFY(query.next());
+    QSqlRecord projected = query.record();
+    QSqlRecord full = record();
+    for ( QSqlRecord *qso : {&projected, &full} )
+    {
+        qso->setValue("freq", 7.1);
+        qso->setValue("end_time", "2026-01-01 11:00:00");
+    }
+    const QSOValidationResult expected = QSOValidationEngine::validateQSO(full, db);
+    const QSOValidationResult actual = QSOValidationEngine::validateQSO(projected, db);
+    QCOMPARE(actual.items.size(), expected.items.size());
+    QCOMPARE(actual.items.first().findings.size(), expected.items.first().findings.size());
+    for ( int index = 0; index < expected.items.first().findings.size(); ++index )
+    {
+        const QSOValidationFinding &finding = actual.items.first().findings.at(index);
+        const QSOValidationFinding &reference = expected.items.first().findings.at(index);
+        QCOMPARE(finding.ruleId, reference.ruleId);
+        QCOMPARE(finding.fields, reference.fields);
+        QCOMPARE(finding.message, reference.message);
+    }
+    QCOMPARE(QSODuplicateRule::duplicateKey(projected), QSODuplicateRule::duplicateKey(full));
+}
+
+void QSOValidationTest::validationModeDisplay()
+{
+    QSqlRecord qso = record();
+    QCOMPARE(QSOValidationModel::displayMode(qso), QString("SSB"));
+    qso.setValue("mode", "MFSK");
+    qso.setValue("submode", "FT8");
+    qso.setValue("band", "40m");
+    QSOValidationModel model;
+    model.setResults(QSOValidationEngine::validateQSO(qso, db));
+    QCOMPARE(model.rowCount(), 1);
+    QCOMPARE(model.index(0, QSOValidationModel::BAND_MODE).data().toString(), QString("40m · FT8"));
+
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,callsign,freq,band,mode,submode) "
+                       "VALUES(9301,'2026-02-02 12:00:00','OK3ABC',14.1,'40m','MFSK','FT8')"));
+    QSOValidationTask task;
+    task.path = db.databaseName();
+    task.enabled = QStringList{"frequency_band_consistency"};
+    task.start();
+    QVERIFY(task.wait(5000));
+    QVERIFY2(task.result.error.isEmpty(), qPrintable(task.result.error));
+    model.setResults(task.result);
+    const QModelIndex index = model.indexForId(9301);
+    const QString summary = index.sibling(index.row(), QSOValidationModel::BAND_MODE).data().toString();
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=9301"));
+    QVERIFY(index.isValid());
+    QCOMPARE(summary, QString("40m · FT8"));
+}
+
+QTEST_GUILESS_MAIN(QSOValidationTest)
+#include "tst_qsovalidation.moc"

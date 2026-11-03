@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>QSOValidationRulesDialog</class>
+ <widget class="QDialog" name="QSOValidationRulesDialog">
+  <property name="windowTitle"><string>Check Logbook — Rule Settings</string></property>
+  <property name="geometry"><rect><x>0</x><y>0</y><width>620</width><height>420</height></rect></property>
+  <property name="sizeGripEnabled"><bool>true</bool></property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <item><widget class="QLabel" name="introLabel"><property name="text"><string>Choose which checks to run. Saving starts a new logbook check.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+   <item><widget class="QLabel" name="lockedLabel"><property name="text"><string>Finish the current operation and save or discard your edits before changing rules.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+   <item>
+    <widget class="QScrollArea" name="rulesScroll">
+     <property name="widgetResizable"><bool>true</bool></property>
+     <widget class="QWidget" name="rulesContent">
+      <property name="styleSheet"><string notr="true">QWidget#rulesContent { background: palette(base); }</string></property>
+      <layout class="QVBoxLayout" name="rulesLayout">
+       <property name="spacing"><number>12</number></property>
+       <item>
+        <spacer name="rulesStretch">
+         <property name="orientation"><enum>Qt::Vertical</enum></property>
+         <property name="sizeHint"><size><width>0</width><height>0</height></size></property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item><widget class="QLabel" name="errorLabel"><property name="text"><string>Cannot save the rule preference.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+   <item>
+    <layout class="QHBoxLayout" name="buttonLayout">
+     <item><widget class="QPushButton" name="saveButton"><property name="text"><string>Save &amp;&amp; Check</string></property></widget></item>
+     <item><widget class="QDialogButtonBox" name="buttonBox"><property name="standardButtons"><set>QDialogButtonBox::Cancel</set></property></widget></item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <tabstops><tabstop>rulesScroll</tabstop><tabstop>saveButton</tabstop><tabstop>buttonBox</tabstop></tabstops>
+ <resources/>
+ <connections>
+  <connection><sender>buttonBox</sender><signal>accepted()</signal><receiver>QSOValidationRulesDialog</receiver><slot>accept()</slot></connection>
+  <connection><sender>buttonBox</sender><signal>rejected()</signal><receiver>QSOValidationRulesDialog</receiver><slot>reject()</slot></connection>
+ </connections>
+</ui>

@@ -1,0 +1,97 @@
+#ifndef QLOG_VALIDATIONENGINE_QSOVALIDATIONTYPES_H
+#define QLOG_VALIDATIONENGINE_QSOVALIDATIONTYPES_H
+
+#include <QObject>
+#include <QSqlRecord>
+#include <QVector>
+#include <QHash>
+#include "models/LogbookModel.h"
+
+using QSOValidationRecords = QHash<qint64, QSqlRecord>;
+
+struct QSOValidationField
+{
+    enum Type
+    {
+        TEXT,
+        DATE_TIME,
+        FREQUENCY,
+        BAND,
+        MODE
+    };
+    LogbookModel::ColumnID column = LogbookModel::COLUMN_INVALID;
+    Type type = TEXT;
+};
+
+struct QSOValidationRuleInfo
+{
+    enum Severity
+    {
+        ERROR,
+        WARNING,
+        INFORMATION
+    };
+    QString id;
+    QString name;
+    QString description;
+    Severity severity = WARNING;
+    bool enabledByDefault = true;
+    bool requiresBands = false;
+    bool contextual = false;
+    QStringList columns;
+    QList<QSOValidationField> editableFields;
+};
+
+struct QSOValidationFinding
+{
+    QString ruleId;
+    QSOValidationRuleInfo::Severity severity = QSOValidationRuleInfo::WARNING;
+    QString message;
+    QStringList fields;
+    int group = -1;
+};
+
+struct QSOValidationItem
+{
+    QSqlRecord record;
+    QList<QSOValidationFinding> findings;
+};
+
+struct QSOValidationResult
+{
+    QVector<QSOValidationItem> items;
+    QVector<QList<qint64>> groups;
+    qint64 checked = 0;
+    bool cancelled = false;
+    QString error;
+};
+
+struct QSOValidationChange
+{
+    // A nonzero ID marks deletion and identifies the QSO retained in the group.
+    qint64 duplicateOf = 0;
+    QSqlRecord before;
+    QSqlRecord after;
+    QStringList fields;
+    QStringList warnings;
+};
+
+struct QSOValidationPreview
+{
+    QVector<QSOValidationChange> changes;
+
+    int deletionCount() const
+    {
+        int count = 0;
+        for ( const auto &change : changes )
+            count += change.duplicateOf != 0;
+        return count;
+    }
+};
+
+Q_DECLARE_METATYPE(QSOValidationResult)
+Q_DECLARE_METATYPE(QSOValidationRecords)
+Q_DECLARE_METATYPE(QSOValidationPreview)
+Q_DECLARE_METATYPE(QVector<QSOValidationChange>)
+
+#endif

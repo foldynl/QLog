@@ -22,6 +22,9 @@ public:
     explicit LogParam(QObject *parent = nullptr);
     static void clearCache();
 
+    static bool qsoValidationRuleEnabled(const QString &id, bool defaultValue);
+    static bool setQSOValidationRuleEnabled(const QString &id, bool enabled);
+
     /*********
      * LOV
      ********/

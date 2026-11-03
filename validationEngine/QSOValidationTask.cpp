@@ -1,0 +1,766 @@
+#include "QSOValidationTask.h"
+#include "QSOValidationEngine.h"
+#include "QSOValidationRegistry.h"
+#include "rules/QSODuplicateRule.h"
+#include "core/debug.h"
+#include "data/BandPlan.h"
+#include "data/Callsign.h"
+#include <QSqlQuery>
+#include <QSqlError>
+#include <QUuid>
+#include <QElapsedTimer>
+#include <QSet>
+#include <QDataStream>
+#include <QTimeZone>
+#include <algorithm>
+
+MODULE_IDENTIFICATION("qlog.validationengine.qsovalidationtask");
+
+void QSOValidationTask::run()
+{
+    FCT_IDENTIFICATION;
+
+    const QString name = "QSOValidation-" + QUuid::createUuid().toString(QUuid::WithoutBraces);
+    {
+        QSqlDatabase database = QSqlDatabase::addDatabase("QSQLITE", name);
+        database.setDatabaseName(path);
+        database.setConnectOptions("QSQLITE_OPEN_READONLY;QSQLITE_BUSY_TIMEOUT=100");
+
+        if ( !database.open() )
+        {
+            result.error = tr("Cannot open the logbook for checking.");
+            qCWarning(runtime) << database.lastError();
+        }
+        else if ( operation == SCAN )
+            scan(database);
+        else if ( operation == REQUEST_PREVIEW )
+            prepareRequests(database);
+        else if ( operation == RECHECK )
+            recheck(database);
+        else if ( operation == EDITOR_CHOICES )
+            loadEditorChoices(database);
+        else if ( operation == READ_RECORDS )
+            loadQSORecords(database);
+        database.close();
+    }
+    QSqlDatabase::removeDatabase(name);
+}
+
+bool QSOValidationTask::loadRuleBands(QSOValidationContext &context,
+                                      const QList<QSharedPointer<QSOValidationRule>> &rules)
+{
+    FCT_IDENTIFICATION;
+
+    for ( const QSharedPointer<QSOValidationRule> &rule : rules )
+        if ( rule->info.requiresBands )
+            return context.loadBands();
+
+    return true;
+}
+
+void QSOValidationTask::scan(QSqlDatabase database)
+{
+    FCT_IDENTIFICATION;
+
+    QSOValidationContext context;
+    context.database = database;
+    context.scanning = true;
+    const QList<QSharedPointer<QSOValidationRule>> rules = QSOValidationRegistry::create(&enabled);
+
+    if ( rules.isEmpty() )
+        return;
+
+    if ( !database.transaction() )
+    {
+        result.error = tr("Cannot start the logbook check.");
+        qCWarning(runtime) << database.lastError();
+        return;
+    }
+
+    QStringList columns = {"id", "start_time", "callsign", "band", "mode", "submode"};
+    bool needBands = false;
+    for ( const QSharedPointer<QSOValidationRule> &rule : rules )
+    {
+        columns.append(rule->info.columns);
+        needBands |= rule->info.requiresBands;
+    }
+
+    columns.removeDuplicates();
+
+    QSqlQuery query(database);
+    qint64 total = 0;
+
+    if ( !query.exec("SELECT COUNT(1) FROM contacts") || !query.next() )
+        context.result.error = tr("Cannot count the QSOs.");
+    else
+        total = query.value(0).toLongLong();
+
+    if ( context.result.error.isEmpty() && needBands )
+        context.loadBands();
+
+    query.finish();
+    query.setForwardOnly(true);
+
+    if ( context.result.error.isEmpty() && !query.exec("SELECT " + columns.join(',') + " FROM contacts ORDER BY id") )
+        context.result.error = tr("Cannot read the logbook.");
+
+    QElapsedTimer progressTimer;
+    progressTimer.start();
+    emit progress(0, total);
+
+    while ( context.result.error.isEmpty() && !cancelled.loadRelaxed() && query.next() )
+    {
+        const QSqlRecord record = query.record();
+
+        for ( const QSharedPointer<QSOValidationRule> &rule : rules )
+            rule->check(record, context);
+
+        ++context.result.checked;
+
+        if ( progressTimer.elapsed() >= 100 )
+        {
+            emit progress(context.result.checked, total);
+            progressTimer.restart();
+        }
+    }
+
+    if ( query.lastError().isValid() )
+    {
+        context.result.error = tr("Cannot finish reading the logbook.");
+        qCWarning(runtime) << query.lastError();
+    }
+
+    query.finish();
+
+    if ( !database.rollback() )
+    {
+        context.result.error = tr("Cannot close the logbook snapshot.");
+        qCWarning(runtime) << database.lastError();
+    }
+
+    context.result.cancelled = cancelled.loadRelaxed();
+    result = context.result;
+    emit progress(result.checked, total);
+}
+
+bool QSOValidationTask::sameRecord(const QSqlRecord &left, const QSqlRecord &right)
+{
+    FCT_IDENTIFICATION;
+
+    if ( left.count() != right.count() )
+        return false;
+
+    for ( int i = 0; i < left.count(); ++i )
+        if ( left.value(i).isNull() != right.value(i).isNull() || left.value(i) != right.value(i) )
+            return false;
+
+    return true;
+}
+
+bool QSOValidationTask::normalizeValue(QSqlDatabase database, const QHash<QString, QSOValidationField::Type> &fields,
+                                      const QString &field, QVariant &value)
+{
+    FCT_IDENTIFICATION;
+
+    const QHash<QString, QSOValidationField::Type>::const_iterator metadata = fields.constFind(field);
+
+    if ( metadata == fields.constEnd() )
+    {
+        result.error = tr("This field cannot be changed here.");
+        return false;
+    }
+
+    const QSOValidationField::Type type = metadata.value();
+    if ( type == QSOValidationField::DATE_TIME )
+    {
+        if ( !value.toString().isEmpty() )
+        {
+            const QDateTime time = QSOValidationEngine::qsoTime(value);
+            if ( !time.isValid() )
+            {
+                result.error = tr("Enter a valid UTC date and time.");
+                return false;
+            }
+            value = time.toString("yyyy-MM-dd HH:mm:ss");
+        }
+        else if ( field == "start_time" )
+        {
+            result.error = tr("The start time must not be empty.");
+            return false;
+        }
+        else
+            value = QVariant();
+    }
+    else if ( type == QSOValidationField::FREQUENCY )
+    {
+        bool ok;
+        const double frequency = value.toDouble(&ok);
+        if ( !ok || !qIsFinite(frequency) || frequency < 0 || frequency > 1e9 )
+        {
+            result.error = tr("Enter a valid frequency in MHz.");
+            return false;
+        }
+        value = frequency == 0.0 ? QVariant() : QVariant(frequency);
+    }
+    else
+    {
+        value = value.toString();
+        if ( type != QSOValidationField::TEXT || field == "callsign" || field == "sat_name" )
+            value = value.toString().trimmed().toUpper();
+
+        if ( field == "callsign" )
+        {
+            const QRegularExpression expression(QRegularExpression::anchoredPattern(Callsign::callsignRegExString()), QRegularExpression::CaseInsensitiveOption);
+            if ( !expression.match(value.toString()).hasMatch() )
+            {
+                result.error = tr("Enter a valid callsign.");
+                return false;
+            }
+        }
+
+        if ( (field == "callsign" || type == QSOValidationField::MODE) && value.toString().isEmpty() )
+        {
+            result.error = tr("This value must not be empty.");
+            return false;
+        }
+
+        if ( type == QSOValidationField::BAND || type == QSOValidationField::MODE )
+        {
+            QSqlQuery choice(database);
+            const QString table = type == QSOValidationField::BAND ? "bands" : "modes";
+            if ( !choice.prepare("SELECT name FROM " + table + " WHERE upper(name)=:value") )
+            {
+                result.error = tr("Cannot validate the selected value.");
+                qCWarning(runtime) << choice.lastError();
+                return false;
+            }
+            choice.bindValue(":value", value);
+            if ( !choice.exec() )
+            {
+                result.error = tr("Cannot validate the selected value.");
+                qCWarning(runtime) << choice.lastError();
+                return false;
+            }
+            if ( !value.toString().isEmpty() )
+            {
+                if ( !choice.next() )
+                {
+                    result.error = tr("Choose a value from the list.");
+                    return false;
+                }
+                value = choice.value(0);
+            }
+        }
+
+        if ( value.toString().isEmpty() )
+            value = QVariant();
+    }
+
+    return true;
+}
+
+bool QSOValidationTask::matchesExpected(const QSqlRecord &expected, const QSqlRecord &current)
+{
+    FCT_IDENTIFICATION;
+
+    for ( int i = 0; i < expected.count(); ++i )
+    {
+        const QString name = expected.fieldName(i);
+        const int column = i < current.count() && current.fieldName(i) == name ? i : current.indexOf(name);
+        if ( column < 0 || expected.isNull(i) != current.isNull(column) || expected.value(i) != current.value(column) )
+            return false;
+    }
+    return true;
+}
+
+void QSOValidationTask::loadEditorChoices(QSqlDatabase database)
+{
+    FCT_IDENTIFICATION;
+
+    bool ok = false;
+    const QList<Band> availableBands = BandPlan::bandsList(false, false, database, &ok);
+    if ( !ok )
+    {
+        result.error = tr("Cannot read the available bands and modes.");
+        return;
+    }
+
+    for ( const Band &band : availableBands )
+        bands.append(band.name);
+
+    QSqlQuery query(database);
+
+    if ( !query.exec("SELECT name FROM modes ORDER BY name") )
+    {
+        result.error = tr("Cannot read the available bands and modes.");
+        qCWarning(runtime) << query.lastError();
+        return;
+    }
+
+    while ( query.next() && !cancelled.loadRelaxed() )
+        modes.append(query.value(0).toString());
+
+    if ( query.lastError().isValid() )
+    {
+        result.error = tr("Cannot read the available bands and modes.");
+        qCWarning(runtime) << query.lastError();
+        return;
+    }
+
+    if ( cancelled.loadRelaxed() )
+        result.error = tr("Loading the available values was cancelled.");
+}
+
+void QSOValidationTask::loadQSORecords(QSqlDatabase database)
+{
+    FCT_IDENTIFICATION;
+
+    if ( !database.transaction() )
+    {
+        result.error = tr("Cannot start reading the selected QSOs.");
+        qCWarning(runtime) << database.lastError();
+        return;
+    }
+
+    const QSet<qint64> selected(ids.begin(), ids.end());
+    records = readRecords(database, selected.values());
+
+    if ( !database.rollback() )
+    {
+        result.error = tr("Cannot close the logbook snapshot.");
+        qCWarning(runtime) << database.lastError();
+    }
+    if ( result.error.isEmpty() )
+    {
+        if ( cancelled.loadRelaxed() )
+            result.error = tr("Loading the selected QSOs was cancelled.");
+        else if ( records.size() != selected.size() )
+            result.error = tr("A selected QSO was removed. Refresh the check before comparing these QSOs.");
+    }
+    if ( !result.error.isEmpty() )
+        records.clear();
+}
+
+void QSOValidationTask::addDuplicateKey(const QSqlRecord &record, QSet<QByteArray> &keys, QSet<qint64> &seconds)
+{
+    FCT_IDENTIFICATION;
+
+    const QByteArray key = QSODuplicateRule::duplicateKey(record);
+    if ( key.isEmpty() || keys.contains(key) )
+        return;
+
+    keys.insert(key);
+    seconds.insert(QSOValidationEngine::qsoTime(record.value("start_time")).toSecsSinceEpoch());
+}
+
+QSOValidationRecords QSOValidationTask::readAffectedRecords(QSqlDatabase database, QSet<qint64> &affected)
+{
+    FCT_IDENTIFICATION;
+
+    const QSOValidationResult &prior = previous;
+
+    for ( const QList<qint64> &group : prior.groups )
+        if ( std::any_of(group.cbegin(), group.cend(), [&affected](qint64 id) { return affected.contains(id); }) )
+            for ( qint64 id : group )
+                affected.insert(id);
+
+    QSet<QByteArray> keys;
+    QSet<qint64> seconds;
+
+    const QVector<QSOValidationChange> &changes = requested;
+    for ( const QSOValidationChange &change : changes )
+    {
+        affected.insert(change.before.value("id").toLongLong());
+        affected.insert(change.after.value("id").toLongLong());
+        addDuplicateKey(change.before, keys, seconds);
+        addDuplicateKey(change.after, keys, seconds);
+    }
+
+    affected.remove(0);
+    QSOValidationRecords records = readRecords(database, affected.values());
+    const QSOValidationRecords &current = records;
+
+    for ( const QSqlRecord &record : current )
+        addDuplicateKey(record, keys, seconds);
+
+    if ( seconds.isEmpty() || !result.error.isEmpty() || cancelled.loadRelaxed() )
+        return records;
+
+    // Read each affected second once, covering both old and new duplicate identities.
+    QSqlQuery query(database);
+    if ( !query.prepare("SELECT * FROM contacts WHERE "
+                        "(start_time >= :start AND start_time < :end) "
+                        "OR (start_time >= :isoStart AND start_time < :isoEnd)") )
+    {
+        result.error = tr("Cannot check for related duplicate QSOs.");
+        qCWarning(runtime) << query.lastError();
+        return records;
+    }
+
+    for ( qint64 second : seconds )
+    {
+        if ( !result.error.isEmpty() || cancelled.loadRelaxed() )
+            break;
+
+        const QDateTime time = QDateTime::fromSecsSinceEpoch(second, QTimeZone::utc());
+        query.bindValue(":start", time.toString("yyyy-MM-dd HH:mm:ss"));  // QLOG can contain both formats
+        query.bindValue(":end", time.addSecs(1).toString("yyyy-MM-dd HH:mm:ss"));
+        query.bindValue(":isoStart", time.toString("yyyy-MM-dd'T'HH:mm:ss"));
+        query.bindValue(":isoEnd", time.addSecs(1).toString("yyyy-MM-dd'T'HH:mm:ss"));
+
+        if ( !query.exec() )
+        {
+            result.error = tr("Cannot check for related duplicate QSOs.");
+            qCWarning(runtime) << query.lastError();
+            break;
+        }
+
+        while ( query.next() && !cancelled.loadRelaxed() )
+        {
+            const QSqlRecord record = query.record();
+            if ( keys.contains(QSODuplicateRule::duplicateKey(record)) )
+            {
+                const qint64 id = record.value("id").toLongLong();
+                affected.insert(id);
+                records.insert(id, record);
+            }
+        }
+
+        if ( query.lastError().isValid() )
+        {
+            result.error = tr("Cannot check for related duplicate QSOs.");
+            qCWarning(runtime) << query.lastError();
+        }
+    }
+    return records;
+}
+
+void QSOValidationTask::recheck(QSqlDatabase database)
+{
+    FCT_IDENTIFICATION;
+
+    if ( !database.transaction() )
+    {
+        result.error = tr("Cannot start checking the updated QSOs.");
+        qCWarning(runtime) << database.lastError();
+        return;
+    }
+
+    QSet<qint64> affected(ids.begin(), ids.end());
+    const QSOValidationRecords records = readAffectedRecords(database, affected);
+    QSOValidationContext context;
+    context.database = database;
+    context.scanning = true;
+    const QList<QSharedPointer<QSOValidationRule>> rules = QSOValidationRegistry::create(&enabled);
+
+    if ( result.error.isEmpty() && !loadRuleBands(context, rules) )
+        result.error = context.result.error;
+
+    if ( result.error.isEmpty() )
+        for ( const QSqlRecord &record : records )
+        {
+            if ( cancelled.loadRelaxed() )
+                break;
+
+            for ( const QSharedPointer<QSOValidationRule> &rule : rules )
+                rule->check(record, context);
+        }
+
+    if ( result.error.isEmpty() )
+        result = context.result;
+
+    if ( !database.rollback() )
+    {
+        result.error = tr("Cannot close the updated QSO snapshot.");
+        qCWarning(runtime) << database.lastError();
+    }
+
+    if ( cancelled.loadRelaxed() )
+        result.error = tr("Checking the updated QSOs was cancelled.");
+
+    if ( result.error.isEmpty() )
+        mergeResults(affected);
+}
+
+void QSOValidationTask::validatePreview(QSqlDatabase database)
+{
+    FCT_IDENTIFICATION;
+
+    QSOValidationContext context;
+    context.database = database;
+    QList<QSharedPointer<QSOValidationRule>> rules = QSOValidationRegistry::create(&enabled);
+
+    for ( int index = rules.size() - 1; index >= 0; --index )
+        if ( rules.at(index)->info.contextual )
+            rules.removeAt(index);
+
+    if ( !loadRuleBands(context, rules) )
+    {
+        result.error = context.result.error;
+        return;
+    }
+
+    for ( QSOValidationChange &change : preview.changes )
+    {
+        if ( cancelled.loadRelaxed() )
+            break;
+
+        change.warnings.clear();
+        if ( change.duplicateOf )
+            continue;
+
+        context.result.items.clear();
+        context.rows.clear();
+
+        for ( const QSharedPointer<QSOValidationRule> &rule : rules )
+            rule->check(change.after, context);
+
+        const QSOValidationResult &findings = context.result;
+        for ( const QSOValidationItem &item : findings.items )
+            for ( const QSOValidationFinding &finding : item.findings )
+                change.warnings.append(finding.message);
+    }
+}
+
+QSOValidationRecords QSOValidationTask::readRecords(QSqlDatabase database, const QList<qint64> &selected)
+{
+    FCT_IDENTIFICATION;
+
+    QSOValidationRecords records;
+
+    for ( int offset = 0; offset < selected.size() && result.error.isEmpty() && !cancelled.loadRelaxed(); offset += 400 )
+    {
+        const int count = qMin(400, static_cast<int>(selected.size()) - offset);
+        QString placeholders = QString("?,").repeated(count);
+        placeholders.chop(1);
+
+        QSqlQuery query(database);
+        if ( !query.prepare("SELECT * FROM contacts WHERE id IN (" + placeholders + ")") )
+        {
+            result.error = tr("Cannot read the selected QSOs.");
+            qCWarning(runtime) << query.lastError();
+            break;
+        }
+
+        for ( int i = 0; i < count; ++i )
+            query.addBindValue(selected.at(offset + i));
+
+        if ( !query.exec() )
+        {
+            result.error = tr("Cannot read the selected QSOs.");
+            qCWarning(runtime) << query.lastError();
+            break;
+        }
+
+        while ( query.next() && !cancelled.loadRelaxed() )
+            records.insert(query.value("id").toLongLong(), query.record());
+
+        if ( query.lastError().isValid() )
+        {
+            result.error = tr("Cannot read the selected QSOs.");
+            qCWarning(runtime) << query.lastError();
+        }
+    }
+    return records;
+}
+
+void QSOValidationTask::prepareRequests(QSqlDatabase database)
+{
+    FCT_IDENTIFICATION;
+
+    QHash<qint64, bool> targets;
+    QSet<qint64> keepers;
+
+    const QVector<QSOValidationChange> &changes = requested;
+    for ( const QSOValidationChange &change : changes )
+    {
+        const qint64 id = change.before.value("id").toLongLong();
+        if ( id <= 0 || targets.contains(id) )
+        {
+            result.error = tr("The selected QSOs could not be identified.");
+            return;
+        }
+
+        targets.insert(id, change.duplicateOf || !change.fields.isEmpty());
+        if ( change.duplicateOf )
+            keepers.insert(change.duplicateOf);
+    }
+
+    QList<qint64> selected = targets.keys();
+    for ( qint64 keeper : keepers )
+    {
+        if ( targets.value(keeper) )
+        {
+            result.error = tr("Keep at least one unchanged QSO in this duplicate group.");
+            return;
+        }
+        if ( !targets.contains(keeper) )
+            selected.append(keeper);
+    }
+
+    if ( !database.transaction() )
+    {
+        result.error = tr("Cannot prepare the changes.");
+        qCWarning(runtime) << database.lastError();
+        return;
+    }
+
+    const QSOValidationRecords records = readRecords(database, selected);
+    if ( result.error.isEmpty() )
+        buildPreview(database, records);
+
+    if ( !database.rollback() )
+    {
+        result.error = tr("Cannot close the preview snapshot.");
+        qCWarning(runtime) << database.lastError();
+    }
+    if ( cancelled.loadRelaxed() )
+        result.error = tr("Preparing the changes was cancelled.");
+}
+
+void QSOValidationTask::buildPreview(QSqlDatabase database, const QSOValidationRecords &records)
+{
+    FCT_IDENTIFICATION;
+
+    QHash<QString, QSOValidationField::Type> fields;
+    if ( !records.isEmpty() )
+    {
+        const QSOValidationRecords::const_iterator first = records.constBegin();
+        const QSqlRecord &schema = first.value();
+        for ( const QSOValidationField &field : QSOValidationEngine::editableFields() )
+            fields.insert(schema.fieldName(field.column), field.type);
+    }
+    QHash<QByteArray, QVariant> normalized;
+
+    preview.changes.reserve(requested.size());
+    const QVector<QSOValidationChange> &requests = requested;
+    for ( const QSOValidationChange &request : requests )
+    {
+        if ( !result.error.isEmpty() || cancelled.loadRelaxed() )
+            break;
+
+        const QSqlRecord record = records.value(request.before.value("id").toLongLong());
+        if ( record.isEmpty() || !matchesExpected(request.before, record) )
+        {
+            result.error = tr("A selected QSO has changed or was removed. Your edits were kept; review the current values before saving.");
+            break;
+        }
+
+        QSOValidationChange change;
+        change.before = change.after = record;
+        change.duplicateOf = request.duplicateOf;
+
+        if ( change.duplicateOf )
+        {
+            const QSqlRecord kept = records.value(change.duplicateOf);
+            const QByteArray key = QSODuplicateRule::duplicateKey(record);
+            if ( key.isEmpty() || key != QSODuplicateRule::duplicateKey(kept)
+                 || !sameRecord(request.after, kept) )
+            {
+                result.error = tr("The duplicate comparison has changed. Review both QSOs before deleting one.");
+                break;
+            }
+            change.after = kept;
+        }
+        else
+            for ( const QString &name : request.fields )
+            {
+                QVariant value = request.after.value(name);
+                QByteArray key;
+                QDataStream stream(&key, QIODevice::WriteOnly);
+                stream << name << value;
+                const QHash<QByteArray, QVariant>::const_iterator cached = normalized.constFind(key);
+
+                if ( cached != normalized.constEnd() )
+                    value = cached.value();
+                else
+                {
+                    if ( !normalizeValue(database, fields, name, value) )
+                        break;
+                    normalized.insert(key, value);
+                }
+
+                change.after.setValue(name, value);
+                if ( !change.fields.contains(name)
+                     && (record.value(name) != value || record.isNull(name) != value.isNull()) )
+                    change.fields.append(name);
+            }
+        if ( !change.fields.isEmpty() || change.duplicateOf )
+            preview.changes.append(change);
+    }
+    if ( result.error.isEmpty() )
+        validatePreview(database);
+}
+
+void QSOValidationTask::mergeResults(const QSet<qint64> &affected)
+{
+    FCT_IDENTIFICATION;
+
+    QSet<qint64> changed = affected;
+    QSOValidationResult updated;
+    updated.checked = previous.checked;
+    updated.cancelled = previous.cancelled;
+    const QSOValidationResult &prior = previous;
+    const QSOValidationResult &local = result;
+    QVector<int> groupMap(prior.groups.size(), -1);
+
+    for ( int index = 0; index < prior.groups.size(); ++index )
+    {
+        QList<qint64> retained;
+        for ( qint64 id : prior.groups.at(index) )
+            if ( !affected.contains(id) )
+                retained.append(id);
+
+        if ( retained.size() != prior.groups.at(index).size() )
+            for ( qint64 id : retained )
+                changed.insert(id);
+
+        if ( retained.size() >= 2 )
+        {
+            groupMap[index] = updated.groups.size();
+            updated.groups.append(retained);
+        }
+    }
+
+    updated.items.reserve(prior.items.size() + result.items.size());
+
+    for ( const QSOValidationItem &source : prior.items )
+    {
+        const qint64 id = source.record.value("id").toLongLong();
+        if ( affected.contains(id) )
+            continue;
+
+        QSOValidationItem item = source;
+        for ( int index = item.findings.size() - 1; index >= 0; --index )
+        {
+            QSOValidationFinding &finding = item.findings[index];
+            if ( finding.group < 0 )
+                continue;
+
+            const int group = groupMap.value(finding.group, -1);
+            if ( group < 0 )
+            {
+                changed.insert(id);
+                item.findings.removeAt(index);
+            }
+            else
+                finding.group = group;
+        }
+        if ( !item.findings.isEmpty() )
+            updated.items.append(item);
+    }
+
+    const int groupOffset = updated.groups.size();
+    updated.groups += local.groups;
+
+    for ( const QSOValidationItem &source : local.items )
+    {
+        updated.items.append(source);
+        QSOValidationItem &item = updated.items.last();
+        for ( QSOValidationFinding &finding : item.findings )
+            if ( finding.group >= 0 )
+                finding.group += groupOffset;
+    }
+    result = updated;
+    ids = changed.values();
+}

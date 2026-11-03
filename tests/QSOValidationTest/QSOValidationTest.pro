@@ -1,0 +1,31 @@
+QT += core sql testlib widgets
+CONFIG += console testcase c++11
+TEMPLATE = app
+TARGET = tst_qsovalidation
+INCLUDEPATH += $$PWD/../..
+SOURCES += tst_qsovalidation.cpp \
+           ../../core/LogLocale.cpp \
+           ../../data/BandPlan.cpp \
+           ../../data/Callsign.cpp \
+           ../../models/QSOValidationModel.cpp \
+           ../../validationEngine/QSOValidationContext.cpp \
+           ../../validationEngine/QSOValidationEngine.cpp \
+           ../../validationEngine/QSOValidationRegistry.cpp \
+           ../../validationEngine/QSOValidationRule.cpp \
+           ../../validationEngine/QSOValidationTask.cpp \
+           ../../validationEngine/rules/QSODuplicateRule.cpp \
+           ../../validationEngine/rules/QSOFrequencyRule.cpp \
+           ../../validationEngine/rules/QSOTimeRule.cpp
+HEADERS += ../../core/LogLocale.h \
+           ../../data/BandPlan.h \
+           ../../data/Callsign.h \
+           ../../models/QSOValidationModel.h \
+           ../../validationEngine/QSOValidationContext.h \
+           ../../validationEngine/QSOValidationEngine.h \
+           ../../validationEngine/QSOValidationRegistry.h \
+           ../../validationEngine/QSOValidationRule.h \
+           ../../validationEngine/QSOValidationTask.h \
+           ../../validationEngine/QSOValidationTypes.h \
+           ../../validationEngine/rules/QSODuplicateRule.h \
+           ../../validationEngine/rules/QSOFrequencyRule.h \
+           ../../validationEngine/rules/QSOTimeRule.h

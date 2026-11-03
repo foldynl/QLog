@@ -31,6 +31,7 @@ SUBDIRS += CallsignTest \
            QTableQSOViewTest \
            QSOFilterManagerTest \
            QSOFilterDetailTest \
+           QSOValidationTest \
            RigctldManagerTest \
            RigReportingTest \
            RotatorReportingTest \

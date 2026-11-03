@@ -58,13 +58,16 @@ public:
                     bool clearFlag = false);
     void sendRealtimeRequest(const OnlineUploadCommand command,
                              const QSqlRecord &record,
-                             const QString &uploadCallsign);
+                             const QString &uploadCallsign,
+                             const QSqlRecord &updatedRecord = QSqlRecord());
     virtual void uploadQSOList(const QList<QSqlRecord>& qsos, const QVariantMap &addlParams) override;
+    const QString generateUploadCallsign(const QSqlRecord &record) const;
 
 public slots:
     virtual void abortRequest() override;
     void insertQSOImmediately(const QSqlRecord &record);
     void updateQSOImmediately(const QSqlRecord &record);
+    void replaceQSOImmediately(const QSqlRecord &before, const QSqlRecord &after);
     void deleteQSOImmediately(const QSqlRecord &record);
 
 protected:
@@ -77,10 +80,7 @@ private:
 
     QList<QNetworkReply*> activeReplies;
     QSqlQuery query_updateRT;
-    QHash<qulonglong, QSqlRecord> RTupdatesInProgress;
     QRegularExpression rx;
-
-    const QString generateUploadCallsign(const QSqlRecord &record) const;
 };
 
 #endif // QLOG_SERVICE_CLUBLOG_CLUBLOG_H

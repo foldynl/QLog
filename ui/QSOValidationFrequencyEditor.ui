@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>QSOValidationFrequencyEditor</class>
+ <widget class="QDoubleSpinBox" name="QSOValidationFrequencyEditor">
+  <property name="decimals">
+   <number>5</number>
+  </property>
+  <property name="maximum">
+   <double>1000000000.000000000000000</double>
+  </property>
+  <property name="suffix">
+   <string> MHz</string>
+  </property>
+  <property name="specialValueText">
+   <string>Empty</string>
+  </property>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

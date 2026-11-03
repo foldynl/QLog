@@ -2,6 +2,7 @@
 #define QLOG_DATA_BANDPLAN_H
 
 #include <QtCore>
+#include <QSqlDatabase>
 #include "Band.h"
 
 class BandPlan
@@ -45,7 +46,9 @@ public:
     static const Band bandName2Band(const QString& name);
     static const Band resolveBand(double frequency, const QString &fallbackBandName);
     static const QList<Band> bandsList(const bool onlyDXCCBands = false,
-                                       const bool onlyEnabled = false);
+                                       const bool onlyEnabled = false,
+                                       QSqlDatabase database = QSqlDatabase::database(),
+                                       bool *ok = nullptr);
     static const QString modeToDXCCModeGroup(const QString &mode);
     static const QString modeToModeGroup(const QString &mode);
     static bool isFTxMode(const QString &mode);

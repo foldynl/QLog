@@ -170,6 +170,7 @@ SOURCES += \
         models/AwardsTableModel.cpp \
         models/DxccTableModel.cpp \
         models/LogbookModel.cpp \
+        models/QSOValidationModel.cpp \
         models/RigTypeModel.cpp \
         models/RotTypeModel.cpp \
         models/SearchFilterProxyModel.cpp \
@@ -258,6 +259,10 @@ SOURCES += \
         ui/QSOFilterDetail.cpp \
         ui/component/QSOFilterDateRangeEdit.cpp \
         ui/QSOFilterDialog.cpp \
+        ui/QSOValidationChangesDialog.cpp \
+        ui/QSOValidationDialog.cpp \
+        ui/QSOValidationInspector.cpp \
+        ui/QSOValidationRulesDialog.cpp \
         ui/QTableQSOView.cpp \
         ui/RigWidget.cpp \
         ui/RotatorWidget.cpp \
@@ -277,10 +282,20 @@ SOURCES += \
         ui/component/MultilineTextDelegate.cpp \
         ui/component/LogbookFieldComboBox.cpp \
         ui/component/MultiselectCompleter.cpp \
+        ui/component/QSOValidationQueueView.cpp \
+        ui/component/QSOValidationStyle.cpp \
         ui/component/RepeatButton.cpp \
         ui/component/SmartSearchBox.cpp \
         ui/component/SqlHighlighter.cpp \
-        ui/component/SwitchButton.cpp
+        ui/component/SwitchButton.cpp \
+        validationEngine/QSOValidationContext.cpp \
+        validationEngine/QSOValidationEngine.cpp \
+        validationEngine/QSOValidationRegistry.cpp \
+        validationEngine/QSOValidationRule.cpp \
+        validationEngine/QSOValidationTask.cpp \
+        validationEngine/rules/QSODuplicateRule.cpp \
+        validationEngine/rules/QSOFrequencyRule.cpp \
+        validationEngine/rules/QSOTimeRule.cpp
 
 HEADERS += \
         awards/AwardCanadaAward.h \
@@ -412,6 +427,7 @@ HEADERS += \
         models/AwardsTableModel.h \
         models/DxccTableModel.h \
         models/LogbookModel.h \
+        models/QSOValidationModel.h \
         models/RigTypeModel.h \
         models/RotTypeModel.h \
         models/SearchFilterProxyModel.h \
@@ -504,6 +520,10 @@ HEADERS += \
         ui/QSOFilterDetail.h \
         ui/component/QSOFilterDateRangeEdit.h \
         ui/QSOFilterDialog.h \
+        ui/QSOValidationChangesDialog.h \
+        ui/QSOValidationDialog.h \
+        ui/QSOValidationInspector.h \
+        ui/QSOValidationRulesDialog.h \
         ui/QTableQSOView.h \
         ui/ShowUploadDialog.h \
         ui/SplashScreen.h \
@@ -527,12 +547,23 @@ HEADERS += \
         ui/component/MultilineTextDelegate.h \
         ui/component/LogbookFieldComboBox.h \
         ui/component/MultiselectCompleter.h \
+        ui/component/QSOValidationQueueView.h \
+        ui/component/QSOValidationStyle.h \
         ui/component/RepeatButton.h \
         ui/component/ShutdownAwareWidget.h \
         ui/component/SmartSearchBox.h \
         ui/component/SqlHighlighter.h \
         ui/component/StyleItemDelegate.h \
-        ui/component/SwitchButton.h
+        ui/component/SwitchButton.h \
+        validationEngine/QSOValidationContext.h \
+        validationEngine/QSOValidationEngine.h \
+        validationEngine/QSOValidationRegistry.h \
+        validationEngine/QSOValidationRule.h \
+        validationEngine/QSOValidationTask.h \
+        validationEngine/QSOValidationTypes.h \
+        validationEngine/rules/QSODuplicateRule.h \
+        validationEngine/rules/QSOFrequencyRule.h \
+        validationEngine/rules/QSOTimeRule.h
 
 FORMS += \
         awards/PGAHunterTable.ui \
@@ -584,6 +615,13 @@ FORMS += \
         ui/QSODetailDialog.ui \
         ui/QSOFilterDetail.ui \
         ui/QSOFilterDialog.ui \
+        ui/QSOValidationChangesDialog.ui \
+        ui/QSOValidationDialog.ui \
+        ui/QSOValidationFrequencyEditor.ui \
+        ui/QSOValidationInspector.ui \
+        ui/QSOValidationRuleRow.ui \
+        ui/QSOValidationRulesDialog.ui \
+        ui/QSOValidationTextEditor.ui \
         ui/RigWidget.ui \
         ui/RotatorWidget.ui \
         ui/SettingsDialog.ui \

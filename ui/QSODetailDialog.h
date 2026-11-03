@@ -2,6 +2,7 @@
 #define QLOG_UI_QSODETAILDIALOG_H
 
 #include <QDialog>
+#include <QIcon>
 #include <QDataWidgetMapper>
 #include <QItemDelegate>
 #include <QLabel>
@@ -119,7 +120,9 @@ private:
         SubmitModelError = 3
     };
 
+    bool validateConsistency();
     bool highlightInvalid(QLabel *, bool, const QString&);
+    static void setHighlight(QWidget *widget, const char *property, bool enabled = true);
     void blockMappedWidgetSignals(bool);
     void drawDXOnMap(const QString &label, const Gridsquare &dxGrid);
     void drawMyQTHOnMap(const QString &label, const Gridsquare &myGrid);
@@ -136,9 +139,7 @@ private:
     QPointer<QDataWidgetMapper> mapper;
     QPointer<LogbookModelPrivate> model;
     QSqlRecord *editedRecord;
-    QPointer<QPushButton> editButton;
-    QPointer<QPushButton> resetButton;
-    QPointer<QPushButton> lookupButton;
+    QIcon lookupIdleIcon;
     QPointer<QMovie> lookupButtonMovie;
     qint64 timeLockDiff;
     double freqLockDiff;

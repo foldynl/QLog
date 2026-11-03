@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>QSOValidationChangesDialog</class>
+ <widget class="QDialog" name="QSOValidationChangesDialog">
+  <property name="windowTitle"><string>Review shared changes</string></property>
+  <property name="sizeGripEnabled"><bool>true</bool></property>
+  <property name="geometry"><rect><x>0</x><y>0</y><width>900</width><height>520</height></rect></property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <item><widget class="QLabel" name="summaryLabel"><property name="text"><string>Review changes before saving.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+   <item><widget class="QTableWidget" name="changesView"><property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property><property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property><property name="alternatingRowColors"><bool>true</bool></property><property name="wordWrap"><bool>false</bool></property>
+    <attribute name="verticalHeaderVisible"><bool>false</bool></attribute>
+    <column><property name="text"><string>QSO</string></property></column>
+    <column><property name="text"><string>Field</string></property></column>
+    <column><property name="text"><string>Current value</string></property></column>
+    <column><property name="text"><string>New value</string></property></column>
+   </widget></item>
+   <item><widget class="QLabel" name="batchLabel"><property name="text"><string>Changes are saved in short batches. If saving is stopped or fails, completed batches remain saved and the remaining edits are kept.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+   <item><widget class="QDialogButtonBox" name="buttonBox"><property name="standardButtons"><set>QDialogButtonBox::Cancel|QDialogButtonBox::Save</set></property></widget></item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection><sender>buttonBox</sender><signal>accepted()</signal><receiver>QSOValidationChangesDialog</receiver><slot>accept()</slot></connection>
+  <connection><sender>buttonBox</sender><signal>rejected()</signal><receiver>QSOValidationChangesDialog</receiver><slot>reject()</slot></connection>
+ </connections>
+</ui>

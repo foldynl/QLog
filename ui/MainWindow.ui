@@ -52,7 +52,7 @@
      <x>0</x>
      <y>0</y>
      <width>913</width>
-     <height>25</height>
+     <height>26</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFile">
@@ -75,6 +75,8 @@
     <addaction name="separator"/>
     <addaction name="actionImport"/>
     <addaction name="actionExport"/>
+    <addaction name="separator"/>
+    <addaction name="actionCheckLogbook"/>
     <addaction name="separator"/>
     <addaction name="actionAwards"/>
     <addaction name="actionDXCCSubmission"/>
@@ -167,11 +169,57 @@
    <addaction name="menuHelp"/>
   </widget>
   <widget class="QStatusBar" name="statusBar">
+   <widget class="QProgressBar" name="validationProgressBar">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>100</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="sizePolicy">
+     <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
+      <horstretch>0</horstretch>
+      <verstretch>0</verstretch>
+     </sizepolicy>
+    </property>
+    <property name="cursor">
+     <cursorShape>PointingHandCursor</cursorShape>
+    </property>
+    <property name="focusPolicy">
+     <enum>Qt::StrongFocus</enum>
+    </property>
+    <property name="toolTip">
+     <string>Show the logbook check and its results</string>
+    </property>
+    <property name="accessibleName">
+     <string>Logbook check progress</string>
+    </property>
+    <property name="value">
+     <number>0</number>
+    </property>
+    <property name="format">
+     <string>Check: %p%</string>
+    </property>
+   </widget>
    <widget class="QPushButton" name="backupWarningButton">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>100</width>
+      <height>30</height>
+     </rect>
+    </property>
     <property name="font">
      <font>
+      <weight>75</weight>
       <bold>true</bold>
      </font>
+    </property>
+    <property name="toolTip">
+     <string>Backup could not be completed. Check Settings → Backup.</string>
     </property>
     <property name="styleSheet">
      <string notr="true">QPushButton#backupWarningButton {
@@ -188,9 +236,6 @@ QPushButton#backupWarningButton:pressed {
     </property>
     <property name="text">
      <string>Backup failed</string>
-    </property>
-    <property name="toolTip">
-     <string>Backup could not be completed. Check Settings → Backup.</string>
     </property>
    </widget>
   </widget>
@@ -339,8 +384,7 @@ QPushButton#backupWarningButton:pressed {
   </widget>
   <action name="actionQuit">
    <property name="icon">
-    <iconset theme="application-exit">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="application-exit"/>
    </property>
    <property name="text">
     <string>Quit</string>
@@ -360,8 +404,7 @@ QPushButton#backupWarningButton:pressed {
   </action>
   <action name="actionSettings">
    <property name="icon">
-    <iconset theme="document-properties">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="document-properties"/>
    </property>
    <property name="text">
     <string>&amp;Settings</string>
@@ -388,8 +431,7 @@ QPushButton#backupWarningButton:pressed {
   </action>
   <action name="actionNewContact">
    <property name="icon">
-    <iconset theme="document-new">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="document-new"/>
    </property>
    <property name="text">
     <string>New QSO - Clear</string>
@@ -421,10 +463,17 @@ QPushButton#backupWarningButton:pressed {
     <bool>true</bool>
    </property>
   </action>
+  <action name="actionCheckLogbook">
+   <property name="icon">
+    <iconset theme="dialog-ok-apply"/>
+   </property>
+   <property name="text">
+    <string>Check Logbook</string>
+   </property>
+  </action>
   <action name="actionImport">
    <property name="icon">
-    <iconset theme="document-import">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="document-import"/>
    </property>
    <property name="text">
     <string>&amp;Import</string>
@@ -435,8 +484,7 @@ QPushButton#backupWarningButton:pressed {
   </action>
   <action name="actionExport">
    <property name="icon">
-    <iconset theme="document-export">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="document-export"/>
    </property>
    <property name="text">
     <string>&amp;Export</string>
@@ -465,8 +513,7 @@ QPushButton#backupWarningButton:pressed {
   </action>
   <action name="actionAbout">
    <property name="icon">
-    <iconset theme="help-about">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="help-about"/>
    </property>
    <property name="text">
     <string>&amp;About</string>
@@ -477,8 +524,7 @@ QPushButton#backupWarningButton:pressed {
   </action>
   <action name="actionSaveContact">
    <property name="icon">
-    <iconset theme="document-save">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="document-save"/>
    </property>
    <property name="text">
     <string>New QSO - Save</string>
@@ -519,8 +565,7 @@ QPushButton#backupWarningButton:pressed {
   </action>
   <action name="actionStatistics">
    <property name="icon">
-    <iconset theme="x-office-spreadsheet">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="x-office-spreadsheet"/>
    </property>
    <property name="text">
     <string>S&amp;tatistics</string>
@@ -530,6 +575,9 @@ QPushButton#backupWarningButton:pressed {
    </property>
   </action>
   <action name="actionQSLGallery">
+   <property name="icon">
+    <iconset theme="folder-pictures"/>
+   </property>
    <property name="text">
     <string>QSL &amp;Gallery</string>
    </property>
@@ -539,8 +587,7 @@ QPushButton#backupWarningButton:pressed {
   </action>
   <action name="actionDeveloperTools">
    <property name="icon">
-    <iconset theme="applications-science">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="applications-science"/>
    </property>
    <property name="text">
     <string>Developer Tools</string>
@@ -554,8 +601,7 @@ QPushButton#backupWarningButton:pressed {
   </action>
   <action name="actionPrintQslLabels">
    <property name="icon">
-    <iconset theme="document-print">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="document-print"/>
    </property>
    <property name="text">
     <string>Print QS&amp;L</string>
@@ -641,8 +687,7 @@ QPushButton#backupWarningButton:pressed {
   </action>
   <action name="actionAwards">
    <property name="icon">
-    <iconset theme="application-certificate">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="application-certificate"/>
    </property>
    <property name="text">
     <string>&amp;Awards</string>
@@ -653,8 +698,7 @@ QPushButton#backupWarningButton:pressed {
   </action>
   <action name="actionDXCCSubmission">
    <property name="icon">
-    <iconset theme="application-certificate">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="application-certificate"/>
    </property>
    <property name="text">
     <string>DXCC &amp;Submission List</string>
@@ -707,8 +751,7 @@ QPushButton#backupWarningButton:pressed {
   </action>
   <action name="actionWikiHelp">
    <property name="icon">
-    <iconset theme="help">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="help"/>
    </property>
    <property name="text">
     <string>&amp;Wiki</string>
@@ -1094,8 +1137,7 @@ QPushButton#backupWarningButton:pressed {
   </action>
   <action name="actionServiceUpload">
    <property name="icon">
-    <iconset theme="mail-send">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="mail-send"/>
    </property>
    <property name="text">
     <string>Upload</string>
@@ -1298,10 +1340,36 @@ QPushButton#backupWarningButton:pressed {
  </resources>
  <connections>
   <connection>
+   <sender>actionCheckLogbook</sender>
+   <signal>triggered()</signal>
+   <receiver>MainWindow</receiver>
+   <slot>showQSOValidation()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>-1</x>
+     <y>-1</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
    <sender>backupWarningButton</sender>
    <signal>clicked()</signal>
    <receiver>MainWindow</receiver>
    <slot>showSettings()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+   </hints>
   </connection>
   <connection>
    <sender>actionQuit</sender>
@@ -2074,6 +2142,7 @@ QPushButton#backupWarningButton:pressed {
  </connections>
  <slots>
   <signal>settingsChanged()</signal>
+  <slot>showQSOValidation()</slot>
   <slot>saveContact()</slot>
   <slot>resetContact()</slot>
   <slot>showSettings()</slot>
