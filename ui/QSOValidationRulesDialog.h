@@ -21,6 +21,11 @@ private:
     bool saveRules(const QStringList &ids, bool enabled);
     Ui::QSOValidationRulesDialog *ui;
     bool changed = false;
+    void setAllRulesState(bool state);
+
+private slots:
+    void checkAllRules();
+    void uncheckAllRules();
 };
 
 #endif

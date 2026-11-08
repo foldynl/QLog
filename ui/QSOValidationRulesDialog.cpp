@@ -40,6 +40,8 @@ QSOValidationRulesDialog::QSOValidationRulesDialog(bool locked, QWidget *parent)
     setTabOrder(previous, ui->saveButton);
 
     ui->saveButton->setEnabled(!locked);
+    ui->selectAllButton->setEnabled(!locked);
+    ui->unselectAllButton->setEnabled(!locked);
 
     if ( locked )
         ui->buttonBox->button(QDialogButtonBox::Cancel)->setText(tr("Close"));
@@ -109,4 +111,29 @@ bool QSOValidationRulesDialog::saveRules(const QStringList &ids, bool enabled)
         changed = true;
     }
     return true;
+}
+
+void QSOValidationRulesDialog::setAllRulesState(bool state)
+{
+    FCT_IDENTIFICATION;
+
+    const QList<QCheckBox *> checkBoxes = ui->rulesContent->findChildren<QCheckBox *>();
+
+    for ( QCheckBox *checkBox : checkBoxes )
+        checkBox->setChecked(state);
+
+}
+
+void QSOValidationRulesDialog::checkAllRules()
+{
+    FCT_IDENTIFICATION;
+
+    setAllRulesState(true);
+}
+
+void QSOValidationRulesDialog::uncheckAllRules()
+{
+    FCT_IDENTIFICATION;
+
+    setAllRulesState(false);
 }
