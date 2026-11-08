@@ -37,9 +37,11 @@ signals:
     void valueChanged(const QString &field, const QVariant &value);
     void relatedRequested(qint64 id);
     void deletionRequested(qint64 id, qint64 keeper, bool remove);
+    void textRepairRequested(const QVariantMap &values);
 
 private slots:
     void showComparison();
+    void prepareTextRepair();
 
 private:
     QWidget *createEditor(const QString &field, QSOValidationField::Type type, const QVariant &value,
@@ -52,6 +54,7 @@ private:
     void updateDeletionButtons();
     void toggleDeletion(qint64 id);
     void changeValue(const QString &field, const QVariant &value);
+    void showTextProblems(const QStringList &bands, const QStringList &modes);
     Ui::QSOValidationInspector *ui;
     QSqlRecord schema;
     QHash<QString, QString> labels;

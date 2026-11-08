@@ -13,6 +13,7 @@ struct QSOValidationIssue
     QSOValidationRuleInfo::Severity severity = QSOValidationRuleInfo::WARNING;
     QStringList messages;
     QStringList fields;
+    QVector<QSOValidationTextProblem> textProblems;
     QList<qint64> relatedIds;
 };
 
@@ -50,6 +51,7 @@ public:
     QList<QSOValidationIssue> issues(qint64 id) const;
     static QString displayValue(const QVariant &value, QSOValidationField::Type type, const LogLocale &locale);
     static QString displayMode(const QSqlRecord &record);
+    static QString displayInvalidText(const QString &value, QString::size_type offset = 0);
 
 private:
     struct Row

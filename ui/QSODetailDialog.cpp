@@ -2219,8 +2219,14 @@ bool QSODetailDialog::validateConsistency()
     FCT_IDENTIFICATION;
     QSqlRecord record = model->record(0);
     QStringList columns;
-    for ( const auto &rule : QSOValidationEngine::rules() )
-        columns.append(rule.columns);
+    QStringList enabled;
+    const QStringList configured = QSOValidationEngine::enabledRules();
+    for ( const QSOValidationRuleInfo &rule : QSOValidationEngine::rules() )
+        if ( rule.checkInDetail && configured.contains(rule.id) )
+        {
+            columns.append(rule.columns);
+            enabled.append(rule.id);
+        }
     columns.removeDuplicates();
     for ( const QString &name : columns )
     {
@@ -2241,7 +2247,7 @@ bool QSODetailDialog::validateConsistency()
         }
         record.setValue(column, value);
     }
-    const auto result = QSOValidationEngine::validateQSO(record, QSqlDatabase::database());
+    const QSOValidationResult result = QSOValidationEngine::validateQSO(record, QSqlDatabase::database(), enabled);
     const QHash<int, QLabel *> labels = {
         {LogbookModel::COLUMN_TIME_ON, ui->timeOnLabel},
         {LogbookModel::COLUMN_TIME_OFF, ui->timeOffLabel},

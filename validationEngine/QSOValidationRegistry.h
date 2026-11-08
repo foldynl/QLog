@@ -7,7 +7,8 @@
 class QSOValidationRegistry
 {
 public:
-    static QList<QSharedPointer<QSOValidationRule>> create(const QStringList *enabled = nullptr);
+    static QList<QSharedPointer<QSOValidationRule>> create(const QStringList *enabled = nullptr,
+                                                         const QSqlRecord &schema = QSqlRecord());
 };
 
 #endif

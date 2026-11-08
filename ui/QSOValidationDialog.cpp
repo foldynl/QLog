@@ -52,6 +52,13 @@ QSOValidationDialog::QSOValidationDialog(QSOValidationEngine *validationEngine, 
     inspector = new QSOValidationInspector(schema, fieldLabels, this);
 
     ui->inspectorHostLayout->addWidget(inspector);
+    connect(inspector, &QSOValidationInspector::textRepairRequested, this, [this](const QVariantMap &repairs)
+    {
+        for ( QVariantMap::const_iterator value = repairs.constBegin(); value != repairs.constEnd(); ++value )
+            editValue(value.key(), value.value());
+        model->setDraft(currentId, drafts.contains(currentId));
+        showCurrentIssue();
+    });
     filter->setSourceModel(model);
     ui->queueView->setModel(filter);
     filter->sort(QSOValidationModel::SEVERITY, Qt::AscendingOrder);
@@ -82,7 +89,12 @@ QSOValidationDialog::QSOValidationDialog(QSOValidationEngine *validationEngine, 
         filter->sort(columns.at(index), index == 1 ? Qt::DescendingOrder : Qt::AscendingOrder);
     });
     connect(inspector, &QSOValidationInspector::navigationRequested, this, &QSOValidationDialog::changeIssue);
-    connect(inspector, &QSOValidationInspector::valueChanged, this, &QSOValidationDialog::editValue);
+    connect(inspector, &QSOValidationInspector::valueChanged, this, [this](const QString &field, const QVariant &value)
+    {
+        editValue(field, value);
+        model->setDraft(currentId, drafts.contains(currentId));
+        updateState();
+    });
     connect(inspector, &QSOValidationInspector::relatedRequested, this, [this](qint64 id)
     {
         if ( !filter->mapFromSource(model->indexForId(id)).isValid() )
@@ -443,9 +455,6 @@ void QSOValidationDialog::editValue(const QString &field, const QVariant &value)
 
     if ( draft.values.isEmpty() && !draft.keeper )
         drafts.remove(currentId);
-
-    model->setDraft(currentId, drafts.contains(currentId));
-    updateState();
 }
 
 void QSOValidationDialog::markDeletion(qint64 id, qint64 keeper, bool remove)

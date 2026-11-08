@@ -6,6 +6,7 @@
 #include "validationEngine/QSOValidationTask.h"
 #include "validationEngine/rules/QSODuplicateRule.h"
 #include "validationEngine/rules/QSOFrequencyRule.h"
+#include "validationEngine/rules/QSOInvalidCharactersRule.h"
 #include "core/LogParam.h"
 #include "models/QSOValidationModel.h"
 
@@ -38,6 +39,19 @@ private slots:
     void initTestCase();
     void cleanupTestCase();
     void rulesAndPreferences();
+    void invalidCharacters_data();
+    void invalidCharacters();
+    void invalidCharacterFieldsAreGrouped();
+    void invalidCharacterPositionsAndSafeText();
+    void invalidCharacterBoundaries();
+    void invalidTextPresentation();
+    void invalidCharacterScanAndProjection();
+    void textRepairAndRecheck();
+    void textRepairRejectsOtherChanges();
+    void manualTextEdits_data();
+    void manualTextEdits();
+    void textRepairDetectsConflict();
+    void compactFindingSnapshots();
     void duplicateSubmodes_data();
     void duplicateSubmodes();
     void duplicateKeyBoundaries();
@@ -138,6 +152,12 @@ void QSOValidationTest::initTestCase()
     columns[LogbookModel::COLUMN_EQSL_QSL_RCVD] = "eqsl_qsl_rcvd TEXT";
     columns[LogbookModel::COLUMN_EQSL_QSL_SENT] = "eqsl_qsl_sent TEXT";
     columns[LogbookModel::COLUMN_COMMENT] = "comment TEXT";
+    columns[LogbookModel::COLUMN_NAME] = "name TEXT";
+    columns[LogbookModel::COLUMN_NAME_INTL] = "name_intl TEXT";
+    columns[LogbookModel::COLUMN_COMMENT_INTL] = "comment_intl TEXT";
+    columns[LogbookModel::COLUMN_ADDRESS_INTL] = "address_intl TEXT";
+    columns[LogbookModel::COLUMN_FIELDS] = "fields TEXT";
+    columns[LogbookModel::COLUMN_CHECK] = "\"check\" TEXT";
     QVERIFY(query.exec("CREATE TABLE contacts(" + columns.join(',') + ")"));
     QVERIFY(query.exec("CREATE INDEX time_idx ON contacts(start_time)"));
     QVERIFY(query.exec("CREATE TABLE bands(name TEXT, start_freq REAL, end_freq REAL, sat_designator TEXT)"));
@@ -187,11 +207,303 @@ QSOValidationChange QSOValidationTest::deletionRequest(qint64 id, qint64 keeper)
 
 void QSOValidationTest::rulesAndPreferences()
 {
-    QCOMPARE(QSOValidationEngine::rules().size(), 3);
+    QCOMPARE(QSOValidationEngine::rules().size(), 4);
+    for ( const QSOValidationRuleInfo &rule : QSOValidationEngine::rules() )
+        QCOMPARE(rule.checkInDetail, rule.id != "xml_invalid_characters");
     QVERIFY(QSOValidationEngine::enabledRules().contains("possible_duplicate"));
     QVERIFY(QSOValidationEngine::setRuleEnabled("possible_duplicate", false));
     QVERIFY(!QSOValidationEngine::enabledRules().contains("possible_duplicate"));
     QVERIFY(QSOValidationEngine::setRuleEnabled("possible_duplicate", true));
+}
+
+void QSOValidationTest::invalidCharacters_data()
+{
+    QTest::addColumn<QString>("text");
+    QTest::addColumn<bool>("invalid");
+    QTest::newRow("empty") << QString() << false;
+    QTest::newRow("literal-punctuation") << QString("A & B < C > D \"quoted\"") << false;
+    QTest::newRow("whitespace") << QString(" \t\r\n ") << false;
+    QTest::newRow("international") << QString::fromUtf8("Žluťoučký 東京") << false;
+    QTest::newRow("nul") << QString("a") + QChar(0) + "b" << true;
+    QTest::newRow("control") << QString("a") + QChar(0x1c) + "b" << true;
+    QTest::newRow("vertical-tab") << QString(QChar(0x0b)) << true;
+    QTest::newRow("form-feed") << QString(QChar(0x0c)) << true;
+    QTest::newRow("c1-controls-are-legal") << QString(QChar(0x85)) << false;
+    QTest::newRow("fffd") << QString(QChar(0xfffd)) << false;
+    QTest::newRow("fffe") << QString(QChar(0xfffe)) << true;
+    QTest::newRow("ffff") << QString(QChar(0xffff)) << true;
+    QTest::newRow("valid-surrogates") << QString(QChar(0xd83d)) + QChar(0xde00) << false;
+    QTest::newRow("isolated-high") << QString(QChar(0xd83d)) << true;
+    QTest::newRow("isolated-low") << QString(QChar(0xde00)) << true;
+    QTest::newRow("separated-surrogates") << QString(QChar(0xd83d)) + QChar(0x1c) + QChar(0xde00) << true;
+}
+
+void QSOValidationTest::invalidCharacters()
+{
+    QFETCH(QString, text);
+    QFETCH(bool, invalid);
+    QCOMPARE(XmlText::hasInvalidCharacters(text), invalid);
+    QSqlRecord qso = record();
+    qso.setValue("comment", text);
+    const QSOValidationResult result = QSOValidationEngine::validateQSO(qso, db, {"xml_invalid_characters"});
+    QCOMPARE(result.items.size(), invalid ? 1 : 0);
+    if ( invalid )
+    {
+        QCOMPARE(result.items.first().findings.size(), 1);
+        QCOMPARE(result.items.first().findings.first().fields, QStringList{"comment"});
+        QCOMPARE(result.items.first().findings.first().severity, QSOValidationRuleInfo::ERROR);
+    }
+    QCOMPARE(qso.value("comment").toString(), text);
+}
+
+void QSOValidationTest::invalidCharacterFieldsAreGrouped()
+{
+    QSqlRecord qso = record();
+    qso.setValue("name_intl", QString::fromUtf8("Žan") + QChar(0x1c));
+    qso.setValue("comment", QString("x") + QString(8, QChar(1)) + "y");
+    qso.setValue("address_intl", QString("street") + QChar(0x1d));
+    const QSOValidationResult result = QSOValidationEngine::validateQSO(qso, db, {"xml_invalid_characters"});
+    QCOMPARE(result.items.size(), 1);
+    QCOMPARE(result.items.first().findings.size(), 1);
+    const QStringList fields = result.items.first().findings.first().fields;
+    QCOMPARE(fields.size(), 3);
+    QVERIFY(fields.contains("name_intl"));
+    QVERIFY(fields.contains("comment"));
+    QVERIFY(fields.contains("address_intl"));
+    QSOValidationModel model;
+    model.setResults(result);
+    QCOMPARE(model.rowCount(), 1);
+    const QList<QSOValidationIssue> issues = model.issues(1);
+    QCOMPARE(issues.size(), 1);
+    QCOMPARE(issues.first().textProblems.size(), 3);
+    int count = 0;
+    for ( const QSOValidationTextProblem &problem : issues.first().textProblems )
+        count += problem.characters.size();
+    QCOMPARE(count, 10);
+}
+
+void QSOValidationTest::invalidCharacterPositionsAndSafeText()
+{
+    const QString original = QString(" ") + QChar(0xd83d) + QChar(0xde00) + "A" + QChar(0x1c)
+        + "\r\n& <text> " + QChar(0xd800) + QChar(1) + QChar(0xdc00);
+    const QVector<XmlText::InvalidCharacter> invalid = XmlText::invalidCharacters(original);
+    QCOMPARE(invalid.size(), 4);
+    QCOMPARE(invalid.first().code, ushort(0x1c));
+    QCOMPARE(invalid.first().offset, QString::size_type(4));
+    QCOMPARE(invalid.first().position, QString::size_type(4));
+    const QString clean = XmlText::safeText(original);
+    QCOMPARE(clean, QString(" ") + QChar(0xd83d) + QChar(0xde00) + "A\r\n& <text> ");
+    QCOMPARE(XmlText::safeText(original, QChar(' ')), QString(" ") + QChar(0xd83d) + QChar(0xde00) + "A \r\n& <text>    ");
+    QCOMPARE(XmlText::safeText(QString("First") + QChar(0x1c) + "Second", QChar(' ')), QString("First Second"));
+    QVERIFY(XmlText::hasInvalidCharacters(original));
+    QVERIFY(!XmlText::hasInvalidCharacters(clean));
+    QVERIFY(!XmlText::hasInvalidCharacters(QString()));
+    QVERIFY(XmlText::invalidCharacters(clean).isEmpty());
+    QCOMPARE(XmlText::safeText(clean).constData(), clean.constData());
+    const QString many(4096, QChar(0));
+    QCOMPARE(XmlText::invalidCharacters(many).size(), 4096);
+    QCOMPARE(XmlText::invalidCharacters(many).last().position, QString::size_type(4096));
+    QCOMPARE(XmlText::safeText(many), QString(""));
+    QCOMPARE(XmlText::safeText(many, QChar(' ')), QString(4096, QChar(' ')));
+    const QString legal = QString(QChar(0xfdd0)) + QChar(0xdbff) + QChar(0xdfff);
+    QVERIFY(XmlText::invalidCharacters(legal).isEmpty());
+    QCOMPARE(XmlText::safeText(legal), legal);
+}
+
+void QSOValidationTest::invalidTextPresentation()
+{
+    const QString large = QString("a") + QChar(1);
+    const QString original = large.repeated(20000);
+    const QString preview = QSOValidationModel::displayInvalidText(original);
+    QVERIFY(preview.size() <= 168);
+    QVERIFY(preview.contains(QString::fromUtf8("⟦U+0001⟧")));
+    QVERIFY(preview.endsWith(QChar(0x2026)));
+    const QString emoji = (QString(QChar(0xd83d)) + QChar(0xde00)).repeated(1000);
+    QVERIFY(XmlText::invalidCharacters(QSOValidationModel::displayInvalidText(emoji, 1001)).isEmpty());
+    QCOMPARE(QSOValidationModel::displayInvalidText(QString("& <literal>")), QString("& <literal>"));
+    QCOMPARE(QSOValidationModel::displayInvalidText(QString()), QString());
+}
+
+void QSOValidationTest::invalidCharacterBoundaries()
+{
+    for ( uint code = 0; code <= 0xffff; ++code )
+    {
+        const bool legal = code == 9 || code == 10 || code == 13
+            || (code >= 0x20 && code <= 0xd7ff) || (code >= 0xe000 && code <= 0xfffd);
+        const QString text{QChar(static_cast<ushort>(code))};
+        QCOMPARE(XmlText::hasInvalidCharacters(text), !legal);
+        QCOMPARE(XmlText::invalidCharacters(text).isEmpty(), legal);
+        QCOMPARE(XmlText::safeText(text), legal ? text : QString(""));
+        QCOMPARE(XmlText::safeText(text, QChar(' ')), legal ? text : QString(" "));
+    }
+}
+
+void QSOValidationTest::invalidCharacterScanAndProjection()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,callsign,mode,band) VALUES(9401,'2026-03-03 12:00:00','OK4ABC','SSB','20m')"));
+    const QString bad = QString("Name") + QChar(0) + "Tail" + QChar(0x1c);
+    QVERIFY(query.prepare("UPDATE contacts SET name_intl=? WHERE id=9401"));
+    query.addBindValue(bad);
+    QVERIFY(query.exec());
+    QSOValidationTask task;
+    task.path = db.databaseName();
+    task.enabled = QStringList{"xml_invalid_characters"};
+    task.start();
+    QVERIFY(task.wait(5000));
+    QVERIFY2(task.result.error.isEmpty(), qPrintable(task.result.error));
+    QCOMPARE(task.result.items.size(), 1);
+    QCOMPARE(task.result.items.first().record.value("id").toLongLong(), qint64(9401));
+    QCOMPARE(task.result.items.first().findings.first().fields, QStringList{"name_intl"});
+    QVERIFY(query.exec("SELECT name_intl,id,comment FROM contacts WHERE id=9401"));
+    QVERIFY(query.next());
+    QSOValidationContext context;
+    QSOInvalidCharactersRule rule(db.record("contacts"));
+    rule.check(query.record(), context);
+    QCOMPARE(context.result.items.size(), 1);
+    QCOMPARE(context.result.items.first().findings.first().textProblems.first().characters.first().offset, QString::size_type(4));
+    QCOMPARE(query.value("name_intl").toString(), bad);
+    query.finish();
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=9401"));
+}
+
+void QSOValidationTest::textRepairAndRecheck()
+{
+    QSqlQuery query(db);
+    const QString original = QString(" \tName ") + QChar(0x1c) + "\r\n& <text>  ";
+    QVERIFY(query.prepare("INSERT INTO contacts(id,start_time,callsign,band,mode,name_intl,comment,\"check\") VALUES(9402,'2026-03-03 12:00:00','OK5ABC',?,'SSB',?,?,?)"));
+    const QString originalBand = QString(" 20m") + QChar(0x1c) + " ";
+    query.addBindValue(originalBand);
+    query.addBindValue(original);
+    query.addBindValue(QString(QChar(1)));
+    query.addBindValue(original);
+    QVERIFY(query.exec());
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy scanned(&engine, &QSOValidationEngine::resultsChanged);
+    engine.startCheck();
+    QTRY_COMPARE(scanned.count(), 1);
+    QVERIFY2(engine.results().error.isEmpty(), qPrintable(engine.results().error));
+    QSOValidationChange change;
+    change.before = change.after = record(9402);
+    change.after.setValue("name_intl", XmlText::safeText(original, QChar(' ')));
+    change.after.setValue("comment", QString(" "));
+    change.after.setValue("band", XmlText::safeText(originalBand, QChar(' ')));
+    change.after.setValue("check", XmlText::safeText(original, QChar(' ')));
+    change.fields = QStringList{"name_intl", "comment", "band", "name_intl", "check"};
+    QSignalSpy preview(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges({change});
+    QTRY_COMPARE(preview.count(), 1);
+    QCOMPARE(record(9402).value("name_intl").toString(), original);
+    QCOMPARE(engine.preview().changes.size(), 1);
+    QCOMPARE(engine.preview().changes.first().fields.count("name_intl"), 1);
+    QCOMPARE(engine.preview().changes.first().after.value("name_intl").toString(), XmlText::safeText(original, QChar(' ')));
+    QVERIFY(!engine.preview().changes.first().after.value("comment").isNull());
+    QSignalSpy saved(&engine, &QSOValidationEngine::changesApplied);
+    engine.applyChanges();
+    QTRY_COMPARE(saved.count(), 1);
+    QCOMPARE(record(9402).value("name_intl").toString(), XmlText::safeText(original, QChar(' ')));
+    QCOMPARE(record(9402).value("comment").toString(), QString(" "));
+    QCOMPARE(record(9402).value("band").toString(), XmlText::safeText(originalBand, QChar(' ')));
+    QCOMPARE(record(9402).value("check").toString(), XmlText::safeText(original, QChar(' ')));
+    const QVector<QSOValidationChange> committed = qvariant_cast<QVector<QSOValidationChange>>(saved.first().first());
+    QSignalSpy updated(&engine, &QSOValidationEngine::resultsUpdated);
+    engine.recheckQSOs(committed);
+    QTRY_COMPARE(updated.count(), 1);
+    QSOValidationModel model;
+    model.setResults(engine.results());
+    QVERIFY(!model.indexForId(9402).isValid());
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=9402"));
+}
+
+void QSOValidationTest::textRepairRejectsOtherChanges()
+{
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy failed(&engine, &QSOValidationEngine::operationFailed);
+    engine.prepareChanges(editRequests({1}, "name_intl", "An unrelated replacement"));
+    QTRY_COMPARE(failed.count(), 1);
+    QVERIFY(engine.preview().changes.isEmpty());
+    engine.prepareChanges(editRequests({1}, "fields", ""));
+    QTRY_COMPARE(failed.count(), 2);
+    QVERIFY(engine.preview().changes.isEmpty());
+}
+
+void QSOValidationTest::manualTextEdits_data()
+{
+    QTest::addColumn<QString>("original");
+    QTest::addColumn<QString>("proposed");
+    QTest::addColumn<bool>("allowed");
+    const QString bad = QString("Name") + QChar(0x1c);
+    QTest::newRow("edited-after-cleanup") << bad << QString("  New Name & <text>  ") << true;
+    QTest::newRow("empty-text") << bad << QString("") << true;
+    QTest::newRow("line-breaks") << bad << QString("First\r\nSecond\t") << true;
+    QTest::newRow("invalid-text") << bad << (QString("Other") + QChar(1)) << false;
+    QTest::newRow("unaffected-field") << QString("Name") << QString("Other") << false;
+}
+
+void QSOValidationTest::manualTextEdits()
+{
+    QFETCH(QString, original);
+    QFETCH(QString, proposed);
+    QFETCH(bool, allowed);
+    QSqlQuery query(db);
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=9404"));
+    QVERIFY(query.prepare("INSERT INTO contacts(id,name_intl) VALUES(9404,?)"));
+    query.addBindValue(original);
+    QVERIFY(query.exec());
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy preview(&engine, &QSOValidationEngine::previewReady);
+    QSignalSpy failed(&engine, &QSOValidationEngine::operationFailed);
+    engine.prepareChanges(editRequests({9404}, "name_intl", proposed));
+    QTRY_VERIFY(preview.count() + failed.count() == 1);
+    QCOMPARE(failed.isEmpty(), allowed);
+    QCOMPARE(record(9404).value("name_intl").toString(), original);
+    if ( allowed )
+    {
+        QCOMPARE(engine.preview().changes.size(), 1);
+        const QVariant value = engine.preview().changes.first().after.value("name_intl");
+        QCOMPARE(value.toString(), proposed);
+        QVERIFY(!value.isNull());
+    }
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=9404"));
+}
+
+void QSOValidationTest::textRepairDetectsConflict()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.prepare("INSERT INTO contacts(id,name_intl) VALUES(9403,?)"));
+    query.addBindValue(QString("Text") + QChar(1));
+    QVERIFY(query.exec());
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy preview(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges(editRequests({9403}, "name_intl", "Text"));
+    QTRY_COMPARE(preview.count(), 1);
+    QVERIFY(query.exec("UPDATE contacts SET name_intl='Changed elsewhere' WHERE id=9403"));
+    QSignalSpy applied(&engine, &QSOValidationEngine::applyFinished);
+    engine.applyChanges();
+    QTRY_COMPARE(applied.count(), 1);
+    QCOMPARE(applied.first().first().toInt(), 0);
+    QCOMPARE(record(9403).value("name_intl").toString(), QString("Changed elsewhere"));
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=9403"));
+}
+
+void QSOValidationTest::compactFindingSnapshots()
+{
+    QSqlRecord original = record();
+    original.setValue("name_intl", QString("Name") + QChar(1));
+    QSOValidationContext context;
+    QSOValidationFinding time;
+    time.fields = QStringList{"end_time"};
+    context.add(original, time);
+    QVERIFY(context.result.items.first().record.count() < original.count());
+    QSOValidationFinding text;
+    text.fields = QStringList{"name_intl"};
+    context.add(original, text);
+    const QSqlRecord snapshot = context.result.items.first().record;
+    QCOMPARE(snapshot.value("name_intl"), original.value("name_intl"));
+    QCOMPARE(snapshot.value("end_time"), original.value("end_time"));
+    QCOMPARE(snapshot.value("mode"), original.value("mode"));
+    QVERIFY(!snapshot.contains("comment"));
+    QCOMPARE(context.result.items.first().findings.size(), 2);
 }
 
 void QSOValidationTest::timeAndBand()
@@ -445,7 +757,7 @@ void QSOValidationTest::groupedIssueFields()
     QSOValidationItem item;
     item.record = query.record();
     QSOValidationFinding finding;
-    finding.ruleId = "xml_characters";
+    finding.ruleId = "invalid_characters";
     finding.message = "Invalid character in name";
     finding.fields << "name_intl";
     item.findings << finding;

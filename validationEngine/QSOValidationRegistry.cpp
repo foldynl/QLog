@@ -2,11 +2,12 @@
 #include "rules/QSOTimeRule.h"
 #include "rules/QSOFrequencyRule.h"
 #include "rules/QSODuplicateRule.h"
+#include "rules/QSOInvalidCharactersRule.h"
 #include "core/debug.h"
 
 MODULE_IDENTIFICATION("qlog.validationengine.qsovalidationregistry");
 
-QList<QSharedPointer<QSOValidationRule>> QSOValidationRegistry::create(const QStringList *enabled)
+QList<QSharedPointer<QSOValidationRule>> QSOValidationRegistry::create(const QStringList *enabled, const QSqlRecord &schema)
 {
     FCT_IDENTIFICATION;
 
@@ -15,7 +16,8 @@ QList<QSharedPointer<QSOValidationRule>> QSOValidationRegistry::create(const QSt
     {
         QSharedPointer<QSOValidationRule>(new QSOTimeRule),
         QSharedPointer<QSOValidationRule>(new QSOFrequencyRule),
-        QSharedPointer<QSOValidationRule>(new QSODuplicateRule)
+        QSharedPointer<QSOValidationRule>(new QSODuplicateRule),
+        QSharedPointer<QSOValidationRule>(new QSOInvalidCharactersRule(schema))
     };
 
     if ( enabled )

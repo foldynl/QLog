@@ -295,6 +295,7 @@ SOURCES += \
         validationEngine/QSOValidationTask.cpp \
         validationEngine/rules/QSODuplicateRule.cpp \
         validationEngine/rules/QSOFrequencyRule.cpp \
+        validationEngine/rules/QSOInvalidCharactersRule.cpp \
         validationEngine/rules/QSOTimeRule.cpp
 
 HEADERS += \
@@ -355,6 +356,7 @@ HEADERS += \
         core/QSOFilterDateRange.h \
         core/QuadKeyCache.h \
         core/WsjtxUDPReceiver.h \
+        core/XmlText.h \
         3rdparty/vincentlaucsb/csv-parser/csv.hpp \
         core/debug.h \
         core/EmergencyFrequency.h \
@@ -563,6 +565,7 @@ HEADERS += \
         validationEngine/QSOValidationTypes.h \
         validationEngine/rules/QSODuplicateRule.h \
         validationEngine/rules/QSOFrequencyRule.h \
+        validationEngine/rules/QSOInvalidCharactersRule.h \
         validationEngine/rules/QSOTimeRule.h
 
 FORMS += \
@@ -619,6 +622,7 @@ FORMS += \
         ui/QSOValidationDialog.ui \
         ui/QSOValidationFrequencyEditor.ui \
         ui/QSOValidationInspector.ui \
+        ui/QSOValidationPlainTextEditor.ui \
         ui/QSOValidationRuleRow.ui \
         ui/QSOValidationRulesDialog.ui \
         ui/QSOValidationTextEditor.ui \

@@ -6,6 +6,7 @@
 #include "core/debug.h"
 #include <QSqlQuery>
 #include <QSqlError>
+#include <QSqlDriver>
 #include <QUuid>
 #include <QCoreApplication>
 #include <QSet>
@@ -281,7 +282,7 @@ QString QSOValidationEngine::writeChange(QSqlQuery &query, QSOValidationChange &
         if ( change.before.value(field) != change.after.value(field) || change.before.value(field).isNull() != change.after.value(field).isNull() )
         {
             changedFields << field;
-            assignments << field + "=?";
+            assignments << query.driver()->escapeIdentifier(field, QSqlDriver::FieldName) + "=?";
         }
 
     change.fields = changedFields;
@@ -538,16 +539,16 @@ QString QSOValidationEngine::severityName(QSOValidationRuleInfo::Severity severi
     return QString();
 }
 
-const QList<QSOValidationField> QSOValidationEngine::editableFields(const QString &ruleId)
+const QList<QSOValidationField> QSOValidationEngine::editableFields(const QString &ruleId, const QSqlRecord &schema)
 {
     FCT_IDENTIFICATION;
 
     QList<QSOValidationField> fields;
     QSet<int> seen;
 
-    for ( const auto &rule : rules() )
-        if ( ruleId.isEmpty() || rule.id == ruleId )
-            for ( const auto &field : rule.editableFields )
+    for ( const QSharedPointer<QSOValidationRule> &rule : QSOValidationRegistry::create(nullptr, schema) )
+        if ( ruleId.isEmpty() || rule->info.id == ruleId )
+            for ( const QSOValidationField &field : rule->info.editableFields )
                 if ( !seen.contains(field.column) )
                 {
                     fields.append(field);
@@ -562,7 +563,7 @@ QSOValidationResult QSOValidationEngine::validateQSO(const QSqlRecord &record, Q
 
     QSOValidationContext context;
     context.database = database;
-    const QList<QSharedPointer<QSOValidationRule>> registryRules = QSOValidationRegistry::create(&enabled);
+    const QList<QSharedPointer<QSOValidationRule>> registryRules = QSOValidationRegistry::create(&enabled, database.record("contacts"));
     bool needBands = false;
 
     for ( const QSharedPointer<QSOValidationRule> &rule : registryRules )

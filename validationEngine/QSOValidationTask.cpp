@@ -7,6 +7,7 @@
 #include "data/Callsign.h"
 #include <QSqlQuery>
 #include <QSqlError>
+#include <QSqlDriver>
 #include <QUuid>
 #include <QElapsedTimer>
 #include <QSet>
@@ -65,7 +66,7 @@ void QSOValidationTask::scan(QSqlDatabase database)
     QSOValidationContext context;
     context.database = database;
     context.scanning = true;
-    const QList<QSharedPointer<QSOValidationRule>> rules = QSOValidationRegistry::create(&enabled);
+    const QList<QSharedPointer<QSOValidationRule>> rules = QSOValidationRegistry::create(&enabled, database.record("contacts"));
 
     if ( rules.isEmpty() )
         return;
@@ -86,6 +87,8 @@ void QSOValidationTask::scan(QSqlDatabase database)
     }
 
     columns.removeDuplicates();
+    for ( QString &column : columns )
+        column = database.driver()->escapeIdentifier(column, QSqlDriver::FieldName);
 
     QSqlQuery query(database);
     qint64 total = 0;
@@ -157,20 +160,11 @@ bool QSOValidationTask::sameRecord(const QSqlRecord &left, const QSqlRecord &rig
     return true;
 }
 
-bool QSOValidationTask::normalizeValue(QSqlDatabase database, const QHash<QString, QSOValidationField::Type> &fields,
+bool QSOValidationTask::normalizeValue(QSqlDatabase database, QSOValidationField::Type type,
                                       const QString &field, QVariant &value)
 {
     FCT_IDENTIFICATION;
 
-    const QHash<QString, QSOValidationField::Type>::const_iterator metadata = fields.constFind(field);
-
-    if ( metadata == fields.constEnd() )
-    {
-        result.error = tr("This field cannot be changed here.");
-        return false;
-    }
-
-    const QSOValidationField::Type type = metadata.value();
     if ( type == QSOValidationField::DATE_TIME )
     {
         if ( !value.toString().isEmpty() )
@@ -451,7 +445,7 @@ void QSOValidationTask::recheck(QSqlDatabase database)
     QSOValidationContext context;
     context.database = database;
     context.scanning = true;
-    const QList<QSharedPointer<QSOValidationRule>> rules = QSOValidationRegistry::create(&enabled);
+    const QList<QSharedPointer<QSOValidationRule>> rules = QSOValidationRegistry::create(&enabled, database.record("contacts"));
 
     if ( result.error.isEmpty() && !loadRuleBands(context, rules) )
         result.error = context.result.error;
@@ -488,7 +482,7 @@ void QSOValidationTask::validatePreview(QSqlDatabase database)
 
     QSOValidationContext context;
     context.database = database;
-    QList<QSharedPointer<QSOValidationRule>> rules = QSOValidationRegistry::create(&enabled);
+    QList<QSharedPointer<QSOValidationRule>> rules = QSOValidationRegistry::create(&enabled, database.record("contacts"));
 
     for ( int index = rules.size() - 1; index >= 0; --index )
         if ( rules.at(index)->info.contextual )
@@ -627,7 +621,7 @@ void QSOValidationTask::buildPreview(QSqlDatabase database, const QSOValidationR
     {
         const QSOValidationRecords::const_iterator first = records.constBegin();
         const QSqlRecord &schema = first.value();
-        for ( const QSOValidationField &field : QSOValidationEngine::editableFields() )
+        for ( const QSOValidationField &field : QSOValidationEngine::editableFields(QString(), schema) )
             fields.insert(schema.fieldName(field.column), field.type);
     }
     QHash<QByteArray, QVariant> normalized;
@@ -666,20 +660,51 @@ void QSOValidationTask::buildPreview(QSqlDatabase database, const QSOValidationR
             for ( const QString &name : request.fields )
             {
                 QVariant value = request.after.value(name);
-                QByteArray key;
-                QDataStream stream(&key, QIODevice::WriteOnly);
-                stream << name << value;
-                const QHash<QByteArray, QVariant>::const_iterator cached = normalized.constFind(key);
-
-                if ( cached != normalized.constEnd() )
-                    value = cached.value();
+                const QHash<QString, QSOValidationField::Type>::const_iterator metadata = fields.constFind(name);
+                if ( metadata == fields.constEnd() )
+                {
+                    result.error = tr("This field cannot be changed here.");
+                    break;
+                }
+                const QSOValidationField::Type type = metadata.value();
+                const QVariant original = record.value(name);
+                if ( type == QSOValidationField::TEXT_REPAIR )
+                {
+                    if ( !XmlText::hasInvalidCharacters(original.toString()) )
+                    {
+                        result.error = tr("This field has no invalid characters to correct.");
+                        break;
+                    }
+                    if ( value.userType() != QMetaType::QString || XmlText::hasInvalidCharacters(value.toString()) )
+                    {
+                        result.error = tr("Correct invalid characters before saving this text.");
+                        break;
+                    }
+                }
                 else
                 {
-                    if ( !normalizeValue(database, fields, name, value) )
-                        break;
-                    normalized.insert(key, value);
-                }
+                    // Exact character replacement must preserve whitespace, case and empty text, even for typed fields.
+                    const bool exactTextRepair = type != QSOValidationField::FREQUENCY && original != value
+                        && original.userType() == QMetaType::QString && value.userType() == QMetaType::QString
+                        && XmlText::safeText(original.toString(), QChar(' ')) == value.toString();
+                    if ( !exactTextRepair )
+                    {
+                        // Keep QVariant types and field boundaries in cache keys for shared batch edits.
+                        QByteArray key;
+                        QDataStream stream(&key, QIODevice::WriteOnly);
+                        stream << name << value;
+                        const QHash<QByteArray, QVariant>::const_iterator cached = normalized.constFind(key);
 
+                        if ( cached != normalized.constEnd() )
+                            value = cached.value();
+                        else
+                        {
+                            if ( !normalizeValue(database, type, name, value) )
+                                break;
+                            normalized.insert(key, value);
+                        }
+                    }
+                }
                 change.after.setValue(name, value);
                 if ( !change.fields.contains(name)
                      && (record.value(name) != value || record.isNull(name) != value.isNull()) )

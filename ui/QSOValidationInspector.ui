@@ -271,7 +271,7 @@
           <property name="styleSheet">
            <string notr="true">QFrame#issueFrame { background: palette(base); border: 1px solid palette(midlight); border-radius: 10px; }</string>
           </property>
-          <layout class="QVBoxLayout" name="findingLayout" stretch="0,0,1">
+          <layout class="QVBoxLayout" name="findingLayout" stretch="0,0,0,1">
            <property name="spacing">
             <number>10</number>
            </property>
@@ -357,6 +357,19 @@
              </property>
              <property name="textInteractionFlags">
               <set>Qt::TextSelectableByMouse</set>
+             </property>
+            </widget>
+           </item>
+           <item alignment="Qt::AlignLeft">
+            <widget class="QPushButton" name="repairTextButton">
+             <property name="text">
+              <string>Replace invalid characters</string>
+             </property>
+             <property name="toolTip">
+              <string>Replace each invalid character with a space, keeping all other text unchanged. Review the new values, then use Save &amp; Validate.</string>
+             </property>
+             <property name="autoDefault">
+              <bool>false</bool>
              </property>
             </widget>
            </item>
@@ -614,6 +627,12 @@
  <resources/>
  <connections>
   <connection>
+   <sender>repairTextButton</sender>
+   <signal>clicked()</signal>
+   <receiver>QSOValidationInspector</receiver>
+   <slot>prepareTextRepair()</slot>
+  </connection>
+  <connection>
    <sender>relatedCombo</sender>
    <signal>currentIndexChanged(int)</signal>
    <receiver>QSOValidationInspector</receiver>
@@ -631,6 +650,7 @@
   </connection>
  </connections>
  <slots>
+  <slot>prepareTextRepair()</slot>
   <slot>showComparison()</slot>
  </slots>
 </ui>

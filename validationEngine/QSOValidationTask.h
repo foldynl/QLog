@@ -45,7 +45,7 @@ signals:
 private:
     void scan(QSqlDatabase database);
     static bool loadRuleBands(QSOValidationContext &context, const QList<QSharedPointer<QSOValidationRule>> &rules);
-    bool normalizeValue(QSqlDatabase database, const QHash<QString, QSOValidationField::Type> &fields,
+    bool normalizeValue(QSqlDatabase database, QSOValidationField::Type type,
                         const QString &field, QVariant &value);
     void prepareRequests(QSqlDatabase database);
     void buildPreview(QSqlDatabase database, const QSOValidationRecords &records);

@@ -21,7 +21,8 @@ public:
     static QStringList enabledRules();
     static bool setRuleEnabled(const QString &id, bool enabled);
     static QString severityName(QSOValidationRuleInfo::Severity severity);
-    static const QList<QSOValidationField> editableFields(const QString &ruleId = QString());
+    static const QList<QSOValidationField> editableFields(const QString &ruleId = QString(),
+                                                        const QSqlRecord &schema = QSqlRecord());
     static QSOValidationResult validateQSO(const QSqlRecord &record, QSqlDatabase database,
         const QStringList &enabled = enabledRules());
     const QSOValidationResult &results() const;

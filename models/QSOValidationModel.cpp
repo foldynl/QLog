@@ -41,6 +41,34 @@ QString QSOValidationModel::displayValue(const QVariant &value, QSOValidationFie
     return value.toString();
 }
 
+QString QSOValidationModel::displayInvalidText(const QString &value, QString::size_type offset)
+{
+    // Bound layout work even when every source character is invalid. Full values remain in the draft.
+    const int CONTEXT_LENGTH = 16;
+    const int PREVIEW_LENGTH = 160;
+    QString::size_type start = qMax(QString::size_type(0), qMin(offset, value.size()) - CONTEXT_LENGTH);
+    if ( start > 0 && start < value.size() && value.at(start).isLowSurrogate() && value.at(start - 1).isHighSurrogate() )
+        --start;
+    QString result = start > 0 ? QString("…") : QString();
+    QString::size_type index = start;
+    const QChar *source = value.constData();
+    while ( index < value.size() && result.size() < PREVIEW_LENGTH )
+    {
+        if ( XmlText::isInvalidCharacter(source, index, value.size()) )
+            result += QString("⟦U+%1⟧").arg(QString::number(source[index].unicode(), 16).rightJustified(4, '0').toUpper());
+        else
+        {
+            result += source[index];
+            if ( source[index].isHighSurrogate() )
+                result += source[++index];
+        }
+        ++index;
+    }
+    if ( index < value.size() )
+        result += QChar(0x2026);
+    return result;
+}
+
 QString QSOValidationModel::displayMode(const QSqlRecord &record)
 {
     const QString submode = record.value("submode").toString();
@@ -147,6 +175,7 @@ QList<QSOValidationIssue> QSOValidationModel::groupIssues(const QSOValidationIte
         QSOValidationIssue &issue = issues[position];
         issue.severity = qMin(issue.severity, finding.severity);
         issue.messages.append(finding.message);
+        issue.textProblems += finding.textProblems;
         for ( const QString &field : finding.fields )
             if ( !issue.fields.contains(field) )
                 issue.fields.append(field);

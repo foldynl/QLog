@@ -16,6 +16,7 @@ public:
     QSOValidationResult result;
     QHash<qint64, int> rows;
     void add(const QSqlRecord &record, const QSOValidationFinding &finding);
+    static QSqlRecord summaryRecord(const QSqlRecord &record);
     bool loadBands();
 };
 

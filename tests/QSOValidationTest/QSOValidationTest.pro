@@ -15,8 +15,10 @@ SOURCES += tst_qsovalidation.cpp \
            ../../validationEngine/QSOValidationTask.cpp \
            ../../validationEngine/rules/QSODuplicateRule.cpp \
            ../../validationEngine/rules/QSOFrequencyRule.cpp \
+           ../../validationEngine/rules/QSOInvalidCharactersRule.cpp \
            ../../validationEngine/rules/QSOTimeRule.cpp
 HEADERS += ../../core/LogLocale.h \
+           ../../core/XmlText.h \
            ../../data/BandPlan.h \
            ../../data/Callsign.h \
            ../../models/QSOValidationModel.h \
@@ -28,4 +30,5 @@ HEADERS += ../../core/LogLocale.h \
            ../../validationEngine/QSOValidationTypes.h \
            ../../validationEngine/rules/QSODuplicateRule.h \
            ../../validationEngine/rules/QSOFrequencyRule.h \
+           ../../validationEngine/rules/QSOInvalidCharactersRule.h \
            ../../validationEngine/rules/QSOTimeRule.h

@@ -75,7 +75,7 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
       </spacer>
      </item>
      <item>
-      <widget class="QToolButton" name="rulesButton">
+      <widget class="QPushButton" name="rulesButton">
        <property name="toolTip">
         <string>Choose which rules are checked</string>
        </property>
@@ -84,9 +84,6 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
        </property>
        <property name="icon">
         <iconset theme="preferences-system"/>
-       </property>
-       <property name="toolButtonStyle">
-        <enum>Qt::ToolButtonTextBesideIcon</enum>
        </property>
       </widget>
      </item>
@@ -734,12 +731,12 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
    <slot>showRules()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>20</x>
-     <y>20</y>
+     <x>1218</x>
+     <y>35</y>
     </hint>
     <hint type="destinationlabel">
-     <x>20</x>
-     <y>20</y>
+     <x>639</x>
+     <y>399</y>
     </hint>
    </hints>
   </connection>

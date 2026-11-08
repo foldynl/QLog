@@ -6,6 +6,7 @@
 #include <QVector>
 #include <QHash>
 #include "models/LogbookModel.h"
+#include "core/XmlText.h"
 
 using QSOValidationRecords = QHash<qint64, QSqlRecord>;
 
@@ -17,7 +18,8 @@ struct QSOValidationField
         DATE_TIME,
         FREQUENCY,
         BAND,
-        MODE
+        MODE,
+        TEXT_REPAIR // Text corrections are restricted to fields containing invalid characters.
     };
     LogbookModel::ColumnID column = LogbookModel::COLUMN_INVALID;
     Type type = TEXT;
@@ -38,8 +40,15 @@ struct QSOValidationRuleInfo
     bool enabledByDefault = true;
     bool requiresBands = false;
     bool contextual = false;
+    bool checkInDetail = true;
     QStringList columns;
     QList<QSOValidationField> editableFields;
+};
+
+struct QSOValidationTextProblem
+{
+    QString field;
+    QVector<XmlText::InvalidCharacter> characters;
 };
 
 struct QSOValidationFinding
@@ -48,6 +57,7 @@ struct QSOValidationFinding
     QSOValidationRuleInfo::Severity severity = QSOValidationRuleInfo::WARNING;
     QString message;
     QStringList fields;
+    QVector<QSOValidationTextProblem> textProblems;
     int group = -1;
 };
 

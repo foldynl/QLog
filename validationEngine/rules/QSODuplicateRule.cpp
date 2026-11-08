@@ -136,7 +136,7 @@ void QSODuplicateRule::check(const QSqlRecord &record, QSOValidationContext &con
         const QHash<QByteArray, QSqlRecord>::const_iterator first = firstSeen.constFind(key);
         if ( first == firstSeen.constEnd() )
         {
-            firstSeen.insert(key, record);
+            firstSeen.insert(key, QSOValidationContext::summaryRecord(record));
             return;
         }
         group = groups.value(key, -1);

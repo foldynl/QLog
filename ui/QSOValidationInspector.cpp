@@ -2,6 +2,7 @@
 #include "ui_QSOValidationInspector.h"
 #include "ui_QSOValidationFrequencyEditor.h"
 #include "ui_QSOValidationTextEditor.h"
+#include "ui_QSOValidationPlainTextEditor.h"
 #include "ui/component/FreqQSpinBox.h"
 #include "ui/component/QSOValidationStyle.h"
 #include "validationEngine/QSOValidationEngine.h"
@@ -12,6 +13,7 @@
 #include <QDateTimeEdit>
 #include <QLineEdit>
 #include <QTextEdit>
+#include <QPlainTextEdit>
 #include <QRegularExpressionValidator>
 #include <QSignalBlocker>
 #include <QScrollBar>
@@ -37,6 +39,7 @@ QSOValidationInspector::QSOValidationInspector(const QSqlRecord &contactSchema,
     connect(ui->nextIssue, &QToolButton::clicked, this, [this]() { emit navigationRequested(1); });
 
     ui->duplicatePage->hide();
+    ui->repairTextButton->hide();
 
     connect(ui->relatedButton, &QToolButton::clicked, this, [this]()
     {
@@ -167,6 +170,7 @@ void QSOValidationInspector::setIssue(const QSqlRecord &record, const QSOValidat
     ui->severityIcon->setPixmap(dot);
     ui->fieldsPage->setVisible(issue.relatedIds.isEmpty());
     ui->duplicatePage->setVisible(!issue.relatedIds.isEmpty());
+    ui->repairTextButton->setVisible(!issue.textProblems.isEmpty());
 
     if ( !issue.relatedIds.isEmpty() )
     {
@@ -192,10 +196,12 @@ void QSOValidationInspector::setIssue(const QSqlRecord &record, const QSOValidat
 
         showComparison();
     }
+    else if ( !issue.textProblems.isEmpty() )
+        showTextProblems(bandChoices, modeChoices);
     else
     {
         QHash<QString, QSOValidationField::Type> types;
-        for ( const auto &field : QSOValidationEngine::editableFields(issue.ruleId) )
+        for ( const QSOValidationField &field : QSOValidationEngine::editableFields(issue.ruleId, schema) )
             types.insert(schema.fieldName(field.column), field.type);
 
         int row = 1;
@@ -229,6 +235,81 @@ void QSOValidationInspector::setIssue(const QSqlRecord &record, const QSOValidat
     setEditable(allowEditing);
 }
 
+void QSOValidationInspector::showTextProblems(const QStringList &bands, const QStringList &modes)
+{
+    FCT_IDENTIFICATION;
+
+    QHash<QString, QSOValidationField::Type> types;
+    for ( const QSOValidationField &field : QSOValidationEngine::editableFields(QString(), schema) )
+        types.insert(schema.fieldName(field.column), field.type);
+
+    bool repairable = false;
+    int row = 1;
+    for ( const QSOValidationTextProblem &problem : issue.textProblems )
+    {
+        const QString original = current.value(problem.field).toString();
+        const QString proposed = values.value(problem.field, current.value(problem.field)).toString();
+        const bool clean = !XmlText::hasInvalidCharacters(proposed);
+        QLabel *caption = new QLabel(tr("%1 (%2)").arg(fieldLabel(problem.field), problem.field.toUpper()), ui->fieldsPage);
+        caption->setTextFormat(Qt::PlainText);
+        caption->setWordWrap(true);
+        const QString::size_type offset = problem.characters.first().offset;
+        QLabel *before = new QLabel(QSOValidationModel::displayInvalidText(original, offset), ui->fieldsPage);
+        before->setTextFormat(Qt::PlainText);
+        before->setWordWrap(true);
+        before->setTextInteractionFlags(Qt::TextSelectableByMouse);
+        ui->fieldsLayout->addWidget(caption, row, 0, Qt::AlignTop);
+        ui->fieldsLayout->addWidget(before, row, 1, Qt::AlignTop);
+        if ( types.contains(problem.field) && values.contains(problem.field) && clean )
+        {
+            QWidget *editor = createEditor(problem.field, types.value(problem.field), proposed, bands, modes);
+            caption->setBuddy(editor);
+            ui->fieldsLayout->addWidget(editor, row, 2, Qt::AlignTop);
+        }
+        else
+        {
+            QLabel *after = new QLabel(QSOValidationModel::displayInvalidText(proposed, offset), ui->fieldsPage);
+            after->setTextFormat(Qt::PlainText);
+            after->setWordWrap(true);
+            after->setTextInteractionFlags(Qt::TextSelectableByMouse);
+            ui->fieldsLayout->addWidget(after, row, 2, Qt::AlignTop);
+        }
+
+        if ( types.contains(problem.field) && !clean )
+            repairable = true;
+        ++row;
+        if ( !types.contains(problem.field) )
+        {
+            QLabel *note = new QLabel(tr("This field is managed by QLog and cannot be changed here."), ui->fieldsPage);
+            note->setWordWrap(true);
+            ui->fieldsLayout->addWidget(note, row++, 1, 1, 2);
+        }
+    }
+    ui->repairTextButton->setProperty("hasTextRepairs", repairable);
+}
+
+void QSOValidationInspector::prepareTextRepair()
+{
+    FCT_IDENTIFICATION;
+
+    if ( !ui->repairTextButton->isEnabled() || !editable )
+        return;
+    QSet<QString> writable;
+    for ( const QSOValidationField &field : QSOValidationEngine::editableFields(issue.ruleId, schema) )
+        writable.insert(schema.fieldName(field.column));
+    QVariantMap repairs;
+    for ( const QSOValidationTextProblem &problem : issue.textProblems )
+        if ( writable.contains(problem.field) )
+        {
+            const QString value = values.value(problem.field, current.value(problem.field)).toString();
+            const QString clean = XmlText::safeText(value, QChar(' '));
+            if ( clean != value )
+                repairs.insert(problem.field, clean);
+        }
+    if ( !repairs.isEmpty() )
+        emit textRepairRequested(repairs);
+}
+
 void QSOValidationInspector::setIssuePosition(int position, int total)
 {
     FCT_IDENTIFICATION;
@@ -245,6 +326,22 @@ void QSOValidationInspector::changeValue(const QString &field, const QVariant &v
     FCT_IDENTIFICATION;
 
     values.insert(field, value);
+    if ( !issue.textProblems.isEmpty() )
+    {
+        bool repairable = false;
+        for ( const QSOValidationTextProblem &problem : issue.textProblems )
+            if ( values.contains(problem.field) )
+            {
+                const QString text = values.value(problem.field).toString();
+                if ( XmlText::hasInvalidCharacters(text) )
+                {
+                    repairable = true;
+                    break;
+                }
+            }
+        ui->repairTextButton->setProperty("hasTextRepairs", repairable);
+        ui->repairTextButton->setEnabled(editable && !deletions.contains(current.value("id").toLongLong()) && repairable);
+    }
     emit valueChanged(field, value);
 }
 
@@ -254,7 +351,21 @@ QWidget *QSOValidationInspector::createEditor(const QString &field, QSOValidatio
     FCT_IDENTIFICATION;
 
     QWidget *widget = nullptr;
-    if ( type == QSOValidationField::DATE_TIME )
+    if ( type == QSOValidationField::TEXT_REPAIR
+         && (field.contains("comment") || field.contains("address") || field.contains("notes")
+             || value.toString().contains('\n') || value.toString().contains('\r') || value.toString().size() > 1024) )
+    {
+        QPlainTextEdit *editor = new QPlainTextEdit(this);
+        Ui::QSOValidationPlainTextEditor().setupUi(editor);
+        editor->setPlainText(value.toString());
+        editor->setFixedHeight(fontMetrics().lineSpacing() * 4);
+        connect(editor, &QPlainTextEdit::textChanged, this, [this, field, editor]()
+        {
+            changeValue(field, editor->toPlainText());
+        });
+        widget = editor;
+    }
+    else if ( type == QSOValidationField::DATE_TIME )
     {
         auto editor = new QDateTimeEdit(this);
 #if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
@@ -338,6 +449,8 @@ void QSOValidationInspector::setEditable(bool allowEditing)
     FCT_IDENTIFICATION;
 
     editable = allowEditing;
+    ui->repairTextButton->setEnabled(editable && !deletions.contains(current.value("id").toLongLong())
+                                   && ui->repairTextButton->property("hasTextRepairs").toBool());
 
     for ( QWidget *widget : findChildren<QWidget *>() )
         if ( widget->property("validationEditor").toBool() )
