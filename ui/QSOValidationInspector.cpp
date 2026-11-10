@@ -559,7 +559,20 @@ QWidget *QSOValidationInspector::createEditor(const QString &field, QSOValidatio
     FCT_IDENTIFICATION;
 
     QWidget *widget = nullptr;
-    if ( type == QSOValidationField::TEXT_REPAIR
+    if ( field == "prop_mode" )
+    {
+        QComboBox *editor = new QComboBox(this);
+        Data *data = Data::instance();
+        for ( const QString &id : data->propagationModesIDList() )
+            editor->addItem(data->propagationModeIDToText(id), id);
+        editor->setCurrentIndex(editor->findData(value.toString().trimmed().toUpper()));
+        connect(editor, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this, field, editor](int index)
+        {
+            changeValue(field, editor->itemData(index));
+        });
+        widget = editor;
+    }
+    else if ( type == QSOValidationField::TEXT_REPAIR
          && (field.contains("comment") || field.contains("address") || field.contains("notes")
              || value.toString().contains('\n') || value.toString().contains('\r') || value.toString().size() > 1024) )
     {

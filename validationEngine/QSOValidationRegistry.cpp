@@ -5,6 +5,7 @@
 #include "rules/QSODuplicateRule.h"
 #include "rules/QSOInvalidCharactersRule.h"
 #include "rules/QSOModeSubmodeRule.h"
+#include "rules/QSOSatelliteRule.h"
 #include "rules/QSOStationCallsignRule.h"
 #include "core/debug.h"
 
@@ -22,6 +23,7 @@ QList<QSharedPointer<QSOValidationRule>> QSOValidationRegistry::create(const QSt
         QSharedPointer<QSOValidationRule>(new QSOGridsquareRule),
         QSharedPointer<QSOValidationRule>(new QSODuplicateRule),
         QSharedPointer<QSOValidationRule>(new QSOModeSubmodeRule),
+        QSharedPointer<QSOValidationRule>(new QSOSatelliteRule),
         QSharedPointer<QSOValidationRule>(new QSOStationCallsignRule),
         QSharedPointer<QSOValidationRule>(new QSOInvalidCharactersRule(schema))
     };

@@ -41,6 +41,13 @@ private slots:
     void initTestCase();
     void cleanupTestCase();
     void rulesAndPreferences();
+    void satelliteData_data();
+    void satelliteData();
+    void satelliteRepair_data();
+    void satelliteRepair();
+    void satelliteManualRepair();
+    void satelliteFieldNormalization_data();
+    void satelliteFieldNormalization();
     void stationCallsign_data();
     void stationCallsign();
     void stationCallsignRepair_data();
@@ -159,6 +166,8 @@ void QSOValidationTest::initTestCase()
     columns[LogbookModel::COLUMN_BAND_RX] = "band_rx TEXT";
     columns[LogbookModel::COLUMN_MODE] = "mode TEXT";
     columns[LogbookModel::COLUMN_SUBMODE] = "submode TEXT";
+    columns[LogbookModel::COLUMN_PROP_MODE] = "prop_mode TEXT";
+    columns[LogbookModel::COLUMN_SAT_MODE] = "sat_mode TEXT";
     columns[LogbookModel::COLUMN_SAT_NAME] = "sat_name TEXT";
     columns[LogbookModel::COLUMN_STATION_CALLSIGN] = "station_callsign TEXT DEFAULT 'OK1XYZ'";
     columns[LogbookModel::COLUMN_OPERATOR] = "operator TEXT";
@@ -236,7 +245,8 @@ QSOValidationChange QSOValidationTest::deletionRequest(qint64 id, qint64 keeper)
 
 void QSOValidationTest::rulesAndPreferences()
 {
-    QCOMPARE(QSOValidationEngine::rules().size(), 7);
+    QCOMPARE(QSOValidationEngine::rules().size(), 8);
+    QVERIFY(QSOValidationEngine::enabledRules().contains("satellite_consistency"));
     QVERIFY(QSOValidationEngine::enabledRules().contains("invalid_gridsquare"));
     QVERIFY(QSOValidationEngine::enabledRules().contains("missing_station_callsign"));
     QVERIFY(QSOValidationEngine::enabledRules().contains("invalid_mode_submode"));
@@ -246,6 +256,188 @@ void QSOValidationTest::rulesAndPreferences()
     QVERIFY(QSOValidationEngine::setRuleEnabled("possible_duplicate", false));
     QVERIFY(!QSOValidationEngine::enabledRules().contains("possible_duplicate"));
     QVERIFY(QSOValidationEngine::setRuleEnabled("possible_duplicate", true));
+}
+
+void QSOValidationTest::satelliteData_data()
+{
+    QTest::addColumn<QString>("propagation");
+    QTest::addColumn<QString>("satellite");
+    QTest::addColumn<QString>("satMode");
+    QTest::addColumn<QStringList>("affectedFields");
+    QTest::newRow("null") << QString() << QString() << QString() << QStringList();
+    QTest::newRow("empty") << QString("") << QString("") << QString("") << QStringList();
+    QTest::newRow("unspecified-propagation") << QString() << QString("RS-44") << QString("UV") << QStringList{"prop_mode", "sat_name", "sat_mode"};
+    QTest::newRow("blank-propagation") << QString(" \t") << QString("RS-44") << QString("UV") << QStringList{"prop_mode", "sat_name", "sat_mode"};
+    QTest::newRow("missing-propagation-name-only") << QString("") << QString("RS-44") << QString() << QStringList{"prop_mode", "sat_name", "sat_mode"};
+    QTest::newRow("missing-propagation-mode-only") << QString("") << QString() << QString("Legacy mode-X") << QStringList{"prop_mode", "sat_name", "sat_mode"};
+    QTest::newRow("missing-propagation-blank-details") << QString() << QString(" ") << QString("\t") << QStringList();
+    QTest::newRow("satellite-without-details") << QString("SAT") << QString() << QString() << QStringList();
+    QTest::newRow("satellite-name-only") << QString("SAT") << QString("RS-44") << QString() << QStringList();
+    QTest::newRow("satellite-mode-only") << QString("SAT") << QString() << QString("UV") << QStringList();
+    QTest::newRow("satellite-both") << QString("SAT") << QString("RS-44") << QString("UV") << QStringList();
+    QTest::newRow("unknown-satellite-name") << QString("SAT") << QString("UNLISTED") << QString() << QStringList();
+    QTest::newRow("satellite-unlisted-mode") << QString("SAT") << QString("RS-44") << QString("legacy mode-X") << QStringList();
+    QTest::newRow("satellite-case-whitespace") << QString(" sat ") << QString("RS-44") << QString("UV") << QStringList();
+    QTest::newRow("terrestrial") << QString("RPT") << QString() << QString() << QStringList();
+    QTest::newRow("blank-satellite-details") << QString("EME") << QString(" \t") << QString(" ") << QStringList();
+    QTest::newRow("eme-name") << QString("EME") << QString("RS-44") << QString() << QStringList{"prop_mode", "sat_name", "sat_mode"};
+    QTest::newRow("rpt-mode") << QString("RPT") << QString() << QString("UV") << QStringList{"prop_mode", "sat_name", "sat_mode"};
+    QTest::newRow("both-conflict") << QString("TR") << QString("RS-44") << QString("UV") << QStringList{"prop_mode", "sat_name", "sat_mode"};
+    QTest::newRow("conflict-case-whitespace") << QString(" eme ") << QString(" RS-44 ") << QString() << QStringList{"prop_mode", "sat_name", "sat_mode"};
+}
+
+void QSOValidationTest::satelliteData()
+{
+    QFETCH(QString, propagation);
+    QFETCH(QString, satellite);
+    QFETCH(QString, satMode);
+    QFETCH(QStringList, affectedFields);
+    QSqlQuery query(db);
+    QVERIFY(query.exec("SELECT sat_mode,id,prop_mode,sat_name FROM contacts WHERE id=1"));
+    QVERIFY(query.next());
+    QSqlRecord qso = query.record();
+    qso.setValue("prop_mode", propagation);
+    qso.setValue("sat_name", satellite);
+    qso.setValue("sat_mode", satMode);
+    const QSOValidationResult result = QSOValidationEngine::validateQSO(qso, db, {"satellite_consistency"});
+    QVERIFY(result.error.isEmpty());
+    QCOMPARE(result.items.size(), affectedFields.isEmpty() ? 0 : 1);
+    QCOMPARE(qso.value("prop_mode").toString(), propagation);
+    QCOMPARE(qso.value("sat_name").toString(), satellite);
+    QCOMPARE(qso.value("sat_mode").toString(), satMode);
+    if ( affectedFields.isEmpty() )
+        return;
+    const QSOValidationItem &item = result.items.first();
+    QCOMPARE(item.findings.size(), 1);
+    QCOMPARE(item.findings.first().severity, QSOValidationRuleInfo::ERROR);
+    QCOMPARE(item.findings.first().fields, affectedFields);
+    QVERIFY(!item.findings.first().message.isEmpty());
+    for ( const QString &field : affectedFields )
+        QCOMPARE(item.record.value(field), qso.value(field));
+}
+
+void QSOValidationTest::satelliteRepair_data()
+{
+    QTest::addColumn<QString>("field");
+    QTest::addColumn<QString>("value");
+    QTest::addColumn<QString>("originalPropagation");
+    QTest::newRow("propagation") << QString("prop_mode") << QString("SAT") << QString("EME");
+    QTest::newRow("clear-name") << QString("sat_name") << QString() << QString("EME");
+    QTest::newRow("clear-mode") << QString("sat_mode") << QString() << QString("EME");
+    QTest::newRow("missing-propagation") << QString("prop_mode") << QString("SAT") << QString();
+}
+
+void QSOValidationTest::satelliteRepair()
+{
+    QFETCH(QString, field);
+    QFETCH(QString, value);
+    QFETCH(QString, originalPropagation);
+    QSqlQuery query(db);
+    QVERIFY(query.prepare("INSERT INTO contacts(id,start_time,end_time,callsign,freq,band,mode,prop_mode,sat_name,sat_mode) "
+                          "SELECT 9804,start_time,end_time,'SATTEST',freq,band,mode,?,?,? FROM contacts WHERE id=1"));
+    query.addBindValue(originalPropagation);
+    query.addBindValue(field == "sat_mode" ? QString() : QString("RS-44"));
+    query.addBindValue(field == "sat_name" ? QString() : QString("  legacy mode-X  "));
+    QVERIFY(query.exec());
+    const QSqlRecord before = record(9804);
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy scanned(&engine, &QSOValidationEngine::resultsChanged);
+    engine.startCheck();
+    QTRY_COMPARE(scanned.count(), 1);
+    QVERIFY2(engine.results().error.isEmpty(), qPrintable(engine.results().error));
+    QCOMPARE(engine.results().items.size(), 1);
+    QCOMPARE(engine.results().items.first().findings.size(), 1);
+    QCOMPARE(engine.results().items.first().findings.first().ruleId, QString("satellite_consistency"));
+    QSignalSpy prepared(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges(editRequests({9804}, field, value));
+    QTRY_COMPARE(prepared.count(), 1);
+    QCOMPARE(engine.preview().changes.size(), 1);
+    QSignalSpy saved(&engine, &QSOValidationEngine::changesApplied);
+    QSignalSpy finished(&engine, &QSOValidationEngine::applyFinished);
+    engine.applyChanges();
+    QTRY_COMPARE(finished.count(), 1);
+    QCOMPARE(saved.count(), 1);
+    QCOMPARE(record(9804).value(field).toString(), value);
+    for ( const QString &name : {QString("prop_mode"), QString("sat_name"), QString("sat_mode")} )
+        if ( name != field )
+            QCOMPARE(record(9804).value(name), before.value(name));
+    const QVector<QSOValidationChange> committed = qvariant_cast<QVector<QSOValidationChange>>(saved.first().first());
+    QSignalSpy updated(&engine, &QSOValidationEngine::resultsUpdated);
+    engine.recheckQSOs(committed);
+    QTRY_COMPARE(updated.count(), 1);
+    QVERIFY(engine.results().items.isEmpty());
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=9804"));
+}
+
+void QSOValidationTest::satelliteManualRepair()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,callsign,freq,band,mode,prop_mode,sat_name,sat_mode) "
+                       "SELECT 9806,start_time,'SATTEST',freq,band,mode,'EME','RS-44','Legacy mode-X' FROM contacts WHERE id=1"));
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy scanned(&engine, &QSOValidationEngine::resultsChanged);
+    engine.startCheck();
+    QTRY_COMPARE(scanned.count(), 1);
+    QCOMPARE(engine.results().items.size(), 1);
+    for ( const QString &field : {QString("sat_name"), QString("sat_mode")} )
+    {
+        QSignalSpy prepared(&engine, &QSOValidationEngine::previewReady);
+        engine.prepareChanges(editRequests({9806}, field, QString()));
+        QTRY_COMPARE(prepared.count(), 1);
+        QCOMPARE(engine.preview().changes.size(), 1);
+        QCOMPARE(engine.preview().changes.first().fields, QStringList{field});
+        QSignalSpy saved(&engine, &QSOValidationEngine::changesApplied);
+        QSignalSpy finished(&engine, &QSOValidationEngine::applyFinished);
+        engine.applyChanges();
+        QTRY_COMPARE(finished.count(), 1);
+        QCOMPARE(saved.count(), 1);
+        const QVector<QSOValidationChange> committed = qvariant_cast<QVector<QSOValidationChange>>(saved.first().first());
+        QSignalSpy updated(&engine, &QSOValidationEngine::resultsUpdated);
+        engine.recheckQSOs(committed);
+        QTRY_COMPARE(updated.count(), 1);
+        QCOMPARE(record(9806).value("prop_mode").toString(), QString("EME"));
+        QCOMPARE(engine.results().items.size(), field == "sat_name" ? 1 : 0);
+        if ( field == "sat_name" )
+            QCOMPARE(record(9806).value("sat_mode").toString(), QString("Legacy mode-X"));
+    }
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=9806"));
+}
+
+void QSOValidationTest::satelliteFieldNormalization_data()
+{
+    QTest::addColumn<QString>("field");
+    QTest::addColumn<QString>("value");
+    QTest::addColumn<QString>("expected");
+    QTest::newRow("propagation") << QString("prop_mode") << QString(" sat ") << QString("SAT");
+    QTest::newRow("satellite-mode-text") << QString("sat_mode") << QString(" uv ") << QString(" uv ");
+    QTest::newRow("satellite-mode-unlisted") << QString("sat_mode") << QString("legacy mode-X ") << QString("legacy mode-X ");
+}
+
+void QSOValidationTest::satelliteFieldNormalization()
+{
+    QFETCH(QString, field);
+    QFETCH(QString, value);
+    QFETCH(QString, expected);
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,callsign,freq,band,mode,prop_mode,sat_name) "
+                       "SELECT 9805,start_time,'SATTEST',freq,band,mode,'EME','RS-44' FROM contacts WHERE id=1"));
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy prepared(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges(editRequests({9805}, field, value));
+    QTRY_COMPARE(prepared.count(), 1);
+    QCOMPARE(engine.preview().changes.size(), 1);
+    QCOMPARE(engine.preview().changes.first().after.value(field).toString(), expected);
+    QSignalSpy finished(&engine, &QSOValidationEngine::applyFinished);
+    engine.applyChanges();
+    QTRY_COMPARE(finished.count(), 1);
+    QCOMPARE(record(9805).value(field).toString(), expected);
+    if ( field == "prop_mode" )
+    {
+        QVERIFY(query.exec("SELECT UPPER(prop_mode)='SAT' FROM contacts WHERE id=9805"));
+        QVERIFY(query.next());
+        QVERIFY(query.value(0).toBool());
+    }
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=9805"));
 }
 
 void QSOValidationTest::stationCallsign_data()
@@ -863,6 +1055,7 @@ void QSOValidationTest::exactDuplicates()
     QVERIFY(QSOValidationEngine::validateQSO(qso, db).items.isEmpty());
     qso = record();
     qso.setValue("sat_name", "QO-100");
+    qso.setValue("prop_mode", "SAT");
     QVERIFY(QSOValidationEngine::validateQSO(qso, db).items.isEmpty());
     QVERIFY(query.exec("DELETE FROM contacts WHERE id=2"));
 }

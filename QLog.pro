@@ -298,6 +298,7 @@ SOURCES += \
         validationEngine/rules/QSOGridsquareRule.cpp \
         validationEngine/rules/QSOInvalidCharactersRule.cpp \
         validationEngine/rules/QSOModeSubmodeRule.cpp \
+        validationEngine/rules/QSOSatelliteRule.cpp \
         validationEngine/rules/QSOStationCallsignRule.cpp \
         validationEngine/rules/QSOTimeRule.cpp
 
@@ -571,6 +572,7 @@ HEADERS += \
         validationEngine/rules/QSOGridsquareRule.h \
         validationEngine/rules/QSOInvalidCharactersRule.h \
         validationEngine/rules/QSOModeSubmodeRule.h \
+        validationEngine/rules/QSOSatelliteRule.h \
         validationEngine/rules/QSOStationCallsignRule.h \
         validationEngine/rules/QSOTimeRule.h
 

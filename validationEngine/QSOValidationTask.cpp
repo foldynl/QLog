@@ -208,6 +208,7 @@ bool QSOValidationTask::normalizeValue(QSqlDatabase database, QSOValidationField
         value = value.toString();
         const bool gridField = field == "gridsquare" || field == "my_gridsquare";
         if ( type != QSOValidationField::TEXT || field == "callsign" || field == "sat_name"
+             || field == "prop_mode"
              || field == "station_callsign" || field == "operator" || gridField )
             value = value.toString().trimmed().toUpper();
 

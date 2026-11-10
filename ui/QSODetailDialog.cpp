@@ -2230,7 +2230,11 @@ bool QSODetailDialog::validateConsistency()
             value = date->dateTime().toString("yyyy-MM-dd HH:mm:ss");
         else if ( auto combo = qobject_cast<QComboBox *>(widget) )
         {
-            if ( qobject_cast<SqlListModel *>(combo->model()) )
+            if ( column == LogbookModel::COLUMN_PROP_MODE )
+                value = Data::instance()->propagationModeTextToID(combo->currentText());
+            else if ( column == LogbookModel::COLUMN_SAT_MODE )
+                value = Data::instance()->satModeTextToID(combo->currentText());
+            else if ( qobject_cast<SqlListModel *>(combo->model()) )
                 value = combo->currentData(Qt::UserRole + 1 + combo->modelColumn());
         }
         record.setValue(column, value);
@@ -2250,6 +2254,8 @@ bool QSODetailDialog::validateConsistency()
         {LogbookModel::COLUMN_OPERATOR, ui->myOperatorCallsignLabel},
         {LogbookModel::COLUMN_GRID, ui->gridLabel},
         {LogbookModel::COLUMN_MY_GRIDSQUARE, ui->myGridLabel},
+        {LogbookModel::COLUMN_PROP_MODE, ui->propagationModeLabel},
+        {LogbookModel::COLUMN_SAT_MODE, ui->satModeLabel},
         {LogbookModel::COLUMN_SAT_NAME, ui->satNameLabel}
     };
     for ( QLabel *label : labels )
