@@ -941,42 +941,6 @@ QString Data::satelliteDxccStatusToText(const DxccStatus &status)
     }
 }
 
-int Data::getITUZMin()
-{
-    FCT_IDENTIFICATION;
-
-    qCDebug(runtime) << 1;
-
-    return 1;
-}
-
-int Data::getITUZMax()
-{
-    FCT_IDENTIFICATION;
-
-    qCDebug(runtime) << 90;
-
-    return 90;
-}
-
-int Data::getCQZMin()
-{
-    FCT_IDENTIFICATION;
-
-    qCDebug(runtime) << 1;
-
-    return 1;
-}
-
-int Data::getCQZMax()
-{
-    FCT_IDENTIFICATION;
-
-    qCDebug(runtime) << 40;
-
-    return 40;
-}
-
 QString Data::debugFilename()
 {
     QDir dir(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation));

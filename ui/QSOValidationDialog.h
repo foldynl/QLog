@@ -36,6 +36,7 @@ private:
     {
         QSqlRecord before;
         QVariantMap values;
+        QSet<QString> stationOverrides;
         QList<QSOValidationIssue> issues;
         qint64 keeper = 0;
         QSqlRecord keeperBefore;
@@ -67,7 +68,8 @@ private:
     void selectQSO(qint64 id);
     void restoreCurrentQSO(qint64 id, int fallbackRow = 0);
     void changeIssue(int offset);
-    void editValue(const QString &field, const QVariant &value);
+    void editValue(const QString &field, const QVariant &value, bool retain = false);
+    void editStationValues(const QVariantMap &values, const QSet<QString> &overrides);
     void discardDraft(qint64 id);
     void markDeletion(qint64 id, qint64 keeper, bool remove);
     void prepareSharedEdits(const QModelIndexList &selected, const QSOValidationChange &source);

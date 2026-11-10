@@ -145,10 +145,22 @@ public:
     static QString statusToText(const DxccStatus &status);
     static QString satelliteDxccStatusToText(const DxccStatus &status);
     static QString removeAccents(const QString &input);
-    static int getITUZMin();
-    static int getITUZMax();
-    static int getCQZMin();
-    static int getCQZMax();
+    static int getITUZMin()
+    {
+        return 1;
+    }
+    static int getITUZMax()
+    {
+        return 90;
+    }
+    static int getCQZMin()
+    {
+        return 1;
+    }
+    static int getCQZMax()
+    {
+        return 40;
+    }
     static QString debugFilename();
     static double MHz2UserFriendlyFreq(double,
                                        QString &unit,
@@ -191,6 +203,26 @@ public:
     QString propagationModeTextToID(const QString &propagationText) const { return propagationModes.key(propagationText);}
     QString propagationModeIDToText(const QString &propagationID) const { return propagationModes.value(propagationID);}
     DxccEntity lookupDxcc(const QString &callsign);
+    static QString stationCallsign(const QString &station, const QString &operatorCall)
+    {
+        const QString call = station.trimmed();
+        return (call.isEmpty() ? operatorCall.trimmed() : call).toUpper();
+    }
+    static QVariantMap stationFields(const DxccEntity &entity)
+    {
+        // A named DXCC 0 entry represents "None"; an empty entity is an unsuccessful lookup.
+        const bool known = entity.dxcc || !entity.country.isEmpty();
+        QVariantMap fields = stationCountryFields(known ? QVariant(entity.dxcc) : QVariant(), entity.country);
+        fields.insert("my_cq_zone", entity.dxcc ? QVariant(entity.cqz) : QVariant());
+        fields.insert("my_itu_zone", entity.dxcc ? QVariant(entity.ituz) : QVariant());
+        return fields;
+    }
+    static QVariantMap stationCountryFields(const QVariant &dxcc, const QString &country)
+    {
+        return {{"my_dxcc", dxcc},
+                {"my_country", dxcc.isNull() ? QVariant() : QVariant(removeAccents(country))},
+                {"my_country_intl", dxcc.isNull() ? QVariant() : QVariant(country)}};
+    }
     DxccEntity lookupDxccID(const int dxccID, const QString &callsign = QString());
     DxccEntity lookupDxccAD1C(const QString &callsign);
     DxccEntity lookupDxccIDAD1C(const int dxccID);

@@ -11,7 +11,7 @@
 
 MODULE_IDENTIFICATION("qlog.validationengine.qsovalidationcontext");
 
-void QSOValidationContext::add(const QSqlRecord &record, const QSOValidationFinding &finding)
+void QSOValidationContext::add(const QSqlRecord &record, const QSOValidationFinding &finding, const QStringList &snapshotColumns)
 {
     FCT_IDENTIFICATION;
 
@@ -33,7 +33,7 @@ void QSOValidationContext::add(const QSqlRecord &record, const QSOValidationFind
 
     QSOValidationItem &item = result.items[row];
     // Later rules may add fields absent from the first finding's snapshot.
-    for ( const QString &name : finding.fields )
+    for ( const QString &name : finding.fields + snapshotColumns )
         if ( !item.record.contains(name) )
         {
             const int index = record.indexOf(name);

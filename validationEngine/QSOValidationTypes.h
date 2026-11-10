@@ -44,6 +44,8 @@ struct QSOValidationRuleInfo
     bool contextual = false;
     bool checkInDetail = true;
     QStringList columns;
+    // Related values needed for review, without marking them as affected fields.
+    QStringList snapshotColumns;
     QList<QSOValidationField> editableFields;
 };
 

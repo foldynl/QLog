@@ -151,6 +151,27 @@ bool QSOValidationTask::normalizeValue(QSqlDatabase database, QSOValidationField
 {
     FCT_IDENTIFICATION;
 
+    if ( field == "my_dxcc" || field == "my_cq_zone" || field == "my_itu_zone" )
+    {
+        const QString text = value.toString().trimmed();
+        if ( text.isEmpty() )
+        {
+            value = QVariant();
+            return true;
+        }
+        bool ok;
+        const int number = text.toInt(&ok);
+        const int minimum = field == "my_dxcc" ? 0 : field == "my_cq_zone" ? Data::getCQZMin() : Data::getITUZMin();
+        const int maximum = field == "my_cq_zone" ? Data::getCQZMax() : Data::getITUZMax();
+        if ( !ok || number < minimum || (field != "my_dxcc" && number > maximum) )
+        {
+            result.error = tr("Enter a valid DXCC entity or zone, or leave the value empty.");
+            return false;
+        }
+        value = number;
+        return true;
+    }
+
     if ( type == QSOValidationField::DATE_TIME )
     {
         if ( !value.toString().isEmpty() )
@@ -621,6 +642,44 @@ void QSOValidationTask::prepareRequests(QSqlDatabase database)
         result.error = tr("Preparing the changes was cancelled.");
 }
 
+bool QSOValidationTask::normalizeStationCountry(QSOValidationChange &change, QSqlQuery &query, QHash<int, QString> &names)
+{
+    FCT_IDENTIFICATION;
+
+    const QVariant dxcc = change.after.value("my_dxcc");
+    const int id = dxcc.toInt();
+    if ( !dxcc.isNull() && !names.contains(id) )
+    {
+        if ( query.lastQuery().isEmpty() && !query.prepare("SELECT name FROM dxcc_entities_clublog WHERE id=?") )
+        {
+            result.error = tr("Cannot read the DXCC country.");
+            qCWarning(runtime) << query.lastError();
+            return false;
+        }
+        query.bindValue(0, id);
+        if ( !query.exec() || !query.next() )
+        {
+            result.error = query.lastError().isValid() ? tr("Cannot read the DXCC country.")
+                                                      : tr("Choose a DXCC country from the list, or leave it empty.");
+            if ( query.lastError().isValid() )
+                qCWarning(runtime) << query.lastError();
+            return false;
+        }
+        names.insert(id, query.value(0).toString());
+        query.finish();
+    }
+    const QVariantMap country = Data::stationCountryFields(dxcc, names.value(id));
+    for ( QVariantMap::const_iterator field = country.constBegin(); field != country.constEnd(); ++field )
+    {
+        change.after.setValue(field.key(), field.value());
+        // Canonical country names can undo an earlier requested text change.
+        change.fields.removeAll(field.key());
+        if ( change.before.value(field.key()) != field.value() || change.before.isNull(field.key()) != field.value().isNull() )
+            change.fields.append(field.key());
+    }
+    return true;
+}
+
 void QSOValidationTask::buildPreview(QSqlDatabase database, const QSOValidationRecords &records)
 {
     FCT_IDENTIFICATION;
@@ -634,6 +693,8 @@ void QSOValidationTask::buildPreview(QSqlDatabase database, const QSOValidationR
             fields.insert(schema.fieldName(field.column), field.type);
     }
     QHash<QByteArray, QVariant> normalized;
+    QHash<int, QString> countryNames;
+    QSqlQuery countryQuery(database);
 
     preview.changes.reserve(requested.size());
     const QVector<QSOValidationChange> &requests = requested;
@@ -719,6 +780,11 @@ void QSOValidationTask::buildPreview(QSqlDatabase database, const QSOValidationR
                      && (record.value(name) != value || record.isNull(name) != value.isNull()) )
                     change.fields.append(name);
             }
+        if ( !result.error.isEmpty() )
+            break;
+        if ( !change.duplicateOf && request.fields.contains("my_dxcc")
+             && !normalizeStationCountry(change, countryQuery, countryNames) )
+            break;
         // Use the final pair when both locators are edited together.
         if ( change.fields.contains("gridsquare") || change.fields.contains("my_gridsquare") )
         {

@@ -10,6 +10,7 @@
 #include "core/LogParam.h"
 #include "validationEngine/rules/QSOModeSubmodeRule.h"
 #include "models/QSOValidationModel.h"
+#include "data/Data.h"
 
 static QHash<QString, QVariant> settings;
 bool LogParam::qsoValidationRuleEnabled(const QString &id, bool fallback)
@@ -44,6 +45,8 @@ private slots:
     void stationCallsign();
     void stationCallsignRepair_data();
     void stationCallsignRepair();
+    void stationDataRepair();
+    void stationIdentityData();
     void gridsquares_data();
     void gridsquares();
     void gridsquareRepair_data();
@@ -159,6 +162,11 @@ void QSOValidationTest::initTestCase()
     columns[LogbookModel::COLUMN_SAT_NAME] = "sat_name TEXT";
     columns[LogbookModel::COLUMN_STATION_CALLSIGN] = "station_callsign TEXT DEFAULT 'OK1XYZ'";
     columns[LogbookModel::COLUMN_OPERATOR] = "operator TEXT";
+    columns[LogbookModel::COLUMN_MY_DXCC] = "my_dxcc INTEGER DEFAULT 503";
+    columns[LogbookModel::COLUMN_MY_CQ_ZONE] = "my_cq_zone INTEGER DEFAULT 15";
+    columns[LogbookModel::COLUMN_MY_ITU_ZONE] = "my_itu_zone INTEGER DEFAULT 28";
+    columns[LogbookModel::COLUMN_MY_COUNTRY] = "my_country TEXT DEFAULT 'Czech Republic'";
+    columns[LogbookModel::COLUMN_MY_COUNTRY_INTL] = "my_country_intl TEXT DEFAULT 'Czech Republic'";
     columns[LogbookModel::COLUMN_GRID] = "gridsquare TEXT";
     columns[LogbookModel::COLUMN_MY_GRIDSQUARE] = "my_gridsquare TEXT";
     columns[LogbookModel::COLUMN_DISTANCE] = "distance REAL";
@@ -177,6 +185,8 @@ void QSOValidationTest::initTestCase()
     columns[LogbookModel::COLUMN_CHECK] = "\"check\" TEXT";
     QVERIFY(query.exec("CREATE TABLE contacts(" + columns.join(',') + ")"));
     QVERIFY(query.exec("CREATE TABLE modes(name TEXT PRIMARY KEY, submodes TEXT, enabled INTEGER)"));
+    QVERIFY(query.exec("CREATE TABLE dxcc_entities_clublog(id INTEGER PRIMARY KEY,name TEXT)"));
+    QVERIFY(query.exec("INSERT INTO dxcc_entities_clublog VALUES(0,'None'),(503,'Czech Republic'),(230,'Germany')"));
     QVERIFY(query.exec("INSERT INTO modes VALUES('SSB','[\"LSB\",\"USB\"]',1),('CW','[\"PCW\"]',1),('FT8',NULL,0),('MFSK','[\"FT4\"]',1),('JT65','[\"JT65A\"]',1),('DIGITALVOICE','[\"C4FM\",\"DSTAR\"]',1),('PSK','[\"PSK31\"]',1)"));
     QVERIFY(query.exec("CREATE INDEX time_idx ON contacts(start_time)"));
     QVERIFY(query.exec("CREATE TABLE bands(name TEXT, start_freq REAL, end_freq REAL, sat_designator TEXT)"));
@@ -316,6 +326,7 @@ void QSOValidationTest::stationCallsignRepair()
     QCOMPARE(engine.results().items.size(), 1);
     QCOMPARE(engine.results().items.first().record.value("id").toInt(), 9801);
     QCOMPARE(engine.results().items.first().findings.first().ruleId, QString("missing_station_callsign"));
+    QCOMPARE(engine.results().items.first().record.value("my_dxcc").toInt(), 503);
     QSignalSpy prepared(&engine, &QSOValidationEngine::previewReady);
     engine.prepareChanges(editRequests({9801}, field, " ok1abc/p "));
     QTRY_COMPARE(prepared.count(), 1);
@@ -334,6 +345,85 @@ void QSOValidationTest::stationCallsignRepair()
     QTRY_COMPARE(updated.count(), 1);
     QVERIFY(engine.results().items.isEmpty());
     QVERIFY(query.exec("DELETE FROM contacts WHERE id=9801"));
+}
+
+void QSOValidationTest::stationIdentityData()
+{
+    QCOMPARE(Data::stationCallsign(" ol1hq ", "OK1ABC"), QString("OL1HQ"));
+    QCOMPARE(Data::stationCallsign(" \t", " ok1abc/p "), QString("OK1ABC/P"));
+    QVERIFY(Data::stationCallsign(QString(), QString()).isEmpty());
+    DxccEntity entity{};
+    entity.dxcc = 230;
+    entity.country = QString::fromUtf8("Německo");
+    entity.cqz = 14;
+    entity.ituz = 28;
+    const QVariantMap fields = Data::stationFields(entity);
+    QCOMPARE(fields.value("my_dxcc").toInt(), 230);
+    QCOMPARE(fields.value("my_cq_zone").toInt(), 14);
+    QCOMPARE(fields.value("my_itu_zone").toInt(), 28);
+    QCOMPARE(fields.value("my_country").toString(), QString("Nemecko"));
+    QCOMPARE(fields.value("my_country_intl").toString(), entity.country);
+    for ( const QVariant &value : Data::stationFields(DxccEntity()) )
+        QVERIFY(value.isNull());
+}
+
+void QSOValidationTest::stationDataRepair()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,end_time,callsign,freq,band,mode) "
+                       "SELECT 9803,start_time,end_time,'DATATEST',freq,band,mode FROM contacts WHERE id=1"));
+    QSOValidationEngine engine(db.databaseName());
+    QSOValidationChange change = editRequests({9803}, "station_callsign", "DL/OK1ABC").first();
+    change.fields << "my_dxcc" << "my_cq_zone" << "my_itu_zone";
+    change.after.setValue("my_dxcc", 230);
+    change.after.setValue("my_cq_zone", 16); // An explicit zone must survive saving.
+    change.after.setValue("my_itu_zone", 29);
+    QSignalSpy prepared(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges({change});
+    QTRY_COMPARE(prepared.count(), 1);
+    QCOMPARE(engine.preview().changes.size(), 1);
+    QCOMPARE(engine.preview().changes.first().after.value("my_country").toString(), QString("Germany"));
+    QCOMPARE(engine.preview().changes.first().after.value("my_country_intl").toString(), QString("Germany"));
+    QCOMPARE(record(9803).value("my_dxcc").toInt(), 503);
+    QSignalSpy finished(&engine, &QSOValidationEngine::applyFinished);
+    engine.applyChanges();
+    QTRY_COMPARE(finished.count(), 1);
+    QCOMPARE(record(9803).value("my_dxcc").toInt(), 230);
+    QCOMPARE(record(9803).value("my_cq_zone").toInt(), 16);
+    QCOMPARE(record(9803).value("my_itu_zone").toInt(), 29);
+    QCOMPARE(record(9803).value("my_country").toString(), QString("Germany"));
+    change = editRequests({9803}, "my_dxcc", 230).first();
+    change.fields << "my_country" << "my_country_intl";
+    change.after.setValue("my_country", "Wrong country");
+    change.after.setValue("my_country_intl", "Wrong country");
+    prepared.clear();
+    engine.prepareChanges({change});
+    QTRY_COMPARE(prepared.count(), 1);
+    QVERIFY(engine.preview().changes.isEmpty());
+    engine.discardPreview();
+    QSignalSpy failed(&engine, &QSOValidationEngine::operationFailed);
+    engine.prepareChanges(editRequests({9803}, "my_cq_zone", 41));
+    QTRY_COMPARE(failed.count(), 1);
+    engine.prepareChanges(editRequests({9803}, "my_itu_zone", 91));
+    QTRY_COMPARE(failed.count(), 2);
+    engine.prepareChanges(editRequests({9803}, "my_dxcc", 999999));
+    QTRY_COMPARE(failed.count(), 3);
+    prepared.clear();
+    engine.prepareChanges(editRequests({9803}, "my_dxcc", 0));
+    QTRY_COMPARE(prepared.count(), 1);
+    QCOMPARE(engine.preview().changes.size(), 1);
+    QCOMPARE(engine.preview().changes.first().after.value("my_dxcc").toInt(), 0);
+    QVERIFY(!engine.preview().changes.first().after.value("my_dxcc").isNull());
+    QCOMPARE(engine.preview().changes.first().after.value("my_country").toString(), QString("None"));
+    engine.discardPreview();
+    prepared.clear();
+    engine.prepareChanges(editRequests({9803}, "my_dxcc", QVariant()));
+    QTRY_COMPARE(prepared.count(), 1);
+    QCOMPARE(engine.preview().changes.size(), 1);
+    QVERIFY(engine.preview().changes.first().after.value("my_country").isNull());
+    QVERIFY(engine.preview().changes.first().after.value("my_country_intl").isNull());
+    engine.discardPreview();
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=9803"));
 }
 
 void QSOValidationTest::gridsquares_data()

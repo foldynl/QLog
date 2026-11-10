@@ -5,6 +5,7 @@
 #include "QSOValidationChangesDialog.h"
 #include "models/QSOValidationModel.h"
 #include "models/LogbookModel.h"
+#include "data/Data.h"
 #include "core/debug.h"
 #include <QMessageBox>
 #include <QMenu>
@@ -102,6 +103,7 @@ QSOValidationDialog::QSOValidationDialog(QSOValidationEngine *validationEngine, 
         model->setDraft(currentId, drafts.contains(currentId));
         updateState();
     });
+    connect(inspector, &QSOValidationInspector::stationValuesChanged, this, &QSOValidationDialog::editStationValues);
     connect(inspector, &QSOValidationInspector::relatedRequested, this, [this](qint64 id)
     {
         if ( !filter->mapFromSource(model->indexForId(id)).isValid() )
@@ -427,7 +429,8 @@ void QSOValidationDialog::showCurrentIssue()
                             bands,
                             modes,
                             related,
-                            choicesState == EditorChoices::READY && !savingIds.contains(currentId) && !engine->isChecking());
+                            choicesState == EditorChoices::READY && !savingIds.contains(currentId) && !engine->isChecking(),
+                            draft == drafts.constEnd() ? QSet<QString>() : draft->stationOverrides);
 
         QSet<qint64> deleted;
         for ( auto it = drafts.constBegin(); it != drafts.constEnd(); ++it )
@@ -441,7 +444,7 @@ void QSOValidationDialog::showCurrentIssue()
     updateState();
 }
 
-void QSOValidationDialog::editValue(const QString &field, const QVariant &value)
+void QSOValidationDialog::editValue(const QString &field, const QVariant &value, bool retain)
 {
     FCT_IDENTIFICATION;
 
@@ -455,13 +458,26 @@ void QSOValidationDialog::editValue(const QString &field, const QVariant &value)
         drafts[currentId].issues = model->issues(currentId);
     }
     Draft &draft = drafts[currentId];
-    if ( value == draft.before.value(field) )
+    if ( !retain && value == draft.before.value(field) )
         draft.values.remove(field);
     else
         draft.values.insert(field, value);
 
     if ( draft.values.isEmpty() && !draft.keeper )
         drafts.remove(currentId);
+}
+
+void QSOValidationDialog::editStationValues(const QVariantMap &values, const QSet<QString> &overrides)
+{
+    FCT_IDENTIFICATION;
+
+    // Keeping an original value can be an explicit rejection of an automatic suggestion.
+    for ( QVariantMap::const_iterator value = values.constBegin(); value != values.constEnd(); ++value )
+        editValue(value.key(), value.value(), overrides.contains(value.key()));
+    if ( drafts.contains(currentId) )
+        drafts[currentId].stationOverrides = overrides;
+    model->setDraft(currentId, drafts.contains(currentId));
+    updateState();
 }
 
 void QSOValidationDialog::markDeletion(qint64 id, qint64 keeper, bool remove)
@@ -634,6 +650,25 @@ void QSOValidationDialog::prepared()
         return;
 
     const auto &preview = engine->preview();
+    const int deletions = preview.deletionCount();
+    bool accepted = true;
+    if ( batchSave && !preview.changes.isEmpty() )
+        accepted = QSOValidationChangesDialog(preview, fieldLabels, this).exec() == QDialog::Accepted;
+    else if ( deletions )
+        accepted = QMessageBox::question(this, tr("Save changes"),
+                                        tr("Permanently delete %1 selected QSO(s)? At least one QSO in each duplicate group will be kept.").arg(deletions),
+                                        QMessageBox::Save | QMessageBox::Cancel, QMessageBox::Cancel) == QMessageBox::Save;
+    if ( !accepted )
+    {
+        savePhase = IDLE;
+        savingIds.clear();
+        requestedIds.clear();
+        engine->discardPreview();
+        showCurrentIssue();
+        return;
+    }
+
+    const QSet<QString> sharedOverrides = drafts.value(savedSelection).stationOverrides;
     QSet<qint64> preparedIds;
 
     for ( const auto &change : preview.changes )
@@ -673,22 +708,6 @@ void QSOValidationDialog::prepared()
         }
         return;
     }
-    const int deletions = preview.deletionCount();
-    bool accepted = true;
-    if ( batchSave )
-        accepted = QSOValidationChangesDialog(preview, fieldLabels, this).exec() == QDialog::Accepted;
-    else if ( deletions )
-        accepted = QMessageBox::question(this, tr("Save changes"),
-                                        tr("Permanently delete %1 selected QSO(s)? At least one QSO in each duplicate group will be kept.").arg(deletions),
-                                        QMessageBox::Save | QMessageBox::Cancel, QMessageBox::Cancel) == QMessageBox::Save;
-    if ( !accepted )
-    {
-        savePhase = IDLE;
-        savingIds.clear();
-        engine->discardPreview();
-        showCurrentIssue();
-        return;
-    }
 
     if ( batchSave )
         for ( const auto &change : preview.changes )
@@ -698,6 +717,10 @@ void QSOValidationDialog::prepared()
             {
                 drafts[id].before = change.before;
                 drafts[id].issues = model->issues(id);
+                // Retain manual choices even when normalization removed their no-op edits.
+                drafts[id].stationOverrides = sharedOverrides;
+                for ( const QString &field : sharedOverrides )
+                    drafts[id].values.insert(field, change.after.value(field));
             }
 
             for ( const auto &field : change.fields )
@@ -942,6 +965,11 @@ void QSOValidationDialog::prepareSharedEdits(const QModelIndexList &selected, co
     FCT_IDENTIFICATION;
 
     QVector<QSOValidationChange> changes;
+    const QSet<QString> manual = drafts.value(currentId).stationOverrides;
+    const QSet<QString> stationFields = {"my_dxcc", "my_country", "my_country_intl", "my_cq_zone", "my_itu_zone"};
+    const bool needsSuggestion = !(stationFields - manual).isEmpty();
+    QString suggestedCall;
+    QVariantMap proposed;
 
     for ( const auto &index : selected )
     {
@@ -956,8 +984,14 @@ void QSOValidationDialog::prepareSharedEdits(const QModelIndexList &selected, co
 
         QStringList affected;
 
+        bool stationIssue = false;
         for ( const auto &issue : model->issues(id) )
+        {
             affected += issue.fields;
+            stationIssue |= issue.ruleId == "missing_station_callsign";
+        }
+        if ( stationIssue )
+            affected += QStringList{"station_callsign", "operator", "my_dxcc", "my_country", "my_country_intl", "my_cq_zone", "my_itu_zone"};
 
         for ( const auto &field : source.fields )
             if ( !affected.contains(field) )
@@ -968,9 +1002,43 @@ void QSOValidationDialog::prepareSharedEdits(const QModelIndexList &selected, co
         QSOValidationChange change;
         change.before = id == currentId ? source.before : item->record;
         change.after = change.before;
-        change.fields = source.fields;
         for ( const auto &field : source.fields )
-            change.after.setValue(field, source.after.value(field));
+            if ( !stationIssue || !stationFields.contains(field) || manual.contains(field) )
+            {
+                change.fields.append(field);
+                change.after.setValue(field, source.after.value(field));
+            }
+        if ( stationIssue )
+        {
+            const QString before = Data::stationCallsign(change.before.value("station_callsign").toString(), change.before.value("operator").toString());
+            const QString after = Data::stationCallsign(change.after.value("station_callsign").toString(), change.after.value("operator").toString());
+            if ( before != after && needsSuggestion )
+            {
+                if ( !proposed.isEmpty() && suggestedCall != after )
+                {
+                    setMessage(tr("Review station details individually when the selected QSOs use different resulting station callsigns."));
+                    return;
+                }
+                if ( proposed.isEmpty() )
+                {
+                    const DxccEntity entity = Data::instance()->lookupDxcc(after);
+                    if ( !entity.dxcc )
+                    {
+                        setMessage(tr("Review this station's country and zones individually; they could not be determined automatically."));
+                        return;
+                    }
+                    suggestedCall = after;
+                    proposed = Data::stationFields(entity);
+                }
+                for ( QVariantMap::const_iterator field = proposed.constBegin(); field != proposed.constEnd(); ++field )
+                    if ( !manual.contains(field.key()) )
+                    {
+                        change.after.setValue(field.key(), field.value());
+                        if ( !change.fields.contains(field.key()) )
+                            change.fields.append(field.key());
+                    }
+            }
+        }
         changes.append(change);
     }
     prepareSave(changes, true);

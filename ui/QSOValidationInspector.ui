@@ -449,6 +449,274 @@
               </widget>
              </item>
              <item>
+              <widget class="QWidget" name="stationPage" native="true">
+               <layout class="QVBoxLayout" name="stationLayout">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <item>
+                 <layout class="QGridLayout" name="stationFieldsLayout" columnstretch="0,1,1">
+                  <item row="0" column="1">
+                   <widget class="QLabel" name="station1Caption">
+                    <property name="font">
+                     <font>
+                      <bold>true</bold>
+                     </font>
+                    </property>
+                    <property name="text">
+                     <string>Original value</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="0" column="2">
+                   <widget class="QLabel" name="station2Caption">
+                    <property name="font">
+                     <font>
+                      <bold>true</bold>
+                     </font>
+                    </property>
+                    <property name="text">
+                     <string>New value</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="1" column="0">
+                   <widget class="QLabel" name="stationCallsignCaption">
+                  <property name="buddy"><cstring>stationCallsignEdit</cstring></property>
+                    <property name="text">
+                     <string notr="true">station_callsign</string>
+                    </property>
+                    <property name="textFormat">
+                     <enum>Qt::PlainText</enum>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="1" column="1">
+                   <widget class="QLabel" name="stationCallsignOriginal">
+                    <property name="text">
+                     <string>—</string>
+                    </property>
+                    <property name="textFormat">
+                     <enum>Qt::PlainText</enum>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="1" column="2">
+                   <widget class="QLineEdit" name="stationCallsignEdit"/>
+                  </item>
+                  <item row="2" column="0">
+                   <widget class="QLabel" name="stationOperatorCaption">
+                  <property name="buddy"><cstring>stationOperatorEdit</cstring></property>
+                    <property name="text">
+                     <string notr="true">operator</string>
+                    </property>
+                    <property name="textFormat">
+                     <enum>Qt::PlainText</enum>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="2" column="1">
+                   <widget class="QLabel" name="stationOperatorOriginal">
+                    <property name="text">
+                     <string>—</string>
+                    </property>
+                    <property name="textFormat">
+                     <enum>Qt::PlainText</enum>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="2" column="2">
+                   <widget class="QLineEdit" name="stationOperatorEdit"/>
+                  </item>
+                  <item row="4" column="0">
+                   <widget class="QLabel" name="stationCountryCaption">
+                  <property name="buddy"><cstring>stationCountryEdit</cstring></property>
+                    <property name="text">
+                     <string notr="true">my_dxcc</string>
+                    </property>
+                    <property name="textFormat">
+                     <enum>Qt::PlainText</enum>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="4" column="1">
+                   <widget class="QLabel" name="stationCountryOriginal">
+                    <property name="text">
+                     <string>—</string>
+                    </property>
+                    <property name="textFormat">
+                     <enum>Qt::PlainText</enum>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="4" column="2">
+                   <layout class="QVBoxLayout" name="stationCountryLayout">
+                    <property name="spacing">
+                     <number>2</number>
+                    </property>
+                    <item>
+                     <widget class="QComboBox" name="stationCountryEdit">
+                      <property name="sizeAdjustPolicy">
+                       <enum>QComboBox::AdjustToMinimumContentsLengthWithIcon</enum>
+                      </property>
+                      <property name="minimumContentsLength">
+                       <number>16</number>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="stationCountrySource">
+                      <property name="text">
+                       <string>Manually edited</string>
+                      </property>
+                      <property name="textFormat">
+                       <enum>Qt::PlainText</enum>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </item>
+                  <item row="5" column="0">
+                   <widget class="QLabel" name="stationCQCaption">
+                  <property name="buddy"><cstring>stationCQEdit</cstring></property>
+                    <property name="text">
+                     <string notr="true">my_cq_zone</string>
+                    </property>
+                    <property name="textFormat">
+                     <enum>Qt::PlainText</enum>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="5" column="1">
+                   <widget class="QLabel" name="stationCQOriginal">
+                    <property name="text">
+                     <string>—</string>
+                    </property>
+                    <property name="textFormat">
+                     <enum>Qt::PlainText</enum>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="5" column="2">
+                   <layout class="QVBoxLayout" name="stationCQLayout">
+                    <property name="spacing">
+                     <number>2</number>
+                    </property>
+                    <item>
+                     <widget class="QLineEdit" name="stationCQEdit">
+                      <property name="placeholderText">
+                       <string>Empty</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="stationCQSource">
+                      <property name="text">
+                       <string>Manually edited</string>
+                      </property>
+                      <property name="textFormat">
+                       <enum>Qt::PlainText</enum>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </item>
+                  <item row="6" column="0">
+                   <widget class="QLabel" name="stationITUCaption">
+                  <property name="buddy"><cstring>stationITUEdit</cstring></property>
+                    <property name="text">
+                     <string notr="true">my_itu_zone</string>
+                    </property>
+                    <property name="textFormat">
+                     <enum>Qt::PlainText</enum>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="6" column="1">
+                   <widget class="QLabel" name="stationITUOriginal">
+                    <property name="text">
+                     <string>—</string>
+                    </property>
+                    <property name="textFormat">
+                     <enum>Qt::PlainText</enum>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="6" column="2">
+                   <layout class="QVBoxLayout" name="stationITULayout">
+                    <property name="spacing">
+                     <number>2</number>
+                    </property>
+                    <item>
+                     <widget class="QLineEdit" name="stationITUEdit">
+                      <property name="placeholderText">
+                       <string>Empty</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="stationITUSource">
+                      <property name="text">
+                       <string>Manually edited</string>
+                      </property>
+                      <property name="textFormat">
+                       <enum>Qt::PlainText</enum>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </item>
+                  <item row="3" column="0" colspan="3">
+                   <widget class="QFrame" name="stationSeparator">
+                    <property name="frameShape">
+                     <enum>QFrame::HLine</enum>
+                    </property>
+                    <property name="frameShadow">
+                     <enum>QFrame::Sunken</enum>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <widget class="QLabel" name="stationHint">
+                  <property name="text">
+                   <string>Review the station details before saving.</string>
+                  </property>
+                  <property name="textFormat">
+                   <enum>Qt::PlainText</enum>
+                  </property>
+                  <property name="wordWrap">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="stationStretch">
+                  <property name="orientation">
+                   <enum>Qt::Vertical</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>0</width>
+                    <height>0</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
               <widget class="QWidget" name="duplicatePage" native="true">
                <layout class="QVBoxLayout" name="duplicateLayout">
                 <property name="spacing">
@@ -625,6 +893,13 @@
   </layout>
  </widget>
  <resources/>
+ <tabstops>
+  <tabstop>stationCallsignEdit</tabstop>
+  <tabstop>stationOperatorEdit</tabstop>
+  <tabstop>stationCountryEdit</tabstop>
+  <tabstop>stationCQEdit</tabstop>
+  <tabstop>stationITUEdit</tabstop>
+ </tabstops>
  <connections>
   <connection>
    <sender>repairTextButton</sender>

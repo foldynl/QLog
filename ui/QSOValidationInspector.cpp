@@ -9,6 +9,8 @@
 #include "validationEngine/QSOValidationEngine.h"
 #include "core/debug.h"
 #include "data/Callsign.h"
+#include "data/Data.h"
+#include "models/SqlListModel.h"
 #include "rig/macros.h"
 #include <QComboBox>
 #include <QDateTimeEdit>
@@ -16,10 +18,12 @@
 #include <QTextEdit>
 #include <QPlainTextEdit>
 #include <QRegularExpressionValidator>
+#include <QIntValidator>
 #include <QSignalBlocker>
 #include <QScrollBar>
 #include <QTimeZone>
 #include <QPainter>
+#include <QSqlError>
 #include <algorithm>
 
 MODULE_IDENTIFICATION("qlog.ui.qsovalidationinspector");
@@ -30,17 +34,44 @@ QSOValidationInspector::QSOValidationInspector(const QSqlRecord &contactSchema,
     QWidget(parent),
     ui(new Ui::QSOValidationInspector),
     schema(contactSchema),
-    labels(fieldLabels)
+    labels(fieldLabels),
+    stationExpression(Callsign::callsignRegEx())
 {
     FCT_IDENTIFICATION;
 
     ui->setupUi(this);
+    stationExpression.optimize();
 
     connect(ui->previousIssue, &QToolButton::clicked, this, [this]() { emit navigationRequested(-1); });
     connect(ui->nextIssue, &QToolButton::clicked, this, [this]() { emit navigationRequested(1); });
 
     ui->duplicatePage->hide();
     ui->repairTextButton->hide();
+    ui->stationPage->hide();
+    ui->stationCQEdit->setValidator(new QIntValidator(Data::getCQZMin(), Data::getCQZMax(), this));
+    ui->stationITUEdit->setValidator(new QIntValidator(Data::getITUZMin(), Data::getITUZMax(), this));
+    connect(ui->stationCallsignEdit, &QLineEdit::textEdited, this, [this](const QString &text)
+    {
+        changeValue("station_callsign", text);
+    });
+    connect(ui->stationOperatorEdit, &QLineEdit::textEdited, this, [this](const QString &text)
+    {
+        changeValue("operator", text);
+    });
+    connect(ui->stationCallsignEdit, &QLineEdit::editingFinished, this, &QSOValidationInspector::suggestStationValues);
+    connect(ui->stationOperatorEdit, &QLineEdit::editingFinished, this, &QSOValidationInspector::suggestStationValues);
+    connect(ui->stationCQEdit, &QLineEdit::textEdited, this, [this](const QString &text)
+    {
+        editStationValue("my_cq_zone", text);
+    });
+    connect(ui->stationITUEdit, &QLineEdit::textEdited, this, [this](const QString &text)
+    {
+        editStationValue("my_itu_zone", text);
+    });
+    connect(ui->stationCountryEdit, QOverload<int>::of(&QComboBox::activated), this, [this](int)
+    {
+        editStationValue("my_dxcc", ui->stationCountryEdit->currentData(Qt::UserRole + 1));
+    });
 
     connect(ui->relatedButton, &QToolButton::clicked, this, [this]()
     {
@@ -84,7 +115,7 @@ void QSOValidationInspector::clearEditors()
     FCT_IDENTIFICATION;
 
     // Spin boxes can finish editing while their old page is being removed.
-    for ( QWidget *widget : findChildren<QWidget *>() )
+    for ( QWidget *widget : ui->fieldsPage->findChildren<QWidget *>() )
         if ( widget->property("validationEditor").toBool() )
             disconnect(widget, nullptr, this, nullptr);
 
@@ -119,7 +150,8 @@ void QSOValidationInspector::clear(const QString &message)
 
 void QSOValidationInspector::setIssue(const QSqlRecord &record, const QSOValidationIssue &finding,
                                       const QVariantMap &draftValues, const QStringList &bandChoices, const QStringList &modeChoices,
-                                      const QHash<qint64, QSqlRecord> &relatedRecords, bool allowEditing)
+                                      const QHash<qint64, QSqlRecord> &relatedRecords, bool allowEditing,
+                                      const QSet<QString> &manualStationFields)
 {
     FCT_IDENTIFICATION;
 
@@ -145,6 +177,7 @@ void QSOValidationInspector::setIssue(const QSqlRecord &record, const QSOValidat
     current = record;
     issue = finding;
     values = draftValues;
+    stationOverrides = manualStationFields;
     editable = allowEditing;
 
     ui->pages->setCurrentWidget(ui->issuePage);
@@ -169,7 +202,9 @@ void QSOValidationInspector::setIssue(const QSqlRecord &record, const QSOValidat
     QSOValidationStyle::drawSeverityDot(painter, QRectF(0, 0, size, size), issue.severity);
     painter.end();
     ui->severityIcon->setPixmap(dot);
-    ui->fieldsPage->setVisible(issue.relatedIds.isEmpty());
+    const bool stationIssue = issue.ruleId == "missing_station_callsign" && issue.relatedIds.isEmpty();
+    ui->fieldsPage->setVisible(issue.relatedIds.isEmpty() && !stationIssue);
+    ui->stationPage->setVisible(stationIssue);
     ui->duplicatePage->setVisible(!issue.relatedIds.isEmpty());
     ui->repairTextButton->setVisible(!issue.textProblems.isEmpty());
 
@@ -196,6 +231,11 @@ void QSOValidationInspector::setIssue(const QSqlRecord &record, const QSOValidat
             ui->relatedCombo->setCurrentIndex(previousIndex);
 
         showComparison();
+    }
+    else if ( stationIssue )
+    {
+        ui->stationHint->setText(tr("Review the station details before saving. You can adjust the suggested values."));
+        showStationValues();
     }
     else if ( !issue.textProblems.isEmpty() )
         showTextProblems(bandChoices, modeChoices);
@@ -236,6 +276,149 @@ void QSOValidationInspector::setIssue(const QSqlRecord &record, const QSOValidat
     }
     ui->cardScroll->verticalScrollBar()->setValue(0);
     setEditable(allowEditing);
+}
+
+void QSOValidationInspector::showStationValues()
+{
+    FCT_IDENTIFICATION;
+
+    SqlListModel *countries = qobject_cast<SqlListModel *>(ui->stationCountryEdit->model());
+    if ( !countries || countries->lastError().isValid() )
+    {
+        if ( countries )
+            countries->refresh();
+        else
+            countries = new SqlListModel("SELECT id, translate_to_locale(name), name FROM dxcc_entities_clublog ORDER BY 2 COLLATE LOCALEAWARE ASC", " ", ui->stationCountryEdit);
+        while ( countries->canFetchMore(QModelIndex()) )
+            countries->fetchMore(QModelIndex());
+        ui->stationCountryEdit->setEnabled(!countries->lastError().isValid());
+        if ( countries->lastError().isValid() )
+        {
+            qCWarning(runtime) << countries->lastError();
+            ui->stationHint->setText(tr("The country list could not be loaded."));
+        }
+        ui->stationCountryEdit->setModel(countries);
+        ui->stationCountryEdit->setModelColumn(1);
+    }
+    const QVariant dxcc = values.value("my_dxcc", current.value("my_dxcc"));
+    const int row = dxcc.isNull() ? 0 : ui->stationCountryEdit->findData(dxcc, Qt::UserRole + 1);
+    ui->stationCountryEdit->setEditable(row < 0);
+    ui->stationCountryEdit->setCurrentIndex(row);
+    if ( row < 0 )
+    {
+        ui->stationCountryEdit->lineEdit()->setReadOnly(true);
+        ui->stationCountryEdit->setEditText(tr("Unknown DXCC (%1)").arg(dxcc.toString()));
+    }
+    const struct StationField
+    {
+        QString name;
+        QLineEdit *editor;
+        QLabel *original;
+        QLabel *caption;
+        QLabel *source;
+    } fields[] = {
+        {"station_callsign", ui->stationCallsignEdit, ui->stationCallsignOriginal, ui->stationCallsignCaption, nullptr},
+        {"operator", ui->stationOperatorEdit, ui->stationOperatorOriginal, ui->stationOperatorCaption, nullptr},
+        {"my_dxcc", nullptr, ui->stationCountryOriginal, ui->stationCountryCaption, ui->stationCountrySource},
+        {"my_cq_zone", ui->stationCQEdit, ui->stationCQOriginal, ui->stationCQCaption, ui->stationCQSource},
+        {"my_itu_zone", ui->stationITUEdit, ui->stationITUOriginal, ui->stationITUCaption, ui->stationITUSource}
+    };
+    for ( const StationField &field : fields )
+    {
+        const QString caption = fieldLabel(field.name);
+        if ( field.caption->text() != caption )
+        {
+            field.caption->setText(caption);
+            QFont font = field.caption->font();
+            font.setBold(true);
+            field.caption->setFont(font);
+            // Reserve the changed-label width so highlighting cannot shift the editors.
+            field.caption->setMinimumWidth(field.caption->sizeHint().width());
+        }
+        const QVariant before = current.value(field.name);
+        const QVariant after = values.value(field.name, before);
+        const QVariant original = field.name == "my_dxcc" ? current.value("my_country_intl") : before;
+        field.original->setText(QSOValidationModel::displayValue(original, QSOValidationField::TEXT, locale));
+        if ( field.name == "my_dxcc" && !before.isNull() )
+        {
+            const int originalRow = ui->stationCountryEdit->findData(before, Qt::UserRole + 1);
+            if ( originalRow >= 0 )
+                field.original->setText(ui->stationCountryEdit->itemText(originalRow));
+        }
+        if ( field.editor && field.editor->text() != after.toString() )
+            field.editor->setText(after.toString());
+        bool changed = after != before;
+        if ( field.name == "my_dxcc" )
+            changed |= values.value("my_country_intl", current.value("my_country_intl")) != current.value("my_country_intl")
+                       || values.value("my_country", current.value("my_country")) != current.value("my_country");
+        if ( field.source )
+        {
+            const bool manual = stationOverrides.contains(field.name);
+            field.source->setVisible(manual || changed);
+            field.source->setText(manual ? tr("Manually edited") : tr("Suggested"));
+        }
+        QFont font = field.caption->font();
+        font.setBold(changed);
+        field.caption->setFont(font);
+    }
+}
+
+void QSOValidationInspector::editStationValue(const QString &field, const QVariant &value)
+{
+    FCT_IDENTIFICATION;
+
+    QVariantMap edits{{field, value}};
+    if ( field == "my_dxcc" )
+        edits = Data::stationCountryFields(value, ui->stationCountryEdit->currentData(Qt::UserRole + 3).toString());
+    for ( QVariantMap::const_iterator edit = edits.constBegin(); edit != edits.constEnd(); ++edit )
+    {
+        stationOverrides.insert(edit.key());
+        values.insert(edit.key(), edit.value());
+    }
+    emit stationValuesChanged(edits, stationOverrides);
+    showStationValues();
+}
+
+void QSOValidationInspector::suggestStationValues()
+{
+    FCT_IDENTIFICATION;
+
+    if ( issue.ruleId != "missing_station_callsign" || !editable )
+        return;
+    const QString before = Data::stationCallsign(current.value("station_callsign").toString(), current.value("operator").toString());
+    const QString after = Data::stationCallsign(values.value("station_callsign", current.value("station_callsign")).toString(),
+                                               values.value("operator", current.value("operator")).toString());
+    QVariantMap proposed = Data::stationFields(DxccEntity());
+    bool suggested = false;
+    if ( before != after )
+    {
+        const QRegularExpressionMatch match = stationExpression.match(after);
+        DxccEntity entity = !after.isEmpty() && match.capturedLength() == after.size() ? Data::instance()->lookupDxcc(after) : DxccEntity();
+        if ( entity.dxcc )
+        {
+            const int row = ui->stationCountryEdit->findData(entity.dxcc, Qt::UserRole + 1);
+            if ( row >= 0 )
+            {
+                entity.country = ui->stationCountryEdit->itemData(row, Qt::UserRole + 3).toString();
+                proposed = Data::stationFields(entity);
+                suggested = true;
+            }
+        }
+        ui->stationHint->setText(suggested ? tr("Suggested from %1. Review the country and zones before saving.").arg(after)
+                                         : tr("The station details could not be determined. Review the country and zones manually."));
+    }
+    else
+        ui->stationHint->setText(tr("The station callsign is unchanged. Existing station details are kept."));
+
+    QVariantMap edits;
+    for ( QVariantMap::const_iterator field = proposed.constBegin(); field != proposed.constEnd(); ++field )
+    {
+        if ( !stationOverrides.contains(field.key()) )
+            values.insert(field.key(), suggested ? field.value() : current.value(field.key()));
+        edits.insert(field.key(), values.value(field.key(), current.value(field.key())));
+    }
+    emit stationValuesChanged(edits, stationOverrides);
+    showStationValues();
 }
 
 void QSOValidationInspector::showModeSubmode()
@@ -474,6 +657,7 @@ void QSOValidationInspector::setEditable(bool allowEditing)
     FCT_IDENTIFICATION;
 
     editable = allowEditing;
+    ui->stationPage->setEnabled(editable);
     ui->repairTextButton->setEnabled(editable && !deletions.contains(current.value("id").toLongLong())
                                    && ui->repairTextButton->property("hasTextRepairs").toBool());
 

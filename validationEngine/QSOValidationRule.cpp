@@ -26,5 +26,5 @@ void QSOValidationRule::report(const QSqlRecord &record,
     finding.message = message;
     finding.fields = fields;
     finding.group = group;
-    context.add(record, finding);
+    context.add(record, finding, info.snapshotColumns);
 }

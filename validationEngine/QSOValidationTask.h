@@ -9,6 +9,8 @@
 #include <QSet>
 #include "QSOValidationTypes.h"
 
+class QSqlQuery;
+
 class QSOValidationTask : public QThread
 {
     Q_OBJECT
@@ -42,6 +44,7 @@ private:
     void scan(QSqlDatabase database);
     bool normalizeValue(QSqlDatabase database, QSOValidationField::Type type,
                         const QString &field, QVariant &value);
+    bool normalizeStationCountry(QSOValidationChange &change, QSqlQuery &query, QHash<int, QString> &names);
     void prepareRequests(QSqlDatabase database);
     void buildPreview(QSqlDatabase database, const QSOValidationRecords &records);
     void validatePreview(QSqlDatabase database);

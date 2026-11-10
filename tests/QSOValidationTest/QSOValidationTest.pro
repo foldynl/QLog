@@ -5,6 +5,7 @@ TARGET = tst_qsovalidation
 INCLUDEPATH += $$PWD/../..
 SOURCES += tst_qsovalidation.cpp \
            ../../core/LogLocale.cpp \
+           ../../data/Accents.cpp \
            ../../data/BandPlan.cpp \
            ../../data/Callsign.cpp \
            ../../data/Gridsquare.cpp \

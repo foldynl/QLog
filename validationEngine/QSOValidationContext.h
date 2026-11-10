@@ -21,7 +21,7 @@ public:
     bool scanning = false;
     QSOValidationResult result;
     QHash<qint64, int> rows;
-    void add(const QSqlRecord &record, const QSOValidationFinding &finding);
+    void add(const QSqlRecord &record, const QSOValidationFinding &finding, const QStringList &snapshotColumns = QStringList());
     static QSqlRecord summaryRecord(const QSqlRecord &record);
     bool loadBands();
     bool loadModes();
