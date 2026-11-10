@@ -295,6 +295,7 @@ SOURCES += \
         validationEngine/QSOValidationTask.cpp \
         validationEngine/rules/QSODuplicateRule.cpp \
         validationEngine/rules/QSOFrequencyRule.cpp \
+        validationEngine/rules/QSOGridsquareRule.cpp \
         validationEngine/rules/QSOInvalidCharactersRule.cpp \
         validationEngine/rules/QSOModeSubmodeRule.cpp \
         validationEngine/rules/QSOStationCallsignRule.cpp \
@@ -567,6 +568,7 @@ HEADERS += \
         validationEngine/QSOValidationTypes.h \
         validationEngine/rules/QSODuplicateRule.h \
         validationEngine/rules/QSOFrequencyRule.h \
+        validationEngine/rules/QSOGridsquareRule.h \
         validationEngine/rules/QSOInvalidCharactersRule.h \
         validationEngine/rules/QSOModeSubmodeRule.h \
         validationEngine/rules/QSOStationCallsignRule.h \

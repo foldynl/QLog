@@ -848,10 +848,6 @@ bool QSODetailDialog::doValidation()
                                  !ui->callsignEdit->text().isEmpty() && !ui->callsignEdit->hasAcceptableInput(),
                                  tr("DX callsign has an incorrect format"));
 
-    allValid &= highlightInvalid(ui->gridLabel,
-                                 !ui->gridEdit->text().isEmpty() && !ui->gridEdit->hasAcceptableInput(),
-                                 tr("DX Grid has an incorrect format"));
-
     const DxccEntity &dxccEntity = Data::instance()->lookupDxccClublog(ui->callsignEdit->text(), ui->dateTimeOnEdit->dateTime());
 
     allValid &= highlightInvalid(ui->countryLabel,
@@ -891,10 +887,6 @@ bool QSODetailDialog::doValidation()
     allValid &= highlightInvalid(ui->myCallsignLabel,
                                  !ui->myCallsignEdit->text().isEmpty() && !ui->myCallsignEdit->hasAcceptableInput(),
                                  tr("Own callsign has an incorrect format"));
-
-    allValid &= highlightInvalid(ui->myGridLabel,
-                                 !ui->myGridEdit->text().isEmpty() && !ui->myGridEdit->hasAcceptableInput(),
-                                 tr("DX Grid has an incorrect format"));
 
     allValid &= highlightInvalid(ui->myVUCCLabel,
                                  !ui->myVUCCEdit->text().isEmpty() && !ui->myVUCCEdit->hasAcceptableInput(),
@@ -2256,6 +2248,8 @@ bool QSODetailDialog::validateConsistency()
         {LogbookModel::COLUMN_SUBMODE, ui->modeLabel},
         {LogbookModel::COLUMN_STATION_CALLSIGN, ui->myCallsignLabel},
         {LogbookModel::COLUMN_OPERATOR, ui->myOperatorCallsignLabel},
+        {LogbookModel::COLUMN_GRID, ui->gridLabel},
+        {LogbookModel::COLUMN_MY_GRIDSQUARE, ui->myGridLabel},
         {LogbookModel::COLUMN_SAT_NAME, ui->satNameLabel}
     };
     for ( QLabel *label : labels )

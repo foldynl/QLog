@@ -44,6 +44,10 @@ private slots:
     void stationCallsign();
     void stationCallsignRepair_data();
     void stationCallsignRepair();
+    void gridsquares_data();
+    void gridsquares();
+    void gridsquareRepair_data();
+    void gridsquareRepair();
     void modeSubmode_data();
     void modeSubmode();
     void modeCatalogFailures();
@@ -155,6 +159,9 @@ void QSOValidationTest::initTestCase()
     columns[LogbookModel::COLUMN_SAT_NAME] = "sat_name TEXT";
     columns[LogbookModel::COLUMN_STATION_CALLSIGN] = "station_callsign TEXT DEFAULT 'OK1XYZ'";
     columns[LogbookModel::COLUMN_OPERATOR] = "operator TEXT";
+    columns[LogbookModel::COLUMN_GRID] = "gridsquare TEXT";
+    columns[LogbookModel::COLUMN_MY_GRIDSQUARE] = "my_gridsquare TEXT";
+    columns[LogbookModel::COLUMN_DISTANCE] = "distance REAL";
     columns[LogbookModel::COLUMN_QSL_RCVD] = "qsl_rcvd TEXT";
     columns[LogbookModel::COLUMN_QSL_SENT] = "qsl_sent TEXT";
     columns[LogbookModel::COLUMN_LOTW_RCVD] = "lotw_qsl_rcvd TEXT";
@@ -219,7 +226,8 @@ QSOValidationChange QSOValidationTest::deletionRequest(qint64 id, qint64 keeper)
 
 void QSOValidationTest::rulesAndPreferences()
 {
-    QCOMPARE(QSOValidationEngine::rules().size(), 6);
+    QCOMPARE(QSOValidationEngine::rules().size(), 7);
+    QVERIFY(QSOValidationEngine::enabledRules().contains("invalid_gridsquare"));
     QVERIFY(QSOValidationEngine::enabledRules().contains("missing_station_callsign"));
     QVERIFY(QSOValidationEngine::enabledRules().contains("invalid_mode_submode"));
     for ( const QSOValidationRuleInfo &rule : QSOValidationEngine::rules() )
@@ -326,6 +334,120 @@ void QSOValidationTest::stationCallsignRepair()
     QTRY_COMPARE(updated.count(), 1);
     QVERIFY(engine.results().items.isEmpty());
     QVERIFY(query.exec("DELETE FROM contacts WHERE id=9801"));
+}
+
+void QSOValidationTest::gridsquares_data()
+{
+    QTest::addColumn<QString>("grid");
+    QTest::addColumn<QString>("myGrid");
+    QTest::addColumn<QStringList>("affectedFields");
+    QTest::newRow("null") << QString() << QString() << QStringList();
+    QTest::newRow("empty") << QString("") << QString("") << QStringList();
+    QTest::newRow("two-four") << QString("AA") << QString("RR99") << QStringList();
+    QTest::newRow("six-eight") << QString("JN99AA") << QString("jo70xx99") << QStringList();
+    QTest::newRow("dx-only") << QString("JN99AA00") << QString() << QStringList();
+    QTest::newRow("own-only") << QString() << QString("JO70") << QStringList();
+    QTest::newRow("bad-field") << QString("SS00AA") << QString("JO70AA") << QStringList{"gridsquare"};
+    QTest::newRow("bad-subsquare") << QString("JN99AA") << QString("JN99YY") << QStringList{"my_gridsquare"};
+    QTest::newRow("both-invalid") << QString("UNKNOWN") << QString("INVALID") << QStringList{"gridsquare", "my_gridsquare"};
+    QTest::newRow("odd-length") << QString("JN9") << QString("JN99A") << QStringList{"gridsquare", "my_gridsquare"};
+    QTest::newRow("ten-twelve") << QString("JN99AA00AA") << QString("JO70AA00AA00") << QStringList{"gridsquare", "my_gridsquare"};
+    QTest::newRow("whitespace") << QString(" ") << QString("\t") << QStringList{"gridsquare", "my_gridsquare"};
+    QTest::newRow("trailing-junk") << QString("JN99AA!") << QString("JO70AA\n") << QStringList{"gridsquare", "my_gridsquare"};
+    QTest::newRow("surrounding-spaces") << QString(" JN99AA") << QString("JO70AA ") << QStringList{"gridsquare", "my_gridsquare"};
+}
+
+void QSOValidationTest::gridsquares()
+{
+    QFETCH(QString, grid);
+    QFETCH(QString, myGrid);
+    QFETCH(QStringList, affectedFields);
+    QSqlQuery query(db);
+    QVERIFY(query.exec("SELECT my_gridsquare,id,gridsquare FROM contacts WHERE id=1"));
+    QVERIFY(query.next());
+    QSqlRecord qso = query.record();
+    qso.setValue("gridsquare", grid);
+    qso.setValue("my_gridsquare", myGrid);
+    const QSOValidationResult result = QSOValidationEngine::validateQSO(qso, db, {"invalid_gridsquare"});
+    QVERIFY(result.error.isEmpty());
+    QCOMPARE(result.items.size(), affectedFields.isEmpty() ? 0 : 1);
+    QCOMPARE(qso.value("gridsquare").toString(), grid);
+    QCOMPARE(qso.value("my_gridsquare").toString(), myGrid);
+    if ( !affectedFields.isEmpty() )
+    {
+        const QSOValidationItem &item = result.items.first();
+        QCOMPARE(item.findings.size(), 1);
+        QCOMPARE(item.findings.first().fields, affectedFields);
+        QCOMPARE(item.findings.first().severity, QSOValidationRuleInfo::ERROR);
+        QVERIFY(!item.findings.first().message.isEmpty());
+    }
+}
+
+void QSOValidationTest::gridsquareRepair_data()
+{
+    QTest::addColumn<QStringList>("fields");
+    QTest::addColumn<QString>("replacement");
+    QTest::addColumn<int>("distance");
+    QTest::newRow("dx") << QStringList{"gridsquare"} << QString(" cd01aa ") << 18189;
+    QTest::newRow("own") << QStringList{"my_gridsquare"} << QString(" cd01aa ") << 18189;
+    QTest::newRow("both") << QStringList{"gridsquare", "my_gridsquare"} << QString(" cd01aa ") << 0;
+    QTest::newRow("clear-dx") << QStringList{"gridsquare"} << QString() << -1;
+    QTest::newRow("clear-own") << QStringList{"my_gridsquare"} << QString() << -1;
+}
+
+void QSOValidationTest::gridsquareRepair()
+{
+    QFETCH(QStringList, fields);
+    QFETCH(QString, replacement);
+    QFETCH(int, distance);
+    QSqlQuery query(db);
+    QVERIFY(query.prepare("INSERT INTO contacts(id,start_time,end_time,callsign,freq,band,mode,gridsquare,my_gridsquare,distance) "
+                          "SELECT 9802,start_time,end_time,'GRIDTEST',freq,band,mode,?,?,1234 FROM contacts WHERE id=1"));
+    query.addBindValue(fields.contains("gridsquare") ? "JN99AA00AA" : "JO80AA");
+    query.addBindValue(fields.contains("my_gridsquare") ? "JN99AA00AA" : "JO80AA");
+    QVERIFY(query.exec());
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy scanned(&engine, &QSOValidationEngine::resultsChanged);
+    engine.startCheck();
+    QTRY_COMPARE(scanned.count(), 1);
+    QVERIFY2(engine.results().error.isEmpty(), qPrintable(engine.results().error));
+    QCOMPARE(engine.results().items.size(), 1);
+    QCOMPARE(engine.results().items.first().findings.first().fields, fields);
+    QSignalSpy failed(&engine, &QSOValidationEngine::operationFailed);
+    engine.prepareChanges(editRequests({9802}, fields.first(), "JN99AA00AA00"));
+    QTRY_COMPARE(failed.count(), 1);
+    QVERIFY(engine.preview().changes.isEmpty());
+    QSOValidationChange change;
+    change.before = change.after = record(9802);
+    change.fields = fields;
+    for ( const QString &field : fields )
+        change.after.setValue(field, replacement);
+    QSignalSpy prepared(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges({change});
+    QTRY_COMPARE(prepared.count(), 1);
+    QCOMPARE(engine.preview().changes.size(), 1);
+    QCOMPARE(record(9802).value("distance").toDouble(), 1234.0);
+    QSignalSpy saved(&engine, &QSOValidationEngine::changesApplied);
+    QSignalSpy finished(&engine, &QSOValidationEngine::applyFinished);
+    engine.applyChanges();
+    QTRY_COMPARE(finished.count(), 1);
+    QCOMPARE(saved.count(), 1);
+    const QSqlRecord updated = record(9802);
+    for ( const QString &field : fields )
+        QCOMPARE(updated.value(field).toString(), replacement.trimmed().toUpper());
+    if ( distance < 0 )
+        QVERIFY(updated.value("distance").isNull());
+    else
+    {
+        QVERIFY(!updated.value("distance").isNull());
+        QCOMPARE(qRound(updated.value("distance").toDouble()), distance);
+    }
+    const QVector<QSOValidationChange> committed = qvariant_cast<QVector<QSOValidationChange>>(saved.first().first());
+    QSignalSpy rechecked(&engine, &QSOValidationEngine::resultsUpdated);
+    engine.recheckQSOs(committed);
+    QTRY_COMPARE(rechecked.count(), 1);
+    QVERIFY(engine.results().items.isEmpty());
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=9802"));
 }
 
 void QSOValidationTest::invalidCharacters_data()

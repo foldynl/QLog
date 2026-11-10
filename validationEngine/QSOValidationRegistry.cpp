@@ -1,6 +1,7 @@
 #include "QSOValidationRegistry.h"
 #include "rules/QSOTimeRule.h"
 #include "rules/QSOFrequencyRule.h"
+#include "rules/QSOGridsquareRule.h"
 #include "rules/QSODuplicateRule.h"
 #include "rules/QSOInvalidCharactersRule.h"
 #include "rules/QSOModeSubmodeRule.h"
@@ -18,6 +19,7 @@ QList<QSharedPointer<QSOValidationRule>> QSOValidationRegistry::create(const QSt
     {
         QSharedPointer<QSOValidationRule>(new QSOTimeRule),
         QSharedPointer<QSOValidationRule>(new QSOFrequencyRule),
+        QSharedPointer<QSOValidationRule>(new QSOGridsquareRule),
         QSharedPointer<QSOValidationRule>(new QSODuplicateRule),
         QSharedPointer<QSOValidationRule>(new QSOModeSubmodeRule),
         QSharedPointer<QSOValidationRule>(new QSOStationCallsignRule),

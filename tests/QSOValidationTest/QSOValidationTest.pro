@@ -7,6 +7,7 @@ SOURCES += tst_qsovalidation.cpp \
            ../../core/LogLocale.cpp \
            ../../data/BandPlan.cpp \
            ../../data/Callsign.cpp \
+           ../../data/Gridsquare.cpp \
            ../../models/QSOValidationModel.cpp \
            ../../validationEngine/QSOValidationContext.cpp \
            ../../validationEngine/QSOValidationEngine.cpp \
@@ -15,6 +16,7 @@ SOURCES += tst_qsovalidation.cpp \
            ../../validationEngine/QSOValidationTask.cpp \
            ../../validationEngine/rules/QSODuplicateRule.cpp \
            ../../validationEngine/rules/QSOFrequencyRule.cpp \
+           ../../validationEngine/rules/QSOGridsquareRule.cpp \
            ../../validationEngine/rules/QSOInvalidCharactersRule.cpp \
            ../../validationEngine/rules/QSOModeSubmodeRule.cpp \
            ../../validationEngine/rules/QSOStationCallsignRule.cpp \
@@ -23,6 +25,7 @@ HEADERS += ../../core/LogLocale.h \
            ../../core/XmlText.h \
            ../../data/BandPlan.h \
            ../../data/Callsign.h \
+           ../../data/Gridsquare.h \
            ../../models/QSOValidationModel.h \
            ../../validationEngine/QSOValidationContext.h \
            ../../validationEngine/QSOValidationEngine.h \
@@ -32,6 +35,7 @@ HEADERS += ../../core/LogLocale.h \
            ../../validationEngine/QSOValidationTypes.h \
            ../../validationEngine/rules/QSODuplicateRule.h \
            ../../validationEngine/rules/QSOFrequencyRule.h \
+           ../../validationEngine/rules/QSOGridsquareRule.h \
            ../../validationEngine/rules/QSOInvalidCharactersRule.h \
            ../../validationEngine/rules/QSOModeSubmodeRule.h \
            ../../validationEngine/rules/QSOStationCallsignRule.h \

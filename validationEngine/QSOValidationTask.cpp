@@ -6,6 +6,7 @@
 #include "data/BandPlan.h"
 #include "data/Callsign.h"
 #include "data/Data.h"
+#include "data/Gridsquare.h"
 #include <QSqlQuery>
 #include <QSqlError>
 #include <QSqlDriver>
@@ -184,9 +185,16 @@ bool QSOValidationTask::normalizeValue(QSqlDatabase database, QSOValidationField
     else
     {
         value = value.toString();
+        const bool gridField = field == "gridsquare" || field == "my_gridsquare";
         if ( type != QSOValidationField::TEXT || field == "callsign" || field == "sat_name"
-             || field == "station_callsign" || field == "operator" )
+             || field == "station_callsign" || field == "operator" || gridField )
             value = value.toString().trimmed().toUpper();
+
+        if ( gridField && !value.toString().isEmpty() && !Gridsquare(value.toString()).isValid() )
+        {
+            result.error = tr("Enter a valid Maidenhead locator with 2, 4, 6 or 8 characters, or leave the value empty.");
+            return false;
+        }
 
         if ( field == "callsign" )
         {
@@ -711,6 +719,19 @@ void QSOValidationTask::buildPreview(QSqlDatabase database, const QSOValidationR
                      && (record.value(name) != value || record.isNull(name) != value.isNull()) )
                     change.fields.append(name);
             }
+        // Use the final pair when both locators are edited together.
+        if ( change.fields.contains("gridsquare") || change.fields.contains("my_gridsquare") )
+        {
+            const Gridsquare grid(change.after.value("gridsquare").toString());
+            const Gridsquare myGrid(change.after.value("my_gridsquare").toString());
+            double distance;
+            const QVariant value = myGrid.distanceTo(grid, distance) ? QVariant(distance) : QVariant();
+            if ( record.value("distance") != value || record.isNull("distance") != value.isNull() )
+            {
+                change.after.setValue("distance", value);
+                change.fields.append("distance");
+            }
+        }
         if ( !change.fields.isEmpty() || change.duplicateOf )
             preview.changes.append(change);
     }
