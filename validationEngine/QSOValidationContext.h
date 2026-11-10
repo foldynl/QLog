@@ -3,8 +3,12 @@
 
 #include <QSqlDatabase>
 #include <QHash>
+#include <QSet>
+#include <QSharedPointer>
 #include "data/Band.h"
 #include "QSOValidationTypes.h"
+
+class QSOValidationRule;
 
 // A context belongs to one invocation. Rule instances never cross threads/runs.
 class QSOValidationContext
@@ -12,12 +16,16 @@ class QSOValidationContext
 public:
     QSqlDatabase database;
     QList<Band> bands;
+    QSet<QString> modes;
+    QHash<QString, QString> submodeParents;
     bool scanning = false;
     QSOValidationResult result;
     QHash<qint64, int> rows;
     void add(const QSqlRecord &record, const QSOValidationFinding &finding);
     static QSqlRecord summaryRecord(const QSqlRecord &record);
     bool loadBands();
+    bool loadModes();
+    bool loadRuleData(const QList<QSharedPointer<QSOValidationRule>> &rules);
 };
 
 #endif

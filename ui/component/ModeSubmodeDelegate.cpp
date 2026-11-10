@@ -7,9 +7,14 @@
 #include <QKeyEvent>
 #include <QHBoxLayout>
 #include <QVariantMap>
+#include <QLineEdit>
+#include <QSignalBlocker>
 
 #include "models/LogbookModel.h"
 #include "ui/ModeSelectionController.h"
+#include "core/debug.h"
+
+MODULE_IDENTIFICATION("qlog.ui.component.modesubmodedelegate");
 
 ModeSubmodeEditor::ModeSubmodeEditor(bool showMode, QWidget *parent) :
     QWidget(parent),
@@ -18,6 +23,8 @@ ModeSubmodeEditor::ModeSubmodeEditor(bool showMode, QWidget *parent) :
     modeController(nullptr),
     finished(false)
 {
+    FCT_IDENTIFICATION;
+
     QHBoxLayout *layout = new QHBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
     layout->setSpacing(2);
@@ -33,8 +40,26 @@ ModeSubmodeEditor::ModeSubmodeEditor(bool showMode, QWidget *parent) :
     // merged editor and the submode-only editor must therefore offer all modes.
     modeController = new ModeSelectionController(modeCombo, submodeCombo,
                                                  false, false, false, false, this);
-    connect(modeCombo, &QComboBox::currentTextChanged,
-            modeController, &ModeSelectionController::applyCurrentMode);
+    modeCombo->setAccessibleName(tr("Mode"));
+    submodeCombo->setAccessibleName(tr("Submode"));
+    modeCombo->setToolTip(tr("Mode"));
+    submodeCombo->setToolTip(tr("Submode (optional)"));
+    connect(modeCombo, &QComboBox::currentTextChanged, this, [this]()
+    {
+        modeController->applyCurrentMode();
+        emit valuesChanged(mode(), submode());
+    });
+    connect(submodeCombo, &QComboBox::currentTextChanged, this, [this]()
+    {
+        emit valuesChanged(mode(), submode());
+    });
+}
+
+void ModeSubmodeEditor::enableAutoCommit()
+{
+    FCT_IDENTIFICATION;
+
+    // Embedded forms keep normal dialog keys; only delegates opt into commit/cancel handling.
     modeCombo->installEventFilter(this);
     submodeCombo->installEventFilter(this);
     connect(qApp, &QApplication::focusChanged, this,
@@ -48,9 +73,35 @@ ModeSubmodeEditor::ModeSubmodeEditor(bool showMode, QWidget *parent) :
 
 void ModeSubmodeEditor::setModeSubmode(const QString &mode, const QString &submode)
 {
-    modeCombo->setCurrentText(mode);
+    FCT_IDENTIFICATION;
+
+    const QSignalBlocker modeBlocker(modeCombo);
+    const QSignalBlocker submodeBlocker(submodeCombo);
+    selectValue(modeCombo, mode);
     modeController->applyCurrentMode();
-    submodeCombo->setCurrentText(submode);
+    if ( !submode.isEmpty() && submodeCombo->count() == 0 )
+    {
+        // A mode without submodes must still allow clearing an invalid stored submode.
+        submodeCombo->addItem(QString());
+        submodeCombo->setEnabled(true);
+    }
+    selectValue(submodeCombo, submode);
+}
+
+void ModeSubmodeEditor::selectValue(QComboBox *combo, const QString &value)
+{
+    FCT_IDENTIFICATION;
+
+    const int index = combo->findText(value, Qt::MatchFixedString);
+    combo->setEditable(index < 0 && !value.isEmpty());
+    combo->setCurrentIndex(index);
+    if ( combo->isEditable() )
+    {
+        // Display an invalid original without inserting it into the SQL reference model.
+        combo->setInsertPolicy(QComboBox::NoInsert);
+        combo->lineEdit()->setReadOnly(true);
+        combo->setEditText(value);
+    }
 }
 
 QString ModeSubmodeEditor::mode() const
@@ -135,7 +186,10 @@ QWidget *ModeSubmodeDelegate::createEditor(QWidget *parent,
                                            const QStyleOptionViewItem &,
                                            const QModelIndex &) const
 {
+    FCT_IDENTIFICATION;
+
     ModeSubmodeEditor *editor = new ModeSubmodeEditor(true, parent);
+    editor->enableAutoCommit();
     ModeSubmodeDelegate *delegate = const_cast<ModeSubmodeDelegate *>(this);
     connect(editor, &ModeSubmodeEditor::saveRequested, delegate,
             [delegate, editor]()
@@ -188,7 +242,10 @@ QWidget *SubmodeDelegate::createEditor(QWidget *parent,
                                        const QStyleOptionViewItem &,
                                        const QModelIndex &) const
 {
+    FCT_IDENTIFICATION;
+
     ModeSubmodeEditor *editor = new ModeSubmodeEditor(false, parent);
+    editor->enableAutoCommit();
     SubmodeDelegate *delegate = const_cast<SubmodeDelegate *>(this);
     connect(editor, &ModeSubmodeEditor::saveRequested, delegate,
             [delegate, editor]()

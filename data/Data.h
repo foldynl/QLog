@@ -208,6 +208,15 @@ public:
     QPair<QString, QString> legacyMode(const QString &mode);
     QStringList submodesForMode(const QString &mode) const;
     bool isSubmodeForMode(const QString &mode, const QString &submode) const;
+    // Use an invocation-local catalog when checking many QSOs on a worker connection.
+    static bool isSubmodeForMode(const QString &mode, const QString &submode,
+                                 const QHash<QString, QString> &submodeParents)
+    {
+        if ( submode.isEmpty() )
+            return true;
+        const QHash<QString, QString>::const_iterator parent = submodeParents.constFind(submode);
+        return parent != submodeParents.constEnd() && parent.value() == mode;
+    }
     QStringList satModeList() { return satModes.values();}
     QStringList satModesIDList() { return satModes.keys(); }
     QString satModeTextToID(const QString &satModeText) { return satModes.key(satModeText);}

@@ -8,6 +8,8 @@
 #include <QSettings>
 #include <QStandardPaths>
 #include <QUuid>
+#include <QJsonDocument>
+#include <QJsonObject>
 
 
 #include "core/Migration.h"
@@ -33,6 +35,7 @@ private slots:
     void migrateVersion();
     void upgradesLegacyDatabase_data();
     void upgradesLegacyDatabase();
+    void canonicalModeCatalog();
     void rejectsForeignKeyViolation();
     void migrationFailureRestoresForeignKeys();
     void cppMigrationFailureReportsSqlCause();
@@ -471,6 +474,70 @@ void MigrationSqlTest::missingMigrationSqlFails()
     QVERIFY(!MigrationSqlTest_FriendAccessor::runSqlFile(migration, QStringLiteral(":/res/sql/missing_migration.sql")));
     QVERIFY2(migration.errorString().contains("missing_migration.sql"), qPrintable(migration.errorString()));
     QCOMPARE(currentVersion(), 42);
+}
+
+void MigrationSqlTest::canonicalModeCatalog()
+{
+    createDatabase(44);
+    if ( QTest::currentTestFailed() )
+        return;
+    QSqlQuery query;
+    QVERIFY(query.exec("UPDATE modes SET enabled=0,rprt='custom',dxcc='PHONE' WHERE name IN ('CW','PSK2')"));
+    QVERIFY(query.exec("INSERT INTO contacts(id,callsign,mode,submode) VALUES(9701,'MODETEST','C4FM','legacy')"));
+    DBSchemaMigration migration;
+    QVERIFY2(MigrationSqlTest_FriendAccessor::migrate(migration, 45), qPrintable(migration.errorString()));
+    QVERIFY(query.exec("SELECT mode,submode FROM contacts WHERE id=9701"));
+    QVERIFY(query.next());
+    QCOMPARE(query.value(0).toString(), QString("C4FM"));
+    QCOMPARE(query.value(1).toString(), QString("legacy"));
+    QVERIFY(query.exec("SELECT name,enabled,rprt,dxcc FROM modes WHERE name IN ('CW','PSK2K') ORDER BY name"));
+    for ( const QString &name : {QString("CW"), QString("PSK2K")} )
+    {
+        QVERIFY(query.next());
+        QCOMPARE(query.value(0).toString(), name);
+        QCOMPARE(query.value(1).toInt(), 0);
+        QCOMPARE(query.value(2).toString(), QString("custom"));
+        QCOMPARE(query.value(3).toString(), QString("PHONE"));
+    }
+    QVERIFY(query.exec("SELECT COUNT(*) FROM modes WHERE name IN ('PSK2','C4FM','DSTAR','PSK31','FT4','PCW','ASCI')"));
+    QVERIFY(query.next());
+    QCOMPARE(query.value(0).toInt(), 0);
+    const QMap<QString, QStringList> expected = {
+        {"CW", {"PCW"}}, {"ISCAT", {"ISCAT-A", "ISCAT-B"}}, {"RTTY", {"ASCI"}},
+        {"TOR", {"AMTORFEC", "GTOR", "NAVTEX", "SITORB"}},
+        {"JT9", {"JT9-1", "JT9-2", "JT9-5", "JT9-10", "JT9-30", "JT9A", "JT9B", "JT9C", "JT9D", "JT9E", "JT9E FAST", "JT9F", "JT9F FAST", "JT9G", "JT9G FAST", "JT9H", "JT9H FAST"}}
+    };
+    QVERIFY(query.exec("SELECT name,submodes FROM modes WHERE name IN ('CW','ISCAT','RTTY','TOR','JT9')"));
+    int checked = 0;
+    while ( query.next() )
+    {
+        QCOMPARE(QJsonDocument::fromJson(query.value(1).toByteArray()).toVariant().toStringList(), expected.value(query.value(0).toString()));
+        ++checked;
+    }
+    QCOMPARE(checked, expected.size());
+    QFile aliasesFile(":/res/data/legacy_modes.json");
+    QVERIFY(aliasesFile.open(QIODevice::ReadOnly));
+    const QJsonObject aliases = QJsonDocument::fromJson(aliasesFile.readAll()).object();
+    QVERIFY(!aliases.isEmpty());
+    QHash<QString, QStringList> modes;
+    QSet<QString> submodes;
+    QVERIFY(query.exec("SELECT name,submodes FROM modes"));
+    while ( query.next() )
+    {
+        const QStringList values = QJsonDocument::fromJson(query.value(1).toByteArray()).toVariant().toStringList();
+        modes.insert(query.value(0).toString(), values);
+        for ( const QString &value : values )
+            submodes.insert(value);
+    }
+    for ( QJsonObject::const_iterator alias = aliases.constBegin(); alias != aliases.constEnd(); ++alias )
+    {
+        QVERIFY2(!modes.contains(alias.key()) && !submodes.contains(alias.key()), qPrintable(alias.key()));
+        const QJsonObject pair = alias.value().toObject();
+        const QString mode = pair.value("mode").toString();
+        const QString submode = pair.value("submode").toString();
+        QVERIFY2(modes.contains(mode), qPrintable(alias.key()));
+        QVERIFY2(submode.isEmpty() || modes.value(mode).contains(submode), qPrintable(alias.key()));
+    }
 }
 
 QTEST_MAIN(MigrationSqlTest)

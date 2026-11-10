@@ -38,6 +38,7 @@ signals:
     void relatedRequested(qint64 id);
     void deletionRequested(qint64 id, qint64 keeper, bool remove);
     void textRepairRequested(const QVariantMap &values);
+    void modeSubmodeChanged(const QString &mode, const QString &submode);
 
 private slots:
     void showComparison();
@@ -55,6 +56,7 @@ private:
     void toggleDeletion(qint64 id);
     void changeValue(const QString &field, const QVariant &value);
     void showTextProblems(const QStringList &bands, const QStringList &modes);
+    void showModeSubmode();
     Ui::QSOValidationInspector *ui;
     QSqlRecord schema;
     QHash<QString, QString> labels;

@@ -19,6 +19,7 @@ struct QSOValidationField
         FREQUENCY,
         BAND,
         MODE,
+        SUBMODE,
         TEXT_REPAIR // Text corrections are restricted to fields containing invalid characters.
     };
     LogbookModel::ColumnID column = LogbookModel::COLUMN_INVALID;
@@ -39,6 +40,7 @@ struct QSOValidationRuleInfo
     Severity severity = WARNING;
     bool enabledByDefault = true;
     bool requiresBands = false;
+    bool requiresModes = false;
     bool contextual = false;
     bool checkInDetail = true;
     QStringList columns;

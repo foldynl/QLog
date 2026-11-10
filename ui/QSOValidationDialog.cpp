@@ -95,6 +95,13 @@ QSOValidationDialog::QSOValidationDialog(QSOValidationEngine *validationEngine, 
         model->setDraft(currentId, drafts.contains(currentId));
         updateState();
     });
+    connect(inspector, &QSOValidationInspector::modeSubmodeChanged, this, [this](const QString &mode, const QString &submode)
+    {
+        editValue("mode", mode);
+        editValue("submode", submode);
+        model->setDraft(currentId, drafts.contains(currentId));
+        updateState();
+    });
     connect(inspector, &QSOValidationInspector::relatedRequested, this, [this](qint64 id)
     {
         if ( !filter->mapFromSource(model->indexForId(id)).isValid() )

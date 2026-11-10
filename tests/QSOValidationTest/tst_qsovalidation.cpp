@@ -8,6 +8,7 @@
 #include "validationEngine/rules/QSOFrequencyRule.h"
 #include "validationEngine/rules/QSOInvalidCharactersRule.h"
 #include "core/LogParam.h"
+#include "validationEngine/rules/QSOModeSubmodeRule.h"
 #include "models/QSOValidationModel.h"
 
 static QHash<QString, QVariant> settings;
@@ -39,6 +40,10 @@ private slots:
     void initTestCase();
     void cleanupTestCase();
     void rulesAndPreferences();
+    void modeSubmode_data();
+    void modeSubmode();
+    void modeCatalogFailures();
+    void modePairRepair();
     void invalidCharacters_data();
     void invalidCharacters();
     void invalidCharacterFieldsAreGrouped();
@@ -159,6 +164,8 @@ void QSOValidationTest::initTestCase()
     columns[LogbookModel::COLUMN_FIELDS] = "fields TEXT";
     columns[LogbookModel::COLUMN_CHECK] = "\"check\" TEXT";
     QVERIFY(query.exec("CREATE TABLE contacts(" + columns.join(',') + ")"));
+    QVERIFY(query.exec("CREATE TABLE modes(name TEXT PRIMARY KEY, submodes TEXT, enabled INTEGER)"));
+    QVERIFY(query.exec("INSERT INTO modes VALUES('SSB','[\"LSB\",\"USB\"]',1),('CW','[\"PCW\"]',1),('FT8',NULL,0),('MFSK','[\"FT4\"]',1),('JT65','[\"JT65A\"]',1),('DIGITALVOICE','[\"C4FM\",\"DSTAR\"]',1),('PSK','[\"PSK31\"]',1)"));
     QVERIFY(query.exec("CREATE INDEX time_idx ON contacts(start_time)"));
     QVERIFY(query.exec("CREATE TABLE bands(name TEXT, start_freq REAL, end_freq REAL, sat_designator TEXT)"));
     QVERIFY(query.exec("INSERT INTO bands VALUES('20m',14,14.35,''),('40m',7,7.2,'')"));
@@ -207,7 +214,8 @@ QSOValidationChange QSOValidationTest::deletionRequest(qint64 id, qint64 keeper)
 
 void QSOValidationTest::rulesAndPreferences()
 {
-    QCOMPARE(QSOValidationEngine::rules().size(), 4);
+    QCOMPARE(QSOValidationEngine::rules().size(), 5);
+    QVERIFY(QSOValidationEngine::enabledRules().contains("invalid_mode_submode"));
     for ( const QSOValidationRuleInfo &rule : QSOValidationEngine::rules() )
         QCOMPARE(rule.checkInDetail, rule.id != "xml_invalid_characters");
     QVERIFY(QSOValidationEngine::enabledRules().contains("possible_duplicate"));
@@ -1452,16 +1460,12 @@ void QSOValidationTest::guidedDuplicateDeletion()
 
 void QSOValidationTest::asynchronousEditorChoices()
 {
-    QSqlQuery query(db);
-    QVERIFY(query.exec("CREATE TABLE modes(name TEXT)"));
-    QVERIFY(query.exec("INSERT INTO modes VALUES('SSB'),('CW')"));
     QSOValidationEngine engine(db.databaseName());
     QSignalSpy choices(&engine, &QSOValidationEngine::editorChoicesReady);
     engine.loadEditorChoices();
     QTRY_COMPARE(choices.count(), 1);
     QCOMPARE(choices.first().at(0).toStringList(), (QStringList{"40m", "20m"}));
-    QCOMPARE(choices.first().at(1).toStringList(), (QStringList{"CW", "SSB"}));
-    QVERIFY(query.exec("DROP TABLE modes"));
+    QCOMPARE(choices.first().at(1).toStringList(), (QStringList{"CW", "DIGITALVOICE", "FT8", "JT65", "MFSK", "PSK", "SSB"}));
 }
 
 void QSOValidationTest::editorChoicesFailure_data()
@@ -2063,6 +2067,130 @@ void QSOValidationTest::validationModeDisplay()
     QVERIFY(query.exec("DELETE FROM contacts WHERE id=9301"));
     QVERIFY(index.isValid());
     QCOMPARE(summary, QString("40m · FT8"));
+}
+
+void QSOValidationTest::modeSubmode_data()
+{
+    QTest::addColumn<QString>("mode");
+    QTest::addColumn<QString>("submode");
+    QTest::addColumn<int>("causes");
+    QTest::newRow("ft8-disabled") << QString("FT8") << QString() << 0;
+    QTest::newRow("ft4-pair") << QString("MFSK") << QString("FT4") << 0;
+    QTest::newRow("jt65-pair") << QString("JT65") << QString("JT65A") << 0;
+    QTest::newRow("case-insensitive") << QString("mfsk") << QString("ft4") << 0;
+    QTest::newRow("mismatch") << QString("SSB") << QString("FT4") << 1;
+    QTest::newRow("unknown-mode") << QString("XYZ123") << QString() << 1;
+    QTest::newRow("submode-as-mode") << QString("FT4") << QString() << 1;
+    QTest::newRow("import-c4fm") << QString("C4FM") << QString() << 1;
+    QTest::newRow("import-psk31") << QString("PSK31") << QString() << 1;
+    QTest::newRow("empty-mode") << QString() << QString() << 1;
+    QTest::newRow("unknown-submode") << QString("FT8") << QString("XYZ") << 1;
+    QTest::newRow("two-unknown") << QString("XYZ") << QString("ABC") << 2;
+    QTest::newRow("space-mode") << QString(" FT8") << QString() << 1;
+    QTest::newRow("space-submode") << QString("MFSK") << QString("FT4 ") << 1;
+}
+
+void QSOValidationTest::modeSubmode()
+{
+    QFETCH(QString, mode);
+    QFETCH(QString, submode);
+    QFETCH(int, causes);
+    QSOValidationContext context;
+    context.database = db;
+    QVERIFY(context.loadModes());
+    // The rule only needs the loaded reference data, even when its connection is absent.
+    context.database = QSqlDatabase();
+    QSqlQuery query(db);
+    QVERIFY(query.exec("SELECT submode,id,mode FROM contacts WHERE id=1"));
+    QVERIFY(query.next());
+    QSqlRecord qso = query.record();
+    qso.setValue("mode", mode);
+    qso.setValue("submode", submode);
+    QSOModeSubmodeRule rule;
+    rule.check(qso, context);
+    QCOMPARE(qso.value("mode").toString(), mode);
+    QCOMPARE(qso.value("submode").toString(), submode);
+    QCOMPARE(context.result.items.size(), causes ? 1 : 0);
+    if ( !causes )
+        return;
+    const QSOValidationItem &item = context.result.items.first();
+    QCOMPARE(item.findings.size(), 1);
+    const QSOValidationFinding &finding = item.findings.first();
+    QCOMPARE(finding.severity, QSOValidationRuleInfo::ERROR);
+    QCOMPARE(finding.fields, (QStringList{"mode", "submode"}));
+    QCOMPARE(finding.message.split('\n').size(), causes);
+}
+
+void QSOValidationTest::modeCatalogFailures()
+{
+    const QString connection = "BrokenModeCatalog";
+    {
+        QSqlDatabase fixture = QSqlDatabase::addDatabase("QSQLITE", connection);
+        fixture.setDatabaseName(":memory:");
+        QVERIFY(fixture.open());
+        QSOValidationContext context;
+        context.database = fixture;
+        QVERIFY(!context.loadModes());
+        QSqlQuery query(fixture);
+        QVERIFY(query.exec("CREATE TABLE modes(name TEXT,submodes TEXT)"));
+        QVERIFY(!context.loadModes());
+        QVERIFY(query.exec("INSERT INTO modes VALUES('SSB','broken')"));
+        QVERIFY(!context.loadModes());
+        QVERIFY(query.exec("UPDATE modes SET submodes='[1]'"));
+        QVERIFY(!context.loadModes());
+        QVERIFY(query.exec("UPDATE modes SET submodes='[\"USB\"]'"));
+        QVERIFY(query.exec("INSERT INTO modes VALUES('FM','[\"USB\"]')"));
+        QVERIFY(!context.loadModes());
+        QVERIFY(context.result.items.isEmpty());
+        QVERIFY(!context.result.error.isEmpty());
+    }
+    QSqlDatabase::removeDatabase(connection);
+}
+
+void QSOValidationTest::modePairRepair()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO contacts(id,callsign,mode,submode,start_time,end_time,freq,band) SELECT 9701,'MODETEST','SSB','FT4',start_time,end_time,freq,band FROM contacts WHERE id=1"));
+    QSOValidationTask scan;
+    scan.path = db.databaseName();
+    scan.enabled = QStringList{"invalid_mode_submode"};
+    scan.run();
+    QVERIFY(scan.result.error.isEmpty());
+    QCOMPARE(scan.result.items.size(), 1);
+    QSOValidationTask disabled;
+    disabled.path = db.databaseName();
+    disabled.operation = QSOValidationTask::REQUEST_PREVIEW;
+    disabled.requested = editRequests({9701}, "mode", "FT8");
+    disabled.run();
+    QVERIFY(!disabled.result.error.isEmpty());
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy prepared(&engine, &QSOValidationEngine::previewReady);
+    QSignalSpy failed(&engine, &QSOValidationEngine::operationFailed);
+    engine.prepareChanges(editRequests({9701}, "mode", "FT8"));
+    QTRY_COMPARE(failed.count(), 1);
+    QVERIFY(engine.preview().changes.isEmpty());
+    QSOValidationChange change = editRequests({9701}, "mode", "mfsk").first();
+    change.fields << "submode";
+    change.after.setValue("submode", "ft4");
+    engine.prepareChanges({change});
+    QTRY_COMPARE(prepared.count(), 1);
+    QCOMPARE(engine.preview().changes.size(), 1);
+    QCOMPARE(engine.preview().changes.first().after.value("mode").toString(), QString("MFSK"));
+    QCOMPARE(engine.preview().changes.first().after.value("submode").toString(), QString("FT4"));
+    QVector<QSOValidationChange> committed;
+    connect(&engine, &QSOValidationEngine::changesApplied, this,
+            [&committed](const QVector<QSOValidationChange> &changes) { committed += changes; });
+    QSignalSpy saved(&engine, &QSOValidationEngine::applyFinished);
+    engine.applyChanges();
+    QTRY_COMPARE(saved.count(), 1);
+    QCOMPARE(record(9701).value("mode").toString(), QString("MFSK"));
+    QCOMPARE(record(9701).value("submode").toString(), QString("FT4"));
+    QSignalSpy updated(&engine, &QSOValidationEngine::resultsUpdated);
+    engine.recheckQSOs(committed);
+    QTRY_COMPARE(updated.count(), 1);
+    for ( const QSOValidationItem &item : engine.results().items )
+        QVERIFY(item.record.value("id").toInt() != 9701);
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=9701"));
 }
 
 QTEST_GUILESS_MAIN(QSOValidationTest)

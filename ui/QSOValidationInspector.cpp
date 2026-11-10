@@ -4,6 +4,7 @@
 #include "ui_QSOValidationTextEditor.h"
 #include "ui_QSOValidationPlainTextEditor.h"
 #include "ui/component/FreqQSpinBox.h"
+#include "ui/component/ModeSubmodeDelegate.h"
 #include "ui/component/QSOValidationStyle.h"
 #include "validationEngine/QSOValidationEngine.h"
 #include "core/debug.h"
@@ -198,6 +199,8 @@ void QSOValidationInspector::setIssue(const QSqlRecord &record, const QSOValidat
     }
     else if ( !issue.textProblems.isEmpty() )
         showTextProblems(bandChoices, modeChoices);
+    else if ( issue.ruleId == "invalid_mode_submode" )
+        showModeSubmode();
     else
     {
         QHash<QString, QSOValidationField::Type> types;
@@ -233,6 +236,28 @@ void QSOValidationInspector::setIssue(const QSqlRecord &record, const QSOValidat
     }
     ui->cardScroll->verticalScrollBar()->setValue(0);
     setEditable(allowEditing);
+}
+
+void QSOValidationInspector::showModeSubmode()
+{
+    FCT_IDENTIFICATION;
+
+    QLabel *caption = new QLabel(tr("%1 / %2").arg(fieldLabel("mode"), fieldLabel("submode")), ui->fieldsPage);
+    const QString mode = current.value("mode").toString();
+    const QString submode = current.value("submode").toString();
+    QLabel *original = new QLabel(tr("%1 / %2").arg(mode.isEmpty() ? tr("Empty") : mode,
+                                                   submode.isEmpty() ? tr("Empty") : submode), ui->fieldsPage);
+    original->setTextFormat(Qt::PlainText);
+    original->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    ModeSubmodeEditor *editor = new ModeSubmodeEditor(true, ui->fieldsPage);
+    editor->setProperty("validationEditor", true);
+    editor->setModeSubmode(values.value("mode", current.value("mode")).toString(),
+                           values.value("submode", current.value("submode")).toString());
+    caption->setBuddy(editor);
+    ui->fieldsLayout->addWidget(caption, 1, 0, Qt::AlignTop);
+    ui->fieldsLayout->addWidget(original, 1, 1, Qt::AlignTop);
+    ui->fieldsLayout->addWidget(editor, 1, 2, Qt::AlignTop);
+    connect(editor, &ModeSubmodeEditor::valuesChanged, this, &QSOValidationInspector::modeSubmodeChanged);
 }
 
 void QSOValidationInspector::showTextProblems(const QStringList &bands, const QStringList &modes)

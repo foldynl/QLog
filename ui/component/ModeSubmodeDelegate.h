@@ -16,10 +16,12 @@ public:
     explicit ModeSubmodeEditor(bool showMode, QWidget *parent = nullptr);
 
     void setModeSubmode(const QString &mode, const QString &submode);
+    void enableAutoCommit();
     QString mode() const;
     QString submode() const;
 
 signals:
+    void valuesChanged(const QString &mode, const QString &submode);
     void saveRequested();
     void cancelRequested();
 
@@ -27,6 +29,7 @@ protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
+    static void selectValue(QComboBox *combo, const QString &value);
     bool ownsFocus(const QWidget *widget) const;
     void requestSave();
     void requestCancel();

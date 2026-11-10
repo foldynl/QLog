@@ -564,12 +564,7 @@ QSOValidationResult QSOValidationEngine::validateQSO(const QSqlRecord &record, Q
     QSOValidationContext context;
     context.database = database;
     const QList<QSharedPointer<QSOValidationRule>> registryRules = QSOValidationRegistry::create(&enabled, database.record("contacts"));
-    bool needBands = false;
-
-    for ( const QSharedPointer<QSOValidationRule> &rule : registryRules )
-        needBands |= rule->info.requiresBands;
-
-    if ( needBands && !context.loadBands() )
+    if ( !context.loadRuleData(registryRules) )
         return context.result;
 
     for ( const QSharedPointer<QSOValidationRule> &rule : registryRules )

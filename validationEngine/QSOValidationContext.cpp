@@ -1,7 +1,13 @@
 #include "QSOValidationContext.h"
+#include "QSOValidationRule.h"
 #include "core/debug.h"
 #include "data/BandPlan.h"
 #include <QSqlField>
+#include <QSqlQuery>
+#include <QSqlError>
+#include <QJsonDocument>
+#include <QJsonArray>
+#include <QJsonParseError>
 
 MODULE_IDENTIFICATION("qlog.validationengine.qsovalidationcontext");
 
@@ -62,4 +68,71 @@ bool QSOValidationContext::loadBands()
     if ( !ok )
         result.error = QObject::tr("Cannot read the frequency bands.");
     return ok;
+}
+
+bool QSOValidationContext::loadRuleData(const QList<QSharedPointer<QSOValidationRule>> &rules)
+{
+    FCT_IDENTIFICATION;
+
+    bool needBands = false;
+    bool needModes = false;
+    for ( const QSharedPointer<QSOValidationRule> &rule : rules )
+    {
+        needBands |= rule->info.requiresBands;
+        needModes |= rule->info.requiresModes;
+    }
+    return (!needBands || loadBands()) && (!needModes || loadModes());
+}
+
+bool QSOValidationContext::loadModes()
+{
+    FCT_IDENTIFICATION;
+
+    QSqlQuery query(database);
+    query.setForwardOnly(true);
+    bool valid = query.exec("SELECT name, submodes FROM modes");
+    while ( valid && query.next() )
+    {
+        const QString name = query.value(0).toString().toUpper();
+        if ( name.isEmpty() || name.trimmed() != name || modes.contains(name) )
+        {
+            qCWarning(runtime) << "Invalid or duplicate mode name" << name;
+            valid = false;
+            break;
+        }
+        modes.insert(name);
+        const QByteArray json = query.value(1).toByteArray();
+        if ( json.isEmpty() )
+            continue;
+
+        QJsonParseError error;
+        const QJsonDocument document = QJsonDocument::fromJson(json, &error);
+        if ( error.error != QJsonParseError::NoError || !document.isArray() )
+        {
+            qCWarning(runtime) << "Invalid submode list" << name << error.errorString();
+            valid = false;
+            break;
+        }
+        for ( const QJsonValue &value : document.array() )
+        {
+            const QString submode = value.toString().toUpper();
+            if ( !value.isString() || submode.isEmpty() || submode.trimmed() != submode
+                 || (submodeParents.contains(submode) && submodeParents.value(submode) != name) )
+            {
+                qCWarning(runtime) << "Invalid or conflicting submode" << name << submode;
+                valid = false;
+                break;
+            }
+            submodeParents.insert(submode, name);
+        }
+    }
+    if ( !valid || query.lastError().isValid() || modes.isEmpty() )
+    {
+        qCWarning(runtime) << "Cannot read the mode catalog" << query.lastError();
+        modes.clear();
+        submodeParents.clear();
+        result.error = QObject::tr("Cannot read the modes and submodes.");
+        return false;
+    }
+    return true;
 }

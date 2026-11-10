@@ -296,6 +296,7 @@ SOURCES += \
         validationEngine/rules/QSODuplicateRule.cpp \
         validationEngine/rules/QSOFrequencyRule.cpp \
         validationEngine/rules/QSOInvalidCharactersRule.cpp \
+        validationEngine/rules/QSOModeSubmodeRule.cpp \
         validationEngine/rules/QSOTimeRule.cpp
 
 HEADERS += \
@@ -566,6 +567,7 @@ HEADERS += \
         validationEngine/rules/QSODuplicateRule.h \
         validationEngine/rules/QSOFrequencyRule.h \
         validationEngine/rules/QSOInvalidCharactersRule.h \
+        validationEngine/rules/QSOModeSubmodeRule.h \
         validationEngine/rules/QSOTimeRule.h
 
 FORMS += \

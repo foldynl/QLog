@@ -7,11 +7,7 @@
 #include <QVariant>
 #include <QHash>
 #include <QSet>
-#include <QSharedPointer>
 #include "QSOValidationTypes.h"
-
-class QSOValidationContext;
-class QSOValidationRule;
 
 class QSOValidationTask : public QThread
 {
@@ -44,7 +40,6 @@ signals:
 
 private:
     void scan(QSqlDatabase database);
-    static bool loadRuleBands(QSOValidationContext &context, const QList<QSharedPointer<QSOValidationRule>> &rules);
     bool normalizeValue(QSqlDatabase database, QSOValidationField::Type type,
                         const QString &field, QVariant &value);
     void prepareRequests(QSqlDatabase database);

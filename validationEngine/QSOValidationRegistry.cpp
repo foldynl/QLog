@@ -3,6 +3,7 @@
 #include "rules/QSOFrequencyRule.h"
 #include "rules/QSODuplicateRule.h"
 #include "rules/QSOInvalidCharactersRule.h"
+#include "rules/QSOModeSubmodeRule.h"
 #include "core/debug.h"
 
 MODULE_IDENTIFICATION("qlog.validationengine.qsovalidationregistry");
@@ -17,6 +18,7 @@ QList<QSharedPointer<QSOValidationRule>> QSOValidationRegistry::create(const QSt
         QSharedPointer<QSOValidationRule>(new QSOTimeRule),
         QSharedPointer<QSOValidationRule>(new QSOFrequencyRule),
         QSharedPointer<QSOValidationRule>(new QSODuplicateRule),
+        QSharedPointer<QSOValidationRule>(new QSOModeSubmodeRule),
         QSharedPointer<QSOValidationRule>(new QSOInvalidCharactersRule(schema))
     };
 

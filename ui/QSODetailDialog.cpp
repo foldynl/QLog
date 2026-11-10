@@ -2257,6 +2257,7 @@ bool QSODetailDialog::validateConsistency()
         {LogbookModel::COLUMN_BAND, ui->bandLabel},
         {LogbookModel::COLUMN_BAND_RX, ui->bandLabel},
         {LogbookModel::COLUMN_MODE, ui->modeLabel},
+        {LogbookModel::COLUMN_SUBMODE, ui->modeLabel},
         {LogbookModel::COLUMN_SAT_NAME, ui->satNameLabel}
     };
     for ( QLabel *label : labels )

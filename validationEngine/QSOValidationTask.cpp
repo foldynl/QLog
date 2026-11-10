@@ -5,6 +5,7 @@
 #include "core/debug.h"
 #include "data/BandPlan.h"
 #include "data/Callsign.h"
+#include "data/Data.h"
 #include <QSqlQuery>
 #include <QSqlError>
 #include <QSqlDriver>
@@ -47,18 +48,6 @@ void QSOValidationTask::run()
     QSqlDatabase::removeDatabase(name);
 }
 
-bool QSOValidationTask::loadRuleBands(QSOValidationContext &context,
-                                      const QList<QSharedPointer<QSOValidationRule>> &rules)
-{
-    FCT_IDENTIFICATION;
-
-    for ( const QSharedPointer<QSOValidationRule> &rule : rules )
-        if ( rule->info.requiresBands )
-            return context.loadBands();
-
-    return true;
-}
-
 void QSOValidationTask::scan(QSqlDatabase database)
 {
     FCT_IDENTIFICATION;
@@ -79,12 +68,8 @@ void QSOValidationTask::scan(QSqlDatabase database)
     }
 
     QStringList columns = {"id", "start_time", "callsign", "band", "mode", "submode"};
-    bool needBands = false;
     for ( const QSharedPointer<QSOValidationRule> &rule : rules )
-    {
         columns.append(rule->info.columns);
-        needBands |= rule->info.requiresBands;
-    }
 
     columns.removeDuplicates();
     for ( QString &column : columns )
@@ -98,8 +83,8 @@ void QSOValidationTask::scan(QSqlDatabase database)
     else
         total = query.value(0).toLongLong();
 
-    if ( context.result.error.isEmpty() && needBands )
-        context.loadBands();
+    if ( context.result.error.isEmpty() )
+        context.loadRuleData(rules);
 
     query.finish();
     query.setForwardOnly(true);
@@ -218,11 +203,10 @@ bool QSOValidationTask::normalizeValue(QSqlDatabase database, QSOValidationField
             return false;
         }
 
-        if ( type == QSOValidationField::BAND || type == QSOValidationField::MODE )
+        if ( type == QSOValidationField::BAND )
         {
             QSqlQuery choice(database);
-            const QString table = type == QSOValidationField::BAND ? "bands" : "modes";
-            if ( !choice.prepare("SELECT name FROM " + table + " WHERE upper(name)=:value") )
+            if ( !choice.prepare("SELECT name FROM bands WHERE upper(name)=:value") )
             {
                 result.error = tr("Cannot validate the selected value.");
                 qCWarning(runtime) << choice.lastError();
@@ -447,7 +431,7 @@ void QSOValidationTask::recheck(QSqlDatabase database)
     context.scanning = true;
     const QList<QSharedPointer<QSOValidationRule>> rules = QSOValidationRegistry::create(&enabled, database.record("contacts"));
 
-    if ( result.error.isEmpty() && !loadRuleBands(context, rules) )
+    if ( result.error.isEmpty() && !context.loadRuleData(rules) )
         result.error = context.result.error;
 
     if ( result.error.isEmpty() )
@@ -488,7 +472,7 @@ void QSOValidationTask::validatePreview(QSqlDatabase database)
         if ( rules.at(index)->info.contextual )
             rules.removeAt(index);
 
-    if ( !loadRuleBands(context, rules) )
+    if ( !context.loadRuleData(rules) )
     {
         result.error = context.result.error;
         return;
@@ -502,6 +486,22 @@ void QSOValidationTask::validatePreview(QSqlDatabase database)
         change.warnings.clear();
         if ( change.duplicateOf )
             continue;
+
+        if ( change.fields.contains("mode") || change.fields.contains("submode") )
+        {
+            if ( context.modes.isEmpty() && !context.loadModes() )
+            {
+                result.error = context.result.error;
+                return;
+            }
+            const QString mode = change.after.value("mode").toString().toUpper();
+            const QString submode = change.after.value("submode").toString().toUpper();
+            if ( !context.modes.contains(mode) || !Data::isSubmodeForMode(mode, submode, context.submodeParents) )
+            {
+                result.error = tr("Choose a valid mode and a matching submode, or leave the submode empty.");
+                return;
+            }
+        }
 
         context.result.items.clear();
         context.rows.clear();
