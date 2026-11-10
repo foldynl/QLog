@@ -184,7 +184,8 @@ bool QSOValidationTask::normalizeValue(QSqlDatabase database, QSOValidationField
     else
     {
         value = value.toString();
-        if ( type != QSOValidationField::TEXT || field == "callsign" || field == "sat_name" )
+        if ( type != QSOValidationField::TEXT || field == "callsign" || field == "sat_name"
+             || field == "station_callsign" || field == "operator" )
             value = value.toString().trimmed().toUpper();
 
         if ( field == "callsign" )

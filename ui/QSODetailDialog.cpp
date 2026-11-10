@@ -889,10 +889,6 @@ bool QSODetailDialog::doValidation()
     const DxccEntity &myDxccEntity = Data::instance()->lookupDxccClublog(ui->myCallsignEdit->text(), ui->dateTimeOnEdit->dateTime());
 
     allValid &= highlightInvalid(ui->myCallsignLabel,
-                                 ui->myCallsignEdit->text().isEmpty(),
-                                 tr("Own Callsign must not be empty"));
-
-    allValid &= highlightInvalid(ui->myCallsignLabel,
                                  !ui->myCallsignEdit->text().isEmpty() && !ui->myCallsignEdit->hasAcceptableInput(),
                                  tr("Own callsign has an incorrect format"));
 
@@ -2258,6 +2254,8 @@ bool QSODetailDialog::validateConsistency()
         {LogbookModel::COLUMN_BAND_RX, ui->bandLabel},
         {LogbookModel::COLUMN_MODE, ui->modeLabel},
         {LogbookModel::COLUMN_SUBMODE, ui->modeLabel},
+        {LogbookModel::COLUMN_STATION_CALLSIGN, ui->myCallsignLabel},
+        {LogbookModel::COLUMN_OPERATOR, ui->myOperatorCallsignLabel},
         {LogbookModel::COLUMN_SAT_NAME, ui->satNameLabel}
     };
     for ( QLabel *label : labels )

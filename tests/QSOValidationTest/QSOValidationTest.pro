@@ -17,6 +17,7 @@ SOURCES += tst_qsovalidation.cpp \
            ../../validationEngine/rules/QSOFrequencyRule.cpp \
            ../../validationEngine/rules/QSOInvalidCharactersRule.cpp \
            ../../validationEngine/rules/QSOModeSubmodeRule.cpp \
+           ../../validationEngine/rules/QSOStationCallsignRule.cpp \
            ../../validationEngine/rules/QSOTimeRule.cpp
 HEADERS += ../../core/LogLocale.h \
            ../../core/XmlText.h \
@@ -33,4 +34,5 @@ HEADERS += ../../core/LogLocale.h \
            ../../validationEngine/rules/QSOFrequencyRule.h \
            ../../validationEngine/rules/QSOInvalidCharactersRule.h \
            ../../validationEngine/rules/QSOModeSubmodeRule.h \
+           ../../validationEngine/rules/QSOStationCallsignRule.h \
            ../../validationEngine/rules/QSOTimeRule.h

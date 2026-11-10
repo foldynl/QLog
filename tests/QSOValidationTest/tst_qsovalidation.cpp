@@ -40,6 +40,10 @@ private slots:
     void initTestCase();
     void cleanupTestCase();
     void rulesAndPreferences();
+    void stationCallsign_data();
+    void stationCallsign();
+    void stationCallsignRepair_data();
+    void stationCallsignRepair();
     void modeSubmode_data();
     void modeSubmode();
     void modeCatalogFailures();
@@ -149,7 +153,8 @@ void QSOValidationTest::initTestCase()
     columns[LogbookModel::COLUMN_MODE] = "mode TEXT";
     columns[LogbookModel::COLUMN_SUBMODE] = "submode TEXT";
     columns[LogbookModel::COLUMN_SAT_NAME] = "sat_name TEXT";
-    columns[LogbookModel::COLUMN_STATION_CALLSIGN] = "station_callsign TEXT";
+    columns[LogbookModel::COLUMN_STATION_CALLSIGN] = "station_callsign TEXT DEFAULT 'OK1XYZ'";
+    columns[LogbookModel::COLUMN_OPERATOR] = "operator TEXT";
     columns[LogbookModel::COLUMN_QSL_RCVD] = "qsl_rcvd TEXT";
     columns[LogbookModel::COLUMN_QSL_SENT] = "qsl_sent TEXT";
     columns[LogbookModel::COLUMN_LOTW_RCVD] = "lotw_qsl_rcvd TEXT";
@@ -214,7 +219,8 @@ QSOValidationChange QSOValidationTest::deletionRequest(qint64 id, qint64 keeper)
 
 void QSOValidationTest::rulesAndPreferences()
 {
-    QCOMPARE(QSOValidationEngine::rules().size(), 5);
+    QCOMPARE(QSOValidationEngine::rules().size(), 6);
+    QVERIFY(QSOValidationEngine::enabledRules().contains("missing_station_callsign"));
     QVERIFY(QSOValidationEngine::enabledRules().contains("invalid_mode_submode"));
     for ( const QSOValidationRuleInfo &rule : QSOValidationEngine::rules() )
         QCOMPARE(rule.checkInDetail, rule.id != "xml_invalid_characters");
@@ -222,6 +228,104 @@ void QSOValidationTest::rulesAndPreferences()
     QVERIFY(QSOValidationEngine::setRuleEnabled("possible_duplicate", false));
     QVERIFY(!QSOValidationEngine::enabledRules().contains("possible_duplicate"));
     QVERIFY(QSOValidationEngine::setRuleEnabled("possible_duplicate", true));
+}
+
+void QSOValidationTest::stationCallsign_data()
+{
+    QTest::addColumn<QString>("station");
+    QTest::addColumn<QString>("operatorCall");
+    QTest::addColumn<QStringList>("affectedFields");
+    QTest::newRow("null") << QString() << QString() << QStringList{"station_callsign", "operator"};
+    QTest::newRow("empty") << QString("") << QString("") << QStringList{"station_callsign", "operator"};
+    QTest::newRow("whitespace") << QString(" \t") << QString("\r\n ") << QStringList{"station_callsign", "operator"};
+    QTest::newRow("station-only") << QString("OK1ABC/P") << QString() << QStringList();
+    QTest::newRow("operator-only") << QString() << QString("OK1ABC") << QStringList();
+    QTest::newRow("both-same") << QString("OK1ABC") << QString("OK1ABC") << QStringList();
+    QTest::newRow("guest-operator") << QString("OL1HQ") << QString("OK1ABC") << QStringList();
+    QTest::newRow("blank-station") << QString(" \t") << QString("ok1abc") << QStringList();
+    QTest::newRow("blank-operator") << QString("OK1ABC") << QString(" \t") << QStringList();
+    QTest::newRow("portable-prefix") << QString("DL/OK1ABC/P") << QString("ok1xyz") << QStringList();
+    QTest::newRow("invalid-station") << QString("UNKNOWN") << QString("OK1ABC") << QStringList{"station_callsign"};
+    QTest::newRow("invalid-operator") << QString("OK1ABC") << QString("UNKNOWN") << QStringList{"operator"};
+    QTest::newRow("invalid-fallback") << QString() << QString("UNKNOWN") << QStringList{"operator"};
+    QTest::newRow("both-invalid") << QString("UNKNOWN") << QString("???") << QStringList{"station_callsign", "operator"};
+    QTest::newRow("trailing-junk") << QString("OK1ABC!") << QString() << QStringList{"station_callsign"};
+    QTest::newRow("trailing-newline") << QString() << QString("OK1ABC\n") << QStringList{"operator"};
+    QTest::newRow("surrounding-spaces") << QString(" OK1ABC ") << QString() << QStringList{"station_callsign"};
+}
+
+void QSOValidationTest::stationCallsign()
+{
+    QFETCH(QString, station);
+    QFETCH(QString, operatorCall);
+    QFETCH(QStringList, affectedFields);
+    QSqlQuery query(db);
+    QVERIFY(query.exec("SELECT operator,id,station_callsign FROM contacts WHERE id=1"));
+    QVERIFY(query.next());
+    QSqlRecord qso = query.record();
+    qso.setValue("station_callsign", station);
+    qso.setValue("operator", operatorCall);
+    const QSOValidationResult result = QSOValidationEngine::validateQSO(qso, db, {"missing_station_callsign"});
+    QVERIFY(result.error.isEmpty());
+    QCOMPARE(result.items.size(), affectedFields.isEmpty() ? 0 : 1);
+    QCOMPARE(qso.value("station_callsign").toString(), station);
+    QCOMPARE(qso.value("operator").toString(), operatorCall);
+    if ( !affectedFields.isEmpty() )
+    {
+        const QSOValidationItem &item = result.items.first();
+        QCOMPARE(item.findings.size(), 1);
+        QCOMPARE(item.findings.first().fields, affectedFields);
+        QCOMPARE(item.findings.first().severity, QSOValidationRuleInfo::WARNING);
+        QVERIFY(!item.findings.first().message.isEmpty());
+    }
+}
+
+void QSOValidationTest::stationCallsignRepair_data()
+{
+    QTest::addColumn<QString>("field");
+    QTest::addColumn<QString>("original");
+    QTest::newRow("station-missing") << QString("station_callsign") << QString();
+    QTest::newRow("operator-missing") << QString("operator") << QString();
+    QTest::newRow("station-invalid") << QString("station_callsign") << QString("UNKNOWN");
+    QTest::newRow("operator-invalid") << QString("operator") << QString("OK1ABC!");
+}
+
+void QSOValidationTest::stationCallsignRepair()
+{
+    QFETCH(QString, field);
+    QFETCH(QString, original);
+    QSqlQuery query(db);
+    QVERIFY(query.prepare("INSERT INTO contacts(id,start_time,end_time,callsign,freq,band,mode,station_callsign,operator) "
+                          "SELECT 9801,start_time,end_time,'STATIONTEST',freq,band,mode,?,? FROM contacts WHERE id=1"));
+    query.addBindValue(field == "station_callsign" ? original : QString());
+    query.addBindValue(field == "operator" ? original : QString());
+    QVERIFY(query.exec());
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy scanned(&engine, &QSOValidationEngine::resultsChanged);
+    engine.startCheck();
+    QTRY_COMPARE(scanned.count(), 1);
+    QVERIFY2(engine.results().error.isEmpty(), qPrintable(engine.results().error));
+    QCOMPARE(engine.results().items.size(), 1);
+    QCOMPARE(engine.results().items.first().record.value("id").toInt(), 9801);
+    QCOMPARE(engine.results().items.first().findings.first().ruleId, QString("missing_station_callsign"));
+    QSignalSpy prepared(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges(editRequests({9801}, field, " ok1abc/p "));
+    QTRY_COMPARE(prepared.count(), 1);
+    QCOMPARE(engine.preview().changes.size(), 1);
+    QCOMPARE(engine.preview().changes.first().after.value(field).toString(), QString("OK1ABC/P"));
+    QCOMPARE(record(9801).value(field).toString(), original);
+    QSignalSpy saved(&engine, &QSOValidationEngine::changesApplied);
+    QSignalSpy finished(&engine, &QSOValidationEngine::applyFinished);
+    engine.applyChanges();
+    QTRY_COMPARE(finished.count(), 1);
+    QCOMPARE(saved.count(), 1);
+    QCOMPARE(record(9801).value(field).toString(), QString("OK1ABC/P"));
+    const QVector<QSOValidationChange> committed = qvariant_cast<QVector<QSOValidationChange>>(saved.first().first());
+    QSignalSpy updated(&engine, &QSOValidationEngine::resultsUpdated);
+    engine.recheckQSOs(committed);
+    QTRY_COMPARE(updated.count(), 1);
+    QVERIFY(engine.results().items.isEmpty());
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=9801"));
 }
 
 void QSOValidationTest::invalidCharacters_data()
@@ -1148,7 +1252,7 @@ void QSOValidationTest::duplicateDeletionRollback()
 void QSOValidationTest::duplicateQueueRecords()
 {
     QSqlQuery query(db);
-    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,callsign,band,mode,qsl_rcvd,station_callsign) SELECT 2,start_time,callsign,band,mode,'Y','MYCALL' FROM contacts WHERE id=1"));
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,callsign,band,mode,qsl_rcvd,station_callsign) SELECT 2,start_time,callsign,band,mode,'Y','OK2XYZ' FROM contacts WHERE id=1"));
     QSOValidationEngine engine(db.databaseName());
     QSignalSpy done(&engine, &QSOValidationEngine::resultsChanged);
     engine.startCheck();
@@ -1170,7 +1274,7 @@ void QSOValidationTest::duplicateQueueRecords()
     engine.loadQSORecords({1, 2});
     QTRY_COMPARE(loaded.count(), 1);
     const QSOValidationRecords comparison = loaded.first().first().value<QSOValidationRecords>();
-    QCOMPARE(comparison.value(2).value("station_callsign").toString(), QString("MYCALL"));
+    QCOMPARE(comparison.value(2).value("station_callsign").toString(), QString("OK2XYZ"));
     QCOMPARE(comparison.value(2).value("qsl_rcvd").toString(), QString("Y"));
     QVERIFY(query.exec("DELETE FROM contacts WHERE id=2"));
 }
@@ -2016,7 +2120,7 @@ void QSOValidationTest::frequencyOverlappingBands()
 void QSOValidationTest::projectedRuleRecords()
 {
     QSqlQuery query(db);
-    QVERIFY(query.exec("SELECT mode,id,freq_rx,callsign,start_time,freq,submode,band,end_time,band_rx,sat_name FROM contacts WHERE id=1"));
+    QVERIFY(query.exec("SELECT mode,id,freq_rx,callsign,start_time,freq,submode,band,end_time,band_rx,sat_name,operator,station_callsign FROM contacts WHERE id=1"));
     QVERIFY(query.next());
     QSqlRecord projected = query.record();
     QSqlRecord full = record();
