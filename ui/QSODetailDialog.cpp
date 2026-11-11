@@ -14,6 +14,7 @@
 #include "ui_QSODetailDialog.h"
 #include "core/debug.h"
 #include "data/Data.h"
+#include "data/QSOFieldEnums.h"
 #include "PaperQSLDialog.h"
 #include "service/eqsl/Eqsl.h"
 #include "models/SqlListModel.h"
@@ -215,7 +216,7 @@ QSODetailDialog::QSODetailDialog(const QSqlRecord &qso,
     ui->qslEqslSentStatusBox->addItem(tr("Queued"), QVariant("Q"));
     ui->qslEqslSentStatusBox->addItem(tr("Ignored"), QVariant("I"));
 
-    QMapIterator<QString, QString> iter(Data::instance()->qslRcvdEnum);
+    QMapIterator<QString, QString> iter(QSOFieldEnums::choices(QSOFieldEnums::QSL_RCVD));
 
     while( iter.hasNext() )
     {

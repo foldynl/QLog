@@ -4,15 +4,19 @@
 #include "ui_QSOValidationTextEditor.h"
 #include "ui_QSOValidationPlainTextEditor.h"
 #include "ui/component/FreqQSpinBox.h"
+#include "ui/component/MultiselectCompleter.h"
 #include "ui/component/ModeSubmodeDelegate.h"
 #include "ui/component/QSOValidationStyle.h"
 #include "validationEngine/QSOValidationEngine.h"
 #include "core/debug.h"
 #include "data/Callsign.h"
 #include "data/Data.h"
+#include "data/QSOFieldEnums.h"
 #include "models/SqlListModel.h"
 #include "rig/macros.h"
 #include <QComboBox>
+#include <QDateEdit>
+#include <QStringListModel>
 #include <QDateTimeEdit>
 #include <QLineEdit>
 #include <QTextEdit>
@@ -243,30 +247,42 @@ void QSOValidationInspector::setIssue(const QSqlRecord &record, const QSOValidat
         showModeSubmode();
     else
     {
-        QHash<QString, QSOValidationField::Type> types;
+        QHash<QString, QSOValidationField> types;
         for ( const QSOValidationField &field : QSOValidationEngine::editableFields(issue.ruleId, schema) )
-            types.insert(schema.fieldName(field.column), field.type);
+            types.insert(field.name(schema), field);
 
-        int row = 1;
+        QStringList reviewFields = issue.fields;
         for ( const QString &field : issue.fields )
         {
-            const auto type = types.value(field, QSOValidationField::TEXT);
+            const QSOFieldEnums::Binding *binding = types.value(field).enumeration;
+            if ( binding )
+                for ( const QString &related : binding->relatedNames(schema) )
+                    if ( !reviewFields.contains(related) )
+                        reviewFields.append(related);
+        }
+        int row = 1;
+        for ( const QString &field : reviewFields )
+        {
+            const QSOValidationField metadata = types.value(field);
+            const QSOValidationField::Type type = metadata.type;
             QLabel *caption = new QLabel(fieldLabel(field), ui->fieldsPage);
             QLabel *original = new QLabel(QSOValidationModel::displayValue(record.value(field), type, locale), ui->fieldsPage);
 
+            original->setTextFormat(Qt::PlainText);
+            original->setWordWrap(true);
             original->setTextInteractionFlags(Qt::TextSelectableByMouse);
             ui->fieldsLayout->addWidget(caption, row, 0, Qt::AlignTop);
             ui->fieldsLayout->addWidget(original, row, 1, Qt::AlignTop);
 
             if ( types.contains(field) )
             {
-                QWidget *editor = createEditor(field, type, values.value(field, record.value(field)), bandChoices, modeChoices);
+                QWidget *editor = createEditor(field, metadata, values.value(field, record.value(field)), bandChoices, modeChoices);
                 caption->setBuddy(editor);
                 ui->fieldsLayout->addWidget(editor, row, 2, Qt::AlignTop);
             }
             else
             {
-                auto reason = new QLabel(tr("This value is managed by QLog and cannot be changed here."), ui->fieldsPage);
+                auto reason = new QLabel(tr("Related value · unchanged"), ui->fieldsPage);
                 reason->setTextFormat(Qt::PlainText);
                 reason->setWordWrap(true);
                 ui->fieldsLayout->addWidget(reason, row, 2, Qt::AlignTop);
@@ -447,9 +463,9 @@ void QSOValidationInspector::showTextProblems(const QStringList &bands, const QS
 {
     FCT_IDENTIFICATION;
 
-    QHash<QString, QSOValidationField::Type> types;
+    QHash<QString, QSOValidationField> types;
     for ( const QSOValidationField &field : QSOValidationEngine::editableFields(QString(), schema) )
-        types.insert(schema.fieldName(field.column), field.type);
+        types.insert(field.name(schema), field);
 
     bool repairable = false;
     int row = 1;
@@ -504,7 +520,7 @@ void QSOValidationInspector::prepareTextRepair()
         return;
     QSet<QString> writable;
     for ( const QSOValidationField &field : QSOValidationEngine::editableFields(issue.ruleId, schema) )
-        writable.insert(schema.fieldName(field.column));
+        writable.insert(field.name(schema));
     QVariantMap repairs;
     for ( const QSOValidationTextProblem &problem : issue.textProblems )
         if ( writable.contains(problem.field) )
@@ -553,22 +569,75 @@ void QSOValidationInspector::changeValue(const QString &field, const QVariant &v
     emit valueChanged(field, value);
 }
 
-QWidget *QSOValidationInspector::createEditor(const QString &field, QSOValidationField::Type type,
+QWidget *QSOValidationInspector::createEditor(const QString &field, const QSOValidationField &metadata,
                                               const QVariant &value, const QStringList &bandChoices, const QStringList &modeChoices)
 {
     FCT_IDENTIFICATION;
 
     QWidget *widget = nullptr;
-    if ( field == "prop_mode" )
+    const QSOValidationField::Type type = metadata.type;
+    if ( type == QSOValidationField::ENUM && metadata.enumeration )
     {
         QComboBox *editor = new QComboBox(this);
-        Data *data = Data::instance();
-        for ( const QString &id : data->propagationModesIDList() )
-            editor->addItem(data->propagationModeIDToText(id), id);
+        const QSOFieldEnums::Binding &binding = *metadata.enumeration;
+        const QMap<QString, QString> choices = QSOFieldEnums::choices(binding.domain, false, true);
+        if ( binding.allowEmpty )
+            editor->addItem(tr("Empty"), QString());
+        for ( QMap<QString, QString>::const_iterator choice = choices.constBegin(); choice != choices.constEnd(); ++choice )
+        {
+            const QString code = choice.key().trimmed().toUpper();
+            if ( !code.isEmpty() )
+                editor->addItem(choice.value(), code);
+        }
+        editor->setToolTip(tr("Choose the correct value from the list."));
         editor->setCurrentIndex(editor->findData(value.toString().trimmed().toUpper()));
         connect(editor, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this, field, editor](int index)
         {
             changeValue(field, editor->itemData(index));
+        });
+        widget = editor;
+    }
+    else if ( type == QSOValidationField::REFERENCE && metadata.enumeration )
+    {
+        const QSOFieldEnums::Domain domain = metadata.enumeration->domain;
+        if ( !referenceModels.contains(domain) )
+        {
+            QStringList choices;
+            Data *data = Data::instance();
+            switch ( domain )
+            {
+            case QSOFieldEnums::POTA: choices = data->potaIDList(); break;
+            case QSOFieldEnums::SOTA: choices = data->sotaIDList(); break;
+            case QSOFieldEnums::WWFF: choices = data->wwffIDList(); break;
+            case QSOFieldEnums::IOTA: choices = data->iotaIDList(); break;
+            default: break;
+            }
+            referenceModels.insert(domain, new QStringListModel(choices, this));
+        }
+        QLineEdit *editor = new QLineEdit(value.toString(), this);
+        QCompleter *completer = domain == QSOFieldEnums::POTA ? new MultiselectCompleter(QStringList(), editor)
+                                                            : new QCompleter(editor);
+        completer->setModel(referenceModels.value(domain));
+        completer->setCaseSensitivity(Qt::CaseInsensitive);
+        completer->setModelSorting(QCompleter::CaseSensitivelySortedModel);
+        editor->setCompleter(completer);
+        connect(editor, &QLineEdit::textEdited, this, [this, field](const QString &text)
+        {
+            changeValue(field, text);
+        });
+        widget = editor;
+    }
+    else if ( type == QSOValidationField::DATE )
+    {
+        QDateEdit *editor = new QDateEdit(this);
+        editor->setDisplayFormat(locale.formatDateShortWithYYYY());
+        editor->setCalendarPopup(true);
+        editor->setSpecialValueText(tr("Empty"));
+        const QDate date = value.toDate();
+        editor->setDate(date.isValid() ? date : editor->minimumDate());
+        connect(editor, &QDateEdit::dateChanged, this, [this, field, editor](const QDate &date)
+        {
+            changeValue(field, date == editor->minimumDate() ? QVariant() : QVariant(date));
         });
         widget = editor;
     }

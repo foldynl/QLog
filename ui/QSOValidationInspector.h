@@ -12,6 +12,8 @@ namespace Ui
 class QSOValidationInspector;
 }
 
+class QAbstractItemModel;
+
 class QSOValidationInspector : public QWidget
 {
     Q_OBJECT
@@ -48,7 +50,7 @@ private slots:
     void prepareTextRepair();
 
 private:
-    QWidget *createEditor(const QString &field, QSOValidationField::Type type, const QVariant &value,
+    QWidget *createEditor(const QString &field, const QSOValidationField &metadata, const QVariant &value,
                           const QStringList &bands, const QStringList &modes);
     QString fieldLabel(const QString &field) const;
     QString qsoSummary(const QSqlRecord &record) const;
@@ -64,6 +66,7 @@ private:
     void suggestStationValues();
     void editStationValue(const QString &field, const QVariant &value);
     Ui::QSOValidationInspector *ui;
+    QHash<int, QAbstractItemModel *> referenceModels;
     QSqlRecord schema;
     QHash<QString, QString> labels;
     LogLocale locale;

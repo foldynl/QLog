@@ -1,5 +1,6 @@
 #include "QSOValidationRegistry.h"
 #include "rules/QSOTimeRule.h"
+#include "rules/QSOEnumValuesRule.h"
 #include "rules/QSOFrequencyRule.h"
 #include "rules/QSOGridsquareRule.h"
 #include "rules/QSODuplicateRule.h"
@@ -25,7 +26,9 @@ QList<QSharedPointer<QSOValidationRule>> QSOValidationRegistry::create(const QSt
         QSharedPointer<QSOValidationRule>(new QSOModeSubmodeRule),
         QSharedPointer<QSOValidationRule>(new QSOSatelliteRule),
         QSharedPointer<QSOValidationRule>(new QSOStationCallsignRule),
-        QSharedPointer<QSOValidationRule>(new QSOInvalidCharactersRule(schema))
+        QSharedPointer<QSOValidationRule>(new QSOInvalidCharactersRule(schema)),
+        QSharedPointer<QSOValidationRule>(new QSOEnumValuesRule(schema)),
+        QSharedPointer<QSOValidationRule>(new QSOEnumValuesRule(schema, true))
     };
 
     if ( enabled )

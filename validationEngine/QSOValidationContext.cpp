@@ -76,12 +76,74 @@ bool QSOValidationContext::loadRuleData(const QList<QSharedPointer<QSOValidation
 
     bool needBands = false;
     bool needModes = false;
+    QSet<int> domains;
     for ( const QSharedPointer<QSOValidationRule> &rule : rules )
     {
         needBands |= rule->info.requiresBands;
         needModes |= rule->info.requiresModes;
+        domains.unite(rule->info.enumDomains);
     }
-    return (!needBands || loadBands()) && (!needModes || loadModes());
+    return (!needBands || loadBands()) && (!needModes || loadModes()) && loadEnums(domains);
+}
+
+bool QSOValidationContext::loadEnums(const QSet<int> &domains)
+{
+    FCT_IDENTIFICATION;
+
+    for ( int id : domains )
+    {
+        if ( cancelled && cancelled->loadRelaxed() )
+            return false;
+        if ( enumValues.contains(id) )
+            continue;
+        const QSOFieldEnums::Domain domain = static_cast<QSOFieldEnums::Domain>(id);
+        const QSOFieldEnums::Definition definition = QSOFieldEnums::definition(domain);
+        QSet<QString> values;
+        if ( definition.table )
+        {
+            QSqlQuery query(database);
+            query.setForwardOnly(true);
+            // Both identifiers come exclusively from the shared definitions.
+            if ( !query.exec(QString("SELECT %1 FROM %2").arg(definition.key, definition.table)) )
+            {
+                qCWarning(runtime) << query.lastError();
+                result.error = QObject::tr("Cannot read the values used to check QSO fields.");
+                return false;
+            }
+            while ( query.next() )
+            {
+                if ( cancelled && cancelled->loadRelaxed() )
+                    return false;
+                values.insert(query.value(0).toString().trimmed().toUpper());
+            }
+            if ( query.lastError().isValid() )
+            {
+                qCWarning(runtime) << query.lastError();
+                result.error = QObject::tr("Cannot finish reading the values used to check QSO fields.");
+                return false;
+            }
+        }
+        else
+        {
+            const QMap<QString, QString> choices = QSOFieldEnums::choices(domain);
+            for ( QMap<QString, QString>::const_iterator choice = choices.constBegin(); choice != choices.constEnd(); ++choice )
+                values.insert(choice.key().toUpper());
+        }
+        values.remove(QString());
+        if ( values.isEmpty() )
+        {
+            if ( !definition.reference )
+            {
+                result.error = domain == QSOFieldEnums::PROP_MODE ? QObject::tr("Cannot read the propagation modes.")
+                                                               : QObject::tr("The values used to check QSO fields are missing.");
+                return false;
+            }
+            result.notices.append(QObject::tr("%1 references were not checked: the local catalog is empty.")
+                                  .arg(QSOFieldEnums::referenceName(domain)));
+        }
+        enumValues.insert(id, values);
+    }
+    return true;
 }
 
 bool QSOValidationContext::loadModes()

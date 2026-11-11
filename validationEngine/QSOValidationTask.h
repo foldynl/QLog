@@ -10,6 +10,7 @@
 #include "QSOValidationTypes.h"
 
 class QSqlQuery;
+class QSOValidationContext;
 
 class QSOValidationTask : public QThread
 {
@@ -36,18 +37,19 @@ public:
     QSOValidationRecords records;
     QAtomicInt cancelled {0};
     void run() override;
+    static QString selectRecords(bool auxiliary);
     static bool sameRecord(const QSqlRecord &left, const QSqlRecord &right);
 signals:
     void progress(qint64 checked, qint64 total);
 
 private:
     void scan(QSqlDatabase database);
-    bool normalizeValue(QSqlDatabase database, QSOValidationField::Type type,
+    bool normalizeValue(QSOValidationContext &context, const QSOValidationField &metadata,
                         const QString &field, QVariant &value);
     bool normalizeStationCountry(QSOValidationChange &change, QSqlQuery &query, QHash<int, QString> &names);
     void prepareRequests(QSqlDatabase database);
     void buildPreview(QSqlDatabase database, const QSOValidationRecords &records);
-    void validatePreview(QSqlDatabase database);
+    void validatePreview(QSOValidationContext &context);
     QSOValidationRecords readRecords(QSqlDatabase database, const QList<qint64> &selected);
     static void addDuplicateKey(const QSqlRecord &record, QSet<QByteArray> &keys, QSet<qint64> &seconds);
     QSOValidationRecords readAffectedRecords(QSqlDatabase database, QSet<qint64> &affected);

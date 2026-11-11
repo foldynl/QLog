@@ -28,6 +28,7 @@
 #include "core/LogParam.h"
 #include "core/QSOFilterManager.h"
 #include "data/Data.h"
+#include "data/QSOFieldEnums.h"
 #include "data/StationProfile.h"
 #include "models/SqlListModel.h"
 #include "ui/component/LogbookFieldComboBox.h"
@@ -638,7 +639,7 @@ void QSLPrintLabelDialog::populateQSLSentCombo()
 {
     FCT_IDENTIFICATION;
 
-    QMapIterator<QString, QString> iter(Data::instance()->qslSentEnum);
+    QMapIterator<QString, QString> iter(QSOFieldEnums::choices(QSOFieldEnums::QSL_SENT));
     int iter_index = 0;
     int value_index = 0;
 

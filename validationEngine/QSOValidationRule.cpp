@@ -9,7 +9,9 @@ void QSOValidationRule::field(LogbookModel::ColumnID column, QSOValidationField:
 
     QSOValidationField field;
     field.column = column;
-    field.type = type;
+    field.enumeration = QSOFieldEnums::binding(column);
+    field.type = field.enumeration ? (QSOFieldEnums::definition(field.enumeration->domain).reference
+                                     ? QSOValidationField::REFERENCE : QSOValidationField::ENUM) : type;
     info.editableFields.append(field);
 }
 

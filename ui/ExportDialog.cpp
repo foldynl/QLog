@@ -14,6 +14,7 @@
 #include "data/StationProfile.h"
 #include "ui/ColumnSettingDialog.h"
 #include "data/Data.h"
+#include "data/QSOFieldEnums.h"
 #include "core/LogParam.h"
 #include "core/QSOFilterManager.h"
 
@@ -542,7 +543,7 @@ void ExportDialog::fillQSLSendViaCombo()
 {
     FCT_IDENTIFICATION;
 
-    QMapIterator<QString, QString> iter(Data::instance()->qslSentViaEnum);
+    QMapIterator<QString, QString> iter(QSOFieldEnums::choices(QSOFieldEnums::QSL_VIA, true));
     while (iter.hasNext()) {
         iter.next();
         ui->qslSendViaComboBox->addItem(iter.value(), iter.key());

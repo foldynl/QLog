@@ -1,4 +1,5 @@
 #include <QMessageBox>
+#include <algorithm>
 #include <QLabel>
 #include <QColor>
 #include <QSpacerItem>
@@ -246,7 +247,14 @@ MainWindow::MainWindow(QWidget* parent) :
             if ( !change.duplicateOf )
             {
                 networknotification.QSOUpdated(change.after);
-                clublogRT->replaceQSOImmediately(change.before, change.after);
+                // A manual status correction must not start an upload or replace its chosen status/date.
+                if ( !change.fields.contains("clublog_qso_upload_status")
+                     && (change.fields.contains("station_callsign")
+                         || std::any_of(change.fields.cbegin(), change.fields.cend(), [](const QString &field)
+                         {
+                             return ClubLogUploader::uploadedFields.contains(field);
+                         })) )
+                    clublogRT->replaceQSOImmediately(change.before, change.after);
                 continue;
             }
             emit ui->logbookWidget->contactDeleted(change.before);

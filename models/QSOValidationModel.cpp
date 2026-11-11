@@ -35,8 +35,11 @@ QString QSOValidationModel::displayValue(const QVariant &value, QSOValidationFie
     if ( type == QSOValidationField::FREQUENCY )
         return tr("%1 MHz").arg(QSTRING_FREQ(value.toDouble()));
 
-    if ( value.userType() == QMetaType::QDate )
-        return locale.toString(value.toDate(), locale.formatDateShortWithYYYY());
+    if ( type == QSOValidationField::DATE || value.userType() == QMetaType::QDate )
+    {
+        const QDate date = value.toDate();
+        return date.isValid() ? locale.toString(date, locale.formatDateShortWithYYYY()) : value.toString();
+    }
 
     return value.toString();
 }

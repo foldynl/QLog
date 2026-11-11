@@ -149,6 +149,7 @@ SOURCES += \
         data/Gridsquare.cpp \
         data/HostsPortString.cpp \
         data/MainLayoutProfile.cpp \
+        data/QSOFieldEnums.cpp \
         data/RigProfile.cpp \
         data/RotProfile.cpp \
         data/RotUsrButtonsProfile.cpp \
@@ -294,6 +295,7 @@ SOURCES += \
         validationEngine/QSOValidationRule.cpp \
         validationEngine/QSOValidationTask.cpp \
         validationEngine/rules/QSODuplicateRule.cpp \
+        validationEngine/rules/QSOEnumValuesRule.cpp \
         validationEngine/rules/QSOFrequencyRule.cpp \
         validationEngine/rules/QSOGridsquareRule.cpp \
         validationEngine/rules/QSOInvalidCharactersRule.cpp \
@@ -401,6 +403,7 @@ HEADERS += \
         data/POTASpot.h \
         data/PskDecode.h \
         data/ProfileManager.h \
+        data/QSOFieldEnums.h \
         data/RigProfile.h \
         data/RotProfile.h \
         data/RotUsrButtonsProfile.h \
@@ -568,6 +571,7 @@ HEADERS += \
         validationEngine/QSOValidationTask.h \
         validationEngine/QSOValidationTypes.h \
         validationEngine/rules/QSODuplicateRule.h \
+        validationEngine/rules/QSOEnumValuesRule.h \
         validationEngine/rules/QSOFrequencyRule.h \
         validationEngine/rules/QSOGridsquareRule.h \
         validationEngine/rules/QSOInvalidCharactersRule.h \

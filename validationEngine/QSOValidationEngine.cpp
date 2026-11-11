@@ -230,85 +230,116 @@ void QSOValidationEngine::applyChanges()
     QTimer::singleShot(0, this, &QSOValidationEngine::applyNextBatch);
 }
 
+bool QSOValidationEngine::writeFields(QSqlQuery &query, const QSOValidationChange &change, const QStringList &fields)
+{
+    FCT_IDENTIFICATION;
+
+    if ( fields.isEmpty() )
+        return true;
+    QStringList assignments;
+    for ( const QString &field : fields )
+        assignments.append(query.driver()->escapeIdentifier(field, QSqlDriver::FieldName) + "=?");
+    if ( !query.prepare("UPDATE contacts SET " + assignments.join(',') + " WHERE id=?") )
+        return false;
+    for ( const QString &field : fields )
+        query.addBindValue(change.after.value(field));
+    query.addBindValue(change.before.value("id"));
+    return query.exec() && query.numRowsAffected() == 1;
+}
+
 QString QSOValidationEngine::writeChange(QSqlQuery &query, QSOValidationChange &change)
 {
     FCT_IDENTIFICATION;
 
-    if ( !query.prepare("SELECT * FROM contacts WHERE id=:id") )
+    const QString select = QSOValidationTask::selectRecords(change.before.contains("wavelog_qso_upload_status"));
+    const auto readRecord = [&query, &select](qint64 id)
+    {
+        if ( !query.prepare(select + " WHERE contacts.id=:id") )
+            return false;
+        query.bindValue(":id", id);
+        return query.exec();
+    };
+    const qint64 id = change.before.value("id").toLongLong();
+    if ( !readRecord(id) )
         return tr("Cannot verify the current QSO values.");
-
-    query.bindValue(":id", change.before.value("id"));
-
-    if ( !query.exec() )
-        return tr("Cannot verify the current QSO values.");
-
     if ( !query.next() || !QSOValidationTask::sameRecord(change.before, query.record()) )
         return tr("A QSO has changed or was removed. This batch was not saved. Discard the affected edits and run another check to reload current values.");
-
     query.finish();
 
     if ( change.duplicateOf )
     {
         const QByteArray expectedKey = QSODuplicateRule::duplicateKey(change.before);
-        if ( !query.prepare("SELECT * FROM contacts WHERE id=:id") )
+        if ( !readRecord(change.duplicateOf) )
             return tr("Cannot verify the QSO to keep.");
-
-        query.bindValue(":id", change.duplicateOf);
-
-        if ( !query.exec() )
-            return tr("Cannot verify the QSO to keep.");
-
         if ( !query.next() || expectedKey.isEmpty() || expectedKey != QSODuplicateRule::duplicateKey(query.record())
              || !QSOValidationTask::sameRecord(change.after, query.record()) )
             return tr("The QSO to keep changed or was removed. The current batch was not saved.");
-
         change.after = query.record();
         query.finish();
-
         if ( !query.prepare("DELETE FROM contacts WHERE id=:id") )
             return tr("Cannot prepare the duplicate deletion.");
-
-        query.bindValue(":id", change.before.value("id"));
-
+        query.bindValue(":id", id);
         if ( !query.exec() || query.numRowsAffected() != 1 )
             return tr("Cannot delete the duplicate QSO.");
-
         return QString();
     }
 
-    QStringList changedFields, assignments;
-
+    QStringList changedFields, contactFields, uploadFields;
+    bool auxiliaryChanged = false;
     for ( const QString &field : change.fields )
-        if ( change.before.value(field) != change.after.value(field) || change.before.value(field).isNull() != change.after.value(field).isNull() )
+        if ( change.before.value(field) != change.after.value(field) || change.before.isNull(field) != change.after.isNull(field) )
         {
-            changedFields << field;
-            assignments << query.driver()->escapeIdentifier(field, QSqlDriver::FieldName) + "=?";
+            changedFields.append(field);
+            if ( field == "wavelog_qso_upload_status" )
+                auxiliaryChanged = true;
+            else
+            {
+                const QSOFieldEnums::Binding *binding = QSOFieldEnums::binding(static_cast<LogbookModel::ColumnID>(change.before.indexOf(field)));
+                if ( binding && binding->domain == QSOFieldEnums::UPLOAD_STATUS )
+                    uploadFields.append(field);
+                else
+                    contactFields.append(field);
+            }
         }
-
     change.fields = changedFields;
-    if ( assignments.isEmpty() )
+    if ( changedFields.isEmpty() )
         return QString();
 
-    if ( !query.prepare("UPDATE contacts SET " + assignments.join(',') + " WHERE id=?") )
-        return tr("Cannot prepare the QSO update.");
-
-    for ( const QString &field : static_cast<const QStringList>(changedFields) )
-        query.addBindValue(change.after.value(field));
-
-    query.addBindValue(change.before.value("id"));
-
-    if ( !query.exec() || query.numRowsAffected() != 1 )
+    // Repair invalid upload codes before the data update: the maintenance trigger uses OLD codes.
+    if ( !writeFields(query, change, uploadFields) || !writeFields(query, change, contactFields) )
         return tr("Cannot save the current batch of changes.");
-
-    if ( !query.prepare("SELECT * FROM contacts WHERE id=:id") )
+    if ( auxiliaryChanged )
+    {
+        // A callsign correction can rebuild this row; preserve the date reviewed with the status.
+        if ( !query.prepare("UPDATE contacts_autovalue SET wavelog_qso_upload_status=?, wavelog_qso_upload_date=? WHERE contactid=?") )
+            return tr("Cannot prepare the Wavelog status update.");
+        query.addBindValue(change.after.value("wavelog_qso_upload_status"));
+        query.addBindValue(change.after.value("wavelog_qso_upload_date"));
+        query.addBindValue(id);
+        if ( !query.exec() || query.numRowsAffected() != 1 )
+            return tr("Cannot save the Wavelog status. This batch was not saved.");
+    }
+    if ( !readRecord(id) || !query.next() )
         return tr("Cannot read the updated QSO.");
-
-    query.bindValue(":id", change.before.value("id"));
-
-    if ( !query.exec() || !query.next() )
-        return tr("Cannot read the updated QSO.");
-    change.after = query.record();
+    QSqlRecord persisted = query.record();
     query.finish();
+
+    QStringList restore;
+    for ( const QString &field : static_cast<const QStringList>(uploadFields) )
+        if ( persisted.value(field) != change.after.value(field) || persisted.isNull(field) != change.after.isNull(field) )
+            restore.append(field);
+    // Data edits can mark uploaded records M. Explicit operator choices must win;
+    // derived status changes for all other services remain intact.
+    if ( !restore.isEmpty() )
+    {
+        if ( !writeFields(query, change, restore) )
+            return tr("Cannot save the selected upload statuses.");
+        if ( !readRecord(id) || !query.next() )
+            return tr("Cannot read the updated QSO.");
+        persisted = query.record();
+        query.finish();
+    }
+    change.after = persisted;
     return QString();
 }
 
@@ -544,16 +575,22 @@ const QList<QSOValidationField> QSOValidationEngine::editableFields(const QStrin
     FCT_IDENTIFICATION;
 
     QList<QSOValidationField> fields;
-    QSet<int> seen;
+    QHash<QString, int> positions;
 
     for ( const QSharedPointer<QSOValidationRule> &rule : QSOValidationRegistry::create(nullptr, schema) )
         if ( ruleId.isEmpty() || rule->info.id == ruleId )
             for ( const QSOValidationField &field : rule->info.editableFields )
-                if ( !seen.contains(field.column) )
+            {
+                const QString name = field.name(schema);
+                const QHash<QString, int>::const_iterator position = positions.constFind(name);
+                if ( position == positions.constEnd() )
                 {
+                    positions.insert(name, fields.size());
                     fields.append(field);
-                    seen.insert(field.column);
                 }
+                else if ( fields.at(position.value()).type == QSOValidationField::TEXT_REPAIR )
+                    fields[position.value()] = field;
+            }
     return fields;
 }
 

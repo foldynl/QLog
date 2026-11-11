@@ -5,8 +5,10 @@
 #include <QSqlRecord>
 #include <QVector>
 #include <QHash>
+#include <QSet>
 #include "models/LogbookModel.h"
 #include "core/XmlText.h"
+#include "data/QSOFieldEnums.h"
 
 using QSOValidationRecords = QHash<qint64, QSqlRecord>;
 
@@ -16,6 +18,9 @@ struct QSOValidationField
     {
         TEXT,
         DATE_TIME,
+        DATE,
+        ENUM,
+        REFERENCE,
         FREQUENCY,
         BAND,
         MODE,
@@ -24,6 +29,12 @@ struct QSOValidationField
     };
     LogbookModel::ColumnID column = LogbookModel::COLUMN_INVALID;
     Type type = TEXT;
+    const QSOFieldEnums::Binding *enumeration = nullptr;
+
+    QString name(const QSqlRecord &schema) const
+    {
+        return enumeration ? enumeration->name(schema) : schema.fieldName(column);
+    }
 };
 
 struct QSOValidationRuleInfo
@@ -43,6 +54,7 @@ struct QSOValidationRuleInfo
     bool requiresModes = false;
     bool contextual = false;
     bool checkInDetail = true;
+    QSet<int> enumDomains;
     QStringList columns;
     // Related values needed for review, without marking them as affected fields.
     QStringList snapshotColumns;
@@ -78,6 +90,7 @@ struct QSOValidationResult
     qint64 checked = 0;
     bool cancelled = false;
     QString error;
+    QStringList notices;
 };
 
 struct QSOValidationChange

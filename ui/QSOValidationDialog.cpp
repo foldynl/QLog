@@ -31,6 +31,8 @@ QHash<QString, QString> QSOValidationDialog::logbookLabels(const QSqlRecord &sch
         if ( !label.isEmpty() )
             labels.insert(schema.fieldName(column), label);
     }
+    labels.insert("wavelog_qso_upload_status", tr("Wavelog Upload Status"));
+    labels.insert("wavelog_qso_upload_date", tr("Wavelog Upload Date"));
     return labels;
 }
 
@@ -852,7 +854,7 @@ void QSOValidationDialog::updateState()
         const QSOValidationResult &result = engine->results();
         status = !result.error.isEmpty() ? result.error
                                         : result.cancelled ? tr("Check stopped · %1 QSOs checked. Results are incomplete.").arg(result.checked)
-                                                           : QString();
+                                                           : result.notices.join('\n');
     }
     else
         status = tr("Start a check to find records that need your attention.");

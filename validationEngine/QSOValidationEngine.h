@@ -58,6 +58,7 @@ signals:
     void applyFinished(int saved, const QString &message);
 
 private:
+    bool writeFields(QSqlQuery &query, const QSOValidationChange &change, const QStringList &fields);
     QString writeChange(QSqlQuery &query, QSOValidationChange &change);
     void applyNextBatch();
     void finishApply(const QString &error);

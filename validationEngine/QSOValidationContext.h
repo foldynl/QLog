@@ -5,6 +5,7 @@
 #include <QHash>
 #include <QSet>
 #include <QSharedPointer>
+#include <QAtomicInt>
 #include "data/Band.h"
 #include "QSOValidationTypes.h"
 
@@ -18,6 +19,8 @@ public:
     QList<Band> bands;
     QSet<QString> modes;
     QHash<QString, QString> submodeParents;
+    QHash<int, QSet<QString>> enumValues;
+    const QAtomicInt *cancelled = nullptr;
     bool scanning = false;
     QSOValidationResult result;
     QHash<qint64, int> rows;
@@ -26,6 +29,7 @@ public:
     bool loadBands();
     bool loadModes();
     bool loadRuleData(const QList<QSharedPointer<QSOValidationRule>> &rules);
+    bool loadEnums(const QSet<int> &domains);
 };
 
 #endif

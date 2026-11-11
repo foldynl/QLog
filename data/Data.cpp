@@ -9,6 +9,7 @@
 #include <QGuiApplication>
 #include <QPalette>
 #include "Data.h"
+#include "QSOFieldEnums.h"
 #include "data/Callsign.h"
 #include "core/debug.h"
 #include "BandPlan.h"
@@ -984,7 +985,9 @@ double Data::MHz2UserFriendlyFreq(double freqMHz,
 
 const QStringList &Data::getContinentList()
 {
-    static const QStringList continents{"AF", "AN", "AS", "EU", "NA", "OC", "SA"};
+    FCT_IDENTIFICATION;
+
+    static const QStringList continents = QSOFieldEnums::choices(QSOFieldEnums::CONTINENT).keys();
     return continents;
 }
 
@@ -1217,19 +1220,7 @@ void Data::loadPropagationModes()
 {
     FCT_IDENTIFICATION;
 
-    QFile file(":/res/data/propagation_modes.json");
-    file.open(QIODevice::ReadOnly | QIODevice::Text);
-    QByteArray data = file.readAll();
-
-    const QList<QVariant> objects = QJsonDocument::fromJson(data).toVariant().toList();
-
-    for ( const QVariant &object : objects )
-    {
-        const QVariantMap &propagationModeData = object.toMap();
-        const QString &id = propagationModeData.value("id").toString();
-        const QString &name = tr(propagationModeData.value("name").toString().toUtf8().constData());
-        propagationModes.insert(id, name);
-    }
+    propagationModes = QSOFieldEnums::choices(QSOFieldEnums::PROP_MODE);
 }
 
 void Data::loadLegacyModes()

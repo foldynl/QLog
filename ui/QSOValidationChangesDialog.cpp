@@ -16,10 +16,13 @@ QSOValidationChangesDialog::QSOValidationChangesDialog(const QSOValidationPrevie
     ui->setupUi(this);
 
     const LogLocale locale;
-    QHash<int, QSOValidationField::Type> types;
-
-    for ( const auto &field : QSOValidationEngine::editableFields() )
-        types.insert(field.column, field.type);
+    QHash<QString, QSOValidationField::Type> types;
+    if ( !preview.changes.isEmpty() )
+    {
+        const QSqlRecord &schema = preview.changes.first().before;
+        for ( const QSOValidationField &field : QSOValidationEngine::editableFields(QString(), schema) )
+            types.insert(field.name(schema), field.type);
+    }
 
     int rowCount = 0;
 
@@ -38,7 +41,7 @@ QSOValidationChangesDialog::QSOValidationChangesDialog(const QSOValidationPrevie
                                                              change.before.value("mode").toString());
         for ( const auto &field : change.fields )
         {
-            const auto type = types.value(change.before.indexOf(field), QSOValidationField::TEXT);
+            const auto type = types.value(field, QSOValidationField::TEXT);
             const QStringList values = {qso,
                                         labels.value(field, field.toUpper()),
                                         QSOValidationModel::displayValue(change.before.value(field), type, locale),

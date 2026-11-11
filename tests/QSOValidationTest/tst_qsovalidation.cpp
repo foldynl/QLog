@@ -1,5 +1,7 @@
 #include <QtTest>
 #include <QSqlQuery>
+#include <QSqlError>
+#include <QSqlField>
 #include <QTemporaryDir>
 #include <QTimeZone>
 #include "validationEngine/QSOValidationEngine.h"
@@ -41,6 +43,12 @@ private slots:
     void initTestCase();
     void cleanupTestCase();
     void rulesAndPreferences();
+    void enumValues();
+    void referenceValues();
+    void enumRepair();
+    void auxiliaryEnumRepair();
+    void auxiliaryRepairPreservesDate();
+    void enumRepairWithUploadTrigger();
     void satelliteData_data();
     void satelliteData();
     void satelliteRepair_data();
@@ -179,20 +187,70 @@ void QSOValidationTest::initTestCase()
     columns[LogbookModel::COLUMN_GRID] = "gridsquare TEXT";
     columns[LogbookModel::COLUMN_MY_GRIDSQUARE] = "my_gridsquare TEXT";
     columns[LogbookModel::COLUMN_DISTANCE] = "distance REAL";
-    columns[LogbookModel::COLUMN_QSL_RCVD] = "qsl_rcvd TEXT";
-    columns[LogbookModel::COLUMN_QSL_SENT] = "qsl_sent TEXT";
-    columns[LogbookModel::COLUMN_LOTW_RCVD] = "lotw_qsl_rcvd TEXT";
-    columns[LogbookModel::COLUMN_LOTW_SENT] = "lotw_qsl_sent TEXT";
-    columns[LogbookModel::COLUMN_EQSL_QSL_RCVD] = "eqsl_qsl_rcvd TEXT";
-    columns[LogbookModel::COLUMN_EQSL_QSL_SENT] = "eqsl_qsl_sent TEXT";
+    columns[LogbookModel::COLUMN_QSL_RCVD] = "qsl_rcvd TEXT DEFAULT 'N' REFERENCES adif_enum_qsl_rcvd(value)";
+    columns[LogbookModel::COLUMN_QSL_SENT] = "qsl_sent TEXT DEFAULT 'N' REFERENCES adif_enum_qsl_sent(value)";
+    columns[LogbookModel::COLUMN_LOTW_RCVD] = "lotw_qsl_rcvd TEXT DEFAULT 'N'";
+    columns[LogbookModel::COLUMN_LOTW_SENT] = "lotw_qsl_sent TEXT DEFAULT 'N'";
+    columns[LogbookModel::COLUMN_EQSL_QSL_RCVD] = "eqsl_qsl_rcvd TEXT DEFAULT 'N'";
+    columns[LogbookModel::COLUMN_EQSL_QSL_SENT] = "eqsl_qsl_sent TEXT DEFAULT 'N'";
     columns[LogbookModel::COLUMN_COMMENT] = "comment TEXT";
     columns[LogbookModel::COLUMN_NAME] = "name TEXT";
     columns[LogbookModel::COLUMN_NAME_INTL] = "name_intl TEXT";
     columns[LogbookModel::COLUMN_COMMENT_INTL] = "comment_intl TEXT";
     columns[LogbookModel::COLUMN_ADDRESS_INTL] = "address_intl TEXT";
+    columns[LogbookModel::COLUMN_DCL_QSL_SENT] = "dcl_qsl_sent TEXT DEFAULT 'N'";
+    columns[LogbookModel::COLUMN_DCL_QSL_RCVD] = "dcl_qsl_rcvd TEXT DEFAULT 'N'";
+    columns[LogbookModel::COLUMN_QSL_SENT_VIA] = "qsl_sent_via TEXT";
+    columns[LogbookModel::COLUMN_QSL_RCVD_VIA] = "qsl_rcvd_via TEXT";
+    columns[LogbookModel::COLUMN_QSO_COMPLETE] = "qso_complete TEXT";
+    columns[LogbookModel::COLUMN_ANT_PATH] = "ant_path TEXT";
+    columns[LogbookModel::COLUMN_CONTINENT] = "cont TEXT";
+    columns[LogbookModel::COLUMN_REGION] = "region TEXT";
+    columns[LogbookModel::COLUMN_MORSE_KEY_TYPE] = "morse_key_type TEXT";
+    columns[LogbookModel::COLUMN_MY_MORSE_KEY_TYPE] = "my_morse_key_type TEXT";
+    columns[LogbookModel::COLUMN_EQSL_AG] = "eqsl_ag TEXT";
+    columns[LogbookModel::COLUMN_CLUBLOG_QSO_UPLOAD_STATUS] = "clublog_qso_upload_status TEXT REFERENCES adif_enum_qso_upload_status(value)";
+    columns[LogbookModel::COLUMN_HRDLOG_QSO_UPLOAD_STATUS] = "hrdlog_qso_upload_status TEXT REFERENCES adif_enum_qso_upload_status(value)";
+    columns[LogbookModel::COLUMN_QRZCOM_QSO_UPLOAD_STATUS] = "qrzcom_qso_upload_status TEXT";
+    columns[LogbookModel::COLUMN_HAMLOGEU_QSO_UPLOAD_STATUS] = "hamlogeu_qso_upload_status TEXT";
+    columns[LogbookModel::COLUMN_HAMQTH_QSO_UPLOAD_STATUS] = "hamqth_qso_upload_status TEXT";
+    columns[LogbookModel::COLUMN_QRZCOM_QSO_DOWNLOAD_STATUS] = "qrzcom_qso_download_status TEXT";
+    columns[LogbookModel::COLUMN_FORCE_INIT] = "force_init TEXT";
+    columns[LogbookModel::COLUMN_QSO_RANDOM] = "qso_random TEXT";
+    columns[LogbookModel::COLUMN_SILENT_KEY] = "silent_key TEXT";
+    columns[LogbookModel::COLUMN_SWL] = "swl TEXT";
+    columns[LogbookModel::COLUMN_POTA_REF] = "pota_ref TEXT";
+    columns[LogbookModel::COLUMN_MY_POTA_REF] = "my_pota_ref TEXT";
+    columns[LogbookModel::COLUMN_SOTA_REF] = "sota_ref TEXT";
+    columns[LogbookModel::COLUMN_MY_SOTA_REF] = "my_sota_ref TEXT";
+    columns[LogbookModel::COLUMN_WWFF_REF] = "wwff_ref TEXT";
+    columns[LogbookModel::COLUMN_MY_WWFF_REF] = "my_wwff_ref TEXT";
+    columns[LogbookModel::COLUMN_IOTA] = "iota TEXT";
+    columns[LogbookModel::COLUMN_MY_IOTA] = "my_iota TEXT";
+    columns[LogbookModel::COLUMN_QSL_SENT_DATE] = "qsl_sdate TEXT";
+    columns[LogbookModel::COLUMN_QSL_RCVD_DATE] = "qsl_rdate TEXT";
+    columns[LogbookModel::COLUMN_CLUBLOG_QSO_UPLOAD_DATE] = "clublog_qso_upload_date TEXT";
+    columns[LogbookModel::COLUMN_HRDLOG_QSO_UPLOAD_DATE] = "hrdlog_qso_upload_date TEXT";
     columns[LogbookModel::COLUMN_FIELDS] = "fields TEXT";
     columns[LogbookModel::COLUMN_CHECK] = "\"check\" TEXT";
     QVERIFY(query.exec("CREATE TABLE contacts(" + columns.join(',') + ")"));
+    QVERIFY(query.exec("CREATE TABLE contacts_autovalue(contactid INTEGER PRIMARY KEY, wavelog_qso_upload_status TEXT, wavelog_qso_upload_date TEXT)"));
+    QVERIFY(query.exec("CREATE TABLE pota_directory(reference TEXT, active INTEGER)"));
+    QVERIFY(query.exec("CREATE TABLE sota_summits(summit_code TEXT)"));
+    QVERIFY(query.exec("CREATE TABLE wwff_directory(reference TEXT)"));
+    QVERIFY(query.exec("CREATE TABLE iota(iotaid TEXT)"));
+    QFile enums(QFINDTESTDATA("../../res/sql/migration_016.sql"));
+    QVERIFY(enums.open(QIODevice::ReadOnly));
+    // Reuse the real small enum catalogs, stopping before the contacts migration.
+    const QString migration = QString::fromUtf8(enums.readAll());
+    const QString definitions = migration.mid(migration.indexOf("CREATE TABLE IF NOT EXISTS adif_enum_")).section("CREATE TABLE \"contacts\"", 0, 0);
+    for ( const QString &statement : definitions.split(';') )
+    {
+        if ( statement.contains("contacts") )
+            break;
+        if ( !statement.trimmed().isEmpty() )
+            QVERIFY2(query.exec(statement), qPrintable(query.lastError().text()));
+    }
     QVERIFY(query.exec("CREATE TABLE modes(name TEXT PRIMARY KEY, submodes TEXT, enabled INTEGER)"));
     QVERIFY(query.exec("CREATE TABLE dxcc_entities_clublog(id INTEGER PRIMARY KEY,name TEXT)"));
     QVERIFY(query.exec("INSERT INTO dxcc_entities_clublog VALUES(0,'None'),(503,'Czech Republic'),(230,'Germany')"));
@@ -245,17 +303,268 @@ QSOValidationChange QSOValidationTest::deletionRequest(qint64 id, qint64 keeper)
 
 void QSOValidationTest::rulesAndPreferences()
 {
-    QCOMPARE(QSOValidationEngine::rules().size(), 8);
+    QCOMPARE(QSOValidationEngine::rules().size(), 10);
     QVERIFY(QSOValidationEngine::enabledRules().contains("satellite_consistency"));
     QVERIFY(QSOValidationEngine::enabledRules().contains("invalid_gridsquare"));
     QVERIFY(QSOValidationEngine::enabledRules().contains("missing_station_callsign"));
     QVERIFY(QSOValidationEngine::enabledRules().contains("invalid_mode_submode"));
     for ( const QSOValidationRuleInfo &rule : QSOValidationEngine::rules() )
-        QCOMPARE(rule.checkInDetail, rule.id != "xml_invalid_characters");
+        QCOMPARE(rule.checkInDetail, rule.id != "xml_invalid_characters" && rule.id != "invalid_enum_values" && rule.id != "unknown_reference");
     QVERIFY(QSOValidationEngine::enabledRules().contains("possible_duplicate"));
     QVERIFY(QSOValidationEngine::setRuleEnabled("possible_duplicate", false));
     QVERIFY(!QSOValidationEngine::enabledRules().contains("possible_duplicate"));
     QVERIFY(QSOValidationEngine::setRuleEnabled("possible_duplicate", true));
+}
+
+void QSOValidationTest::enumValues()
+{
+    QVERIFY(!QSOFieldEnums::choices(QSOFieldEnums::QSL_SENT).value("Y").isEmpty());
+    QVERIFY(QSOFieldEnums::choices(QSOFieldEnums::QSO_COMPLETE, true).contains("Nil"));
+    QVERIFY(!QSOFieldEnums::choices(QSOFieldEnums::QSL_RCVD).contains("V"));
+    QVERIFY(QSOFieldEnums::choices(QSOFieldEnums::QSL_RCVD, false, true).contains("V"));
+    QCOMPARE(QSOFieldEnums::choices(QSOFieldEnums::PROP_MODE).value("SAT"), QCoreApplication::translate("Data", "Satellite"));
+    QVERIFY(QSOValidationEngine::enabledRules().contains("invalid_enum_values"));
+    QSqlRecord qso = record();
+    qso.setValue("qsl_sent", "Y");
+    qso.setValue("qsl_rcvd", "v");
+    qso.setValue("qsl_sent_via", "M");
+    qso.setValue("qso_complete", "Nil");
+    qso.setValue("force_init", "n");
+    qso.setValue("mode", "NOT_A_MODE"); // The existing mode rule owns this field.
+    const QSOValidationResult valid = QSOValidationEngine::validateQSO(qso, db, {"invalid_enum_values"});
+    QVERIFY2(valid.error.isEmpty(), qPrintable(valid.error));
+    QVERIFY(valid.items.isEmpty());
+
+    qso.setValue("qsl_sent", "YES");
+    qso.setValue("qsl_rcvd", "WRONG");
+    qso.setValue("force_init", "MAYBE");
+    const QSOValidationResult invalid = QSOValidationEngine::validateQSO(qso, db, {"invalid_enum_values"});
+    QVERIFY2(invalid.error.isEmpty(), qPrintable(invalid.error));
+    QCOMPARE(invalid.items.size(), 1);
+    QCOMPARE(invalid.items.first().findings.size(), 1);
+    const QSOValidationFinding &finding = invalid.items.first().findings.first();
+    QCOMPARE(finding.severity, QSOValidationRuleInfo::ERROR);
+    QVERIFY(finding.fields.contains("qsl_sent"));
+    QVERIFY(finding.fields.contains("qsl_rcvd"));
+    QVERIFY(finding.fields.contains("force_init"));
+    const QList<QSOValidationField> satelliteFields = QSOValidationEngine::editableFields("satellite_consistency", db.record("contacts"));
+    QCOMPARE(satelliteFields.first().type, QSOValidationField::ENUM);
+    QCOMPARE(satelliteFields.first().enumeration->domain, QSOFieldEnums::PROP_MODE);
+    QCOMPARE(invalid.items.first().record.value("qsl_sent").toString(), QString("YES"));
+}
+
+void QSOValidationTest::referenceValues()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO pota_directory VALUES('US-1234',0),('CA-0001',1)"));
+    QSqlRecord qso = record();
+    qso.setValue("pota_ref", "us-1234@US-WY, CA-0001@CA-AB");
+    const QSOValidationResult known = QSOValidationEngine::validateQSO(qso, db, {"unknown_reference"});
+    QVERIFY2(known.error.isEmpty(), qPrintable(known.error));
+    QVERIFY(known.items.isEmpty());
+    QVERIFY(!known.notices.isEmpty()); // Other catalogs are empty; no per-QSO false positives.
+    qso.setValue("my_pota_ref", "US-9999, CA-0001");
+    QVERIFY(query.exec("INSERT INTO sota_summits VALUES('OK/ST-001')"));
+    qso.setValue("sota_ref", "OK/ST-001@US-WY"); // Location qualifiers belong to POTA only.
+    const QSOValidationResult unknown = QSOValidationEngine::validateQSO(qso, db, {"unknown_reference"});
+    QCOMPARE(unknown.items.size(), 1);
+    QCOMPARE(unknown.items.first().findings.first().severity, QSOValidationRuleInfo::WARNING);
+    QCOMPARE(unknown.items.first().findings.first().fields, (QStringList{"my_pota_ref", "sota_ref"}));
+    QVERIFY(unknown.items.first().findings.first().message.contains("US-9999"));
+    QCOMPARE(qso.value("my_pota_ref").toString(), QString("US-9999, CA-0001"));
+    QVERIFY(query.exec("DELETE FROM pota_directory"));
+    QVERIFY(query.exec("DELETE FROM sota_summits"));
+    QVERIFY(query.exec("ALTER TABLE pota_directory RENAME TO saved_pota"));
+    QVERIFY(!QSOValidationEngine::validateQSO(qso, db, {"unknown_reference"}).error.isEmpty());
+    QVERIFY(query.exec("ALTER TABLE saved_pota RENAME TO pota_directory"));
+}
+
+void QSOValidationTest::enumRepair()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("UPDATE contacts SET qsl_sent='BAD', qsl_sdate='2026-01-01' WHERE id=1"));
+    QSOValidationTask task;
+    task.path = db.databaseName();
+    task.operation = QSOValidationTask::REQUEST_PREVIEW;
+    task.enabled = QStringList{"invalid_enum_values"};
+    task.requested = editRequests({1}, "qsl_sent", "YES");
+    task.run();
+    QVERIFY(!task.result.error.isEmpty());
+    task.result = QSOValidationResult();
+    task.requested = editRequests({1}, "qsl_sent", "N");
+    task.run();
+    QVERIFY(!task.result.error.isEmpty()); // The existing date must be reviewed explicitly.
+    task.result = QSOValidationResult();
+    task.preview = QSOValidationPreview();
+    task.requested[0].after.setNull("qsl_sdate");
+    task.requested[0].fields.append("qsl_sdate");
+    task.run();
+    QVERIFY2(task.result.error.isEmpty(), qPrintable(task.result.error));
+    QCOMPARE(task.preview.changes.size(), 1);
+    QVERIFY(task.preview.changes.first().after.isNull("qsl_sdate"));
+    QCOMPARE(task.preview.changes.first().after.value("qsl_sent").toString(), QString("N"));
+    QVERIFY(task.preview.changes.first().warnings.isEmpty());
+
+    QVERIFY(query.exec("PRAGMA foreign_keys=ON"));
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy prepared(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges(task.requested);
+    QTRY_VERIFY(!prepared.isEmpty());
+    QSignalSpy applied(&engine, &QSOValidationEngine::applyFinished);
+    engine.applyChanges();
+    QTRY_VERIFY(!applied.isEmpty());
+    QCOMPARE(applied.first().first().toInt(), 1);
+    QCOMPARE(record().value("qsl_sent").toString(), QString("N"));
+    QVERIFY(record().isNull("qsl_sdate"));
+    QVERIFY(query.exec("PRAGMA foreign_keys=OFF"));
+}
+
+void QSOValidationTest::auxiliaryEnumRepair()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO contacts_autovalue VALUES(1,'BAD','2026-01-01')"));
+    QSOValidationTask scan;
+    scan.path = db.databaseName();
+    scan.enabled = QStringList{"invalid_enum_values"};
+    scan.run();
+    QVERIFY2(scan.result.error.isEmpty(), qPrintable(scan.result.error));
+    QCOMPARE(scan.result.items.size(), 1);
+    QSOValidationChange request;
+    request.before = request.after = scan.result.items.first().record;
+    request.fields = QStringList{"wavelog_qso_upload_status"};
+    request.after.setValue("wavelog_qso_upload_status", "M");
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy prepared(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges({request});
+    QTRY_VERIFY(!prepared.isEmpty());
+    QCOMPARE(engine.preview().changes.size(), 1);
+    // An auxiliary edit outside QLog between preview and apply must not be overwritten.
+    QVERIFY(query.exec("UPDATE contacts_autovalue SET wavelog_qso_upload_date='2026-02-02' WHERE contactid=1"));
+    QSignalSpy applied(&engine, &QSOValidationEngine::applyFinished);
+    engine.applyChanges();
+    QTRY_VERIFY(!applied.isEmpty());
+    QCOMPARE(applied.first().first().toInt(), 0);
+    engine.discardPreview();
+    scan.run();
+    request.before = scan.result.items.first().record;
+    request.before.append(record().field(LogbookModel::COLUMN_QSL_SENT));
+    request.after = request.before;
+    request.after.setValue("wavelog_qso_upload_status", "M");
+    request.after.setValue("qsl_sent", "Y");
+    request.fields.append("qsl_sent");
+    prepared.clear();
+    engine.prepareChanges({request});
+    QTRY_VERIFY(!prepared.isEmpty());
+    QVERIFY(query.exec("CREATE TEMP TRIGGER fail_aux BEFORE UPDATE ON contacts_autovalue BEGIN SELECT RAISE(ABORT,'write failure'); END"));
+    applied.clear();
+    engine.applyChanges();
+    QTRY_VERIFY(!applied.isEmpty());
+    QCOMPARE(applied.first().first().toInt(), 0);
+    QCOMPARE(record().value("qsl_sent").toString(), QString("N"));
+    QVERIFY(query.exec("DROP TRIGGER fail_aux"));
+    applied.clear();
+    engine.applyChanges();
+    QTRY_VERIFY(!applied.isEmpty());
+    QCOMPARE(applied.first().first().toInt(), 1);
+    QVERIFY(query.exec("SELECT wavelog_qso_upload_status,wavelog_qso_upload_date FROM contacts_autovalue WHERE contactid=1"));
+    QVERIFY(query.next());
+    QCOMPARE(query.value(0).toString(), QString("M"));
+    QCOMPARE(query.value(1).toString(), QString("2026-02-02"));
+    QSOValidationTask recheck;
+    recheck.path = db.databaseName();
+    recheck.operation = QSOValidationTask::RECHECK;
+    recheck.enabled = scan.enabled;
+    recheck.previous = scan.result;
+    recheck.ids = QList<qint64>{1};
+    recheck.run();
+    QVERIFY2(recheck.result.error.isEmpty(), qPrintable(recheck.result.error));
+    QVERIFY(recheck.result.items.isEmpty());
+    QVERIFY(query.exec("DELETE FROM contacts_autovalue WHERE contactid=1"));
+    QVERIFY(query.exec("UPDATE contacts SET qsl_sent='N' WHERE id=1"));
+}
+
+void QSOValidationTest::enumRepairWithUploadTrigger()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("UPDATE contacts SET qsl_sent='BAD', hrdlog_qso_upload_status='BAD', "
+                       "clublog_qso_upload_status='BAD', clublog_qso_upload_date='2026-01-01' WHERE id=1"));
+    // Match the maintenance trigger: data edits retain OLD statuses or mark uploaded data modified.
+    // Status-only updates do not fire it. A single mixed UPDATE loses the explicit corrections.
+    QVERIFY(query.exec("CREATE TRIGGER maintain_upload_status AFTER UPDATE OF qsl_sent ON contacts "
+                       "WHEN old.qsl_sent IS NOT new.qsl_sent BEGIN UPDATE contacts SET "
+                       "hrdlog_qso_upload_status=CASE WHEN old.hrdlog_qso_upload_status='Y' THEN 'M' ELSE old.hrdlog_qso_upload_status END, "
+                       "clublog_qso_upload_status=CASE WHEN old.clublog_qso_upload_status='Y' THEN 'M' ELSE old.clublog_qso_upload_status END "
+                       "WHERE id=new.id; END"));
+    QVERIFY(query.exec("PRAGMA foreign_keys=ON"));
+    QSOValidationChange request;
+    request.before = request.after = record();
+    request.fields = QStringList{"qsl_sent", "hrdlog_qso_upload_status", "clublog_qso_upload_status"};
+    request.after.setValue("qsl_sent", "N");
+    request.after.setValue("hrdlog_qso_upload_status", "N");
+    request.after.setValue("clublog_qso_upload_status", "Y");
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy prepared(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges({request});
+    QTRY_COMPARE(prepared.size(), 1);
+    QCOMPARE(engine.preview().changes.size(), 1);
+    QVERIFY(query.exec("CREATE TEMP TRIGGER fail_ordinary BEFORE UPDATE OF qsl_sent ON contacts "
+                       "BEGIN SELECT RAISE(ABORT,'write failure'); END"));
+    QSignalSpy applied(&engine, &QSOValidationEngine::applyFinished);
+    engine.applyChanges();
+    QTRY_COMPARE(applied.size(), 1);
+    QCOMPARE(applied.first().first().toInt(), 0);
+    QCOMPARE(record().value("hrdlog_qso_upload_status").toString(), QString("BAD"));
+    QCOMPARE(record().value("clublog_qso_upload_status").toString(), QString("BAD"));
+    QVERIFY(query.exec("DROP TRIGGER fail_ordinary"));
+    applied.clear();
+    engine.applyChanges();
+    QTRY_COMPARE(applied.size(), 1);
+    QCOMPARE(applied.first().first().toInt(), 1);
+    QCOMPARE(record().value("qsl_sent").toString(), QString("N"));
+    QCOMPARE(record().value("hrdlog_qso_upload_status").toString(), QString("N"));
+    QCOMPARE(record().value("clublog_qso_upload_status").toString(), QString("Y"));
+    QCOMPARE(record().value("clublog_qso_upload_date").toString(), QString("2026-01-01"));
+    QVERIFY(query.exec("DROP TRIGGER maintain_upload_status"));
+    QVERIFY(query.exec("PRAGMA foreign_keys=OFF"));
+    QVERIFY(query.exec("UPDATE contacts SET hrdlog_qso_upload_status=NULL, clublog_qso_upload_status=NULL, "
+                       "clublog_qso_upload_date=NULL WHERE id=1"));
+}
+
+void QSOValidationTest::auxiliaryRepairPreservesDate()
+{
+    const QString callsign = record().value("callsign").toString();
+    QSqlQuery query(db);
+    QVERIFY(query.prepare("UPDATE contacts SET callsign=? WHERE id=1"));
+    query.addBindValue(callsign + QChar(0x1c));
+    QVERIFY(query.exec());
+    QVERIFY(query.exec("INSERT INTO contacts_autovalue VALUES(1,'BAD','2026-01-01')"));
+    // The real callsign trigger replaces the auxiliary row, clearing its old status/date.
+    QVERIFY(query.exec("CREATE TEMP TRIGGER reset_callsign_metadata AFTER UPDATE OF callsign ON contacts "
+                       "WHEN old.callsign IS NOT new.callsign BEGIN "
+                       "INSERT OR REPLACE INTO contacts_autovalue(contactid) VALUES(new.id); END"));
+    QVERIFY(query.exec(QSOValidationTask::selectRecords(true) + " WHERE contacts.id=1"));
+    QVERIFY(query.next());
+    QSOValidationChange request;
+    request.before = request.after = query.record();
+    query.finish();
+    request.fields = QStringList{"callsign", "wavelog_qso_upload_status"};
+    request.after.setValue("callsign", callsign);
+    request.after.setValue("wavelog_qso_upload_status", "N");
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy prepared(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges({request});
+    QTRY_COMPARE(prepared.size(), 1);
+    QCOMPARE(engine.preview().changes.size(), 1);
+    QSignalSpy applied(&engine, &QSOValidationEngine::applyFinished);
+    engine.applyChanges();
+    QTRY_COMPARE(applied.size(), 1);
+    QCOMPARE(applied.first().first().toInt(), 1);
+    QVERIFY(query.exec("SELECT wavelog_qso_upload_status,wavelog_qso_upload_date FROM contacts_autovalue WHERE contactid=1"));
+    QVERIFY(query.next());
+    QCOMPARE(query.value(0).toString(), QString("N"));
+    QCOMPARE(query.value(1).toString(), QString("2026-01-01"));
+    QVERIFY(query.exec("DROP TRIGGER reset_callsign_metadata"));
+    QVERIFY(query.exec("DELETE FROM contacts_autovalue WHERE contactid=1"));
 }
 
 void QSOValidationTest::satelliteData_data()
@@ -887,13 +1196,16 @@ void QSOValidationTest::textRepairAndRecheck()
 {
     QSqlQuery query(db);
     const QString original = QString(" \tName ") + QChar(0x1c) + "\r\n& <text>  ";
-    QVERIFY(query.prepare("INSERT INTO contacts(id,start_time,callsign,band,mode,name_intl,comment,\"check\") VALUES(9402,'2026-03-03 12:00:00','OK5ABC',?,'SSB',?,?,?)"));
+    QVERIFY(query.prepare("INSERT INTO contacts(id,start_time,callsign,band,mode,name_intl,comment,\"check\",qsl_sent) VALUES(9402,'2026-03-03 12:00:00','OK5ABC',?,'SSB',?,?,?,?)"));
     const QString originalBand = QString(" 20m") + QChar(0x1c) + " ";
+    const QString originalStatus = QString("N") + QChar(0x1c);
     query.addBindValue(originalBand);
     query.addBindValue(original);
     query.addBindValue(QString(QChar(1)));
     query.addBindValue(original);
+    query.addBindValue(originalStatus);
     QVERIFY(query.exec());
+    QVERIFY(query.exec("PRAGMA foreign_keys=ON"));
     QSOValidationEngine engine(db.databaseName());
     QSignalSpy scanned(&engine, &QSOValidationEngine::resultsChanged);
     engine.startCheck();
@@ -905,7 +1217,8 @@ void QSOValidationTest::textRepairAndRecheck()
     change.after.setValue("comment", QString(" "));
     change.after.setValue("band", XmlText::safeText(originalBand, QChar(' ')));
     change.after.setValue("check", XmlText::safeText(original, QChar(' ')));
-    change.fields = QStringList{"name_intl", "comment", "band", "name_intl", "check"};
+    change.after.setValue("qsl_sent", XmlText::safeText(originalStatus, QChar(' ')));
+    change.fields = QStringList{"name_intl", "comment", "band", "name_intl", "check", "qsl_sent"};
     QSignalSpy preview(&engine, &QSOValidationEngine::previewReady);
     engine.prepareChanges({change});
     QTRY_COMPARE(preview.count(), 1);
@@ -913,6 +1226,7 @@ void QSOValidationTest::textRepairAndRecheck()
     QCOMPARE(engine.preview().changes.size(), 1);
     QCOMPARE(engine.preview().changes.first().fields.count("name_intl"), 1);
     QCOMPARE(engine.preview().changes.first().after.value("name_intl").toString(), XmlText::safeText(original, QChar(' ')));
+    QCOMPARE(engine.preview().changes.first().after.value("qsl_sent").toString(), QString("N"));
     QVERIFY(!engine.preview().changes.first().after.value("comment").isNull());
     QSignalSpy saved(&engine, &QSOValidationEngine::changesApplied);
     engine.applyChanges();
@@ -929,6 +1243,7 @@ void QSOValidationTest::textRepairAndRecheck()
     model.setResults(engine.results());
     QVERIFY(!model.indexForId(9402).isValid());
     QVERIFY(query.exec("DELETE FROM contacts WHERE id=9402"));
+    QVERIFY(query.exec("PRAGMA foreign_keys=OFF"));
 }
 
 void QSOValidationTest::textRepairRejectsOtherChanges()
@@ -2222,6 +2537,7 @@ void QSOValidationTest::displayFormats()
     QCOMPARE(date, QString("03.02.2026"));
     QCOMPARE(frequency, QString("14.07412 MHz"));
     QCOMPARE(invalid, QString("invalid time"));
+    QCOMPARE(QSOValidationModel::displayValue("invalid date", QSOValidationField::DATE, locale), QString("invalid date"));
 }
 
 void QSOValidationTest::severityPriority()

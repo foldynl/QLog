@@ -16,8 +16,8 @@
 #include "ui/component/QSOFilterDateRangeEdit.h"
 #include "data/Data.h"
 
-// Only Data's actual enum definitions are needed by this dialog. Avoid loading
-// external DXCC, park and timezone resources in a widget test.
+// Keep unrelated Data services from loading external DXCC, park and timezone
+// resources in this widget test; enum choices come from the shared catalog.
 Data::Data(QObject *parent) : QObject(parent) {}
 Data::~Data() {}
 void Data::invalidateDXCCStatusCache(const QSqlRecord &) {}

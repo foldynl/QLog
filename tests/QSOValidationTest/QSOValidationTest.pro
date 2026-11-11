@@ -6,6 +6,7 @@ INCLUDEPATH += $$PWD/../..
 SOURCES += tst_qsovalidation.cpp \
            ../../core/LogLocale.cpp \
            ../../data/Accents.cpp \
+           ../../data/QSOFieldEnums.cpp \
            ../../data/BandPlan.cpp \
            ../../data/Callsign.cpp \
            ../../data/Gridsquare.cpp \
@@ -16,6 +17,7 @@ SOURCES += tst_qsovalidation.cpp \
            ../../validationEngine/QSOValidationRule.cpp \
            ../../validationEngine/QSOValidationTask.cpp \
            ../../validationEngine/rules/QSODuplicateRule.cpp \
+           ../../validationEngine/rules/QSOEnumValuesRule.cpp \
            ../../validationEngine/rules/QSOFrequencyRule.cpp \
            ../../validationEngine/rules/QSOGridsquareRule.cpp \
            ../../validationEngine/rules/QSOInvalidCharactersRule.cpp \
@@ -27,6 +29,7 @@ HEADERS += ../../core/LogLocale.h \
            ../../core/XmlText.h \
            ../../data/BandPlan.h \
            ../../data/Callsign.h \
+           ../../data/QSOFieldEnums.h \
            ../../data/Gridsquare.h \
            ../../models/QSOValidationModel.h \
            ../../validationEngine/QSOValidationContext.h \
@@ -36,6 +39,7 @@ HEADERS += ../../core/LogLocale.h \
            ../../validationEngine/QSOValidationTask.h \
            ../../validationEngine/QSOValidationTypes.h \
            ../../validationEngine/rules/QSODuplicateRule.h \
+           ../../validationEngine/rules/QSOEnumValuesRule.h \
            ../../validationEngine/rules/QSOFrequencyRule.h \
            ../../validationEngine/rules/QSOGridsquareRule.h \
            ../../validationEngine/rules/QSOInvalidCharactersRule.h \
@@ -43,3 +47,5 @@ HEADERS += ../../core/LogLocale.h \
            ../../validationEngine/rules/QSOSatelliteRule.h \
            ../../validationEngine/rules/QSOStationCallsignRule.h \
            ../../validationEngine/rules/QSOTimeRule.h
+
+RESOURCES += enum_catalogs.qrc

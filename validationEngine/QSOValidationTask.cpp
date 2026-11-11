@@ -55,6 +55,7 @@ void QSOValidationTask::scan(QSqlDatabase database)
 
     QSOValidationContext context;
     context.database = database;
+    context.cancelled = &cancelled;
     context.scanning = true;
     const QList<QSharedPointer<QSOValidationRule>> rules = QSOValidationRegistry::create(&enabled, database.record("contacts"));
 
@@ -73,8 +74,12 @@ void QSOValidationTask::scan(QSqlDatabase database)
         columns.append(rule->info.columns);
 
     columns.removeDuplicates();
+    const bool auxiliary = columns.contains("wavelog_qso_upload_status");
     for ( QString &column : columns )
-        column = database.driver()->escapeIdentifier(column, QSqlDriver::FieldName);
+        column = (column.startsWith("wavelog_qso_upload_") ? "a." : "contacts.")
+                 + database.driver()->escapeIdentifier(column, QSqlDriver::FieldName);
+    const QString from = auxiliary ? " FROM contacts LEFT JOIN contacts_autovalue a ON a.contactid=contacts.id"
+                                   : " FROM contacts";
 
     QSqlQuery query(database);
     qint64 total = 0;
@@ -90,7 +95,7 @@ void QSOValidationTask::scan(QSqlDatabase database)
     query.finish();
     query.setForwardOnly(true);
 
-    if ( context.result.error.isEmpty() && !query.exec("SELECT " + columns.join(',') + " FROM contacts ORDER BY id") )
+    if ( context.result.error.isEmpty() && !query.exec("SELECT " + columns.join(',') + from + " ORDER BY contacts.id") )
         context.result.error = tr("Cannot read the logbook.");
 
     QElapsedTimer progressTimer;
@@ -132,6 +137,16 @@ void QSOValidationTask::scan(QSqlDatabase database)
     emit progress(result.checked, total);
 }
 
+QString QSOValidationTask::selectRecords(bool auxiliary)
+{
+    FCT_IDENTIFICATION;
+
+    // Appending auxiliary fields preserves contacts ColumnID positions for all consumers.
+    return auxiliary ? QStringLiteral("SELECT contacts.*, a.wavelog_qso_upload_status, a.wavelog_qso_upload_date "
+                                      "FROM contacts LEFT JOIN contacts_autovalue a ON a.contactid=contacts.id")
+                     : QStringLiteral("SELECT * FROM contacts");
+}
+
 bool QSOValidationTask::sameRecord(const QSqlRecord &left, const QSqlRecord &right)
 {
     FCT_IDENTIFICATION;
@@ -146,10 +161,48 @@ bool QSOValidationTask::sameRecord(const QSqlRecord &left, const QSqlRecord &rig
     return true;
 }
 
-bool QSOValidationTask::normalizeValue(QSqlDatabase database, QSOValidationField::Type type,
+bool QSOValidationTask::normalizeValue(QSOValidationContext &context, const QSOValidationField &metadata,
                                       const QString &field, QVariant &value)
 {
     FCT_IDENTIFICATION;
+
+    const QSOValidationField::Type type = metadata.type;
+    if ( metadata.enumeration )
+    {
+        const QSOFieldEnums::Binding &binding = *metadata.enumeration;
+        const QString code = value.toString().trimmed().toUpper();
+        if ( code.isEmpty() && !binding.allowEmpty )
+        {
+            result.error = tr("This value must not be empty.");
+            return false;
+        }
+        if ( type == QSOValidationField::ENUM && !code.isEmpty() )
+        {
+            if ( !context.loadEnums({binding.domain}) )
+            {
+                result.error = context.result.error;
+                return false;
+            }
+            if ( !context.enumValues.value(binding.domain).contains(code) )
+            {
+                result.error = tr("Choose a value from the list.");
+                return false;
+            }
+        }
+        value = code.isEmpty() ? QVariant() : QVariant(code);
+        return true;
+    }
+    if ( type == QSOValidationField::DATE )
+    {
+        const QDate date = value.userType() == QMetaType::QDate ? value.toDate() : QDate::fromString(value.toString(), Qt::ISODate);
+        if ( !value.toString().isEmpty() && !date.isValid() )
+        {
+            result.error = tr("Enter a valid date, or leave the value empty.");
+            return false;
+        }
+        value = date.isValid() ? QVariant(date.toString(Qt::ISODate)) : QVariant();
+        return true;
+    }
 
     if ( field == "my_dxcc" || field == "my_cq_zone" || field == "my_itu_zone" )
     {
@@ -236,7 +289,7 @@ bool QSOValidationTask::normalizeValue(QSqlDatabase database, QSOValidationField
 
         if ( type == QSOValidationField::BAND )
         {
-            QSqlQuery choice(database);
+            QSqlQuery choice(context.database);
             if ( !choice.prepare("SELECT name FROM bands WHERE upper(name)=:value") )
             {
                 result.error = tr("Cannot validate the selected value.");
@@ -397,7 +450,8 @@ QSOValidationRecords QSOValidationTask::readAffectedRecords(QSqlDatabase databas
 
     // Read each affected second once, covering both old and new duplicate identities.
     QSqlQuery query(database);
-    if ( !query.prepare("SELECT * FROM contacts WHERE "
+    const QString select = selectRecords(enabled.contains("invalid_enum_values"));
+    if ( !query.prepare(select + " WHERE "
                         "(start_time >= :start AND start_time < :end) "
                         "OR (start_time >= :isoStart AND start_time < :isoEnd)") )
     {
@@ -459,6 +513,7 @@ void QSOValidationTask::recheck(QSqlDatabase database)
     const QSOValidationRecords records = readAffectedRecords(database, affected);
     QSOValidationContext context;
     context.database = database;
+    context.cancelled = &cancelled;
     context.scanning = true;
     const QList<QSharedPointer<QSOValidationRule>> rules = QSOValidationRegistry::create(&enabled, database.record("contacts"));
 
@@ -491,13 +546,11 @@ void QSOValidationTask::recheck(QSqlDatabase database)
         mergeResults(affected);
 }
 
-void QSOValidationTask::validatePreview(QSqlDatabase database)
+void QSOValidationTask::validatePreview(QSOValidationContext &context)
 {
     FCT_IDENTIFICATION;
 
-    QSOValidationContext context;
-    context.database = database;
-    QList<QSharedPointer<QSOValidationRule>> rules = QSOValidationRegistry::create(&enabled, database.record("contacts"));
+    QList<QSharedPointer<QSOValidationRule>> rules = QSOValidationRegistry::create(&enabled, context.database.record("contacts"));
 
     for ( int index = rules.size() - 1; index >= 0; --index )
         if ( rules.at(index)->info.contextual )
@@ -552,6 +605,14 @@ QSOValidationRecords QSOValidationTask::readRecords(QSqlDatabase database, const
     FCT_IDENTIFICATION;
 
     QSOValidationRecords records;
+    bool auxiliary = operation == RECHECK && enabled.contains("invalid_enum_values");
+    if ( operation == REQUEST_PREVIEW )
+    {
+        auxiliary = false;
+        for ( const QSOValidationChange &change : requested )
+            auxiliary |= change.before.contains("wavelog_qso_upload_status") || change.after.contains("wavelog_qso_upload_status");
+    }
+    const QString select = selectRecords(auxiliary);
 
     for ( int offset = 0; offset < selected.size() && result.error.isEmpty() && !cancelled.loadRelaxed(); offset += 400 )
     {
@@ -560,7 +621,7 @@ QSOValidationRecords QSOValidationTask::readRecords(QSqlDatabase database, const
         placeholders.chop(1);
 
         QSqlQuery query(database);
-        if ( !query.prepare("SELECT * FROM contacts WHERE id IN (" + placeholders + ")") )
+        if ( !query.prepare(select + " WHERE contacts.id IN (" + placeholders + ")") )
         {
             result.error = tr("Cannot read the selected QSOs.");
             qCWarning(runtime) << query.lastError();
@@ -685,14 +746,17 @@ void QSOValidationTask::buildPreview(QSqlDatabase database, const QSOValidationR
 {
     FCT_IDENTIFICATION;
 
-    QHash<QString, QSOValidationField::Type> fields;
+    QHash<QString, QSOValidationField> fields;
     if ( !records.isEmpty() )
     {
         const QSOValidationRecords::const_iterator first = records.constBegin();
         const QSqlRecord &schema = first.value();
         for ( const QSOValidationField &field : QSOValidationEngine::editableFields(QString(), schema) )
-            fields.insert(schema.fieldName(field.column), field.type);
+            fields.insert(field.name(schema), field);
     }
+    QSOValidationContext validation;
+    validation.database = database;
+    validation.cancelled = &cancelled;
     QHash<QByteArray, QVariant> normalized;
     QHash<int, QString> countryNames;
     QSqlQuery countryQuery(database);
@@ -731,13 +795,13 @@ void QSOValidationTask::buildPreview(QSqlDatabase database, const QSOValidationR
             for ( const QString &name : request.fields )
             {
                 QVariant value = request.after.value(name);
-                const QHash<QString, QSOValidationField::Type>::const_iterator metadata = fields.constFind(name);
+                const QHash<QString, QSOValidationField>::const_iterator metadata = fields.constFind(name);
                 if ( metadata == fields.constEnd() )
                 {
                     result.error = tr("This field cannot be changed here.");
                     break;
                 }
-                const QSOValidationField::Type type = metadata.value();
+                const QSOValidationField::Type type = metadata->type;
                 const QVariant original = record.value(name);
                 if ( type == QSOValidationField::TEXT_REPAIR )
                 {
@@ -754,8 +818,8 @@ void QSOValidationTask::buildPreview(QSqlDatabase database, const QSOValidationR
                 }
                 else
                 {
-                    // Exact character replacement must preserve whitespace, case and empty text, even for typed fields.
-                    const bool exactTextRepair = type != QSOValidationField::FREQUENCY && original != value
+                    // Preserve exact text repairs; enum codes must still meet their storage constraints.
+                    const bool exactTextRepair = type != QSOValidationField::FREQUENCY && type != QSOValidationField::ENUM && original != value
                         && original.userType() == QMetaType::QString && value.userType() == QMetaType::QString
                         && XmlText::safeText(original.toString(), QChar(' ')) == value.toString();
                     if ( !exactTextRepair )
@@ -770,7 +834,7 @@ void QSOValidationTask::buildPreview(QSqlDatabase database, const QSOValidationR
                             value = cached.value();
                         else
                         {
-                            if ( !normalizeValue(database, type, name, value) )
+                            if ( !normalizeValue(validation, metadata.value(), name, value) )
                                 break;
                             normalized.insert(key, value);
                         }
@@ -785,6 +849,27 @@ void QSOValidationTask::buildPreview(QSqlDatabase database, const QSOValidationR
             break;
         if ( !change.duplicateOf && request.fields.contains("my_dxcc")
              && !normalizeStationCountry(change, countryQuery, countryNames) )
+            break;
+        if ( !change.duplicateOf )
+            for ( const QSOFieldEnums::Binding &binding : QSOFieldEnums::bindings() )
+            {
+                if ( binding.domain != QSOFieldEnums::QSL_SENT && binding.domain != QSOFieldEnums::QSL_RCVD )
+                    continue;
+                const QString statusField = binding.name(record);
+                const QString dateField = record.fieldName(binding.related);
+                if ( !change.fields.contains(statusField) && !change.fields.contains(dateField) )
+                    continue;
+                const QString status = change.after.value(statusField).toString().trimmed().toUpper();
+                const bool permitsDate = status == "Y" || status == "I"
+                    || status == (binding.domain == QSOFieldEnums::QSL_SENT ? "Q" : "V");
+                if ( !permitsDate && !change.after.value(dateField).toString().isEmpty() )
+                {
+                    result.error = tr("%1 does not permit a confirmation date with this status. Review or clear %2 before saving.")
+                                   .arg(statusField.toUpper(), dateField.toUpper());
+                    break;
+                }
+            }
+        if ( !result.error.isEmpty() )
             break;
         // Use the final pair when both locators are edited together.
         if ( change.fields.contains("gridsquare") || change.fields.contains("my_gridsquare") )
@@ -803,7 +888,7 @@ void QSOValidationTask::buildPreview(QSqlDatabase database, const QSOValidationR
             preview.changes.append(change);
     }
     if ( result.error.isEmpty() )
-        validatePreview(database);
+        validatePreview(validation);
 }
 
 void QSOValidationTask::mergeResults(const QSet<qint64> &affected)
@@ -814,6 +899,7 @@ void QSOValidationTask::mergeResults(const QSet<qint64> &affected)
     QSOValidationResult updated;
     updated.checked = previous.checked;
     updated.cancelled = previous.cancelled;
+    updated.notices = result.notices;
     const QSOValidationResult &prior = previous;
     const QSOValidationResult &local = result;
     QVector<int> groupMap(prior.groups.size(), -1);
