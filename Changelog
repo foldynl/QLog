@@ -1,4 +1,5 @@
 TBC - 0.55.0
+- [NEW] Added QSO Validation Checker
 - [NEW] BandMap - Added Editable Notes to spot
 - [NEW] BandMap - Emphasize hovered spots and their connectors
 - [NEW] BandMap - Add native drag panning and preserve navigation behavior
