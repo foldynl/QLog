@@ -14,7 +14,15 @@ public:
     void check(const QSqlRecord &record, QSOValidationContext &context) override;
 
 private:
+    struct CheckedField
+    {
+        int index;
+        bool vucc;
+    };
+    // Each rule instance checks a single query projection throughout its run.
+    QVector<CheckedField> fields;
     const QRegularExpression gridExpression;
+    const QRegularExpression vuccExpression;
 };
 
 #endif

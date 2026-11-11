@@ -260,14 +260,23 @@ bool QSOValidationTask::normalizeValue(QSOValidationContext &context, const QSOV
     {
         value = value.toString();
         const bool gridField = field == "gridsquare" || field == "my_gridsquare";
+        const bool vuccField = metadata.column == LogbookModel::COLUMN_VUCC_GRIDS
+                               || metadata.column == LogbookModel::COLUMN_MY_VUCC_GRIDS;
         if ( type != QSOValidationField::TEXT || field == "callsign" || field == "sat_name"
              || field == "prop_mode"
-             || field == "station_callsign" || field == "operator" || gridField )
+             || field == "station_callsign" || field == "operator" || gridField || vuccField )
             value = value.toString().trimmed().toUpper();
 
         if ( gridField && !value.toString().isEmpty() && !Gridsquare(value.toString()).isValid() )
         {
             result.error = tr("Enter a valid Maidenhead locator with 2, 4, 6 or 8 characters, or leave the value empty.");
+            return false;
+        }
+
+        if ( vuccField && !value.toString().isEmpty()
+             && Gridsquare::gridVUCCRegEx().match(value.toString()).capturedLength() != value.toString().size() )
+        {
+            result.error = tr("Enter two or four comma-separated VUCC locators, each with 4 or 6 characters, or leave the value empty.");
             return false;
         }
 

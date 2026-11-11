@@ -66,6 +66,9 @@ private slots:
     void gridsquares();
     void gridsquareRepair_data();
     void gridsquareRepair();
+    void vuccGrids_data();
+    void vuccGrids();
+    void vuccRepair();
     void modeSubmode_data();
     void modeSubmode();
     void modeCatalogFailures();
@@ -186,6 +189,8 @@ void QSOValidationTest::initTestCase()
     columns[LogbookModel::COLUMN_MY_COUNTRY_INTL] = "my_country_intl TEXT DEFAULT 'Czech Republic'";
     columns[LogbookModel::COLUMN_GRID] = "gridsquare TEXT";
     columns[LogbookModel::COLUMN_MY_GRIDSQUARE] = "my_gridsquare TEXT";
+    columns[LogbookModel::COLUMN_VUCC_GRIDS] = "vucc_grids TEXT";
+    columns[LogbookModel::COLUMN_MY_VUCC_GRIDS] = "my_vucc_grids TEXT";
     columns[LogbookModel::COLUMN_DISTANCE] = "distance REAL";
     columns[LogbookModel::COLUMN_QSL_RCVD] = "qsl_rcvd TEXT DEFAULT 'N' REFERENCES adif_enum_qsl_rcvd(value)";
     columns[LogbookModel::COLUMN_QSL_SENT] = "qsl_sent TEXT DEFAULT 'N' REFERENCES adif_enum_qsl_sent(value)";
@@ -1039,6 +1044,89 @@ void QSOValidationTest::gridsquareRepair()
     QTRY_COMPARE(rechecked.count(), 1);
     QVERIFY(engine.results().items.isEmpty());
     QVERIFY(query.exec("DELETE FROM contacts WHERE id=9802"));
+}
+
+void QSOValidationTest::vuccGrids_data()
+{
+    QTest::addColumn<QString>("grids");
+    QTest::addColumn<QString>("myGrids");
+    QTest::addColumn<QStringList>("affectedFields");
+    QTest::newRow("empty") << QString() << QString("") << QStringList();
+    QTest::newRow("pairs") << QString("JO70,JN89") << QString("io83ug, io83uf") << QStringList();
+    QTest::newRow("four") << QString("EM98,FM08,EM97,FM07") << QString() << QStringList();
+    QTest::newRow("wrong-count") << QString("JO70") << QString("JO70,JO71,JO72") << QStringList{"vucc_grids", "my_vucc_grids"};
+    QTest::newRow("invalid-locators") << QString("ZZ99,JO70") << QString("JO70AA00,JO70BB") << QStringList{"vucc_grids", "my_vucc_grids"};
+    QTest::newRow("separators") << QString("JO70;JN89") << QString("JO70,JN89,") << QStringList{"vucc_grids", "my_vucc_grids"};
+    QTest::newRow("trailing-newline") << QString("JO70,JN89\n") << QString(" ") << QStringList{"vucc_grids", "my_vucc_grids"};
+}
+
+void QSOValidationTest::vuccGrids()
+{
+    QFETCH(QString, grids);
+    QFETCH(QString, myGrids);
+    QFETCH(QStringList, affectedFields);
+    QSqlQuery query(db);
+    QVERIFY(query.exec("SELECT my_vucc_grids,id,vucc_grids FROM contacts WHERE id=1"));
+    QVERIFY(query.next());
+    QSqlRecord qso = query.record();
+    qso.setValue("vucc_grids", grids);
+    qso.setValue("my_vucc_grids", myGrids);
+    const QSOValidationResult result = QSOValidationEngine::validateQSO(qso, db, {"invalid_gridsquare"});
+    QVERIFY2(result.error.isEmpty(), qPrintable(result.error));
+    QCOMPARE(result.items.size(), affectedFields.isEmpty() ? 0 : 1);
+    QCOMPARE(qso.value("vucc_grids").toString(), grids);
+    QCOMPARE(qso.value("my_vucc_grids").toString(), myGrids);
+    if ( affectedFields.isEmpty() )
+        return;
+    QCOMPARE(result.items.first().findings.size(), 1);
+    QCOMPARE(result.items.first().findings.first().fields, affectedFields);
+    QCOMPARE(result.items.first().findings.first().severity, QSOValidationRuleInfo::ERROR);
+}
+
+void QSOValidationTest::vuccRepair()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,end_time,callsign,freq,band,mode,gridsquare,my_gridsquare,vucc_grids,my_vucc_grids,distance) "
+                       "SELECT 9811,start_time,end_time,'OK8VUCC',freq,band,mode,'JO80AA','JO81AA','BAD','JO70,JO71,JO72',1234 FROM contacts WHERE id=1"));
+    QSOValidationTask scan;
+    scan.path = db.databaseName();
+    scan.enabled = QStringList{"invalid_gridsquare"};
+    scan.run();
+    QVERIFY2(scan.result.error.isEmpty(), qPrintable(scan.result.error));
+    QCOMPARE(scan.result.items.size(), 1);
+    QSOValidationChange request;
+    request.before = request.after = record(9811);
+    request.fields = QStringList{"vucc_grids", "my_vucc_grids"};
+    request.after.setValue("vucc_grids", "JO70,JO71,JO72");
+    request.after.setValue("my_vucc_grids", QString());
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy failed(&engine, &QSOValidationEngine::operationFailed);
+    engine.prepareChanges({request});
+    QTRY_COMPARE(failed.size(), 1);
+    QVERIFY(failed.first().first().toString().contains("VUCC"));
+    QVERIFY(engine.preview().changes.isEmpty());
+    request.after.setValue("vucc_grids", " jo70, jn89 ");
+    QSignalSpy prepared(&engine, &QSOValidationEngine::previewReady);
+    engine.prepareChanges({request});
+    QTRY_COMPARE(prepared.size(), 1);
+    QCOMPARE(engine.preview().changes.size(), 1);
+    QSignalSpy saved(&engine, &QSOValidationEngine::changesApplied);
+    QSignalSpy finished(&engine, &QSOValidationEngine::applyFinished);
+    engine.applyChanges();
+    QTRY_COMPARE(finished.size(), 1);
+    QCOMPARE(finished.first().first().toInt(), 1);
+    const QSqlRecord updated = record(9811);
+    QCOMPARE(updated.value("vucc_grids").toString(), QString("JO70, JN89"));
+    QVERIFY(updated.isNull("my_vucc_grids"));
+    QCOMPARE(updated.value("gridsquare").toString(), QString("JO80AA"));
+    QCOMPARE(updated.value("my_gridsquare").toString(), QString("JO81AA"));
+    QCOMPARE(updated.value("distance").toDouble(), 1234.0);
+    QCOMPARE(saved.size(), 1);
+    QSignalSpy rechecked(&engine, &QSOValidationEngine::resultsUpdated);
+    engine.recheckQSOs(qvariant_cast<QVector<QSOValidationChange>>(saved.first().first()));
+    QTRY_COMPARE(rechecked.size(), 1);
+    QVERIFY(engine.results().items.isEmpty());
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=9811"));
 }
 
 void QSOValidationTest::invalidCharacters_data()
