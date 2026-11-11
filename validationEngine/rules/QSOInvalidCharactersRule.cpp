@@ -4,10 +4,11 @@
 
 MODULE_IDENTIFICATION("qlog.validationengine.rules.qsoinvalidcharactersrule");
 
-QSOInvalidCharactersRule::QSOInvalidCharactersRule(const QSqlRecord &schema)
+QSOValidationRuleInfo QSOInvalidCharactersRule::metadata(const QSqlRecord &schema)
 {
     FCT_IDENTIFICATION;
 
+    QSOValidationRuleInfo info;
     // Keep the original ID so saved rule preferences remain valid.
     info.id = "xml_invalid_characters";
     info.name = tr("Invalid characters");
@@ -28,8 +29,15 @@ QSOInvalidCharactersRule::QSOInvalidCharactersRule(const QSqlRecord &schema)
         info.columns.append(sqlField.name());
         if ( index > LogbookModel::COLUMN_ID && index < LogbookModel::COLUMN_LAST_ELEMENT
              && index != LogbookModel::COLUMN_FIELDS && !sqlField.isReadOnly() )
-            field(static_cast<LogbookModel::ColumnID>(index), QSOValidationField::TEXT_REPAIR);
+            info.addField(static_cast<LogbookModel::ColumnID>(index), QSOValidationField::TEXT_REPAIR);
     }
+    return info;
+}
+
+QSOInvalidCharactersRule::QSOInvalidCharactersRule(const QSOValidationRuleInfo &info)
+    : QSOValidationRule(info)
+{
+    FCT_IDENTIFICATION;
 }
 
 void QSOInvalidCharactersRule::check(const QSqlRecord &record, QSOValidationContext &context)

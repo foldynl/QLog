@@ -555,60 +555,6 @@ void QSOValidationTask::recheck(QSqlDatabase database)
         mergeResults(affected);
 }
 
-void QSOValidationTask::validatePreview(QSOValidationContext &context)
-{
-    FCT_IDENTIFICATION;
-
-    QList<QSharedPointer<QSOValidationRule>> rules = QSOValidationRegistry::create(&enabled, context.database.record("contacts"));
-
-    for ( int index = rules.size() - 1; index >= 0; --index )
-        if ( rules.at(index)->info.contextual )
-            rules.removeAt(index);
-
-    if ( !context.loadRuleData(rules) )
-    {
-        result.error = context.result.error;
-        return;
-    }
-
-    for ( QSOValidationChange &change : preview.changes )
-    {
-        if ( cancelled.loadRelaxed() )
-            break;
-
-        change.warnings.clear();
-        if ( change.duplicateOf )
-            continue;
-
-        if ( change.fields.contains("mode") || change.fields.contains("submode") )
-        {
-            if ( context.modes.isEmpty() && !context.loadModes() )
-            {
-                result.error = context.result.error;
-                return;
-            }
-            const QString mode = change.after.value("mode").toString().toUpper();
-            const QString submode = change.after.value("submode").toString().toUpper();
-            if ( !context.modes.contains(mode) || !Data::isSubmodeForMode(mode, submode, context.submodeParents) )
-            {
-                result.error = tr("Choose a valid mode and a matching submode, or leave the submode empty.");
-                return;
-            }
-        }
-
-        context.result.items.clear();
-        context.rows.clear();
-
-        for ( const QSharedPointer<QSOValidationRule> &rule : static_cast<const QList<QSharedPointer<QSOValidationRule>>>(rules) )
-            rule->check(change.after, context);
-
-        const QSOValidationResult &findings = context.result;
-        for ( const QSOValidationItem &item : findings.items )
-            for ( const QSOValidationFinding &finding : item.findings )
-                change.warnings.append(finding.message);
-    }
-}
-
 QSOValidationRecords QSOValidationTask::readRecords(QSqlDatabase database, const QList<qint64> &selected)
 {
     FCT_IDENTIFICATION;
@@ -751,6 +697,48 @@ bool QSOValidationTask::normalizeStationCountry(QSOValidationChange &change, QSq
     return true;
 }
 
+bool QSOValidationTask::normalizeSotaAltitude(QSOValidationChange &change, const QSOFieldEnums::Binding &binding,
+                                            QSqlQuery &query, QHash<QString, QVariant> &altitudes)
+{
+    FCT_IDENTIFICATION;
+
+    const QString reference = change.after.value(binding.name(change.after)).toString().toUpper();
+    if ( !altitudes.contains(reference) )
+    {
+        SOTAEntity summit;
+        if ( !reference.isEmpty() )
+        {
+            bool ok = !query.lastQuery().isEmpty()
+                      || query.prepare("SELECT summit_code,summit_name,altm FROM sota_summits WHERE summit_code=?");
+            if ( ok )
+            {
+                query.bindValue(0, reference);
+                ok = query.exec();
+            }
+            if ( ok && query.next() )
+            {
+                summit.summitCode = query.value(0).toString();
+                summit.summitName = query.value(1).toString();
+                summit.altm = query.value(2).toInt();
+            }
+            if ( !ok || query.lastError().isValid() )
+            {
+                result.error = tr("Cannot read the SOTA summit.");
+                qCWarning(runtime) << query.lastError();
+                return false;
+            }
+            query.finish();
+        }
+        altitudes.insert(reference, summit.altitudeFor(reference));
+    }
+    const QString field = change.after.fieldName(binding.related);
+    const QVariant altitude = altitudes.value(reference);
+    change.after.setValue(field, altitude);
+    if ( change.before.value(field) != altitude || change.before.isNull(field) != altitude.isNull() )
+        change.fields.append(field);
+    return true;
+}
+
 void QSOValidationTask::buildPreview(QSqlDatabase database, const QSOValidationRecords &records)
 {
     FCT_IDENTIFICATION;
@@ -769,6 +757,8 @@ void QSOValidationTask::buildPreview(QSqlDatabase database, const QSOValidationR
     QHash<QByteArray, QVariant> normalized;
     QHash<int, QString> countryNames;
     QSqlQuery countryQuery(database);
+    QHash<QString, QVariant> sotaAltitudes;
+    QSqlQuery sotaQuery(database);
 
     preview.changes.reserve(requested.size());
     const QVector<QSOValidationChange> &requests = requested;
@@ -803,6 +793,10 @@ void QSOValidationTask::buildPreview(QSqlDatabase database, const QSOValidationR
         else
             for ( const QString &name : request.fields )
             {
+                // Retried drafts include derived altitudes; recalculate them from the final reference.
+                if ( (name == "altitude" && request.fields.contains("sota_ref"))
+                     || (name == "my_altitude" && request.fields.contains("my_sota_ref")) )
+                    continue;
                 QVariant value = request.after.value(name);
                 const QHash<QString, QSOValidationField>::const_iterator metadata = fields.constFind(name);
                 if ( metadata == fields.constEnd() )
@@ -862,6 +856,13 @@ void QSOValidationTask::buildPreview(QSqlDatabase database, const QSOValidationR
         if ( !change.duplicateOf )
             for ( const QSOFieldEnums::Binding &binding : QSOFieldEnums::bindings() )
             {
+                if ( binding.domain == QSOFieldEnums::SOTA )
+                {
+                    if ( change.fields.contains(binding.name(record))
+                         && !normalizeSotaAltitude(change, binding, sotaQuery, sotaAltitudes) )
+                        break;
+                    continue;
+                }
                 if ( binding.domain != QSOFieldEnums::QSL_SENT && binding.domain != QSOFieldEnums::QSL_RCVD )
                     continue;
                 const QString statusField = binding.name(record);
@@ -880,6 +881,21 @@ void QSOValidationTask::buildPreview(QSqlDatabase database, const QSOValidationR
             }
         if ( !result.error.isEmpty() )
             break;
+        if ( change.fields.contains("mode") || change.fields.contains("submode") )
+        {
+            if ( validation.modes.isEmpty() && !validation.loadModes() )
+            {
+                result.error = validation.result.error;
+                break;
+            }
+            const QString mode = change.after.value("mode").toString().toUpper();
+            const QString submode = change.after.value("submode").toString().toUpper();
+            if ( !validation.modes.contains(mode) || !Data::isSubmodeForMode(mode, submode, validation.submodeParents) )
+            {
+                result.error = tr("Choose a valid mode and a matching submode, or leave the submode empty.");
+                break;
+            }
+        }
         // Use the final pair when both locators are edited together.
         if ( change.fields.contains("gridsquare") || change.fields.contains("my_gridsquare") )
         {
@@ -896,14 +912,13 @@ void QSOValidationTask::buildPreview(QSqlDatabase database, const QSOValidationR
         if ( !change.fields.isEmpty() || change.duplicateOf )
             preview.changes.append(change);
     }
-    if ( result.error.isEmpty() )
-        validatePreview(validation);
 }
 
 void QSOValidationTask::mergeResults(const QSet<qint64> &affected)
 {
     FCT_IDENTIFICATION;
 
+    updates = QSOValidationResult();
     QSet<qint64> changed = affected;
     QSOValidationResult updated;
     updated.checked = previous.checked;
@@ -956,7 +971,11 @@ void QSOValidationTask::mergeResults(const QSet<qint64> &affected)
                 finding.group = group;
         }
         if ( !item.findings.isEmpty() )
+        {
             updated.items.append(item);
+            if ( changed.contains(id) )
+                updates.items.append(item);
+        }
     }
 
     const int groupOffset = updated.groups.size();
@@ -969,7 +988,10 @@ void QSOValidationTask::mergeResults(const QSet<qint64> &affected)
         for ( QSOValidationFinding &finding : item.findings )
             if ( finding.group >= 0 )
                 finding.group += groupOffset;
+        updates.items.append(item);
     }
     result = updated;
+    // Changed findings use the same duplicate group indices as the full snapshot.
+    updates.groups = result.groups;
     ids = changed.values();
 }

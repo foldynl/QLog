@@ -62,7 +62,7 @@ private:
     void loadPendingData();
     void flushEditor();
     void updateResults();
-    void updateQueue(const QList<qint64> &ids);
+    void updateQueue(const QList<qint64> &ids, const QSOValidationResult &updates);
     void updateSummary();
     void showCurrentIssue();
     void selectQSO(qint64 id);
@@ -70,7 +70,7 @@ private:
     void changeIssue(int offset);
     void editValue(const QString &field, const QVariant &value, bool retain = false);
     void editStationValues(const QVariantMap &values, const QSet<QString> &overrides);
-    void discardDraft(qint64 id);
+    void discardDraft(const qint64 id);
     void markDeletion(qint64 id, qint64 keeper, bool remove);
     void prepareSharedEdits(const QModelIndexList &selected, const QSOValidationChange &source);
     void prepareSave(const QVector<QSOValidationChange> &requests, bool batch = false);

@@ -10,7 +10,8 @@ class QSOGridsquareRule : public QSOValidationRule
     Q_DECLARE_TR_FUNCTIONS(QSOGridsquareRule)
 
 public:
-    QSOGridsquareRule();
+    static QSOValidationRuleInfo metadata(const QSqlRecord &schema = QSqlRecord());
+    explicit QSOGridsquareRule(const QSOValidationRuleInfo &info = metadata());
     void check(const QSqlRecord &record, QSOValidationContext &context) override;
 
 private:

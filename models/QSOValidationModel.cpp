@@ -205,6 +205,7 @@ void QSOValidationModel::rebuildRows()
 
 void QSOValidationModel::setResults(const QSOValidationResult &results)
 {
+    int issueCount = 0;
     QVector<Row> updated;
     updated.reserve(results.items.size());
     QHash<qint64, int> updatedRows;
@@ -220,6 +221,7 @@ void QSOValidationModel::setResults(const QSOValidationResult &results)
         Row row;
         row.item = item;
         row.issues = groupIssues(item, results.groups);
+        issueCount += row.issues.size();
         const int previous = qsoRows.value(id, -1);
         row.draft = previous >= 0 && rows.at(previous).draft;
         updated.append(row);
@@ -239,6 +241,7 @@ void QSOValidationModel::setResults(const QSOValidationResult &results)
     beginResetModel();
     rows.swap(updated);
     qsoRows.swap(updatedRows);
+    totalIssues = issueCount;
     endResetModel();
 }
 
@@ -247,6 +250,7 @@ void QSOValidationModel::removeResolvedRows(const QSet<qint64> &ids)
     int first = rows.size();
     int last = -1;
     int removed = 0;
+    int removedIssues = 0;
     for ( qint64 id : ids )
     {
         const int row = qsoRows.value(id, -1);
@@ -256,6 +260,7 @@ void QSOValidationModel::removeResolvedRows(const QSet<qint64> &ids)
         first = qMin(first, row);
         last = qMax(last, row);
         ++removed;
+        removedIssues += rows.at(row).issues.size();
     }
     if ( removed == 0 )
         return;
@@ -293,6 +298,7 @@ void QSOValidationModel::removeResolvedRows(const QSet<qint64> &ids)
         last = rows.size() - 1;
     }
     beginRemoveRows(QModelIndex(), first, last);
+    totalIssues -= removedIssues;
     rows.remove(first, last - first + 1);
     rebuildRows();
     endRemoveRows();
@@ -332,6 +338,7 @@ void QSOValidationModel::updateResults(const QSOValidationResult &results, const
             continue;
         }
         Row &row = rows[position];
+        totalIssues -= row.issues.size();
         if ( replacement == replacements.constEnd() )
         {
             row.item.findings.clear();
@@ -342,6 +349,7 @@ void QSOValidationModel::updateResults(const QSOValidationResult &results, const
             row.item = *replacement.value();
             row.issues = groupIssues(row.item, results.groups);
         }
+        totalIssues += row.issues.size();
         changedRows.append(position);
     }
     std::sort(changedRows.begin(), changedRows.end());
@@ -361,6 +369,7 @@ void QSOValidationModel::updateResults(const QSOValidationResult &results, const
     {
         qsoRows.insert(row.item.record.value("id").toLongLong(), rows.size());
         rows.append(row);
+        totalIssues += row.issues.size();
     }
     endInsertRows();
 }
@@ -382,6 +391,11 @@ void QSOValidationModel::setDraft(qint64 id, bool draft)
     }
     rows[row].draft = draft;
     emit dataChanged(index(row, 0), index(row, COLUMN_COUNT - 1));
+}
+
+int QSOValidationModel::issueCount() const
+{
+    return totalIssues;
 }
 
 QModelIndex QSOValidationModel::indexForId(qint64 id) const

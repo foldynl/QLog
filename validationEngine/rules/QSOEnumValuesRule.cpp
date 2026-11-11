@@ -3,11 +3,11 @@
 
 MODULE_IDENTIFICATION("qlog.validationengine.rules.qsoenumvaluesrule");
 
-QSOEnumValuesRule::QSOEnumValuesRule(const QSqlRecord &schema, bool checkReferences) :
-    references(checkReferences)
+QSOValidationRuleInfo QSOEnumValuesRule::metadata(const QSqlRecord &schema, bool references)
 {
     FCT_IDENTIFICATION;
 
+    QSOValidationRuleInfo info;
     info.id = references ? "unknown_reference" : "invalid_enum_values";
     info.name = references ? tr("Unknown references") : tr("Invalid field values");
     info.description = references ? tr("Check POTA, SOTA, WWFF and IOTA references against the local catalogs. Historical references may be missing.")
@@ -25,7 +25,6 @@ QSOEnumValuesRule::QSOEnumValuesRule(const QSqlRecord &schema, bool checkReferen
             continue;
 
         const QStringList related = binding.relatedNames(schema);
-        fields.append({&binding, name, related, -1});
         info.columns.append(name);
         info.columns.append(related);
         info.enumDomains.insert(binding.domain);
@@ -36,14 +35,26 @@ QSOEnumValuesRule::QSOEnumValuesRule(const QSqlRecord &schema, bool checkReferen
         info.editableFields.append(field);
 
         if ( binding.domain == QSOFieldEnums::QSL_SENT || binding.domain == QSOFieldEnums::QSL_RCVD )
-            this->field(binding.related, QSOValidationField::DATE);
+            info.addField(binding.related, QSOValidationField::DATE);
     }
     if ( !references )
     {
-        field(LogbookModel::COLUMN_SAT_NAME, QSOValidationField::TEXT);
-        field(LogbookModel::COLUMN_SAT_MODE, QSOValidationField::TEXT);
+        info.addField(LogbookModel::COLUMN_SAT_NAME, QSOValidationField::TEXT);
+        info.addField(LogbookModel::COLUMN_SAT_MODE, QSOValidationField::TEXT);
     }
     info.columns.removeDuplicates();
+    return info;
+}
+
+QSOEnumValuesRule::QSOEnumValuesRule(const QSOValidationRuleInfo &info, const QSqlRecord &schema, bool checkReferences)
+    : QSOValidationRule(info),
+      references(checkReferences)
+{
+    FCT_IDENTIFICATION;
+
+    for ( const QSOValidationField &field : info.editableFields )
+        if ( field.enumeration )
+            fields.append({field.enumeration, field.name(schema), field.enumeration->relatedNames(schema), -1});
 }
 
 void QSOEnumValuesRule::check(const QSqlRecord &record, QSOValidationContext &context)

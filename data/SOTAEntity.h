@@ -19,6 +19,12 @@ public:
     qint16 bonusPoints = 0;
     QDate validFrom;
     QDate validTo;
+
+    QVariant altitudeFor(const QString &reference) const
+    {
+        return !summitName.isEmpty() && summitCode.compare(reference, Qt::CaseInsensitive) == 0
+               ? QVariant(altm) : QVariant();
+    }
 };
 
 #endif // QLOG_DATA_SOTAENTITY_H

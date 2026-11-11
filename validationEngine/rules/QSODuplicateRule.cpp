@@ -7,21 +7,28 @@
 
 MODULE_IDENTIFICATION("qlog.validationengine.rules.qsoduplicaterule");
 
-QSODuplicateRule::QSODuplicateRule()
+QSOValidationRuleInfo QSODuplicateRule::metadata(const QSqlRecord &)
 {
     FCT_IDENTIFICATION;
 
-    info.contextual = true;
+    QSOValidationRuleInfo info;
     info.id = "possible_duplicate";
     info.name = tr("Possible duplicates");
     info.description = tr("Find matching callsigns, start times to the second, bands, modes, submodes and satellites. Repeated contacts at different times are allowed.");
     info.columns = identityFields();
 
-    field(LogbookModel::COLUMN_TIME_ON, QSOValidationField::DATE_TIME);
-    field(LogbookModel::COLUMN_CALL, QSOValidationField::TEXT);
-    field(LogbookModel::COLUMN_BAND, QSOValidationField::BAND);
-    field(LogbookModel::COLUMN_MODE, QSOValidationField::MODE);
-    field(LogbookModel::COLUMN_SAT_NAME, QSOValidationField::TEXT);
+    info.addField(LogbookModel::COLUMN_TIME_ON, QSOValidationField::DATE_TIME);
+    info.addField(LogbookModel::COLUMN_CALL, QSOValidationField::TEXT);
+    info.addField(LogbookModel::COLUMN_BAND, QSOValidationField::BAND);
+    info.addField(LogbookModel::COLUMN_MODE, QSOValidationField::MODE);
+    info.addField(LogbookModel::COLUMN_SAT_NAME, QSOValidationField::TEXT);
+    return info;
+}
+
+QSODuplicateRule::QSODuplicateRule(const QSOValidationRuleInfo &info)
+    : QSOValidationRule(info)
+{
+    FCT_IDENTIFICATION;
 }
 
 const QStringList &QSODuplicateRule::identityFields()

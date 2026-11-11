@@ -9,7 +9,8 @@ class QSOModeSubmodeRule : public QSOValidationRule
     Q_DECLARE_TR_FUNCTIONS(QSOModeSubmodeRule)
 
 public:
-    QSOModeSubmodeRule();
+    static QSOValidationRuleInfo metadata(const QSqlRecord &schema = QSqlRecord());
+    explicit QSOModeSubmodeRule(const QSOValidationRuleInfo &info = metadata());
     void check(const QSqlRecord &record, QSOValidationContext &context) override;
 };
 

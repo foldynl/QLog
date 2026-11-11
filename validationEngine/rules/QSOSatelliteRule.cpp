@@ -3,18 +3,26 @@
 
 MODULE_IDENTIFICATION("qlog.validationengine.rules.qsosatelliterule");
 
-QSOSatelliteRule::QSOSatelliteRule()
+QSOValidationRuleInfo QSOSatelliteRule::metadata(const QSqlRecord &)
 {
     FCT_IDENTIFICATION;
 
+    QSOValidationRuleInfo info;
     info.id = "satellite_consistency";
     info.name = tr("Satellite data");
     info.description = tr("Check that recorded satellite details use satellite propagation. Missing satellite details are allowed.");
     info.severity = QSOValidationRuleInfo::ERROR;
     info.columns = QStringList{"prop_mode", "sat_name", "sat_mode"};
-    field(LogbookModel::COLUMN_PROP_MODE, QSOValidationField::TEXT);
-    field(LogbookModel::COLUMN_SAT_NAME, QSOValidationField::TEXT);
-    field(LogbookModel::COLUMN_SAT_MODE, QSOValidationField::TEXT);
+    info.addField(LogbookModel::COLUMN_PROP_MODE, QSOValidationField::TEXT);
+    info.addField(LogbookModel::COLUMN_SAT_NAME, QSOValidationField::TEXT);
+    info.addField(LogbookModel::COLUMN_SAT_MODE, QSOValidationField::TEXT);
+    return info;
+}
+
+QSOSatelliteRule::QSOSatelliteRule(const QSOValidationRuleInfo &info)
+    : QSOValidationRule(info)
+{
+    FCT_IDENTIFICATION;
 }
 
 void QSOSatelliteRule::check(const QSqlRecord &record, QSOValidationContext &context)

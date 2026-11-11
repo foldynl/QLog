@@ -23,6 +23,7 @@ QSOValidationEngine::QSOValidationEngine(const QString &databasePath, QObject *p
     qRegisterMetaType<QVector<QSOValidationChange>>();
     qRegisterMetaType<QList<qint64>>();
     qRegisterMetaType<QSOValidationRecords>();
+    qRegisterMetaType<QSOValidationResult>();
 
     versionTimer.setInterval(1000);
     connect(&versionTimer, &QTimer::timeout, this, &QSOValidationEngine::checkDatabaseVersion);
@@ -158,7 +159,7 @@ void QSOValidationEngine::launch(QSOValidationTask *operation)
             const QString scanError = result.error;
             result = operation->result;
             result.error = scanError;
-            emit resultsUpdated(operation->ids);
+            emit resultsUpdated(operation->ids, operation->updates);
         }
         else if ( error.isEmpty() && operation->operation == QSOValidationTask::EDITOR_CHOICES )
             emit editorChoicesReady(operation->bands, operation->modes);
@@ -525,12 +526,7 @@ const QList<QSOValidationRuleInfo> QSOValidationEngine::rules()
 {
     FCT_IDENTIFICATION;
 
-    QList<QSOValidationRuleInfo> infos;
-
-    for ( const QSharedPointer<QSOValidationRule> &rule : static_cast<const QList<QSharedPointer<QSOValidationRule>>>(QSOValidationRegistry::create()) )
-        infos.append(rule->info);
-
-    return infos;
+    return QSOValidationRegistry::metadata();
 }
 
 QStringList QSOValidationEngine::enabledRules()
@@ -577,20 +573,19 @@ const QList<QSOValidationField> QSOValidationEngine::editableFields(const QStrin
     QList<QSOValidationField> fields;
     QHash<QString, int> positions;
 
-    for ( const QSharedPointer<QSOValidationRule> &rule : QSOValidationRegistry::create(nullptr, schema) )
-        if ( ruleId.isEmpty() || rule->info.id == ruleId )
-            for ( const QSOValidationField &field : rule->info.editableFields )
+    for ( const QSOValidationRuleInfo &rule : QSOValidationRegistry::metadata(schema, ruleId) )
+        for ( const QSOValidationField &field : rule.editableFields )
+        {
+            const QString name = field.name(schema);
+            const QHash<QString, int>::const_iterator position = positions.constFind(name);
+            if ( position == positions.constEnd() )
             {
-                const QString name = field.name(schema);
-                const QHash<QString, int>::const_iterator position = positions.constFind(name);
-                if ( position == positions.constEnd() )
-                {
-                    positions.insert(name, fields.size());
-                    fields.append(field);
-                }
-                else if ( fields.at(position.value()).type == QSOValidationField::TEXT_REPAIR )
-                    fields[position.value()] = field;
+                positions.insert(name, fields.size());
+                fields.append(field);
             }
+            else if ( fields.at(position.value()).type == QSOValidationField::TEXT_REPAIR )
+                fields[position.value()] = field;
+        }
     return fields;
 }
 

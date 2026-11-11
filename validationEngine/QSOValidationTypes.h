@@ -52,13 +52,13 @@ struct QSOValidationRuleInfo
     bool enabledByDefault = true;
     bool requiresBands = false;
     bool requiresModes = false;
-    bool contextual = false;
     bool checkInDetail = true;
     QSet<int> enumDomains;
     QStringList columns;
     // Related values needed for review, without marking them as affected fields.
     QStringList snapshotColumns;
     QList<QSOValidationField> editableFields;
+    void addField(LogbookModel::ColumnID column, QSOValidationField::Type type);
 };
 
 struct QSOValidationTextProblem
@@ -100,7 +100,6 @@ struct QSOValidationChange
     QSqlRecord before;
     QSqlRecord after;
     QStringList fields;
-    QStringList warnings;
 };
 
 struct QSOValidationPreview

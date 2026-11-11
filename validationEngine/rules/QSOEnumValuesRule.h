@@ -7,7 +7,8 @@ class QSOEnumValuesRule : public QSOValidationRule
 {
     Q_DECLARE_TR_FUNCTIONS(QSOEnumValuesRule)
 public:
-    explicit QSOEnumValuesRule(const QSqlRecord &schema, bool references = false);
+    static QSOValidationRuleInfo metadata(const QSqlRecord &schema, bool references = false);
+    QSOEnumValuesRule(const QSOValidationRuleInfo &info, const QSqlRecord &schema, bool references = false);
     void check(const QSqlRecord &record, QSOValidationContext &context) override;
 
 private:

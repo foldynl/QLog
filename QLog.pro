@@ -171,6 +171,7 @@ SOURCES += \
         models/AwardsTableModel.cpp \
         models/DxccTableModel.cpp \
         models/LogbookModel.cpp \
+        models/QSOValidationChangesModel.cpp \
         models/QSOValidationModel.cpp \
         models/RigTypeModel.cpp \
         models/RotTypeModel.cpp \
@@ -436,6 +437,7 @@ HEADERS += \
         models/AwardsTableModel.h \
         models/DxccTableModel.h \
         models/LogbookModel.h \
+        models/QSOValidationChangesModel.h \
         models/QSOValidationModel.h \
         models/RigTypeModel.h \
         models/RotTypeModel.h \

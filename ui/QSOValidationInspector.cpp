@@ -282,7 +282,10 @@ void QSOValidationInspector::setIssue(const QSqlRecord &record, const QSOValidat
             }
             else
             {
-                auto reason = new QLabel(tr("Related value · unchanged"), ui->fieldsPage);
+                const int column = schema.indexOf(field);
+                const bool sotaAltitude = column == LogbookModel::COLUMN_ALTITUDE || column == LogbookModel::COLUMN_MY_ALTITUDE;
+                QLabel *reason = new QLabel(sotaAltitude ? tr("Updated when the SOTA reference changes.")
+                                                        : tr("Related value · unchanged"), ui->fieldsPage);
                 reason->setTextFormat(Qt::PlainText);
                 reason->setWordWrap(true);
                 ui->fieldsLayout->addWidget(reason, row, 2, Qt::AlignTop);

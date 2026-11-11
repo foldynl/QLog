@@ -46,6 +46,7 @@ public:
     void setResults(const QSOValidationResult &results);
     void updateResults(const QSOValidationResult &results, const QList<qint64> &ids);
     void setDraft(qint64 id, bool draft);
+    int issueCount() const;
     QModelIndex indexForId(qint64 id) const;
     const QSOValidationItem *item(qint64 id) const;
     QList<QSOValidationIssue> issues(qint64 id) const;
@@ -66,6 +67,7 @@ private:
     void removeResolvedRows(const QSet<qint64> &ids);
     QVector<Row> rows;
     QHash<qint64, int> qsoRows;
+    int totalIssues = 0;
     LogLocale locale;
 };
 

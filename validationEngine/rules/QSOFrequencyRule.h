@@ -9,7 +9,8 @@ class QSOFrequencyRule : public QSOValidationRule
     Q_DECLARE_TR_FUNCTIONS(QSOFrequencyRule)
 
 public:
-    QSOFrequencyRule();
+    static QSOValidationRuleInfo metadata(const QSqlRecord &schema = QSqlRecord());
+    explicit QSOFrequencyRule(const QSOValidationRuleInfo &info = metadata());
     void check(const QSqlRecord &record, QSOValidationContext &context) override;
 };
 

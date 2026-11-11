@@ -4,6 +4,7 @@
 #include <QSqlField>
 #include <QTemporaryDir>
 #include <QTimeZone>
+#include <QTranslator>
 #include "validationEngine/QSOValidationEngine.h"
 #include "validationEngine/QSOValidationTask.h"
 #include "validationEngine/rules/QSODuplicateRule.h"
@@ -12,9 +13,21 @@
 #include "core/LogParam.h"
 #include "validationEngine/rules/QSOModeSubmodeRule.h"
 #include "models/QSOValidationModel.h"
+#include "models/QSOValidationChangesModel.h"
 #include "data/Data.h"
 
 static QHash<QString, QVariant> settings;
+
+class RuleMetadataTranslator : public QTranslator
+{
+public:
+    bool isEmpty() const override { return false; }
+    QString translate(const char *context, const char *source, const char *, int) const override
+    {
+        return qstrcmp(context, "QSOTimeRule") == 0 && qstrcmp(source, "Time order") == 0
+               ? QString("Translated time order") : QString();
+    }
+};
 bool LogParam::qsoValidationRuleEnabled(const QString &id, bool fallback)
 {
     return getParam(id, fallback).toBool();
@@ -43,8 +56,13 @@ private slots:
     void initTestCase();
     void cleanupTestCase();
     void rulesAndPreferences();
+    void ruleMetadataSchema();
+    void ruleMetadataTranslations();
     void enumValues();
     void referenceValues();
+    void sotaAltitudeRepair_data();
+    void sotaAltitudeRepair();
+    void sotaAltitudeLookupFailure();
     void enumRepair();
     void auxiliaryEnumRepair();
     void auxiliaryRepairPreservesDate();
@@ -93,7 +111,9 @@ private slots:
     void projectedRuleRecords();
     void validationModeDisplay();
     void previewNoOpFields();
-    void previewReloadsBands();
+    void changesPreviewModel();
+    void previewLoadsRequiredCatalogs_data();
+    void previewLoadsRequiredCatalogs();
     void previewKeeperTargets_data();
     void previewKeeperTargets();
     void expectedSnapshotShapes_data();
@@ -122,6 +142,8 @@ private slots:
     void duplicateDeletionRetargetsKeeper();
     void duplicateDeletionPartialBatch();
     void incrementalQueueUpdates();
+    void recheckUpdatesContainChangedQSOs();
+    void issueCountsFollowUpdates();
     void bulkQueueRemovals();
     void queueFilteringAndSorting();
     void queueSortingTies_data();
@@ -228,6 +250,8 @@ void QSOValidationTest::initTestCase()
     columns[LogbookModel::COLUMN_MY_POTA_REF] = "my_pota_ref TEXT";
     columns[LogbookModel::COLUMN_SOTA_REF] = "sota_ref TEXT";
     columns[LogbookModel::COLUMN_MY_SOTA_REF] = "my_sota_ref TEXT";
+    columns[LogbookModel::COLUMN_ALTITUDE] = "altitude REAL";
+    columns[LogbookModel::COLUMN_MY_ALTITUDE] = "my_altitude REAL";
     columns[LogbookModel::COLUMN_WWFF_REF] = "wwff_ref TEXT";
     columns[LogbookModel::COLUMN_MY_WWFF_REF] = "my_wwff_ref TEXT";
     columns[LogbookModel::COLUMN_IOTA] = "iota TEXT";
@@ -241,7 +265,7 @@ void QSOValidationTest::initTestCase()
     QVERIFY(query.exec("CREATE TABLE contacts(" + columns.join(',') + ")"));
     QVERIFY(query.exec("CREATE TABLE contacts_autovalue(contactid INTEGER PRIMARY KEY, wavelog_qso_upload_status TEXT, wavelog_qso_upload_date TEXT)"));
     QVERIFY(query.exec("CREATE TABLE pota_directory(reference TEXT, active INTEGER)"));
-    QVERIFY(query.exec("CREATE TABLE sota_summits(summit_code TEXT)"));
+    QVERIFY(query.exec("CREATE TABLE sota_summits(summit_code TEXT PRIMARY KEY,summit_name TEXT,altm INTEGER)"));
     QVERIFY(query.exec("CREATE TABLE wwff_directory(reference TEXT)"));
     QVERIFY(query.exec("CREATE TABLE iota(iotaid TEXT)"));
     QFile enums(QFINDTESTDATA("../../res/sql/migration_016.sql"));
@@ -321,6 +345,34 @@ void QSOValidationTest::rulesAndPreferences()
     QVERIFY(QSOValidationEngine::setRuleEnabled("possible_duplicate", true));
 }
 
+void QSOValidationTest::ruleMetadataSchema()
+{
+    const QSqlRecord schema = db.record("contacts");
+    const QList<QSOValidationField> original = QSOValidationEngine::editableFields("xml_invalid_characters", schema);
+    QSqlRecord protectedSchema = schema;
+    QSqlField comment = schema.field("comment");
+    comment.setReadOnly(true);
+    protectedSchema.replace(schema.indexOf("comment"), comment);
+    const QList<QSOValidationField> protectedFields = QSOValidationEngine::editableFields("xml_invalid_characters", protectedSchema);
+    QCOMPARE(protectedFields.size(), original.size() - 1);
+    for ( const QSOValidationField &field : protectedFields )
+        QVERIFY(field.column != LogbookModel::COLUMN_COMMENT);
+    QCOMPARE(QSOValidationEngine::editableFields("xml_invalid_characters", schema).size(), original.size());
+    QVERIFY(QSOValidationEngine::editableFields("not_a_rule", schema).isEmpty());
+}
+
+void QSOValidationTest::ruleMetadataTranslations()
+{
+    const QString original = QSOValidationEngine::rules().first().name;
+    RuleMetadataTranslator translator;
+    const bool installed = QCoreApplication::installTranslator(&translator);
+    const QString translated = QSOValidationEngine::rules().first().name;
+    QCoreApplication::removeTranslator(&translator);
+    QVERIFY(installed);
+    QCOMPARE(translated, QString("Translated time order"));
+    QCOMPARE(QSOValidationEngine::rules().first().name, original);
+}
+
 void QSOValidationTest::enumValues()
 {
     QVERIFY(!QSOFieldEnums::choices(QSOFieldEnums::QSL_SENT).value("Y").isEmpty());
@@ -369,7 +421,7 @@ void QSOValidationTest::referenceValues()
     QVERIFY(known.items.isEmpty());
     QVERIFY(!known.notices.isEmpty()); // Other catalogs are empty; no per-QSO false positives.
     qso.setValue("my_pota_ref", "US-9999, CA-0001");
-    QVERIFY(query.exec("INSERT INTO sota_summits VALUES('OK/ST-001')"));
+    QVERIFY(query.exec("INSERT INTO sota_summits(summit_code) VALUES('OK/ST-001')"));
     qso.setValue("sota_ref", "OK/ST-001@US-WY"); // Location qualifiers belong to POTA only.
     const QSOValidationResult unknown = QSOValidationEngine::validateQSO(qso, db, {"unknown_reference"});
     QCOMPARE(unknown.items.size(), 1);
@@ -382,6 +434,86 @@ void QSOValidationTest::referenceValues()
     QVERIFY(query.exec("ALTER TABLE pota_directory RENAME TO saved_pota"));
     QVERIFY(!QSOValidationEngine::validateQSO(qso, db, {"unknown_reference"}).error.isEmpty());
     QVERIFY(query.exec("ALTER TABLE saved_pota RENAME TO pota_directory"));
+}
+
+void QSOValidationTest::sotaAltitudeRepair_data()
+{
+    QTest::addColumn<QString>("referenceField");
+    QTest::addColumn<QString>("replacement");
+    QTest::addColumn<QVariant>("altitude");
+    QTest::newRow("contact") << QString("sota_ref") << QString(" ok/st-001 ") << QVariant(1350);
+    QTest::newRow("station") << QString("my_sota_ref") << QString("OK/ST-001") << QVariant(1350);
+    QTest::newRow("clear-contact") << QString("sota_ref") << QString() << QVariant();
+    QTest::newRow("clear-station") << QString("my_sota_ref") << QString() << QVariant();
+    QTest::newRow("unknown") << QString("sota_ref") << QString("OK/XX-999") << QVariant();
+    QTest::newRow("unnamed") << QString("sota_ref") << QString("OK/ST-002") << QVariant();
+    QTest::newRow("unchanged") << QString("sota_ref") << QString("BAD") << QVariant(1234);
+}
+
+void QSOValidationTest::sotaAltitudeRepair()
+{
+    QFETCH(QString, referenceField);
+    QFETCH(QString, replacement);
+    QFETCH(QVariant, altitude);
+    const QString altitudeField = referenceField == "sota_ref" ? "altitude" : "my_altitude";
+    const QString otherAltitude = referenceField == "sota_ref" ? "my_altitude" : "altitude";
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO sota_summits VALUES('OK/ST-001','Known summit',1350),('OK/ST-002','',900)"));
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,end_time,callsign,freq,band,mode,sota_ref,my_sota_ref,altitude,my_altitude) "
+                       "SELECT 9920,start_time,end_time,'OK8SOTA',freq,band,mode,'BAD','BAD',1234,4567 FROM contacts WHERE id=1"));
+    const QSqlRecord before = record(9920);
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy prepared(&engine, &QSOValidationEngine::previewReady);
+    QSignalSpy failed(&engine, &QSOValidationEngine::operationFailed);
+    engine.prepareChanges(editRequests({9920}, referenceField, replacement));
+    QTRY_COMPARE(prepared.size(), 1);
+    QCOMPARE(failed.size(), 0);
+    if ( replacement == "BAD" )
+        QVERIFY(engine.preview().changes.isEmpty());
+    else
+    {
+        QCOMPARE(engine.preview().changes.size(), 1);
+        QSOValidationChange change = engine.preview().changes.first();
+        QCOMPARE(change.fields, (QStringList{referenceField, altitudeField}));
+        QCOMPARE(change.after.value(altitudeField).isNull(), altitude.isNull());
+        QCOMPARE(change.after.value(altitudeField).toDouble(), altitude.toDouble());
+        QCOMPARE(record(9920).value(altitudeField), before.value(altitudeField));
+        // Retried batch drafts contain derived fields; only the reference determines the altitude.
+        change.after.setValue(altitudeField, -999);
+        engine.discardPreview();
+        prepared.clear();
+        engine.prepareChanges({change});
+        QTRY_COMPARE(prepared.size(), 1);
+        QCOMPARE(failed.size(), 0);
+        QCOMPARE(engine.preview().changes.first().after.value(altitudeField).isNull(), altitude.isNull());
+        QCOMPARE(engine.preview().changes.first().after.value(altitudeField).toDouble(), altitude.toDouble());
+        QSignalSpy saved(&engine, &QSOValidationEngine::applyFinished);
+        engine.applyChanges();
+        QTRY_COMPARE(saved.size(), 1);
+        QCOMPARE(saved.first().first().toInt(), 1);
+    }
+    const QSqlRecord after = record(9920);
+    QCOMPARE(after.value(referenceField).toString(), replacement.trimmed().toUpper());
+    QCOMPARE(after.value(altitudeField).isNull(), altitude.isNull());
+    QCOMPARE(after.value(altitudeField).toDouble(), altitude.toDouble());
+    QCOMPARE(after.value(otherAltitude), before.value(otherAltitude));
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id=9920"));
+    QVERIFY(query.exec("DELETE FROM sota_summits"));
+}
+
+void QSOValidationTest::sotaAltitudeLookupFailure()
+{
+    QSOValidationTask task;
+    task.path = db.databaseName();
+    task.operation = QSOValidationTask::REQUEST_PREVIEW;
+    task.requested = editRequests({1}, "sota_ref", "OK/ST-001");
+    QSqlQuery query(db);
+    QVERIFY(query.exec("ALTER TABLE sota_summits RENAME TO saved_sota"));
+    task.run();
+    QVERIFY(query.exec("ALTER TABLE saved_sota RENAME TO sota_summits"));
+    QVERIFY(!task.result.error.isEmpty());
+    QVERIFY(task.preview.changes.isEmpty());
+    QVERIFY(record().value("sota_ref").isNull());
 }
 
 void QSOValidationTest::enumRepair()
@@ -408,7 +540,6 @@ void QSOValidationTest::enumRepair()
     QCOMPARE(task.preview.changes.size(), 1);
     QVERIFY(task.preview.changes.first().after.isNull("qsl_sdate"));
     QCOMPARE(task.preview.changes.first().after.value("qsl_sent").toString(), QString("N"));
-    QVERIFY(task.preview.changes.first().warnings.isEmpty());
 
     QVERIFY(query.exec("PRAGMA foreign_keys=ON"));
     QSOValidationEngine engine(db.databaseName());
@@ -1271,7 +1402,7 @@ void QSOValidationTest::invalidCharacterScanAndProjection()
     QVERIFY(query.exec("SELECT name_intl,id,comment FROM contacts WHERE id=9401"));
     QVERIFY(query.next());
     QSOValidationContext context;
-    QSOInvalidCharactersRule rule(db.record("contacts"));
+    QSOInvalidCharactersRule rule(QSOInvalidCharactersRule::metadata(db.record("contacts")));
     rule.check(query.record(), context);
     QCOMPARE(context.result.items.size(), 1);
     QCOMPARE(context.result.items.first().findings.first().textProblems.first().characters.first().offset, QString::size_type(4));
@@ -1742,6 +1873,92 @@ void QSOValidationTest::incrementalQueueUpdates()
     QCOMPARE(resets.size(), 0);
 }
 
+void QSOValidationTest::recheckUpdatesContainChangedQSOs()
+{
+    QSqlQuery query(db);
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,callsign,freq,band,mode) VALUES"
+                       "(9901,'2026-11-11 10:01:00','OK8AAA',14.1,'40m','SSB'),"
+                       "(9902,'2026-11-11 10:02:00','OK8BBB',14.1,'40m','SSB'),"
+                       "(9903,'2026-11-11 10:03:00','OK8CCC',14.1,'40m','SSB')"));
+    QSOValidationEngine engine(db.databaseName());
+    QSignalSpy scanned(&engine, &QSOValidationEngine::resultsChanged);
+    engine.startCheck();
+    QTRY_COMPARE(scanned.size(), 1);
+    QVERIFY2(engine.results().error.isEmpty(), qPrintable(engine.results().error));
+    QSOValidationModel model;
+    model.setResults(engine.results());
+    const QPersistentModelIndex unaffected = model.indexForId(9903);
+    QVERIFY(unaffected.isValid());
+    QSignalSpy resets(&model, &QAbstractItemModel::modelReset);
+    QSOValidationChange resolved;
+    resolved.before = record(9901);
+    QVERIFY(query.exec("UPDATE contacts SET band='20m' WHERE id=9901"));
+    resolved.after = record(9901);
+    QSOValidationChange remaining;
+    remaining.before = record(9902);
+    QVERIFY(query.exec("UPDATE contacts SET freq=14.2 WHERE id=9902"));
+    remaining.after = record(9902);
+    QSignalSpy updated(&engine, &QSOValidationEngine::resultsUpdated);
+    engine.recheckQSOs({resolved, remaining});
+    QTRY_COMPARE(updated.size(), 1);
+    QCOMPARE(updated.first().size(), 2);
+    const QList<qint64> ids = updated.first().first().value<QList<qint64>>();
+    QCOMPARE(QSet<qint64>(ids.begin(), ids.end()), (QSet<qint64>{9901, 9902}));
+    const QSOValidationResult changes = updated.first().at(1).value<QSOValidationResult>();
+    QCOMPARE(changes.items.size(), 1);
+    QCOMPARE(changes.items.first().record.value("id").toLongLong(), qint64(9902));
+    model.updateResults(changes, ids);
+    QVERIFY(!model.indexForId(9901).isValid());
+    QVERIFY(model.indexForId(9902).isValid());
+    QVERIFY(unaffected.isValid());
+    QCOMPARE(unaffected.data().toString(), QString("OK8CCC"));
+    QCOMPARE(resets.size(), 0);
+    QCOMPARE(model.rowCount(), 2);
+    QCOMPARE(engine.results().items.size(), 2);
+    QVERIFY(query.exec("DELETE FROM contacts WHERE id BETWEEN 9901 AND 9903"));
+}
+
+void QSOValidationTest::issueCountsFollowUpdates()
+{
+    QSOValidationFinding firstFinding;
+    firstFinding.ruleId = "first";
+    QSOValidationFinding secondFinding;
+    secondFinding.ruleId = "second";
+    QSOValidationItem first;
+    first.record = record();
+    first.record.setValue("id", 1);
+    first.findings = {firstFinding, firstFinding, secondFinding};
+    QSOValidationItem second = first;
+    second.record.setValue("id", 2);
+    second.findings = {firstFinding};
+    QSOValidationResult initial;
+    initial.items = {first, first, second};
+    QSOValidationModel model;
+    model.setResults(initial);
+    QCOMPARE(model.issueCount(), 3);
+    model.setDraft(1, true);
+    QSOValidationResult changes;
+    second.findings.append(secondFinding);
+    changes.items = {second};
+    model.updateResults(changes, {1, 2, 2});
+    QCOMPARE(model.issueCount(), 2);
+    QVERIFY(model.indexForId(1).isValid());
+    first.findings = {firstFinding};
+    changes.items = {first};
+    model.updateResults(changes, {1});
+    QCOMPARE(model.issueCount(), 3);
+    model.updateResults(QSOValidationResult(), {2});
+    QCOMPARE(model.issueCount(), 1);
+    model.setResults(QSOValidationResult());
+    QCOMPARE(model.issueCount(), 0);
+    QCOMPARE(model.rowCount(), 1);
+    model.setDraft(1, false);
+    QCOMPARE(model.issueCount(), 0);
+    QCOMPARE(model.rowCount(), 0);
+    model.updateResults(initial, {1, 2});
+    QCOMPARE(model.issueCount(), 3);
+}
+
 void QSOValidationTest::bulkQueueRemovals()
 {
     QSOValidationResult result;
@@ -1804,6 +2021,7 @@ void QSOValidationTest::bulkQueueRemovals()
     QCOMPARE(removals.count(), 1);
     QCOMPARE(resets.count(), 0);
     QCOMPARE(model.rowCount(), 51);
+    QCOMPARE(model.issueCount(), 50);
     QVERIFY(retained.isValid());
     QCOMPARE(retained.row(), 50);
     QCOMPARE(retained.data(QSOValidationModel::QSO_ID_ROLE).toLongLong(), qint64(100));
@@ -2434,9 +2652,9 @@ void QSOValidationTest::concurrentPeerMergeNotifications()
     QTRY_COMPARE(scanned.count(), 1);
     QSOValidationModel model;
     model.setResults(engine.results());
-    connect(&engine, &QSOValidationEngine::resultsUpdated, this, [&](const QList<qint64> &ids)
+    connect(&engine, &QSOValidationEngine::resultsUpdated, this, [&](const QList<qint64> &ids, const QSOValidationResult &changes)
     {
-        model.updateResults(engine.results(), ids);
+        model.updateResults(changes, ids);
     });
     QVERIFY(query.exec("SELECT * FROM contacts WHERE id=7001"));
     QVERIFY(query.next());
@@ -2691,24 +2909,80 @@ void QSOValidationTest::previewNoOpFields()
     QCOMPARE(change.fields, QStringList{"freq_rx"});
     QVERIFY(!change.before.isNull("freq_rx"));
     QVERIFY(change.after.isNull("freq_rx"));
-    QVERIFY(change.warnings.isEmpty());
 }
 
-void QSOValidationTest::previewReloadsBands()
+void QSOValidationTest::changesPreviewModel()
 {
-    QSOValidationEngine engine(db.databaseName());
-    QSignalSpy ready(&engine, &QSOValidationEngine::previewReady);
-    engine.prepareChanges(editRequests({1}, "band", "40m"));
-    QTRY_COMPARE(ready.count(), 1);
-    QVERIFY(!engine.preview().changes.first().warnings.isEmpty());
-    engine.discardPreview();
+    QSOValidationChange first;
+    first.before = first.after = record();
+    first.before.setValue("name_intl", "Original");
+    first.after.setValue("name_intl", "Corrected");
+    first.after.setValue("freq", 14.2);
+    first.fields = QStringList{"freq", "name_intl"};
+    QSOValidationChange second = first;
+    second.before.setValue("id", 2);
+    second.before.setValue("callsign", "OK8XYZ");
+    second.before.setNull("comment");
+    second.after.setValue("comment", "Reviewed");
+    second.fields = QStringList{"comment"};
+    QSOValidationPreview preview;
+    preview.changes = {QSOValidationChange(), first, second};
+    QSOValidationChangesModel model(preview, {{"freq", "Frequency"}, {"name_intl", "Name"}});
+    preview.changes.clear();
+    QCOMPARE(model.rowCount(), 3);
+    QCOMPARE(model.columnCount(), 4);
+    QCOMPARE(model.rowCount(model.index(0, 0)), 0);
+    QCOMPARE(model.columnCount(model.index(0, 0)), 0);
+    QCOMPARE(model.headerData(QSOValidationChangesModel::CURRENT_VALUE, Qt::Horizontal).toString(), QString("Current value"));
+    QCOMPARE(model.headerData(QSOValidationChangesModel::NEW_VALUE, Qt::Horizontal).toString(), QString("New value"));
+    QCOMPARE(model.index(0, QSOValidationChangesModel::FIELD).data().toString(), QString("Frequency"));
+    QCOMPARE(model.index(0, QSOValidationChangesModel::CURRENT_VALUE).data().toString(), QString("14.10000 MHz"));
+    QCOMPARE(model.index(0, QSOValidationChangesModel::NEW_VALUE).data().toString(), QString("14.20000 MHz"));
+    QCOMPARE(model.index(1, QSOValidationChangesModel::FIELD).data().toString(), QString("Name"));
+    QCOMPARE(model.index(1, QSOValidationChangesModel::CURRENT_VALUE).data().toString(), QString("Original"));
+    QCOMPARE(model.index(1, QSOValidationChangesModel::NEW_VALUE).data().toString(), QString("Corrected"));
+    QVERIFY(model.index(0, QSOValidationChangesModel::QSO).data().toString().contains("OK1ABC/P"));
+    QVERIFY(model.index(2, QSOValidationChangesModel::QSO).data().toString().contains("OK8XYZ"));
+    QCOMPARE(model.index(2, QSOValidationChangesModel::FIELD).data().toString(), QString("COMMENT"));
+    QCOMPARE(model.index(2, QSOValidationChangesModel::CURRENT_VALUE).data().toString(), QString("Empty"));
+    QCOMPARE(model.index(2, QSOValidationChangesModel::NEW_VALUE).data().toString(), QString("Reviewed"));
+    QVERIFY(!model.flags(model.index(0, 0)).testFlag(Qt::ItemIsEditable));
+    QVERIFY(!model.data(QModelIndex()).isValid());
+    QVERIFY(!model.index(3, 0).isValid());
+    QSOValidationChangesModel empty(QSOValidationPreview(), {});
+    QCOMPARE(empty.rowCount(), 0);
+    QCOMPARE(empty.columnCount(), 4);
+}
+
+void QSOValidationTest::previewLoadsRequiredCatalogs_data()
+{
+    QTest::addColumn<QString>("field");
+    QTest::addColumn<QString>("value");
+    QTest::addColumn<bool>("accepted");
+    QTest::newRow("unrelated-catalog") << QString("band") << QString("40m") << true;
+    QTest::newRow("required-catalog") << QString("mode") << QString("MFSK") << false;
+}
+
+void QSOValidationTest::previewLoadsRequiredCatalogs()
+{
+    QFETCH(QString, field);
+    QFETCH(QString, value);
+    QFETCH(bool, accepted);
+    QSOValidationTask task;
+    task.path = db.databaseName();
+    task.operation = QSOValidationTask::REQUEST_PREVIEW;
+    task.enabled = QSOValidationEngine::enabledRules();
+    task.requested = editRequests({1}, field, value);
     QSqlQuery query(db);
-    QVERIFY(query.exec("UPDATE bands SET end_freq=15 WHERE name='40m'"));
-    engine.prepareChanges(editRequests({1}, "band", "40m"));
-    QTRY_COMPARE(ready.count(), 3);
-    const auto warnings = engine.preview().changes.first().warnings;
-    QVERIFY(query.exec("UPDATE bands SET end_freq=7.2 WHERE name='40m'"));
-    QVERIFY(warnings.isEmpty());
+    QVERIFY(query.exec("ALTER TABLE modes RENAME TO saved_modes"));
+    task.run();
+    QVERIFY(query.exec("ALTER TABLE saved_modes RENAME TO modes"));
+    QCOMPARE(task.result.error.isEmpty(), accepted);
+    if ( accepted )
+    {
+        QCOMPARE(task.preview.changes.size(), 1);
+        QCOMPARE(task.preview.changes.first().after.value(field).toString(), value);
+    }
 }
 
 void QSOValidationTest::previewKeeperTargets_data()

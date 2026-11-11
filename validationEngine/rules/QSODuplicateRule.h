@@ -10,7 +10,8 @@ class QSODuplicateRule : public QSOValidationRule
     Q_DECLARE_TR_FUNCTIONS(QSODuplicateRule)
 
 public:
-    QSODuplicateRule();
+    static QSOValidationRuleInfo metadata(const QSqlRecord &schema = QSqlRecord());
+    explicit QSODuplicateRule(const QSOValidationRuleInfo &info = metadata());
     static QByteArray duplicateKey(const QSqlRecord &record);
     void check(const QSqlRecord &record, QSOValidationContext &context) override;
 private:

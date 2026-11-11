@@ -10,6 +10,7 @@ SOURCES += tst_qsovalidation.cpp \
            ../../data/BandPlan.cpp \
            ../../data/Callsign.cpp \
            ../../data/Gridsquare.cpp \
+           ../../models/QSOValidationChangesModel.cpp \
            ../../models/QSOValidationModel.cpp \
            ../../validationEngine/QSOValidationContext.cpp \
            ../../validationEngine/QSOValidationEngine.cpp \
@@ -31,6 +32,7 @@ HEADERS += ../../core/LogLocale.h \
            ../../data/Callsign.h \
            ../../data/QSOFieldEnums.h \
            ../../data/Gridsquare.h \
+           ../../models/QSOValidationChangesModel.h \
            ../../models/QSOValidationModel.h \
            ../../validationEngine/QSOValidationContext.h \
            ../../validationEngine/QSOValidationEngine.h \

@@ -4,18 +4,26 @@
 
 MODULE_IDENTIFICATION("qlog.validationengine.rules.qsotimerule");
 
-QSOTimeRule::QSOTimeRule()
+QSOValidationRuleInfo QSOTimeRule::metadata(const QSqlRecord &)
 {
     FCT_IDENTIFICATION;
 
+    QSOValidationRuleInfo info;
     info.id = "time_consistency";
     info.name = tr("Time order");
     info.description = tr("Check that the QSO has a valid start and does not end before it starts. An empty end time is allowed.");
     info.severity = QSOValidationRuleInfo::ERROR;
     info.columns = QStringList{"start_time", "end_time"};
 
-    field(LogbookModel::COLUMN_TIME_ON, QSOValidationField::DATE_TIME);
-    field(LogbookModel::COLUMN_TIME_OFF, QSOValidationField::DATE_TIME);
+    info.addField(LogbookModel::COLUMN_TIME_ON, QSOValidationField::DATE_TIME);
+    info.addField(LogbookModel::COLUMN_TIME_OFF, QSOValidationField::DATE_TIME);
+    return info;
+}
+
+QSOTimeRule::QSOTimeRule(const QSOValidationRuleInfo &info)
+    : QSOValidationRule(info)
+{
+    FCT_IDENTIFICATION;
 }
 
 void QSOTimeRule::check(const QSqlRecord &record, QSOValidationContext &context)

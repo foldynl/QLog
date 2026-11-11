@@ -300,7 +300,7 @@ void QSOValidationDialog::updateResults()
     showCurrentIssue();
 }
 
-void QSOValidationDialog::updateQueue(const QList<qint64> &ids)
+void QSOValidationDialog::updateQueue(const QList<qint64> &ids, const QSOValidationResult &updates)
 {
     FCT_IDENTIFICATION;
 
@@ -311,7 +311,7 @@ void QSOValidationDialog::updateQueue(const QList<qint64> &ids)
     const qint64 selected = currentId;
 
     inspector->invalidateComparison(ids);
-    model->updateResults(engine->results(), ids);
+    model->updateResults(updates, ids);
     updateSummary();
     restoreCurrentQSO(selected, savedRow);
     ui->queueView->verticalScrollBar()->setValue(scroll);
@@ -352,7 +352,7 @@ void QSOValidationDialog::restoreCurrentQSO(qint64 id, int fallbackRow)
 {
     FCT_IDENTIFICATION;
 
-    auto *selection = ui->queueView->selectionModel();
+    QItemSelectionModel *selection = ui->queueView->selectionModel();
     QModelIndex index = filter->mapFromSource(model->indexForId(id));
     if ( !index.isValid() )
         index = ui->queueView->currentIndex();
@@ -389,13 +389,13 @@ void QSOValidationDialog::showCurrentIssue()
     FCT_IDENTIFICATION;
 
     flushEditor();
-    const auto *item = model->item(currentId);
-    const auto issues = currentIssues();
+    const QSOValidationItem *item = model->item(currentId);
+    const QList<QSOValidationIssue> issues = currentIssues();
     issuePosition = qBound(0, issuePosition, qMax(0, issues.size() - 1));
 
     if ( !item )
     {
-        const auto &result = engine->results();
+        const QSOValidationResult &result = engine->results();
         QString message;
         if ( !engine->hasResults() )
             message = tr("Start a check, then select a QSO to review its findings.");
@@ -415,11 +415,11 @@ void QSOValidationDialog::showCurrentIssue()
         inspector->clear(tr("This QSO has no remaining findings. Review or discard its unsaved edits before continuing."));
     else
     {
-        const auto &issue = issues.at(issuePosition);
+        const QSOValidationIssue &issue = issues.at(issuePosition);
         QHash<qint64, QSqlRecord> related;
 
         for ( qint64 id : issue.relatedIds )
-            if ( const auto *peer = model->item(id) )
+            if ( const QSOValidationItem *peer = model->item(id) )
                 related.insert(id, peer->record);
 
         const auto draft = drafts.constFind(currentId);
@@ -450,7 +450,7 @@ void QSOValidationDialog::editValue(const QString &field, const QVariant &value,
 {
     FCT_IDENTIFICATION;
 
-    const auto *item = model->item(currentId);
+    const QSOValidationItem *item = model->item(currentId);
     if ( !item || engine->isChecking() || savingIds.contains(currentId) || drafts.value(currentId).keeper )
         return;
 
@@ -491,7 +491,7 @@ void QSOValidationDialog::markDeletion(qint64 id, qint64 keeper, bool remove)
     if ( engine->isChecking() || savingIds.contains(id) || savingIds.contains(keeper) )
         return;
 
-    const auto *item = model->item(id);
+    const QSOValidationItem *item = model->item(id);
     if ( !item )
         return;
 
@@ -535,7 +535,7 @@ QList<QSOValidationIssue> QSOValidationDialog::currentIssues() const
 {
     FCT_IDENTIFICATION;
 
-    const auto issues = model->issues(currentId);
+    const QList<QSOValidationIssue> issues = model->issues(currentId);
     return issues.isEmpty() ? drafts.value(currentId).issues : issues;
 }
 
@@ -546,7 +546,7 @@ QSet<qint64> QSOValidationDialog::currentDraftIds() const
     QSet<qint64> ids;
     if ( drafts.contains(currentId) )
         ids.insert(currentId);
-    const auto issues = currentIssues();
+    const QList<QSOValidationIssue> issues = currentIssues();
     if ( issuePosition >= 0 && issuePosition < issues.size() )
         for ( qint64 id : issues.at(issuePosition).relatedIds )
             if ( drafts.value(id).keeper )
@@ -588,7 +588,7 @@ void QSOValidationDialog::discardCurrent()
     if ( savingIds.contains(currentId) )
         return;
 
-    for ( qint64 id : currentDraftIds() )
+    for ( qint64 id : static_cast<const QSet<qint64>>(currentDraftIds()) )
         discardDraft(id);
     showCurrentIssue();
 }
@@ -601,7 +601,7 @@ void QSOValidationDialog::saveCurrent()
     prepareSave(draftRequests(currentDraftIds()));
 }
 
-void QSOValidationDialog::discardDraft(qint64 id)
+void QSOValidationDialog::discardDraft(const qint64 id)
 {
     FCT_IDENTIFICATION;
 
@@ -622,12 +622,12 @@ void QSOValidationDialog::prepareSave(const QVector<QSOValidationChange> &reques
     savedSelection = currentId;
     savedNavigation = navigationVersion;
     savedRow = ui->queueView->currentIndex().row();
-    const auto issues = currentIssues();
+    const QList<QSOValidationIssue> issues = currentIssues();
     savedRule = issuePosition >= 0 && issuePosition < issues.size() ? issues.at(issuePosition).ruleId : QString();
     savingIds.clear();
     requestedIds.clear();
 
-    for ( const auto &request : requests )
+    for ( const QSOValidationChange &request : requests )
     {
         const qint64 id = request.before.value("id").toLongLong();
         requestedIds.insert(id);
@@ -651,7 +651,7 @@ void QSOValidationDialog::prepared()
     if ( savePhase != PREPARING )
         return;
 
-    const auto &preview = engine->preview();
+    const QSOValidationPreview &preview = engine->preview();
     const int deletions = preview.deletionCount();
     bool accepted = true;
     if ( batchSave && !preview.changes.isEmpty() )
@@ -673,7 +673,7 @@ void QSOValidationDialog::prepared()
     const QSet<QString> sharedOverrides = drafts.value(savedSelection).stationOverrides;
     QSet<qint64> preparedIds;
 
-    for ( const auto &change : preview.changes )
+    for ( const QSOValidationChange &change : preview.changes )
         preparedIds.insert(change.before.value("id").toLongLong());
 
     QVector<QSOValidationChange> unchanged;
@@ -683,7 +683,7 @@ void QSOValidationDialog::prepared()
         if ( preparedIds.contains(id) )
             continue;
 
-        if ( const auto *item = model->item(id) )
+        if ( const QSOValidationItem *item = model->item(id) )
         {
             QSOValidationChange snapshot;
             snapshot.before = snapshot.after = item->record;
@@ -712,7 +712,7 @@ void QSOValidationDialog::prepared()
     }
 
     if ( batchSave )
-        for ( const auto &change : preview.changes )
+        for ( const QSOValidationChange &change : preview.changes )
         {
             const qint64 id = change.before.value("id").toLongLong();
             if ( !drafts.contains(id) )
@@ -725,7 +725,7 @@ void QSOValidationDialog::prepared()
                     drafts[id].values.insert(field, change.after.value(field));
             }
 
-            for ( const auto &field : change.fields )
+            for ( const QString &field : change.fields )
                 drafts[id].values.insert(field, change.after.value(field));
 
             model->setDraft(id, true);
@@ -768,7 +768,7 @@ void QSOValidationDialog::finishReview(bool refreshInspector)
 
     if ( currentId == savedSelection && navigationVersion == savedNavigation )
     {
-        const auto issues = model->issues(currentId);
+        const QList<QSOValidationIssue> issues = model->issues(currentId);
         int position = -1;
 
         for ( int index = 0; index < issues.size(); ++index )
@@ -888,12 +888,7 @@ void QSOValidationDialog::updateSummary()
 {
     FCT_IDENTIFICATION;
 
-    int issues = 0;
-
-    for ( int row = 0; row < model->rowCount(); ++row )
-        issues += model->index(row, 0).data(QSOValidationModel::ISSUE_COUNT_ROLE).toInt();
-
-    ui->issueCount->setText(locale().toString(issues));
+    ui->issueCount->setText(locale().toString(model->issueCount()));
 }
 
 void QSOValidationDialog::showRules()
@@ -914,22 +909,23 @@ void QSOValidationDialog::showContextMenu(const QPoint &position)
     if ( engine->isBusy() || savePhase != IDLE )
         return;
 
-    const auto selected = ui->queueView->selectionModel()->selectedRows();
+    const QModelIndexList selected = ui->queueView->selectionModel()->selectedRows();
 
     if ( selected.size() < 2 )
         return;
 
     QSet<qint64> draftIds;
 
-    for ( const auto &index : selected )
+    for ( const QModelIndex &index : selected )
         draftIds.insert(index.data(QSOValidationModel::QSO_ID_ROLE).toLongLong());
 
-    const auto selectedDrafts = draftRequests(draftIds);
+    const QVector<QSOValidationChange> selectedDrafts = draftRequests(draftIds);
     bool hasDeletions = false;
 
-    for ( const auto &request : selectedDrafts )
+    for ( const QSOValidationChange &request : selectedDrafts )
         hasDeletions |= request.duplicateOf != 0;
-    const auto requests = draftRequests(currentDraftIds());
+
+    const QVector<QSOValidationChange> requests = draftRequests(currentDraftIds());
     QMenu menu(this);
     QAction *save = nullptr;
     QAction *discard = nullptr;
@@ -937,11 +933,11 @@ void QSOValidationDialog::showContextMenu(const QPoint &position)
     if ( !selectedDrafts.isEmpty() )
     {
         if ( !hasDeletions )
-            save = menu.addAction(tr("Save && Validate selected edits…"));
+            save = menu.addAction(tr("Save && Validate selected edits"));
         discard = menu.addAction(tr("Discard selected edits"));
     }
     if ( requests.size() == 1 && !requests.first().duplicateOf && !requests.first().fields.isEmpty() )
-        share = menu.addAction(tr("Use these edits for selected QSOs…"));
+        share = menu.addAction(tr("Use these edits for selected QSOs"));
     if ( menu.isEmpty() )
         return;
 
@@ -954,7 +950,7 @@ void QSOValidationDialog::showContextMenu(const QPoint &position)
         prepareSave(selectedDrafts, true);
     else if ( chosen == discard )
     {
-        for ( qint64 id : draftIds )
+        for ( qint64 id : static_cast<const QSet<qint64>>(draftIds) )
             discardDraft(id);
         showCurrentIssue();
     }
@@ -973,10 +969,10 @@ void QSOValidationDialog::prepareSharedEdits(const QModelIndexList &selected, co
     QString suggestedCall;
     QVariantMap proposed;
 
-    for ( const auto &index : selected )
+    for ( const QModelIndex &index : selected )
     {
         const qint64 id = index.data(QSOValidationModel::QSO_ID_ROLE).toLongLong();
-        const auto *item = model->item(id);
+        const QSOValidationItem *item = model->item(id);
 
         if ( !item || (id != currentId && drafts.contains(id)) )
         {
@@ -987,7 +983,7 @@ void QSOValidationDialog::prepareSharedEdits(const QModelIndexList &selected, co
         QStringList affected;
 
         bool stationIssue = false;
-        for ( const auto &issue : model->issues(id) )
+        for ( const QSOValidationIssue &issue : static_cast<const QList<QSOValidationIssue>>(model->issues(id)) )
         {
             affected += issue.fields;
             stationIssue |= issue.ruleId == "missing_station_callsign";
@@ -995,7 +991,7 @@ void QSOValidationDialog::prepareSharedEdits(const QModelIndexList &selected, co
         if ( stationIssue )
             affected += QStringList{"station_callsign", "operator", "my_dxcc", "my_country", "my_country_intl", "my_cq_zone", "my_itu_zone"};
 
-        for ( const auto &field : source.fields )
+        for ( const QString &field : source.fields )
             if ( !affected.contains(field) )
             {
                 setMessage(tr("The selected QSOs do not all have the same affected fields."));
@@ -1004,7 +1000,7 @@ void QSOValidationDialog::prepareSharedEdits(const QModelIndexList &selected, co
         QSOValidationChange change;
         change.before = id == currentId ? source.before : item->record;
         change.after = change.before;
-        for ( const auto &field : source.fields )
+        for ( const QString &field : source.fields )
             if ( !stationIssue || !stationFields.contains(field) || manual.contains(field) )
             {
                 change.fields.append(field);

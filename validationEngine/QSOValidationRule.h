@@ -6,6 +6,7 @@
 class QSOValidationRule
 {
 public:
+    explicit QSOValidationRule(const QSOValidationRuleInfo &info);
     QSOValidationRuleInfo info;
     virtual ~QSOValidationRule() = default;
     virtual void check(const QSqlRecord &record, QSOValidationContext &context) = 0;
@@ -16,7 +17,6 @@ protected:
                 const QString &message,
                 const QStringList &fields,
                 int group = -1) const;
-    void field(LogbookModel::ColumnID column, QSOValidationField::Type type);
 };
 
 #endif

@@ -49,7 +49,8 @@ signals:
     void stateChanged();
     void logbookChanged();
     void resultsChanged();
-    void resultsUpdated(const QList<qint64> &ids);
+    // IDs absent from updates.items no longer have findings.
+    void resultsUpdated(const QList<qint64> &ids, const QSOValidationResult &updates);
     void editorChoicesReady(const QStringList &bands, const QStringList &modes);
     void recordsReady(const QSOValidationRecords &records);
     void previewReady();

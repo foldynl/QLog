@@ -4,25 +4,33 @@
 
 MODULE_IDENTIFICATION("qlog.validationengine.rules.qsostationcallsignrule");
 
-QSOStationCallsignRule::QSOStationCallsignRule()
-    : callsignExpression(QRegularExpression::anchoredPattern(Callsign::callsignRegExString()),
-                         QRegularExpression::CaseInsensitiveOption)
+QSOValidationRuleInfo QSOStationCallsignRule::metadata(const QSqlRecord &)
 {
     FCT_IDENTIFICATION;
 
+    QSOValidationRuleInfo info;
     info.id = "missing_station_callsign";
     info.name = tr("Station identification");
     info.description = tr("Check that the station callsign or the operator's callsign is recorded and that all supplied callsigns have a valid format.");
     info.severity = QSOValidationRuleInfo::WARNING;
     info.columns = QStringList{"station_callsign", "operator", "my_dxcc", "my_cq_zone", "my_itu_zone", "my_country", "my_country_intl"};
     info.snapshotColumns = info.columns;
-    field(LogbookModel::COLUMN_STATION_CALLSIGN, QSOValidationField::TEXT);
-    field(LogbookModel::COLUMN_OPERATOR, QSOValidationField::TEXT);
-    field(LogbookModel::COLUMN_MY_DXCC, QSOValidationField::TEXT);
-    field(LogbookModel::COLUMN_MY_CQ_ZONE, QSOValidationField::TEXT);
-    field(LogbookModel::COLUMN_MY_ITU_ZONE, QSOValidationField::TEXT);
-    field(LogbookModel::COLUMN_MY_COUNTRY, QSOValidationField::TEXT);
-    field(LogbookModel::COLUMN_MY_COUNTRY_INTL, QSOValidationField::TEXT);
+    info.addField(LogbookModel::COLUMN_STATION_CALLSIGN, QSOValidationField::TEXT);
+    info.addField(LogbookModel::COLUMN_OPERATOR, QSOValidationField::TEXT);
+    info.addField(LogbookModel::COLUMN_MY_DXCC, QSOValidationField::TEXT);
+    info.addField(LogbookModel::COLUMN_MY_CQ_ZONE, QSOValidationField::TEXT);
+    info.addField(LogbookModel::COLUMN_MY_ITU_ZONE, QSOValidationField::TEXT);
+    info.addField(LogbookModel::COLUMN_MY_COUNTRY, QSOValidationField::TEXT);
+    info.addField(LogbookModel::COLUMN_MY_COUNTRY_INTL, QSOValidationField::TEXT);
+    return info;
+}
+
+QSOStationCallsignRule::QSOStationCallsignRule(const QSOValidationRuleInfo &info)
+    : QSOValidationRule(info),
+      callsignExpression(QRegularExpression::anchoredPattern(Callsign::callsignRegExString()),
+                         QRegularExpression::CaseInsensitiveOption)
+{
+    FCT_IDENTIFICATION;
 }
 
 void QSOStationCallsignRule::check(const QSqlRecord &record, QSOValidationContext &context)

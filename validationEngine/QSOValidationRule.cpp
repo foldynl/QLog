@@ -3,7 +3,12 @@
 
 MODULE_IDENTIFICATION("qlog.validationengine.qsovalidationrule");
 
-void QSOValidationRule::field(LogbookModel::ColumnID column, QSOValidationField::Type type)
+QSOValidationRule::QSOValidationRule(const QSOValidationRuleInfo &info) : info(info)
+{
+    FCT_IDENTIFICATION;
+}
+
+void QSOValidationRuleInfo::addField(LogbookModel::ColumnID column, QSOValidationField::Type type)
 {
     FCT_IDENTIFICATION;
 
@@ -12,7 +17,7 @@ void QSOValidationRule::field(LogbookModel::ColumnID column, QSOValidationField:
     field.enumeration = QSOFieldEnums::binding(column);
     field.type = field.enumeration ? (QSOFieldEnums::definition(field.enumeration->domain).reference
                                      ? QSOValidationField::REFERENCE : QSOValidationField::ENUM) : type;
-    info.editableFields.append(field);
+    editableFields.append(field);
 }
 
 void QSOValidationRule::report(const QSqlRecord &record,

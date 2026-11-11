@@ -12,29 +12,63 @@
 
 MODULE_IDENTIFICATION("qlog.validationengine.qsovalidationregistry");
 
+const QList<QSOValidationRegistry::Entry> &QSOValidationRegistry::entries()
+{
+    FCT_IDENTIFICATION;
+
+    // The registry shares factories only; metadata and working state belong to each invocation.
+    static const QList<Entry> ENTRIES =
+    {
+        entry<QSOTimeRule>(),
+        entry<QSOFrequencyRule>(),
+        entry<QSOGridsquareRule>(),
+        entry<QSODuplicateRule>(),
+        entry<QSOModeSubmodeRule>(),
+        entry<QSOSatelliteRule>(),
+        entry<QSOStationCallsignRule>(),
+        entry<QSOInvalidCharactersRule>(),
+        {
+            [](const QSqlRecord &schema) { return QSOEnumValuesRule::metadata(schema); },
+            [](const QSOValidationRuleInfo &info, const QSqlRecord &schema)
+            {
+                return QSharedPointer<QSOValidationRule>(new QSOEnumValuesRule(info, schema));
+            }
+        },
+        {
+            [](const QSqlRecord &schema) { return QSOEnumValuesRule::metadata(schema, true); },
+            [](const QSOValidationRuleInfo &info, const QSqlRecord &schema)
+            {
+                return QSharedPointer<QSOValidationRule>(new QSOEnumValuesRule(info, schema, true));
+            }
+        }
+    };
+    return ENTRIES;
+}
+
+QList<QSOValidationRuleInfo> QSOValidationRegistry::metadata(const QSqlRecord &schema, const QString &id)
+{
+    FCT_IDENTIFICATION;
+
+    QList<QSOValidationRuleInfo> infos;
+    for ( const Entry &entry : entries() )
+    {
+        const QSOValidationRuleInfo info = entry.metadata(schema);
+        if ( id.isEmpty() || info.id == id )
+            infos.append(info);
+    }
+    return infos;
+}
+
 QList<QSharedPointer<QSOValidationRule>> QSOValidationRegistry::create(const QStringList *enabled, const QSqlRecord &schema)
 {
     FCT_IDENTIFICATION;
 
-    // Register built-in rules here. Each invocation owns independent rule state.
-    QList<QSharedPointer<QSOValidationRule>> rules =
+    QList<QSharedPointer<QSOValidationRule>> rules;
+    for ( const Entry &entry : entries() )
     {
-        QSharedPointer<QSOValidationRule>(new QSOTimeRule),
-        QSharedPointer<QSOValidationRule>(new QSOFrequencyRule),
-        QSharedPointer<QSOValidationRule>(new QSOGridsquareRule),
-        QSharedPointer<QSOValidationRule>(new QSODuplicateRule),
-        QSharedPointer<QSOValidationRule>(new QSOModeSubmodeRule),
-        QSharedPointer<QSOValidationRule>(new QSOSatelliteRule),
-        QSharedPointer<QSOValidationRule>(new QSOStationCallsignRule),
-        QSharedPointer<QSOValidationRule>(new QSOInvalidCharactersRule(schema)),
-        QSharedPointer<QSOValidationRule>(new QSOEnumValuesRule(schema)),
-        QSharedPointer<QSOValidationRule>(new QSOEnumValuesRule(schema, true))
-    };
-
-    if ( enabled )
-        for ( int i = rules.size() - 1; i >= 0; --i )
-            if ( !enabled->contains(rules.at(i)->info.id) )
-                rules.removeAt(i);
-
+        const QSOValidationRuleInfo info = entry.metadata(schema);
+        if ( !enabled || enabled->contains(info.id) )
+            rules.append(entry.create(info, schema));
+    }
     return rules;
 }

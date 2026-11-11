@@ -30,6 +30,7 @@ public:
     QList<qint64> ids;
     QSOValidationResult result;
     QSOValidationResult previous;
+    QSOValidationResult updates;
     QSOValidationPreview preview;
     QVector<QSOValidationChange> requested;
     QStringList bands;
@@ -47,9 +48,10 @@ private:
     bool normalizeValue(QSOValidationContext &context, const QSOValidationField &metadata,
                         const QString &field, QVariant &value);
     bool normalizeStationCountry(QSOValidationChange &change, QSqlQuery &query, QHash<int, QString> &names);
+    bool normalizeSotaAltitude(QSOValidationChange &change, const QSOFieldEnums::Binding &binding,
+                               QSqlQuery &query, QHash<QString, QVariant> &altitudes);
     void prepareRequests(QSqlDatabase database);
     void buildPreview(QSqlDatabase database, const QSOValidationRecords &records);
-    void validatePreview(QSOValidationContext &context);
     QSOValidationRecords readRecords(QSqlDatabase database, const QList<qint64> &selected);
     static void addDuplicateKey(const QSqlRecord &record, QSet<QByteArray> &keys, QSet<qint64> &seconds);
     QSOValidationRecords readAffectedRecords(QSqlDatabase database, QSet<qint64> &affected);

@@ -4,20 +4,28 @@
 
 MODULE_IDENTIFICATION("qlog.validationengine.rules.qsofrequencyrule");
 
-QSOFrequencyRule::QSOFrequencyRule()
+QSOValidationRuleInfo QSOFrequencyRule::metadata(const QSqlRecord &)
 {
     FCT_IDENTIFICATION;
 
+    QSOValidationRuleInfo info;
     info.requiresBands = true;
     info.id = "frequency_band_consistency";
     info.name = tr("Frequency and band");
     info.description = tr("Check transmit and receive frequencies against their recorded bands. A band without a frequency is allowed.");
     info.columns = QStringList{"freq", "band", "freq_rx", "band_rx"};
 
-    field(LogbookModel::COLUMN_FREQUENCY, QSOValidationField::FREQUENCY);
-    field(LogbookModel::COLUMN_BAND, QSOValidationField::BAND);
-    field(LogbookModel::COLUMN_FREQ_RX, QSOValidationField::FREQUENCY);
-    field(LogbookModel::COLUMN_BAND_RX, QSOValidationField::BAND);
+    info.addField(LogbookModel::COLUMN_FREQUENCY, QSOValidationField::FREQUENCY);
+    info.addField(LogbookModel::COLUMN_BAND, QSOValidationField::BAND);
+    info.addField(LogbookModel::COLUMN_FREQ_RX, QSOValidationField::FREQUENCY);
+    info.addField(LogbookModel::COLUMN_BAND_RX, QSOValidationField::BAND);
+    return info;
+}
+
+QSOFrequencyRule::QSOFrequencyRule(const QSOValidationRuleInfo &info)
+    : QSOValidationRule(info)
+{
+    FCT_IDENTIFICATION;
 }
 
 void QSOFrequencyRule::check(const QSqlRecord &record, QSOValidationContext &context)

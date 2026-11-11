@@ -9,7 +9,8 @@ class QSOSatelliteRule : public QSOValidationRule
     Q_DECLARE_TR_FUNCTIONS(QSOSatelliteRule)
 
 public:
-    QSOSatelliteRule();
+    static QSOValidationRuleInfo metadata(const QSqlRecord &schema = QSqlRecord());
+    explicit QSOSatelliteRule(const QSOValidationRuleInfo &info = metadata());
     void check(const QSqlRecord &record, QSOValidationContext &context) override;
 };
 

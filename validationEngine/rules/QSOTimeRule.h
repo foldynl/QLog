@@ -9,7 +9,8 @@ class QSOTimeRule : public QSOValidationRule
     Q_DECLARE_TR_FUNCTIONS(QSOTimeRule)
 
 public:
-    QSOTimeRule();
+    static QSOValidationRuleInfo metadata(const QSqlRecord &schema = QSqlRecord());
+    explicit QSOTimeRule(const QSOValidationRuleInfo &info = metadata());
     void check(const QSqlRecord &record, QSOValidationContext &context) override;
 };
 
