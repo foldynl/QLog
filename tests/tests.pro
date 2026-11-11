@@ -20,6 +20,7 @@ SUBDIRS += CallsignTest \
            GridsquareTest \
            BandPlanTest \
            BandmapGuideTest \
+           BandmapLabelLayoutTest \
            AlertEvaluatorTest \
            DxServerStringTest \
            HostsPortStringTest \

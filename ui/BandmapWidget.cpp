@@ -1,14 +1,20 @@
 #include <QGraphicsScene>
+#include <QApplication>
+#include <QPropertyAnimation>
 #include <QGraphicsTextItem>
+#include <QHash>
+#include <QPainter>
+#include <QStyleOptionGraphicsItem>
+#include <QtMath>
 #include <QMutableMapIterator>
 #include <QMenu>
 #include <QTextDocument>
 #include <QScrollBar>
-#include <QGraphicsSceneMouseEvent>
 #include <QLinearGradient>
 #include <QPainterPath>
 #include <algorithm>
 #include <QWheelEvent>
+#include <QMouseEvent>
 #include <QFontMetrics>
 
 #include "BandmapWidget.h"
@@ -22,8 +28,243 @@
 #include "core/EmergencyFrequency.h"
 #include "core/IBPBeacon.h"
 #include "ui/BandmapGuideDialog.h"
+#include "ui/BandmapSpotNoteDialog.h"
+#include "ui/component/BandmapLabelLayout.h"
 
 MODULE_IDENTIFICATION("qlog.ui.bandmapwidget");
+
+class BandmapFrequencyMarker : public QGraphicsPathItem
+{
+public:
+    using QGraphicsPathItem::QGraphicsPathItem;
+    void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
+
+private:
+    static constexpr qreal STROKE_WIDTH = 1.0;
+};
+
+void BandmapFrequencyMarker::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *)
+{
+    FCT_IDENTIFICATION;
+
+    painter->save();
+    painter->setRenderHint(QPainter::Antialiasing);
+
+    QPen outlinePen = pen();
+    outlinePen.setColor(option->palette.color(QPalette::Window));
+    painter->setPen(outlinePen);
+    painter->setBrush(brush());
+    painter->drawPath(path());
+
+    QPen markerPen = pen();
+    markerPen.setWidthF(STROKE_WIDTH);
+    painter->setPen(markerPen);
+    painter->drawPath(path());
+    painter->restore();
+}
+
+class BandmapNoteItem : public QGraphicsRectItem
+{
+public:
+    BandmapNoteItem(qreal size, bool notePresent, quint64 id, QGraphicsItem *parent);
+    void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
+    bool hasNote;
+};
+
+BandmapNoteItem::BandmapNoteItem(qreal size, bool notePresent, quint64 id, QGraphicsItem *parent) :
+    QGraphicsRectItem(0, 0, size, size, parent),
+    hasNote(notePresent)
+{
+    FCT_IDENTIFICATION;
+
+    setPen(QPen(Qt::NoPen));
+    setAcceptedMouseButtons(Qt::NoButton);
+    setAcceptHoverEvents(true);
+    setCursor(Qt::PointingHandCursor);
+    setData(BandmapView::NoteIdRole, id);
+}
+
+void BandmapNoteItem::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *)
+{
+    FCT_IDENTIFICATION;
+
+    const bool dark = qApp->palette().color(QPalette::Window).lightness() < 128;
+    const bool hovered = option->state & QStyle::State_MouseOver;
+    QColor accent = dark ? QColor(238, 184, 73) : QColor(153, 99, 12);
+    QColor background(255, 191, 64);
+    background.setAlpha(hovered ? 64 : (hasNote ? 40 : 18));
+
+    if ( !hasNote && !hovered )
+        accent.setAlpha(150);
+
+    painter->save();
+    painter->setRenderHint(QPainter::Antialiasing);
+    painter->setPen(Qt::NoPen);
+    painter->setBrush(background);
+    const qreal size = rect().height();
+    const qreal radius = size * 0.2;
+    painter->drawRoundedRect(rect(), radius, radius);
+
+    const QRectF icon(size * 0.32, size * 0.23, size * 0.36, size * 0.55);
+    const qreal corner = size * 0.07;
+    QPainterPath bookmark;
+    bookmark.moveTo(icon.left(), icon.top() + corner);
+    bookmark.quadTo(icon.left(), icon.top(), icon.left() + corner, icon.top());
+    bookmark.lineTo(icon.right() - corner, icon.top());
+    bookmark.quadTo(icon.right(), icon.top(), icon.right(), icon.top() + corner);
+    bookmark.lineTo(icon.right(), icon.bottom());
+    bookmark.lineTo(icon.center().x(), icon.bottom() - icon.height() * 0.2);
+    bookmark.lineTo(icon.left(), icon.bottom());
+    bookmark.closeSubpath();
+    painter->setPen(QPen(accent, 1.4, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+    painter->setBrush(Qt::NoBrush);
+    painter->drawPath(bookmark);
+    painter->restore();
+}
+
+class BandmapSpotItem : public QGraphicsTextItem
+{
+public:
+    static const QColor RX_COLOR;
+    BandmapSpotItem(const DxSpot &spot, const QString &text, QGraphicsLineItem *connection);
+    void updateSpot(const DxSpot &spot, const QString &text, qreal opacity);
+    void setTuned(bool state);
+    const quint64 id;
+
+protected:
+    bool sceneEvent(QEvent *event) override;
+
+private:
+    static constexpr qreal HOVER_LINE_WIDTH = 3.0;
+    static constexpr qreal TUNED_LINE_WIDTH = 4.0;
+    void updateAppearance();
+    const QFont normalFont;
+    const QPen normalPen;
+    qreal normalOpacity;
+    BandmapNoteItem *noteButton;
+    bool hovered = false;
+    bool tuned = false;
+};
+
+const QColor BandmapSpotItem::RX_COLOR(30, 180, 30);
+
+BandmapSpotItem::BandmapSpotItem(const DxSpot &spot, const QString &text, QGraphicsLineItem *connection) :
+    QGraphicsTextItem(connection),
+    id(spot.localId),
+    normalFont(font()),
+    normalPen(connection->pen()),
+    normalOpacity(connection->opacity()),
+    noteButton(nullptr)
+{
+    FCT_IDENTIFICATION;
+
+    document()->setDocumentMargin(0);
+    const qreal MIN_NOTE_BUTTON_SIZE = 16.0;
+    const qreal buttonSize = qMax(MIN_NOTE_BUTTON_SIZE, QFontMetricsF(normalFont).height());
+    noteButton = new BandmapNoteItem(buttonSize, !spot.localNote.isEmpty(), id, this);
+    setCursor(Qt::PointingHandCursor);
+    setAcceptedMouseButtons(Qt::NoButton);
+    setFlags(flags() | QGraphicsItem::ItemIsFocusable | QGraphicsItem::ItemIsSelectable);
+    updateSpot(spot, text, connection->opacity());
+}
+
+void BandmapSpotItem::updateSpot(const DxSpot &spot, const QString &text, qreal opacity)
+{
+    FCT_IDENTIFICATION;
+
+    const bool hasNote = !spot.localNote.isEmpty();
+    const bool noteChanged = noteButton->hasNote != hasNote;
+    bool appearanceChanged = noteChanged || normalOpacity != opacity;
+
+    if ( textWidth() < 0 || toPlainText() != text )
+    {
+        // Measure unconstrained normal text even if this item is currently highlighted.
+        setFont(normalFont);
+        setTextWidth(-1);
+        setPlainText(text);
+        QFont boldFont = normalFont;
+        boldFont.setBold(true);
+        const qreal textWidth = qMax(boundingRect().width(),
+                                     qreal(qCeil(QFontMetricsF(boldFont).size(Qt::TextSingleLine, text).width())));
+        const qreal NOTE_BUTTON_GAP = 4.0;
+
+        // Reserve bold width and keep the button inside the hover area.
+        setTextWidth(textWidth + NOTE_BUTTON_GAP + noteButton->rect().height());
+        noteButton->setPos(textWidth + NOTE_BUTTON_GAP, (boundingRect().height() - noteButton->rect().height()) / 2.0);
+        appearanceChanged = true;
+    }
+
+    if ( noteChanged )
+    {
+        noteButton->hasNote = hasNote;
+        noteButton->update();
+    }
+    normalOpacity = opacity;
+
+    QString unit;
+    unsigned char decimals;
+    const double frequency = Data::MHz2UserFriendlyFreq(spot.freq, unit, decimals);
+    QString tooltip = QStringLiteral("<b>%1</b> de %2<br/>%3 %4; %5<br/>%6")
+                      .arg(spot.callsign.toHtmlEscaped(), spot.spotter.toHtmlEscaped(),
+                           QString::number(frequency, 'f', decimals), unit.toHtmlEscaped(),
+                           spot.modeGroupString.toHtmlEscaped(), spot.comment.toHtmlEscaped());
+    if ( !spot.localNote.isEmpty() )
+        tooltip += QStringLiteral("<hr/><b>%1</b><br/>%2").arg(BandmapWidget::tr("My note"),
+                                                               spot.localNote.toHtmlEscaped().replace(QLatin1Char('\n'), QStringLiteral("<br/>")));
+    if ( toolTip() != tooltip )
+        setToolTip(tooltip);
+    const QString noteTooltip = hasNote ? tooltip : BandmapWidget::tr("Add a note");
+    if ( noteButton->toolTip() != noteTooltip )
+        noteButton->setToolTip(noteTooltip);
+    if ( appearanceChanged )
+        updateAppearance();
+}
+
+bool BandmapSpotItem::sceneEvent(QEvent *event)
+{
+    FCT_IDENTIFICATION;
+
+    if ( event->type() == QEvent::GraphicsSceneHoverEnter || event->type() == QEvent::GraphicsSceneHoverLeave )
+    {
+        hovered = event->type() == QEvent::GraphicsSceneHoverEnter;
+        updateAppearance();
+    }
+    return QGraphicsTextItem::sceneEvent(event);
+}
+
+void BandmapSpotItem::setTuned(bool state)
+{
+    FCT_IDENTIFICATION;
+
+    if ( tuned == state )
+        return;
+    tuned = state;
+    updateAppearance();
+}
+
+void BandmapSpotItem::updateAppearance()
+{
+    FCT_IDENTIFICATION;
+
+    const bool highlighted = hovered || tuned;
+    QFont textFont = normalFont;
+    if ( highlighted )
+        textFont.setBold(true);
+    setFont(textFont);
+
+    QGraphicsLineItem *connection = static_cast<QGraphicsLineItem *>(parentItem());
+    QPen pen = normalPen;
+    if ( tuned )
+    {
+        pen.setWidthF(TUNED_LINE_WIDTH);
+        pen.setColor(RX_COLOR);
+    }
+    else if ( hovered )
+        pen.setWidthF(HOVER_LINE_WIDTH);
+    connection->setPen(pen);
+    connection->setOpacity(highlighted ? 1.0 : normalOpacity);
+    noteButton->setVisible(noteButton->hasNote || hovered);
+}
 
 #define WIDGET_CENTER ( height()/2 - 50 )
 
@@ -39,8 +280,9 @@ BandmapWidget::BandmapWidget(const QString &widgetID,
     ui(new Ui::BandmapWidget),
     rx_freq(0.0),
     tx_freq(0.0),
-    bandmapScene(new GraphicsScene(this)),
+    bandmapScene(new QGraphicsScene(this)),
     update_timer(new QTimer(this)),
+    scrollAnimation(new QPropertyAnimation(this)),
     rxMark(nullptr),
     txMark(nullptr),
     keepRXCenter(true),
@@ -48,13 +290,15 @@ BandmapWidget::BandmapWidget(const QString &widgetID,
     showIBPMarkers(true),
     pendingSpots(0),
     lastStationUpdate(0),
-    bandmapAnimation(true),
     isNonVfo(!widgetID.isEmpty()),
     isActive(false)
 {
     FCT_IDENTIFICATION;
 
     ui->setupUi(this);
+    scrollAnimation->setTargetObject(ui->graphicsView->verticalScrollBar());
+    scrollAnimation->setPropertyName("value");
+    scrollAnimation->setDuration(300);
     setObjectName((isNonVfo) ? widgetID : MAIN_WIDGET_OBJECT_NAME);
 
     double newContactFreq = (lastSeenVFOFreq == 0.0 ) ? LogParam::getNewContactFreq()
@@ -86,18 +330,18 @@ BandmapWidget::BandmapWidget(const QString &widgetID,
 
     bandmapScene->setFocusOnTouch(false);
 
-    connect(bandmapScene, &GraphicsScene::spotClicked,
+    connect(ui->graphicsView, &BandmapView::spotClicked,
             this, &BandmapWidget::spotClicked);
-    connect(bandmapScene, &GraphicsScene::markerClicked,
+    connect(ui->graphicsView, &BandmapView::markerClicked,
             this, &BandmapWidget::markerClicked);
-    connect(ui->scrollArea->verticalScrollBar(), &QScrollBar::rangeChanged,
-            this, &BandmapWidget::focusZoomFreq);
+    connect(ui->graphicsView, &BandmapView::noteClicked,
+            this, &BandmapWidget::editSpotNote);
     connect(BandmapGuide::instance(), &BandmapGuide::changed,
             this, [this]() { update(); });
 
     ui->graphicsView->setScene(bandmapScene);
-    ui->graphicsView->installEventFilter(this);
-    //ui->scrollArea->verticalScrollBar()->setSingleStep(5);
+    ui->graphicsView->viewport()->installEventFilter(this);
+    //ui->graphicsView->verticalScrollBar()->setSingleStep(5);
 
     connect(update_timer, &QTimer::timeout, this, &BandmapWidget::updateStationTimer);
     update_timer->start(BANDMAP_MAX_REFRESH_TIME);
@@ -142,7 +386,6 @@ void BandmapWidget::update()
     const QString endFreqDigits = QString::number(currentBand.end + step * steps, 'f', digits);
 
     minHeight = steps * PIXELSPERSTEP + 30;
-    ui->graphicsView->setFixedSize(270, minHeight);
 
     /****************/
     /* Draw bandmap */
@@ -171,14 +414,9 @@ void BandmapWidget::update()
         {
             QGraphicsTextItem* text = bandmapScene->addText(QString::number(plottedFreq, 'f', digits));
             const QRectF rect = text->boundingRect();
-            text->setPos(-rect.width() - 5, y - (rect.height() / 2));
+            text->setPos(FREQUENCY_LABEL_RIGHT - rect.width(), y - (rect.height() / 2));
         }
     }
-
-    bandmapScene->setSceneRect(135 - (endFreqDigits.size() * PIXELSPERSTEP),
-                               0,
-                               0,
-                               steps * PIXELSPERSTEP + 10);
 
     /************************/
     /* Draw TX and RX Marks */
@@ -236,80 +474,159 @@ void BandmapWidget::updateStations()
      ****************/
     update_timer->setInterval(BANDMAP_MAX_REFRESH_TIME);
 
-    clearAllCallsignFromScene();
+    QWidget *viewport = ui->graphicsView->viewport();
+    const bool preserveView = !spotItems.isEmpty();
+    const QRectF visibleRect = ui->graphicsView->mapToScene(viewport->rect()).boundingRect();
+    // Rows belong to frequencies; a moving station must get a new placement.
+    QHash<double, qreal> previousPositions;
+    previousPositions.reserve(spotItems.size());
+    for ( auto it = spotItems.cbegin(); it != spotItems.cend(); ++it )
+        previousPositions.insert(it.key(), it.value()->sceneBoundingRect().center().y());
+
+    quint64 hoveredId = 0;
+    qreal hoveredY = qQNaN();
+    if ( preserveView && viewport->underMouse() )
+    {
+        QGraphicsItem *item = ui->graphicsView->itemAt(viewport->mapFromGlobal(QCursor::pos()));
+        while ( item )
+        {
+            const BandmapSpotItem *spot = dynamic_cast<BandmapSpotItem *>(item);
+            if ( spot )
+            {
+                hoveredId = spot->id;
+                hoveredY = spot->sceneBoundingRect().center().y();
+                break;
+            }
+            item = item->parentItem();
+        }
+    }
 
     spotAging();
 
     // do not show bandmap for submm bands
-    if ( rx_freq > 250000.0 || currentBand.start >= 300000.0 )return;
+    if ( rx_freq > 250000.0 || currentBand.start >= 300000.0 )
+    {
+        clearAllCallsignFromScene();
+        return;
+    }
+
+    for ( auto it = spotItems.begin(); it != spotItems.end(); )
+    {
+        const auto spot = spots.constFind(it.key());
+        BandmapSpotItem *text = it.value();
+        if ( spot == spots.cend() || spot.value().localId != text->id )
+        {
+            if ( tunedSpot == text )
+                tunedSpot = nullptr;
+            QGraphicsItem *connection = text->parentItem();
+            bandmapScene->removeItem(connection);
+            delete connection;
+            it = spotItems.erase(it);
+        }
+        else
+            ++it;
+    }
 
     double step;
     int digits;
-    double min_y = 0;
     const QColor lineColor(192,192,192);
     const QColor defaultTextColor = qApp->palette().color(QPalette::Text);
     const QString timeFormat = locale.formatTimeShort();
 
     determineStepDigits(step, digits);
 
+    QVector<BandmapLabelLayout::Label> labels;
+    labels.reserve(spotItems.size());
+    int anchorIndex = -1;
     QMap<double, DxSpot>::iterator lower = spots.lowerBound(currentBand.start);
     QMap<double, DxSpot>::iterator upper = spots.upperBound(currentBand.end);
+
+    const qreal DIMMED_SPOT_OPACITY = 0.35;
+    const bool focusNotes = ui->focusNotesAction->isChecked()
+                            && std::any_of(lower, upper, [](const DxSpot &spot)
+    {
+        return !spot.localNote.isEmpty();
+    });
 
     while ( lower != upper )
     {
         DxSpot &spot = lower.value();
 
         double freq_y = ((lower.key() - currentBand.start) / step) * PIXELSPERSTEP;
-        double text_y = std::max(min_y + 5.0, freq_y);
 
-        /*************************
-         * Draw Line to Callsign *
-         *************************/
-        lineItemList.append(bandmapScene->addLine(17, freq_y, 40, text_y, QPen(lineColor)));
+        const qreal opacity = focusNotes && spot.localNote.isEmpty() ? DIMMED_SPOT_OPACITY : 1.0;
+        const QString label = spot.callsign + " @ " + locale.toString(spot.dateTime, timeFormat);
+        BandmapSpotItem *text = spotItems.value(lower.key(), nullptr);
+        if ( !text )
+        {
+            QGraphicsLineItem *connection = bandmapScene->addLine(17, freq_y, 40, freq_y, QPen(lineColor));
+            connection->setOpacity(opacity);
+            text = new BandmapSpotItem(spot, label, connection);
+            spotItems.insert(lower.key(), text);
+            text->setProperty("freq", lower.key());
+        }
+        else
+            text->updateSpot(spot, label, opacity);
 
-        const QString &callsignTmp = spot.callsign;
-        const QString &timeTmp = locale.toString(spot.dateTime, timeFormat);
-
-        QGraphicsTextItem* text = bandmapScene->addText(callsignTmp + " @ " + timeTmp);
-        text->document()->setDocumentMargin(0);
-        text->setCursor(Qt::PointingHandCursor);
-
-        qreal halfHeight = text->boundingRect().height() / 2;
-        text->setPos(40, text_y - halfHeight);
-        text->setFlags(QGraphicsItem::ItemIsFocusable |
-                       QGraphicsItem::ItemIsSelectable |
-                       text->flags());
-        text->setProperty("freq", lower.key());
+        const bool anchored = hoveredId != 0 && spot.localId == hoveredId;
+        if ( anchored )
+            anchorIndex = labels.size();
+        labels.append({freq_y, text->boundingRect().height(),
+                       anchored ? hoveredY : previousPositions.value(lower.key(), qQNaN())});
         text->setProperty("bandmode", static_cast<int>(spot.bandPlanMode));
 
-        QString unit;
-        unsigned char decP;
-        double spotFreq = Data::MHz2UserFriendlyFreq(lower.key(), unit, decP);
-        text->setToolTip(QString("<b>%1</b> de %2<br/>%3 %4; %5<br/>%6").arg(callsignTmp,
-                                                             spot.spotter,
-                                                             QString::number(spotFreq, 'f', decP),
-                                                             unit,
-                                                             spot.modeGroupString,
-                                                             spot.comment));
+        const QColor textColor = Data::statusToColor(spot.status, spot.dupeCount, defaultTextColor);
+        if ( text->defaultTextColor() != textColor )
+            text->setDefaultTextColor(textColor);
 
-        min_y = text_y + halfHeight;
-
-        text->setDefaultTextColor(Data::statusToColor(spot.status,
-                                                      spot.dupeCount,
-                                                      defaultTextColor));
-
-        textItemList.append(text);
         ++lower;
     }
 
-    // Resize scene and view dynamically
+    BandmapLabelLayout::arrange(labels, anchorIndex);
+    auto item = spotItems.cbegin();
+    for ( const BandmapLabelLayout::Label &label : labels )
+    {
+        BandmapSpotItem *text = item.value();
+        text->setPos(40, label.y - text->boundingRect().height() / 2);
+        QGraphicsLineItem *connection = static_cast<QGraphicsLineItem *>(text->parentItem());
+        connection->setLine(17, label.idealY, 40, label.y);
+        ++item;
+    }
+
+    updateNearestSpot();
+
+    // Include all labels and spots in the native scrollable scene.
     const QRectF &itemsRect = bandmapScene->itemsBoundingRect();
-    QRectF sceneRect = bandmapScene->sceneRect();
+    QRectF sceneRect = itemsRect.adjusted(-5, -5, 5, 10);
 
     double resultHeight = qMax(itemsRect.bottom(), minHeight);
     sceneRect.setBottom(resultHeight + 10);
-    ui->graphicsView->setFixedSize(270, resultHeight + 30);
+    // Keep the visible frequency range fixed even when the mouse anchor makes
+    // labels grow above the scene origin or expired spots shrink its bounds.
+    if ( preserveView )
+        sceneRect = sceneRect.united(visibleRect);
+    QScrollBar *horizontal = ui->graphicsView->horizontalScrollBar();
+    const bool atLeftEdge = horizontal->value() == (isRightToLeft() ? horizontal->maximum() : horizontal->minimum());
     bandmapScene->setSceneRect(sceneRect);
+    if ( atLeftEdge )
+        horizontal->setValue(isRightToLeft() ? horizontal->maximum() : horizontal->minimum());
+    if ( preserveView )
+    {
+        QScrollBar *vertical = ui->graphicsView->verticalScrollBar();
+        vertical->setValue(vertical->value() + qRound(visibleRect.top() - ui->graphicsView->mapToScene(QPoint()).y()));
+    }
+    restoreZoomAnchor();
+
+    // Refresh Qt hover tracking after adding, removing or moving spot items.
+    if ( viewport->underMouse() && QApplication::mouseButtons() == Qt::NoButton )
+    {
+        const QPoint globalPosition = QCursor::pos();
+        QMouseEvent mouseMove(QEvent::MouseMove,
+                              QPointF(viewport->mapFromGlobal(globalPosition)),
+                              QPointF(globalPosition), Qt::NoButton, Qt::NoButton,
+                              QApplication::keyboardModifiers());
+        QCoreApplication::sendEvent(viewport, &mouseMove);
+    }
 
     pendingSpots = 0;
     lastStationUpdate = QDateTime::currentMSecsSinceEpoch();
@@ -332,7 +649,8 @@ void BandmapWidget::clearWidgetBand()
 
     if ( vfoWidget )
         vfoWidget->updateStations(); // this causes that all bandmap will be updated
-    updateNearestSpot();
+    else
+        updateNearestSpot();
 }
 
 void BandmapWidget::finalizeBeforeAppExit()
@@ -383,51 +701,38 @@ void BandmapWidget::clearAllCallsignFromScene()
 {
     FCT_IDENTIFICATION;
 
-    QMutableListIterator<QGraphicsLineItem*> lineIterator(lineItemList);
-
-    while ( lineIterator.hasNext() )
+    tunedSpot = nullptr;
+    for ( auto it = spotItems.cbegin(); it != spotItems.cend(); ++it )
     {
-        lineIterator.next();
-        bandmapScene->removeItem(lineIterator.value());
-        delete lineIterator.value();
+        QGraphicsItem *connection = it.value()->parentItem();
+        bandmapScene->removeItem(connection);
+        delete connection;
     }
-
-    lineItemList.clear();
-
-    QMutableListIterator<QGraphicsTextItem*> textIterator(textItemList);
-
-    while ( textIterator.hasNext() )
-    {
-        textIterator.next();
-        bandmapScene->removeItem(textIterator.value());
-        delete textIterator.value();
-    }
-
-    textItemList.clear();
+    spotItems.clear();
 }
 
-void BandmapWidget::clearFreqMark(QGraphicsPolygonItem **currentPolygon)
+void BandmapWidget::clearFreqMark(QGraphicsPathItem **currentMarker)
 {
     FCT_IDENTIFICATION;
 
-    if ( *currentPolygon != nullptr )
+    if ( *currentMarker != nullptr )
     {
-        bandmapScene->removeItem(*currentPolygon);
-        delete *currentPolygon;
-        *currentPolygon = nullptr;
+        bandmapScene->removeItem(*currentMarker);
+        delete *currentMarker;
+        *currentMarker = nullptr;
     }
 }
 
 void BandmapWidget::drawFreqMark(const double freq,
                                  const double step,
                                  const QColor &color,
-                                 QGraphicsPolygonItem **currentPolygon)
+                                 QGraphicsPathItem **currentMarker)
 {
     FCT_IDENTIFICATION;
 
     qCDebug(function_parameters) << freq << step << color;
 
-    clearFreqMark(currentPolygon);
+    clearFreqMark(currentMarker);
 
     /* do not show the freq mark if it is outside the bandmap */
     if ( !currentBand.contains(freq) )
@@ -435,16 +740,32 @@ void BandmapWidget::drawFreqMark(const double freq,
         return;
     }
 
-    int Yposition = Freq2ScenePos(freq).y();
+    const qreal MARKER_HALF_HEIGHT = 5.5;
+    const qreal MARKER_WIDTH = 7.0;
+    const qreal CORNER_RADIUS = 1.5;
+    const qreal EDGE_MARGIN = 2.0;
+    const qreal OUTLINE_WIDTH = 2.0;
+    const qreal MARKER_Z = 3.0;
+    const qreal tipX = -EDGE_MARGIN;
+    const qreal baseX = tipX - MARKER_WIDTH;
+    const qreal shoulderX = baseX + CORNER_RADIUS;
 
-    QPolygonF poly;
-    poly << QPointF(-1, Yposition)
-         << QPointF(-7, Yposition - 7)
-         << QPointF(-7, Yposition + 7);
+    QPainterPath path;
+    path.moveTo(tipX, 0);
+    path.lineTo(shoulderX, -MARKER_HALF_HEIGHT);
+    path.quadTo(baseX, -MARKER_HALF_HEIGHT, baseX, -MARKER_HALF_HEIGHT + CORNER_RADIUS);
+    path.lineTo(baseX, MARKER_HALF_HEIGHT - CORNER_RADIUS);
+    path.quadTo(baseX, MARKER_HALF_HEIGHT, shoulderX, MARKER_HALF_HEIGHT);
+    path.closeSubpath();
 
-    *currentPolygon = bandmapScene->addPolygon(poly,
-                                              QPen(Qt::NoPen),
-                                              QBrush(color, Qt::SolidPattern));
+    *currentMarker = new BandmapFrequencyMarker(path);
+    // Include the full outline in Qt's bounds and repaint calculations.
+    (*currentMarker)->setPen(QPen(color.darker(110), OUTLINE_WIDTH));
+    (*currentMarker)->setBrush(QBrush(color));
+    (*currentMarker)->setPos(0, Freq2ScenePos(freq).y());
+    (*currentMarker)->setZValue(MARKER_Z);
+    (*currentMarker)->setAcceptedMouseButtons(Qt::NoButton);
+    bandmapScene->addItem(*currentMarker);
 }
 
 void BandmapWidget::drawTXRXMarks(double step)
@@ -460,7 +781,7 @@ void BandmapWidget::drawTXRXMarks(double step)
     /**************************/
     /* Draw RX frequency mark */
     /**************************/
-    drawFreqMark(rx_freq, step, QColor(30, 180, 30), &rxMark);
+    drawFreqMark(rx_freq, step, BandmapSpotItem::RX_COLOR, &rxMark);
 
     /**************************/
     /* Draw TX frequency mark */
@@ -547,9 +868,10 @@ void BandmapWidget::setMarkerTuneData(QGraphicsItem *item,
         return;
 
     item->setCursor(Qt::PointingHandCursor);
-    item->setData(GraphicsScene::MarkerFrequencyRole, frequency);
-    item->setData(GraphicsScene::MarkerModeRole, mode);
-    item->setData(GraphicsScene::MarkerSubmodeRole, submode);
+    item->setAcceptedMouseButtons(Qt::NoButton);
+    item->setData(BandmapView::MarkerFrequencyRole, frequency);
+    item->setData(BandmapView::MarkerModeRole, mode);
+    item->setData(BandmapView::MarkerSubmodeRole, submode);
 }
 
 QColor BandmapWidget::readableMarkerTextColor(const QColor &background) const
@@ -576,7 +898,7 @@ void BandmapWidget::drawGuideOverlay(double step, const QString &widestFreqText)
 #else
     const qreal labelWidth = metrics.width(widestFreqText) + 8.0;
 #endif
-    const qreal guideRight = -12.0;
+    const qreal guideRight = FREQUENCY_LABEL_RIGHT;
     const qreal guideX = guideRight - labelWidth;
     const qint64 bandStartHz = MHz2Hz(currentBand.start);
     const qint64 bandEndHz = MHz2Hz(currentBand.end);
@@ -617,6 +939,7 @@ void BandmapWidget::removeDuplicates(DxSpot &spot)
 {
     FCT_IDENTIFICATION;
 
+    double closestDistance = qInf();
     QMap<double, DxSpot>::iterator lower = spots.lowerBound(spot.freq - 0.005);
     QMap<double, DxSpot>::iterator upper = spots.upperBound(spot.freq + 0.005);
 
@@ -624,6 +947,13 @@ void BandmapWidget::removeDuplicates(DxSpot &spot)
     {
         if ( lower.value().callsign.compare(spot.callsign, Qt::CaseInsensitive) == 0 )
         {
+            const double distance = qAbs(lower.key() - spot.freq);
+            if ( lower.value().band == spot.band && distance < closestDistance )
+            {
+                spot.localId = lower.value().localId;
+                spot.localNote = lower.value().localNote;
+                closestDistance = distance;
+            }
             lower = spots.erase(lower);
         }
         else
@@ -647,6 +977,12 @@ void BandmapWidget::addSpot(DxSpot spot)
     qCDebug(function_parameters) << spot.freq << spot.callsign;
 
     this->removeDuplicates(spot);
+    if ( spot.localId == 0 )
+    {
+        // IDs must remain unique across Clear All while note editors may still be open.
+        static quint64 nextSpotId = 0;
+        spot.localId = ++nextSpotId;
+    }
     spots.insert(spot.freq, spot);
 
     if ( spot.band == currentBand.name )
@@ -726,16 +1062,14 @@ void BandmapWidget::updateNearestSpot(bool force)
 {
     FCT_IDENTIFICATION;
 
-    // only master Widget updates spot
-    if ( isNonVfo )
-    {
-        qCDebug(runtime) << "NonVFO widget - skipping";
-        return;
-    }
-
     DxSpot currNearestSpot;
+    if ( !isNonVfo || isActive )
+        currNearestSpot = nearestSpot(rx_freq);
+    updateTunedSpot(currNearestSpot);
 
-    currNearestSpot = nearestSpot(rx_freq);
+    // Only the main bandmap supplies the nearest-spot suggestion.
+    if ( isNonVfo )
+        return;
 
     if ( force || currNearestSpot.callsign != lastNearestSpot.callsign )
     {
@@ -744,13 +1078,98 @@ void BandmapWidget::updateNearestSpot(bool force)
     }
 }
 
-void BandmapWidget::setBandmapAnimation(bool isEnable)
+void BandmapWidget::updateTunedSpot(const DxSpot &spot)
 {
     FCT_IDENTIFICATION;
 
-    qCDebug(function_parameters) << isEnable;
+    BandmapSpotItem *newTunedSpot = nullptr;
+    if ( isActive && currentBand.contains(rx_freq) && !spot.callsign.isEmpty() )
+    {
+        newTunedSpot = spotItems.value(spot.freq, nullptr);
+        // A pending redraw may still display the previous callsign at this frequency.
+        if ( newTunedSpot && newTunedSpot->toPlainText().section(QLatin1Char(' '), 0, 0) != spot.callsign )
+            newTunedSpot = nullptr;
+    }
+    if ( newTunedSpot == tunedSpot )
+        return;
 
-    bandmapAnimation = isEnable;
+    if ( tunedSpot )
+        tunedSpot->setTuned(false);
+    tunedSpot = newTunedSpot;
+    if ( tunedSpot )
+        tunedSpot->setTuned(true);
+}
+
+QMap<double, DxSpot>::iterator BandmapWidget::findSpotById(quint64 id)
+{
+    FCT_IDENTIFICATION;
+
+    if ( id == 0 )
+        return spots.end();
+
+    return std::find_if(spots.begin(), spots.end(), [id](const DxSpot &spot)
+    {
+        return spot.localId == id;
+    });
+}
+
+void BandmapWidget::editSpotNote(quint64 id)
+{
+    FCT_IDENTIFICATION;
+
+    qCDebug(function_parameters) << id;
+
+    const auto spot = findSpotById(id);
+    if ( spot == spots.end() )
+        return;
+
+    for ( BandmapSpotNoteDialog *editor : findChildren<BandmapSpotNoteDialog *>(QString(), Qt::FindDirectChildrenOnly) )
+    {
+        if ( editor->spotId == id )
+        {
+            editor->show();
+            editor->raise();
+            editor->activateWindow();
+            return;
+        }
+    }
+
+    BandmapSpotNoteDialog *editor = new BandmapSpotNoteDialog(spot.value(), this);
+    connect(editor, &BandmapSpotNoteDialog::saveRequested, this, [this, editor, id](const QString &note)
+    {
+        if ( setSpotNote(id, note) )
+            editor->accept();
+        else
+            editor->showUnavailableSpot();
+    });
+    const BandmapSpotItem *item = spotItems.value(spot.key(), nullptr);
+    const QPoint anchor = item ? ui->graphicsView->viewport()->mapToGlobal(ui->graphicsView->mapFromScene(item->sceneBoundingRect().bottomRight()))
+                               : QCursor::pos();
+    editor->showAt(anchor);
+}
+
+bool BandmapWidget::setSpotNote(quint64 id, const QString &note)
+{
+    FCT_IDENTIFICATION;
+
+    qCDebug(function_parameters) << id;
+
+    const auto spot = findSpotById(id);
+    if ( spot == spots.end() )
+        return false;
+
+    const QString localNote = note.trimmed().isEmpty() ? QString() : note;
+    if ( spot.value().localNote == localNote )
+        return true;
+
+    spot.value().localNote = localNote;
+
+    // Reuse the main bandmap's notification path to refresh all views of the shared spots.
+    if ( vfoWidget )
+        vfoWidget->updateStations();
+    else
+        updateStations();
+    return true;
 }
 
 void BandmapWidget::setCurrentBand(const QString &bandName)
@@ -773,6 +1192,7 @@ void BandmapWidget::setBand(const Band &newBand, bool savePrevBandZoom)
 
     if ( savePrevBandZoom ) saveState();
 
+    scrollAnimation->stop();
     currentBand = newBand;
     zoom = getSavedZoom(newBand);
     zoomFreq = getSavedScrollFreq(newBand);
@@ -821,7 +1241,7 @@ double BandmapWidget::visibleCentreFreq() const
 {
     FCT_IDENTIFICATION;
 
-    QPoint point(0,ui->scrollArea->verticalScrollBar()->value() + WIDGET_CENTER);
+    QPoint point(0, WIDGET_CENTER);
     double ret = ScenePos2Freq(ui->graphicsView->mapToScene(point));
     qCDebug(runtime) << "Centre freq" << ret;
     return ret;
@@ -860,7 +1280,6 @@ void BandmapWidget::clearSpots()
 
     spots.clear();
     updateStations();
-    updateNearestSpot();
 }
 
 void BandmapWidget::setZoom(int zoomParam)
@@ -868,14 +1287,10 @@ void BandmapWidget::setZoom(int zoomParam)
     FCT_IDENTIFICATION;
 
     zoomWidgetYOffset = WIDGET_CENTER;
-    zoomFreq = ( keepRXCenter ) ? rx_freq
-                              : visibleCentreFreq();
+    zoomFreq = keepRXCenter ? rx_freq : visibleCentreFreq();
 
     zoom = static_cast<BandmapZoom>(static_cast<int>(zoomParam));
-    setBandmapAnimation(false);
     update();
-    scrollToFreq(zoomFreq);
-    setBandmapAnimation(true);
 }
 
 void BandmapWidget::updateSpotsStatusWhenQSOAdded(const QSqlRecord &record)
@@ -1066,15 +1481,17 @@ void BandmapWidget::recalculateDupe()
     updateStations();
 }
 
-void BandmapWidget::focusZoomFreq(int, int)
+void BandmapWidget::restoreZoomAnchor()
 {
     FCT_IDENTIFICATION;
 
     if ( zoomFreq > 0.0 )
     {
-        int newScrollValue = qMin(qMax(Freq2ScenePos(zoomFreq).y() - ( zoomWidgetYOffset ), 0.0),
-                                  (double)ui->scrollArea->verticalScrollBar()->maximum());
-        ui->scrollArea->verticalScrollBar()->setValue(newScrollValue);
+        scrollAnimation->stop();
+        int newScrollValue = qBound(ui->graphicsView->verticalScrollBar()->minimum(),
+                                    qRound(Freq2ScenePos(zoomFreq).y() - zoomWidgetYOffset),
+                                    ui->graphicsView->verticalScrollBar()->maximum());
+        ui->graphicsView->verticalScrollBar()->setValue(newScrollValue);
         zoomFreq = 0.0;
     }
 }
@@ -1123,7 +1540,32 @@ void BandmapWidget::showContextMenu(const QPoint &point)
 {
     FCT_IDENTIFICATION;
 
-    if ( ui->graphicsView->itemAt(point) )
+    QGraphicsItem *item = ui->graphicsView->itemAt(point);
+    BandmapSpotItem *spotItem = nullptr;
+    for ( QGraphicsItem *parent = item; parent && !spotItem; parent = parent->parentItem() )
+        spotItem = dynamic_cast<BandmapSpotItem *>(parent);
+    if ( spotItem )
+    {
+        const quint64 id = spotItem->id;
+        const auto spot = findSpotById(id);
+        if ( spot == spots.end() )
+            return;
+
+        QMenu contextMenu(this);
+        QAction *editNote = contextMenu.addAction(spot.value().localNote.isEmpty()
+                                                ? tr("Add note…") : tr("Edit note…"));
+        connect(editNote, &QAction::triggered, this, [this, id]() { editSpotNote(id); });
+        if ( !spot.value().localNote.isEmpty() )
+        {
+            QAction *removeNote = contextMenu.addAction(tr("Remove note"));
+            connect(removeNote, &QAction::triggered, this, [this, id]() { setSpotNote(id, QString()); });
+        }
+        contextMenu.addSeparator();
+        contextMenu.addAction(ui->focusNotesAction);
+        contextMenu.exec(ui->graphicsView->viewport()->mapToGlobal(point));
+        return;
+    }
+    if ( item )
     {
         return;
     }
@@ -1208,6 +1650,7 @@ void BandmapWidget::showContextMenu(const QPoint &point)
 
     contextMenu.addMenu(&bandsMenu);
     contextMenu.addAction(centerRXAction);
+    contextMenu.addAction(ui->focusNotesAction);
     contextMenu.addAction(emergencyAction);
     contextMenu.addAction(ibpAction);
     contextMenu.addSeparator();
@@ -1275,8 +1718,9 @@ void BandmapWidget::updateTunedFrequency(VFOID vfoid, double vfoFreq, double rit
             tx_freq = xitFreq;
             drawMarkers(rx_freq);
         }
-        updateNearestSpot();
     }
+
+    updateNearestSpot();
 
     if ( !isActive )
     {
@@ -1409,41 +1853,29 @@ bool BandmapWidget::eventFilter(QObject *, QEvent *event)
 {
     FCT_IDENTIFICATION;
 
-    if (event->type() == QEvent::Wheel)
-    {
-        QWheelEvent *wheelEvent = dynamic_cast<QWheelEvent*>(event);
+    if ( event->type() == QEvent::MouseButtonPress
+         && static_cast<QMouseEvent *>(event)->button() == Qt::LeftButton )
+        scrollAnimation->stop();
 
-        if ( wheelEvent )
-        {
-            if ( QApplication::keyboardModifiers() == Qt::ControlModifier )
-            {
-                /*
-                 * CRTL + Mouse Wheel
-                 *
-                 * Zoom In/Out
-                 */
+    if ( event->type() != QEvent::Wheel )
+        return false;
+    QWheelEvent *wheelEvent = static_cast<QWheelEvent *>(event);
+    if ( wheelEvent->modifiers() != Qt::ControlModifier )
+        return false;
 
-                QPoint zoomViewPoint = ui->graphicsView->mapFromGlobal(QCursor::pos());
-                zoomWidgetYOffset = zoomViewPoint.y() - ui->scrollArea->verticalScrollBar()->value();
-                zoomFreq = ScenePos2Freq(ui->graphicsView->mapToScene(zoomViewPoint));
+    event->accept();
+    const int delta = wheelEvent->angleDelta().y();
+    if ( delta == 0 )
+        return true;
+    const int currentZoom = ui->zoomSlider->value();
+    const int nextZoom = qBound(ui->zoomSlider->minimum(),
+                                currentZoom + (delta > 0 ? 1 : -1) * ui->zoomSlider->singleStep(),
+                                ui->zoomSlider->maximum());
+    if ( nextZoom == currentZoom )
+        return true;
 
-                QPoint wheelDelta(wheelEvent->angleDelta());
-                int delta = (wheelDelta.y() > 0) ? 1 : -1;
-                ui->zoomSlider->setValue(ui->zoomSlider->value() + delta * ui->zoomSlider->singleStep());
-
-                /*
-                 * DO NOT focus zoomed Freq here because the scrollbar
-                 * is not resized yet and it is not possible to compute
-                 * a correct value for scrollbar value (scrollbar min/max
-                 * is recomputed later and it emits RangeChanged signal).
-                 * SO focus zoomed Freq in SLOT for RangeChanged signal.
-                 */
-                event->accept();
-                return true;
-            }
-        }
-    }
-    return false;
+    ui->zoomSlider->setValue(nextZoom);
+    return true;
 }
 
 void BandmapWidget::scrollToFreq(double freq)
@@ -1452,36 +1884,35 @@ void BandmapWidget::scrollToFreq(double freq)
 
     qreal freqScenePos = Freq2ScenePos(freq).y();
 
-    QPropertyAnimation *anim = new QPropertyAnimation(ui->scrollArea->verticalScrollBar(), "value", this);
-    anim->setDuration((bandmapAnimation) ? 300 : 0);
-    anim->setStartValue(ui->scrollArea->verticalScrollBar()->value());
+    scrollAnimation->stop();
+    scrollAnimation->setStartValue(ui->graphicsView->verticalScrollBar()->value());
 
     if ( keepRXCenter )
     {
         /* If RX freq should be center then center it */
-        anim->setEndValue(freqScenePos - (WIDGET_CENTER));
+        scrollAnimation->setEndValue(freqScenePos - (WIDGET_CENTER));
     }
     else
     {
         /* If RX freq is out-of-scene then keep the RX mark visible - this is not centering !!! */
-        int sceneSize = height() - 60;
-        int sliderSceneMin = ui->scrollArea->verticalScrollBar()->value();
-        int sliderSceneMax = ui->scrollArea->verticalScrollBar()->value() + sceneSize;
+        int sceneSize = ui->graphicsView->viewport()->height();
+        int sliderSceneMin = ui->graphicsView->verticalScrollBar()->value();
+        int sliderSceneMax = ui->graphicsView->verticalScrollBar()->value() + sceneSize;
 
         if ( freqScenePos < sliderSceneMin )
         {
-            anim->setEndValue(sliderSceneMin - (sliderSceneMin - freqScenePos) - 40);
+            scrollAnimation->setEndValue(sliderSceneMin - (sliderSceneMin - freqScenePos) - 40);
         }
         else if ( freqScenePos > sliderSceneMax - 20 ) //asymetric becuase possible slider below
         {
-            anim->setEndValue(sliderSceneMin + (freqScenePos - sliderSceneMax) + 60);
+            scrollAnimation->setEndValue(sliderSceneMin + (freqScenePos - sliderSceneMax) + 60);
         }
         else
         {
-            anim->setEndValue(ui->scrollArea->verticalScrollBar()->value());
+            scrollAnimation->setEndValue(ui->graphicsView->verticalScrollBar()->value());
         }
     }
-    anim->start(QAbstractAnimation::DeleteWhenStopped);
+    scrollAnimation->start();
 }
 
 QPointF BandmapWidget::Freq2ScenePos(const double freq) const
@@ -1587,38 +2018,116 @@ void BandmapWidget::refreshAllBandmaps()
 }
 
 
-void GraphicsScene::mousePressEvent(QGraphicsSceneMouseEvent *evt)
+QPoint BandmapView::mousePosition(const QMouseEvent *event)
 {
     FCT_IDENTIFICATION;
 
-    if ( evt->button() & Qt::LeftButton )
-    {
-        QGraphicsItem *item = itemAt(evt->scenePos(), QTransform());
-
-        if ( item && item->data(MarkerFrequencyRole).isValid() )
-        {
-            emit markerClicked(item->data(MarkerFrequencyRole).toDouble(),
-                               item->data(MarkerModeRole).toString(),
-                               item->data(MarkerSubmodeRole).toString());
-        }
-        else
-        {
-            QGraphicsTextItem *focusedSpot = dynamic_cast<QGraphicsTextItem*>(item);
-
-            if ( focusedSpot && focusedSpot->property("freq").isValid() )
-                emit spotClicked(focusedSpot->toPlainText().split(" ").first(),
-                                 focusedSpot->property("freq").toDouble(),
-                                 static_cast<BandPlan::BandPlanMode>(focusedSpot->property("bandmode").toInt()));
-        }
-    }
-    evt->accept();
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    return event->position().toPoint();
+#else
+    return event->pos();
+#endif
 }
 
-void GraphicsScene::mouseDoubleClickEvent(QGraphicsSceneMouseEvent *evt)
+void BandmapView::mousePressEvent(QMouseEvent *event)
 {
     FCT_IDENTIFICATION;
 
-    evt->accept();
+    clickPending = event->button() == Qt::LeftButton;
+    if ( clickPending )
+    {
+        pressPosition = mousePosition(event);
+        pressedTargetKey = clickTargetKey(itemAt(pressPosition));
+    }
+    QGraphicsView::mousePressEvent(event);
+}
+
+void BandmapView::mouseMoveEvent(QMouseEvent *event)
+{
+    FCT_IDENTIFICATION;
+
+    if ( clickPending )
+    {
+        if ( (mousePosition(event) - pressPosition).manhattanLength() < qMax(1, QApplication::startDragDistance()) )
+        {
+            event->accept();
+            return;
+        }
+        clickPending = false;
+    }
+    QGraphicsView::mouseMoveEvent(event);
+}
+
+void BandmapView::mouseReleaseEvent(QMouseEvent *event)
+{
+    FCT_IDENTIFICATION;
+
+    const QPoint position = mousePosition(event);
+    const bool clicked = clickPending && event->button() == Qt::LeftButton
+                         && (position - pressPosition).manhattanLength() < qMax(1, QApplication::startDragDistance());
+    clickPending = false;
+    QGraphicsView::mouseReleaseEvent(event);
+    if ( !clicked )
+        return;
+
+    // A refresh may replace or move scene items between press and release.
+    QGraphicsItem *item = itemAt(position);
+    if ( clickTargetKey(item) != pressedTargetKey )
+        return;
+    if ( item && item->data(NoteIdRole).isValid() )
+    {
+        emit noteClicked(item->data(NoteIdRole).toULongLong());
+    }
+    else if ( item && item->data(MarkerFrequencyRole).isValid() )
+    {
+        emit markerClicked(item->data(MarkerFrequencyRole).toDouble(),
+                           item->data(MarkerModeRole).toString(),
+                           item->data(MarkerSubmodeRole).toString());
+    }
+    else
+    {
+        QGraphicsTextItem *spot = dynamic_cast<QGraphicsTextItem *>(item);
+        if ( spot && spot->property("freq").isValid() )
+            emit spotClicked(spot->toPlainText().split(" ").first(),
+                             spot->property("freq").toDouble(),
+                             static_cast<BandPlan::BandPlanMode>(spot->property("bandmode").toInt()));
+    }
+}
+
+QVariant BandmapView::clickTargetKey(const QGraphicsItem *item) const
+{
+    FCT_IDENTIFICATION;
+
+    if ( !item )
+        return QVariant();
+    const QVariant noteId = item->data(NoteIdRole);
+    if ( noteId.isValid() )
+        return QVariantList{noteId};
+    const QVariant markerFrequency = item->data(MarkerFrequencyRole);
+    if ( markerFrequency.isValid() )
+        return markerFrequency;
+
+    const QGraphicsTextItem *spot = dynamic_cast<const QGraphicsTextItem *>(item);
+    if ( spot && spot->property("freq").isValid() )
+        return QVariantList{spot->toPlainText().split(" ").first(), spot->property("freq")};
+    return QVariant();
+}
+
+void BandmapView::mouseDoubleClickEvent(QMouseEvent *event)
+{
+    FCT_IDENTIFICATION;
+
+    clickPending = false;
+    event->accept();
+}
+
+bool BandmapView::viewportEvent(QEvent *event)
+{
+    FCT_IDENTIFICATION;
+
+    if ( event->type() == QEvent::UngrabMouse )
+        clickPending = false;
+    return QGraphicsView::viewportEvent(event);
 }
 
 #undef WIDGET_CENTER

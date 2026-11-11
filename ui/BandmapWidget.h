@@ -5,7 +5,7 @@
 #include <QMap>
 #include <QTimer>
 #include <QGraphicsItem>
-#include <QGraphicsScene>
+#include <QGraphicsView>
 #include <QMutex>
 #include <QColor>
 #include <QSqlRecord>
@@ -21,27 +21,41 @@ class BandmapWidget;
 }
 
 class QGraphicsScene;
+class QPropertyAnimation;
+class BandmapSpotItem;
 
-class GraphicsScene : public QGraphicsScene
+class BandmapView : public QGraphicsView
 {
-    Q_OBJECT;
+    Q_OBJECT
 
 public:
-    explicit GraphicsScene(QObject *parent = nullptr) : QGraphicsScene(parent){};
+    explicit BandmapView(QWidget *parent = nullptr) : QGraphicsView(parent) {};
     enum
     {
         MarkerFrequencyRole = Qt::UserRole + 1,
         MarkerModeRole,
-        MarkerSubmodeRole
+        MarkerSubmodeRole,
+        NoteIdRole
     };
 
 signals:
     void spotClicked(QString, double, BandPlan::BandPlanMode mode);
     void markerClicked(double frequency, const QString &mode, const QString &submode);
+    void noteClicked(quint64 id);
 
 protected:
-    void mousePressEvent (QGraphicsSceneMouseEvent *evt) override;
-    void mouseDoubleClickEvent(QGraphicsSceneMouseEvent *evt) override;
+    void mousePressEvent(QMouseEvent *event) override;
+    void mouseMoveEvent(QMouseEvent *event) override;
+    void mouseReleaseEvent(QMouseEvent *event) override;
+    void mouseDoubleClickEvent(QMouseEvent *event) override;
+    bool viewportEvent(QEvent *event) override;
+
+private:
+    bool clickPending = false;
+    QPoint pressPosition;
+    QVariant pressedTargetKey;
+    QVariant clickTargetKey(const QGraphicsItem *item) const;
+    static QPoint mousePosition(const QMouseEvent *event);
 };
 
 class BandmapWidget : public QWidget, public ShutdownAwareWidget
@@ -95,6 +109,9 @@ signals:
     void requestNewNonVfoBandmapWindow(const QString &id, const QString &bandName);
 
 private:
+    // Align the labels and guide while reserving a separate lane for both tuning markers.
+    static constexpr qreal FREQUENCY_LABEL_RIGHT = -12.0;
+
     void removeDuplicates(DxSpot &spot);
     void spotAging();
 
@@ -109,8 +126,8 @@ private:
 
     void determineStepDigits(double &step, int &digits) const;
     void clearAllCallsignFromScene();
-    void clearFreqMark(QGraphicsPolygonItem **);
-    void drawFreqMark(const double, const double, const QColor&, QGraphicsPolygonItem **);
+    void clearFreqMark(QGraphicsPathItem **);
+    void drawFreqMark(const double, const double, const QColor&, QGraphicsPathItem **);
     void drawTXRXMarks(double);
     void drawLabeledFrequencyMarker(double frequency,
                                     double step,
@@ -133,11 +150,14 @@ private:
     double ScenePos2Freq(const QPointF &point) const;
     DxSpot nearestSpot(const double) const;
     void updateNearestSpot(bool force = false);
-    void setBandmapAnimation(bool);
+    void updateTunedSpot(const DxSpot &spot);
+    static QMap<double, DxSpot>::iterator findSpotById(quint64 id);
+    bool setSpotNote(quint64 id, const QString &note);
     void setBand(const Band &newBand, bool savePrevBandZoom = true);
     void saveCurrentZoom();
     BandmapWidget::BandmapZoom getSavedZoom(const Band &);
     void saveCurrentScrollFreq();
+    void restoreZoomAnchor();
     double getSavedScrollFreq(const Band &);
     double visibleCentreFreq() const;
     bool isAlreadyOpened(const Band &band) const;
@@ -150,9 +170,9 @@ private slots:
     void editGuide();
     void spotClicked(const QString&, double, BandPlan::BandPlanMode);
     void markerClicked(double frequency, const QString &mode, const QString &submode);
+    void editSpotNote(quint64 id);
     void showContextMenu(const QPoint&);
     void updateStationTimer();
-    void focusZoomFreq(int, int);
     void clickNewBandmapWindow();
 
 private:
@@ -162,16 +182,17 @@ private:
     double tx_freq;
     Band currentBand;
     BandmapZoom zoom;
-    GraphicsScene* bandmapScene;
+    QGraphicsScene* bandmapScene;
     static QMap<double, DxSpot> spots;
     static QList<BandmapWidget *> nonVfoWidgets;
     static BandmapWidget* vfoWidget;
     static double lastSeenVFOFreq;
     QTimer *update_timer;
-    QList<QGraphicsLineItem *> lineItemList;
-    QList<QGraphicsTextItem *> textItemList;
-    QGraphicsPolygonItem* rxMark;
-    QGraphicsPolygonItem* txMark;
+    QPropertyAnimation *scrollAnimation;
+    QMap<double, BandmapSpotItem *> spotItems;
+    BandmapSpotItem *tunedSpot = nullptr;
+    QGraphicsPathItem* rxMark;
+    QGraphicsPathItem* txMark;
     bool keepRXCenter;
     bool showEmergencyMarkers;
     bool showIBPMarkers;
@@ -180,7 +201,6 @@ private:
     qint64 lastStationUpdate;
     double zoomFreq;
     int zoomWidgetYOffset;
-    bool bandmapAnimation;
     QString currBandMode;
     bool isNonVfo;
     bool isActive;

@@ -3573,6 +3573,9 @@ void NewContactWidget::tuneDx(const DxSpot &spot)
     fillRef(uiDynamic->sotaEdit, spot.sotaRef, [this] { sotaEditFinished(); });
     fillRef(uiDynamic->wwffEdit, spot.wwffRef, [this] { wwffEditFinished(); });
     fillRef(uiDynamic->iotaEdit, spot.iotaRef);
+
+    if ( LogParam::getDXCCopyCommentToQSO() )
+        uiDynamic->commentEdit->setText(spot.comment);
 }
 
 void NewContactWidget::fillCallsignGrid(const QString &callsign, const QString &grid)
