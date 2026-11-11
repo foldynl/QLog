@@ -14,13 +14,16 @@ QSOEnumValuesRule::QSOEnumValuesRule(const QSqlRecord &schema, bool checkReferen
                                   : tr("Check that QSO field values belong to their supported lists, including historical values.");
     info.severity = references ? QSOValidationRuleInfo::WARNING : QSOValidationRuleInfo::ERROR;
     info.checkInDetail = false;
+
     for ( const QSOFieldEnums::Binding &binding : QSOFieldEnums::bindings() )
     {
         if ( QSOFieldEnums::definition(binding.domain).reference != references )
             continue;
+
         const QString name = binding.name(schema);
         if ( name.isEmpty() )
             continue;
+
         const QStringList related = binding.relatedNames(schema);
         fields.append({&binding, name, related, -1});
         info.columns.append(name);
@@ -31,6 +34,7 @@ QSOEnumValuesRule::QSOEnumValuesRule(const QSqlRecord &schema, bool checkReferen
         field.enumeration = &binding;
         field.type = references ? QSOValidationField::REFERENCE : QSOValidationField::ENUM;
         info.editableFields.append(field);
+
         if ( binding.domain == QSOFieldEnums::QSL_SENT || binding.domain == QSOFieldEnums::QSL_RCVD )
             this->field(binding.related, QSOValidationField::DATE);
     }
@@ -57,16 +61,20 @@ void QSOEnumValuesRule::check(const QSqlRecord &record, QSOValidationContext &co
     QStringList invalid;
     QStringList missing;
     QStringList snapshot;
-    for ( const CheckedField &field : fields )
+    for ( const CheckedField &field : static_cast<const QVector<CheckedField>>(fields) )
     {
         if ( field.index < 0 )
             continue;
+
         const QSOFieldEnums::Binding &binding = *field.binding;
         const QString value = record.value(field.index).toString().trimmed().toUpper();
+
         if ( value.isEmpty() && binding.allowEmpty )
             continue;
+
         const QSet<QString> &allowed = context.enumValues[binding.domain];
         bool invalidValue = !references && !allowed.contains(value);
+
         if ( references )
         {
             const QStringList entries = binding.domain == QSOFieldEnums::POTA ? value.split(',') : QStringList{value};

@@ -469,7 +469,7 @@ QSOValidationRecords QSOValidationTask::readAffectedRecords(QSqlDatabase databas
         return records;
     }
 
-    for ( qint64 second : seconds )
+    for ( qint64 second : static_cast<const QSet<qint64>>(seconds) )
     {
         if ( !result.error.isEmpty() || cancelled.loadRelaxed() )
             break;
@@ -599,7 +599,7 @@ void QSOValidationTask::validatePreview(QSOValidationContext &context)
         context.result.items.clear();
         context.rows.clear();
 
-        for ( const QSharedPointer<QSOValidationRule> &rule : rules )
+        for ( const QSharedPointer<QSOValidationRule> &rule : static_cast<const QList<QSharedPointer<QSOValidationRule>>>(rules) )
             rule->check(change.after, context);
 
         const QSOValidationResult &findings = context.result;
@@ -618,7 +618,7 @@ QSOValidationRecords QSOValidationTask::readRecords(QSqlDatabase database, const
     if ( operation == REQUEST_PREVIEW )
     {
         auxiliary = false;
-        for ( const QSOValidationChange &change : requested )
+        for ( const QSOValidationChange &change : static_cast<const QVector<QSOValidationChange>>(requested) )
             auxiliary |= change.before.contains("wavelog_qso_upload_status") || change.after.contains("wavelog_qso_upload_status");
     }
     const QString select = selectRecords(auxiliary);
