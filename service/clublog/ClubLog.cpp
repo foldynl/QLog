@@ -13,6 +13,8 @@
 #include "core/LogParam.h"
 #include "data/Data.h"
 
+Q_DECLARE_METATYPE(QSqlRecord)
+
 MODULE_IDENTIFICATION("qlog.service.clublog.clublog");
 
 const QString ClubLogBase::SECURE_STORAGE_KEY = "Clublog";
@@ -133,7 +135,8 @@ ClubLogUploader::~ClubLogUploader()
 
 void ClubLogUploader::sendRealtimeRequest(const OnlineUploadCommand command,
                                           const QSqlRecord &record,
-                                          const QString &uploadCallsign)
+                                          const QString &uploadCallsign,
+                                          const QSqlRecord &updatedRecord)
 {
     FCT_IDENTIFICATION;
 
@@ -196,7 +199,9 @@ void ClubLogUploader::sendRealtimeRequest(const OnlineUploadCommand command,
         break;
     case ClubLogUploader::UPDATE_QSO:
         messageType = "realtimeUpdate";
-        RTupdatesInProgress.insert(record.value("id").toULongLong(), record);
+        // Keep the replacement with its delete reply, including the old identity
+        // in the request. Overlapping replies must not exchange replacement data.
+        currentReply->setProperty("updatedRecord", QVariant::fromValue(updatedRecord.isEmpty() ? record : updatedRecord));
         break;
     case ClubLogUploader::DELETE_QSO:
         messageType = "realtimeDelete";
@@ -205,7 +210,8 @@ void ClubLogUploader::sendRealtimeRequest(const OnlineUploadCommand command,
 
     currentReply->setProperty("contactID", record.value("id"));
     currentReply->setProperty("messageType", messageType);
-    currentReply->setProperty("uploadCallsign", uploadCallsign);
+    currentReply->setProperty("uploadCallsign", command == UPDATE_QSO && !updatedRecord.isEmpty()
+                             ? generateUploadCallsign(updatedRecord) : uploadCallsign);
     activeReplies << currentReply;
 }
 
@@ -300,8 +306,8 @@ void ClubLogUploader::processReply(QNetworkReply* reply)
         {
             emit uploadError(tr("Clublog Operation for Callsign %1 failed.<br>%2").arg(reply->property("uploadCallsign").toString(),
                                                                                     reply->errorString()));
-            reply->deleteLater();
         }
+        reply->deleteLater();
         return;
     }
 
@@ -333,7 +339,7 @@ void ClubLogUploader::processReply(QNetworkReply* reply)
     /******************/
     else if ( messageType == "realtimeUpdate")
     {
-        QSqlRecord insertRecord = RTupdatesInProgress.take(reply->property("contactID").toULongLong());
+        const QSqlRecord insertRecord = reply->property("updatedRecord").value<QSqlRecord>();
 
         if ( insertRecord != QSqlRecord() )
         {
@@ -342,7 +348,7 @@ void ClubLogUploader::processReply(QNetworkReply* reply)
                                 reply->property("uploadCallsign").toString());
         }
         else
-            qWarning() << "Cannot find record for update in Update In-Progress Table";
+            qCWarning(runtime) << "Missing replacement record in Club Log update reply";
     }
     /******************/
     /* realtimeDelete */
@@ -376,7 +382,6 @@ void ClubLogUploader::abortRequest()
             i.remove();
         }
     }
-    RTupdatesInProgress.clear();
 }
 
 void ClubLogUploader::insertQSOImmediately(const QSqlRecord &record)
@@ -391,17 +396,16 @@ void ClubLogUploader::insertQSOImmediately(const QSqlRecord &record)
 void ClubLogUploader::updateQSOImmediately(const QSqlRecord &record)
 {
     FCT_IDENTIFICATION;
+    replaceQSOImmediately(record, record);
+}
 
-    const QString &uploadStatus = record.value("clublog_qso_upload_status").toString();
-
+void ClubLogUploader::replaceQSOImmediately(const QSqlRecord &before, const QSqlRecord &after)
+{
+    FCT_IDENTIFICATION;
+    const QString uploadStatus = before.value("clublog_qso_upload_status").toString();
     if ( uploadStatus.isEmpty() || uploadStatus == "N" )
-    {
-        qCDebug(runtime) << "QSO would not be uploaded to Clublog - nothing to do";
         return;
-    }
-    sendRealtimeRequest(ClubLogUploader::UPDATE_QSO,
-                        record,
-                        generateUploadCallsign(record));
+    sendRealtimeRequest(ClubLogUploader::UPDATE_QSO, before, generateUploadCallsign(before), after);
 }
 
 void ClubLogUploader::deleteQSOImmediately(const QSqlRecord &record)

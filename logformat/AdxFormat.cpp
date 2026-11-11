@@ -3,6 +3,7 @@
 #include "logformat/AdxFormat.h"
 #include "logformat/AdiFormat.h"
 #include "core/debug.h"
+#include "core/XmlText.h"
 
 MODULE_IDENTIFICATION("qlog.logformat.adxformat");
 
@@ -218,9 +219,9 @@ void AdxFormat::writeField(const QString &name,
                                 << value
                                 << type;
 
-    const QString outputName = xmlSafeText(name);
-    const QString outputType = xmlSafeText(type);
-    const QString cleanValue = xmlSafeText(value);
+    const QString outputName = XmlText::safeText(name);
+    const QString outputType = XmlText::safeText(type);
+    const QString cleanValue = XmlText::safeText(value);
 
     if ( writeApplicationField(outputName, presenceCondition, cleanValue, outputType) )
         return;

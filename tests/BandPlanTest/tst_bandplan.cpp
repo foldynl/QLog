@@ -33,6 +33,7 @@ private slots:
     void resolveBand();
     void bandUsesWholeHzBoundaries();
     void bandsList_onlyDXCC();
+    void bandsList_explicitConnection();
     void modeToDXCCModeGroup_data();
     void modeToDXCCModeGroup();
     void isFTxMode_data();
@@ -325,6 +326,31 @@ void BandPlanTest::bandsList_onlyDXCC()
     };
 
     QCOMPARE(bandNames, expected);
+}
+
+void BandPlanTest::bandsList_explicitConnection()
+{
+    const QString connectionName = "BandPlanExplicitConnection";
+    {
+        QSqlDatabase database = QSqlDatabase::addDatabase("QSQLITE", connectionName);
+        database.setDatabaseName(":memory:");
+        QVERIFY(database.open());
+        bool ok = true;
+        QVERIFY(BandPlan::bandsList(false, false, database, &ok).isEmpty());
+        QVERIFY(!ok);
+        QSqlQuery query(database);
+        QVERIFY(query.exec("CREATE TABLE bands(name TEXT,start_freq REAL,end_freq REAL,sat_designator TEXT)"));
+        QVERIFY(BandPlan::bandsList(false, false, database, &ok).isEmpty());
+        QVERIFY(ok);
+        QVERIFY(query.exec("INSERT INTO bands VALUES('test',1,2,'')"));
+        const QList<Band> bands = BandPlan::bandsList(false, false, database, &ok);
+        QVERIFY(ok);
+        QCOMPARE(bands.size(), 1);
+        QCOMPARE(bands.first().name, QString("test"));
+        QVERIFY(BandPlan::bandsList().size() > 1);
+        database.close();
+    }
+    QSqlDatabase::removeDatabase(connectionName);
 }
 
 void BandPlanTest::modeToDXCCModeGroup_data()

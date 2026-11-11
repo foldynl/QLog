@@ -1,4 +1,7 @@
 #include <QJsonDocument>
+#include <QJsonArray>
+#include <QJsonObject>
+#include <QJsonParseError>
 #include <QSqlQuery>
 #include <QSqlError>
 #include <QCompleter>
@@ -6,6 +9,7 @@
 #include <QGuiApplication>
 #include <QPalette>
 #include "Data.h"
+#include "QSOFieldEnums.h"
 #include "data/Callsign.h"
 #include "core/debug.h"
 #include "BandPlan.h"
@@ -938,42 +942,6 @@ QString Data::satelliteDxccStatusToText(const DxccStatus &status)
     }
 }
 
-int Data::getITUZMin()
-{
-    FCT_IDENTIFICATION;
-
-    qCDebug(runtime) << 1;
-
-    return 1;
-}
-
-int Data::getITUZMax()
-{
-    FCT_IDENTIFICATION;
-
-    qCDebug(runtime) << 90;
-
-    return 90;
-}
-
-int Data::getCQZMin()
-{
-    FCT_IDENTIFICATION;
-
-    qCDebug(runtime) << 1;
-
-    return 1;
-}
-
-int Data::getCQZMax()
-{
-    FCT_IDENTIFICATION;
-
-    qCDebug(runtime) << 40;
-
-    return 40;
-}
-
 QString Data::debugFilename()
 {
     QDir dir(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation));
@@ -1017,16 +985,15 @@ double Data::MHz2UserFriendlyFreq(double freqMHz,
 
 const QStringList &Data::getContinentList()
 {
-    static const QStringList continents{"AF", "AN", "AS", "EU", "NA", "OC", "SA"};
+    FCT_IDENTIFICATION;
+
+    static const QStringList continents = QSOFieldEnums::choices(QSOFieldEnums::CONTINENT).keys();
     return continents;
 }
 
 QPair<QString, QString> Data::legacyMode(const QString &mode)
 {
     FCT_IDENTIFICATION;
-
-    // used in the case of external programs that generate an invalid ADIF modes.
-    // Database Mode Table cannot be used because these programs have different mode-strings.
 
     qCDebug(function_parameters) << mode;
     return legacyModes.value(mode);
@@ -1253,43 +1220,58 @@ void Data::loadPropagationModes()
 {
     FCT_IDENTIFICATION;
 
-    QFile file(":/res/data/propagation_modes.json");
-    file.open(QIODevice::ReadOnly | QIODevice::Text);
-    QByteArray data = file.readAll();
-
-    const QList<QVariant> objects = QJsonDocument::fromJson(data).toVariant().toList();
-
-    for ( const QVariant &object : objects )
-    {
-        const QVariantMap &propagationModeData = object.toMap();
-        const QString &id = propagationModeData.value("id").toString();
-        const QString &name = tr(propagationModeData.value("name").toString().toUtf8().constData());
-        propagationModes.insert(id, name);
-    }
+    propagationModes = QSOFieldEnums::choices(QSOFieldEnums::PROP_MODE);
 }
 
 void Data::loadLegacyModes()
 {
     FCT_IDENTIFICATION;
 
-    // Load conversion table from non-ADIF mode to ADIF mode/submode
-    // used in the case of external programs that generate an invalid ADIF modes.
-    // Database Mode Table cannot be used because these programs have different mode-strings.
-
     QFile file(":/res/data/legacy_modes.json");
-    file.open(QIODevice::ReadOnly | QIODevice::Text);
-    QByteArray data = file.readAll();
-
-    QVariantMap extModes = QJsonDocument::fromJson(data).toVariant().toMap();
-    const QList<QString> keys = extModes.keys();
-
-    for ( const QString &key : keys )
+    if ( !file.open(QIODevice::ReadOnly | QIODevice::Text) )
     {
-        const QVariantMap &legacyModeData = extModes[key].toMap();
-        const QString &mode = legacyModeData.value("mode").toString();
-        const QString &submode = legacyModeData.value("submode").toString();
-        QPair<QString, QString> modes = QPair<QString, QString>(mode, submode);
-        legacyModes.insert(key, modes);
+        qCWarning(runtime) << file.errorString();
+        return;
+    }
+    QJsonParseError error;
+    const QJsonDocument document = QJsonDocument::fromJson(file.readAll(), &error);
+    if ( error.error != QJsonParseError::NoError || !document.isObject() )
+    {
+        qCWarning(runtime) << "Invalid legacy mode aliases" << error.errorString();
+        return;
+    }
+    // Only nonstandard spellings belong in this resource.
+    const QJsonObject aliases = document.object();
+    for ( QJsonObject::const_iterator alias = aliases.constBegin(); alias != aliases.constEnd(); ++alias )
+    {
+        const QJsonObject pair = alias.value().toObject();
+        legacyModes.insert(alias.key(), qMakePair(pair.value("mode").toString(), pair.value("submode").toString()));
+    }
+
+    // The catalog wins over aliases. Include disabled modes for historical imports.
+    QSqlQuery query;
+    query.setForwardOnly(true);
+    if ( !query.exec("SELECT name, submodes FROM modes") )
+    {
+        qCWarning(runtime) << query.lastError();
+        return;
+    }
+    while ( query.next() )
+    {
+        const QString mode = query.value(0).toString();
+        legacyModes.remove(mode);
+        const QJsonArray submodes = QJsonDocument::fromJson(query.value(1).toByteArray()).array();
+        for ( const QJsonValue &value : submodes )
+        {
+            const QString submode = value.toString();
+            if ( !submode.isEmpty() )
+                legacyModes.insert(submode, qMakePair(mode, submode));
+        }
+    }
+    if ( query.lastError().isValid() )
+    {
+        qCWarning(runtime) << query.lastError();
+        legacyModes.clear();
     }
 }
 

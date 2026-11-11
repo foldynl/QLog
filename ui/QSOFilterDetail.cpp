@@ -13,6 +13,7 @@
 #include "ui_QSOFilterRule.h"
 #include "core/debug.h"
 #include "data/Data.h"
+#include "data/QSOFieldEnums.h"
 #include "core/QSOFilterManager.h"
 #include "ui/component/LogbookFieldComboBox.h"
 #include "ui/component/QSOFilterDateRangeEdit.h"
@@ -167,17 +168,16 @@ void QSOFilterDetail::addCondition(int fieldIdx, int operatorId, QString value)
         }
         ruleUi.valueDateTimeEdit->setDateTime(dateTime.toUTC());
     }
-    const auto *data = Data::instance();
-    populateComboBox(ruleUi.qslSentCombo, data->qslSentEnum, value);
-    populateComboBox(ruleUi.qslSentViaCombo, data->qslSentViaEnum, value);
-    populateComboBox(ruleUi.qslRcvdCombo, data->qslRcvdEnum, value);
-    populateComboBox(ruleUi.uploadStatusCombo, data->uploadStatusEnum, value);
-    populateComboBox(ruleUi.antPathCombo, data->antPathEnum, value);
-    populateComboBox(ruleUi.boolCombo, data->boolEnum, value);
-    populateComboBox(ruleUi.qsoCompleteCombo, data->qsoCompleteEnum, value);
-    populateComboBox(ruleUi.downloadStatusCombo, data->downloadStatusEnum, value);
-    populateComboBox(ruleUi.morseKeyTypeCombo, data->morseKeyTypeEnum, value);
-    populateComboBox(ruleUi.eqslAgCombo, data->eqslAgEnum, value);
+    populateComboBox(ruleUi.qslSentCombo, QSOFieldEnums::choices(QSOFieldEnums::QSL_SENT), value);
+    populateComboBox(ruleUi.qslSentViaCombo, QSOFieldEnums::choices(QSOFieldEnums::QSL_VIA, true), value);
+    populateComboBox(ruleUi.qslRcvdCombo, QSOFieldEnums::choices(QSOFieldEnums::QSL_RCVD), value);
+    populateComboBox(ruleUi.uploadStatusCombo, QSOFieldEnums::choices(QSOFieldEnums::UPLOAD_STATUS, true), value);
+    populateComboBox(ruleUi.antPathCombo, QSOFieldEnums::choices(QSOFieldEnums::ANT_PATH, true), value);
+    populateComboBox(ruleUi.boolCombo, QSOFieldEnums::choices(QSOFieldEnums::BOOLEAN, true), value);
+    populateComboBox(ruleUi.qsoCompleteCombo, QSOFieldEnums::choices(QSOFieldEnums::QSO_COMPLETE, true), value);
+    populateComboBox(ruleUi.downloadStatusCombo, QSOFieldEnums::choices(QSOFieldEnums::DOWNLOAD_STATUS, true), value);
+    populateComboBox(ruleUi.morseKeyTypeCombo, QSOFieldEnums::choices(QSOFieldEnums::MORSE_KEY_TYPE, true), value);
+    populateComboBox(ruleUi.eqslAgCombo, QSOFieldEnums::choices(QSOFieldEnums::EQSL_AG, true), value);
     auto *rangeEditor = new QSOFilterDateRangeEdit(value, stacked);
     stacked->addWidget(rangeEditor);
 

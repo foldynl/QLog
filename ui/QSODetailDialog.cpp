@@ -6,11 +6,15 @@
 #include <QDesktopServices>
 #include <QMessageBox>
 #include <QMovie>
+#include <QMetaProperty>
+#include <QStyle>
+#include "validationEngine/QSOValidationEngine.h"
 
 #include "QSODetailDialog.h"
 #include "ui_QSODetailDialog.h"
 #include "core/debug.h"
 #include "data/Data.h"
+#include "data/QSOFieldEnums.h"
 #include "PaperQSLDialog.h"
 #include "service/eqsl/Eqsl.h"
 #include "models/SqlListModel.h"
@@ -23,7 +27,6 @@
 
 MODULE_IDENTIFICATION("qlog.ui.qsodetaildialog");
 
-#define CHANGECSS "color: orange;"
 #define SAVE_BUTTON_TEXT 0
 #define EDIT_BUTTON_TEXT 1
 
@@ -53,26 +56,18 @@ QSODetailDialog::QSODetailDialog(const QSqlRecord &qso,
     connect(mapController.data(), &MapPageController::loaded,
             this, &QSODetailDialog::mapLoaded);
 
-    /* Edit Button */
-    editButton = new QPushButton(getButtonText(EDIT_BUTTON_TEXT));
-    ui->buttonBox->addButton(editButton, QDialogButtonBox::ActionRole);
-    connect(editButton, &QPushButton::clicked, this, &QSODetailDialog::editButtonPressed);
+    ui->buttonBox->addButton(ui->editButton, QDialogButtonBox::ActionRole);
+    ui->buttonBox->addButton(ui->resetButton, QDialogButtonBox::ActionRole);
+    ui->buttonBox->addButton(ui->lookupButton, QDialogButtonBox::ActionRole);
 
-    /* Reset Button */
-    resetButton = new QPushButton(tr("&Reset"));
-    ui->buttonBox->addButton(resetButton, QDialogButtonBox::ActionRole);
-    connect(resetButton, &QPushButton::clicked, this, &QSODetailDialog::resetButtonPressed);
-
-    /* Lookup Button */
-    lookupButton = new QPushButton(tr("&Lookup"));
-    ui->buttonBox->addButton(lookupButton, QDialogButtonBox::ActionRole);
-    connect(lookupButton, &QPushButton::clicked, this, &QSODetailDialog::lookupButtonPressed);
+    lookupIdleIcon = ui->lookupButton->icon();
     lookupButtonMovie = new QMovie(this);
     lookupButtonMovie->setFileName(":/icons/loading.gif");
     connect(lookupButtonMovie, &QMovie::frameChanged, this, [this]
     {
-          this->lookupButton->setIcon(this->lookupButtonMovie->currentPixmap());
-    });    lookupButtonWaitingStyle(false);
+        ui->lookupButton->setIcon(lookupButtonMovie->currentPixmap());
+    });
+    lookupButtonWaitingStyle(false);
 
     /* timeformat for DateTime */
     ui->dateTimeOnEdit->setDisplayFormat(locale.formatDateShortWithYYYY() + " " + locale.formatTimeLongWithoutTZ());
@@ -221,7 +216,7 @@ QSODetailDialog::QSODetailDialog(const QSqlRecord &qso,
     ui->qslEqslSentStatusBox->addItem(tr("Queued"), QVariant("Q"));
     ui->qslEqslSentStatusBox->addItem(tr("Ignored"), QVariant("I"));
 
-    QMapIterator<QString, QString> iter(Data::instance()->qslRcvdEnum);
+    QMapIterator<QString, QString> iter(QSOFieldEnums::choices(QSOFieldEnums::QSL_RCVD));
 
     while( iter.hasNext() )
     {
@@ -419,13 +414,14 @@ QSODetailDialog::QSODetailDialog(const QSqlRecord &qso,
     queryMemberList();
 
     enableWidgetChangeHandlers();
+    doValidation();
 }
 
 void QSODetailDialog::accept()
 {
     FCT_IDENTIFICATION;
 
-    if (editButton->text() == getButtonText(SAVE_BUTTON_TEXT) )
+    if ( ui->editButton->text() == getButtonText(SAVE_BUTTON_TEXT) )
     {
         QMessageBox::StandardButton reply;
         reply = QMessageBox::question(this, tr("Submit changes"), tr("Really submit all changes?"),
@@ -472,7 +468,7 @@ void QSODetailDialog::editButtonPressed()
 {
     FCT_IDENTIFICATION;
 
-    if ( editButton->text() == getButtonText(SAVE_BUTTON_TEXT) )
+    if ( ui->editButton->text() == getButtonText(SAVE_BUTTON_TEXT) )
     {
         QSODetailDialog::SubmitError error = submitAllChanges();
         if ( error == QSODetailDialog::SubmitCancelledByUser )
@@ -528,12 +524,9 @@ void QSODetailDialog::resetKeyPressed(QObject *inObject)
     FCT_IDENTIFICATION;
 
     QWidget *widget = qobject_cast<QWidget*>(inObject);
+    // The mapper restores the value on Escape; reset its edit highlight as well.
     if ( widget )
-    {
-        // datawidgetmapper resets a value when ESC is pressed
-        // therefore it is needed to reset stylesheet when resetKey (ESC) is pressed
-        widget->setStyleSheet("");
-    }
+        setHighlight(widget, "qsoEdited", false);
 }
 
 void QSODetailDialog::setReadOnlyMode(bool inReadOnly)
@@ -552,33 +545,25 @@ void QSODetailDialog::setReadOnlyMode(bool inReadOnly)
         {
             line->setReadOnly(inReadOnly);
             if ( inReadOnly )
-            {
-                line->setStyleSheet("");
-            }
+                setHighlight(line, "qsoEdited", false);
         }
         else if ( QTextEdit *edit = qobject_cast<QTextEdit*>(widget) )
         {
             edit->setReadOnly(inReadOnly);
             if ( inReadOnly )
-            {
-                edit->setStyleSheet("");
-            }
+                setHighlight(edit, "qsoEdited", false);
         }
         else if ( QDoubleSpinBox *spin = qobject_cast<QDoubleSpinBox*>(widget) )
         {
             spin->setReadOnly(inReadOnly);
             if ( inReadOnly )
-            {
-                spin->setStyleSheet("");
-            }
+                setHighlight(spin, "qsoEdited", false);
         }
         else if ( QDateTimeEdit *datetime = qobject_cast<QDateTimeEdit*>(widget) )
         {
             datetime->setReadOnly(inReadOnly);
             if ( inReadOnly )
-            {
-                datetime->setStyleSheet("");
-            }
+                setHighlight(datetime, "qsoEdited", false);
         }
         else if ( qobject_cast<QLabel*>(widget) )
         {
@@ -588,17 +573,13 @@ void QSODetailDialog::setReadOnlyMode(bool inReadOnly)
         {
             combo->setEnabled(!inReadOnly);
             if ( inReadOnly )
-            {
-                combo->setStyleSheet("");
-            }
+                setHighlight(combo, "qsoEdited", false);
         }
         else if ( widget )
         {
             widget->setEnabled(!inReadOnly);
             if ( inReadOnly )
-            {
-                widget->setStyleSheet("");
-            }
+                setHighlight(widget, "qsoEdited", false);
         }
     }
 
@@ -615,14 +596,14 @@ void QSODetailDialog::setReadOnlyMode(bool inReadOnly)
         ui->satNameEdit->setEnabled(true);
     }
 
-    editButton->setText((( inReadOnly) ? getButtonText(EDIT_BUTTON_TEXT)
+    ui->editButton->setText((( inReadOnly) ? getButtonText(EDIT_BUTTON_TEXT)
                                        : getButtonText(SAVE_BUTTON_TEXT) ));
 
     ui->timeLockButton->setEnabled(!inReadOnly);
     ui->freqLockButton->setEnabled(!inReadOnly);
-    resetButton->setEnabled(!inReadOnly);
+    ui->resetButton->setEnabled(!inReadOnly);
 
-    lookupButton->setEnabled(!inReadOnly && callbookManager.isActive());
+    ui->lookupButton->setEnabled(!inReadOnly && callbookManager.isActive());
 
     if ( ui->qslEqslReceiveStatusLabel->property("originvalue").toString() != "Y" )
     {
@@ -697,12 +678,12 @@ void QSODetailDialog::dateTimeOnChanged(const QDateTime &timeOn)
     if ( ui->timeLockButton->isChecked() )
     {
         ui->dateTimeOffEdit->setDateTime(timeOn.addMSecs(timeLockDiff));
-        ui->dateTimeOffEdit->setStyleSheet(CHANGECSS); //change handles are off, mark field as "changed" manually
+        setHighlight(ui->dateTimeOffEdit, "qsoEdited"); //change handles are off, mark field as "changed" manually
     }
     else if ( ui->dateTimeOffEdit->dateTime() < timeOn )
     {
         ui->dateTimeOffEdit->setDateTime(timeOn);
-        ui->dateTimeOffEdit->setStyleSheet(CHANGECSS); //change handles are off, mark field as "changed" manually
+        setHighlight(ui->dateTimeOffEdit, "qsoEdited"); //change handles are off, mark field as "changed" manually
     }
 
     ui->dateTimeOffEdit->blockSignals(false);
@@ -717,12 +698,12 @@ void QSODetailDialog::dateTimeOffChanged(const QDateTime &timeOff)
     if ( ui->timeLockButton->isChecked() )
     {
         ui->dateTimeOnEdit->setDateTime(timeOff.addMSecs(-timeLockDiff));
-        ui->dateTimeOnEdit->setStyleSheet(CHANGECSS); //change handles are off, mark field as "changed" manually
+        setHighlight(ui->dateTimeOnEdit, "qsoEdited"); //change handles are off, mark field as "changed" manually
     }
     else if ( ui->dateTimeOnEdit->dateTime() > timeOff )
     {
         ui->dateTimeOnEdit->setDateTime(timeOff);
-        ui->dateTimeOnEdit->setStyleSheet(CHANGECSS); //change handles are off, mark field as "changed" manually
+        setHighlight(ui->dateTimeOnEdit, "qsoEdited"); //change handles are off, mark field as "changed" manually
     }
 
     ui->dateTimeOnEdit->blockSignals(false);
@@ -739,7 +720,7 @@ void QSODetailDialog::freqTXChanged(double)
     {
         double shiftedRX = ui->freqTXEdit->value() - freqLockDiff;
         ui->freqRXEdit->setValue((shiftedRX < 0.0) ? 0.0 : shiftedRX);
-        ui->freqRXEdit->setStyleSheet(CHANGECSS); //change handles are off, mark field as "changed" manually
+        setHighlight(ui->freqRXEdit, "qsoEdited"); //change handles are off, mark field as "changed" manually
     }
 
     ui->freqRXEdit->blockSignals(false);
@@ -758,7 +739,7 @@ void QSODetailDialog::freqRXChanged(double)
     {
         double shiftedTX = ui->freqRXEdit->value() + freqLockDiff;
         ui->freqTXEdit->setValue((shiftedTX < 0.0) ? 0.0 : shiftedTX);
-        ui->freqTXEdit->setStyleSheet(CHANGECSS); //change handles are off, mark field as "changed" manually
+        setHighlight(ui->freqTXEdit, "qsoEdited"); //change handles are off, mark field as "changed" manually
     }
 
     ui->freqTXEdit->blockSignals(false);
@@ -868,32 +849,6 @@ bool QSODetailDialog::doValidation()
                                  !ui->callsignEdit->text().isEmpty() && !ui->callsignEdit->hasAcceptableInput(),
                                  tr("DX callsign has an incorrect format"));
 
-    allValid &= highlightInvalid(ui->freqTXLabel,
-                                 ui->freqTXEdit->value() == 0.0 && ui->bandTXCombo->currentIndex() == 0,
-                                 tr("TX Frequency or Band must be filled"));
-
-    const Band &bandTX = BandPlan::freq2Band(ui->freqTXEdit->value());
-    const QString &bandTXString = bandTX.name;
-
-    allValid &= highlightInvalid(ui->bandLabel,
-                                 ui->freqTXEdit->value() != 0.0 && ui->bandTXCombo->currentText() != bandTXString,
-                                 tr("TX Band should be ") + "<b>" + (bandTXString.isEmpty() ? "OOB" : bandTXString) + "</b>");
-
-    allValid &= highlightInvalid(ui->bandLabel,
-                                 ui->freqTXEdit->value() == 0.0 && ui->bandTXCombo->currentIndex() == 0,
-                                 tr("TX Frequency or Band must be filled"));
-
-    const Band &bandRX = BandPlan::freq2Band(ui->freqRXEdit->value());
-    const QString &bandRXString = bandRX.name;
-
-    allValid &= highlightInvalid(ui->bandLabel,
-                                 ui->freqRXEdit->value() != 0.0 && ui->bandRXCombo->currentText() != bandRXString,
-                                 tr("RX Band should be ") + "<b>" + (bandRXString.isEmpty() ? "OOB" : bandRXString) + "</b>");
-
-    allValid &= highlightInvalid(ui->gridLabel,
-                                 !ui->gridEdit->text().isEmpty() && !ui->gridEdit->hasAcceptableInput(),
-                                 tr("DX Grid has an incorrect format"));
-
     const DxccEntity &dxccEntity = Data::instance()->lookupDxccClublog(ui->callsignEdit->text(), ui->dateTimeOnEdit->dateTime());
 
     allValid &= highlightInvalid(ui->countryLabel,
@@ -916,6 +871,8 @@ bool QSODetailDialog::doValidation()
                                  !ui->vuccEdit->text().isEmpty() && !ui->vuccEdit->hasAcceptableInput(),
                                  tr("VUCC has an incorrect format"));
 
+    const Band bandTX = BandPlan::freq2Band(ui->freqTXEdit->value());
+    const Band bandRX = BandPlan::freq2Band(ui->freqRXEdit->value());
     const QString &expectedSatMode = (bandTX.satDesignator.isEmpty() || bandRX.satDesignator.isEmpty() ) ? ""
                                                                                                          : bandTX.satDesignator + bandRX.satDesignator;
     allValid &= highlightInvalid(ui->satModeLabel,
@@ -929,16 +886,8 @@ bool QSODetailDialog::doValidation()
     const DxccEntity &myDxccEntity = Data::instance()->lookupDxccClublog(ui->myCallsignEdit->text(), ui->dateTimeOnEdit->dateTime());
 
     allValid &= highlightInvalid(ui->myCallsignLabel,
-                                 ui->myCallsignEdit->text().isEmpty(),
-                                 tr("Own Callsign must not be empty"));
-
-    allValid &= highlightInvalid(ui->myCallsignLabel,
                                  !ui->myCallsignEdit->text().isEmpty() && !ui->myCallsignEdit->hasAcceptableInput(),
                                  tr("Own callsign has an incorrect format"));
-
-    allValid &= highlightInvalid(ui->myGridLabel,
-                                 !ui->myGridEdit->text().isEmpty() && !ui->myGridEdit->hasAcceptableInput(),
-                                 tr("DX Grid has an incorrect format"));
 
     allValid &= highlightInvalid(ui->myVUCCLabel,
                                  !ui->myVUCCEdit->text().isEmpty() && !ui->myVUCCEdit->hasAcceptableInput(),
@@ -1081,6 +1030,7 @@ bool QSODetailDialog::doValidation()
                                  ),
                                  tr("Date should be present for Paper Sent Status <b>Yes</b>"));
 
+    allValid &= validateConsistency();
     qCDebug(runtime) << "Validation result: " << allValid;
     return allValid;
 }
@@ -1371,17 +1321,27 @@ bool QSODetailDialog::highlightInvalid(QLabel *labelWidget, bool cond, const QSt
         currToolTip.remove(tr("<b>Warning: </b>") + toolTip + "<br>");
     }
 
-    if ( currToolTip.isEmpty() )
-    {
-        labelWidget->setStyleSheet("");
-    }
-    else
-    {
-        labelWidget->setStyleSheet("color: black; border-radius: 5px; background: yellow;");
-    }
+    setHighlight(labelWidget, "validationWarning", !currToolTip.isEmpty());
 
     labelWidget->setToolTip(currToolTip);
     return !cond;
+}
+
+void QSODetailDialog::setHighlight(QWidget *widget, const char *property, bool enabled)
+{
+    FCT_IDENTIFICATION;
+
+    if ( widget->property(property).toBool() == enabled )
+        return;
+    widget->setProperty(property, enabled);
+    // Qt does not refresh stylesheet selectors when a dynamic property changes.
+    widget->style()->unpolish(widget);
+    widget->style()->polish(widget);
+    for ( QWidget *child : widget->findChildren<QWidget *>() )
+    {
+        child->style()->unpolish(child);
+        child->style()->polish(child);
+    }
 }
 
 void QSODetailDialog::blockMappedWidgetSignals(bool inBlocking)
@@ -1496,7 +1456,7 @@ void QSODetailDialog::enableWidgetChangeHandlers()
             connect(line, &QLineEdit::textChanged, this, &QSODetailDialog::doValidation);
             connect(line, &QLineEdit::textChanged, this, [line]()
             {
-                line->setStyleSheet(CHANGECSS);
+                setHighlight(line, "qsoEdited");
             });
         }
         else if ( QTextEdit *edit = qobject_cast<QTextEdit*>(widget) )
@@ -1504,7 +1464,7 @@ void QSODetailDialog::enableWidgetChangeHandlers()
             connect(edit, &QTextEdit::textChanged, this, &QSODetailDialog::doValidation);
             connect(edit, &QTextEdit::textChanged, this, [edit]()
             {
-                edit->setStyleSheet(CHANGECSS);
+                setHighlight(edit, "qsoEdited");
             });
         }
         else if ( QDoubleSpinBox *spin = qobject_cast<QDoubleSpinBox*>(widget) )
@@ -1512,7 +1472,7 @@ void QSODetailDialog::enableWidgetChangeHandlers()
             connect(spin, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, &QSODetailDialog::doValidationDouble);
             connect(spin, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, [spin](double)
             {
-                spin->setStyleSheet(CHANGECSS);
+                setHighlight(spin, "qsoEdited");
             });
         }
         else if ( QDateTimeEdit *datetime = qobject_cast<QDateTimeEdit*>(widget) )
@@ -1520,7 +1480,7 @@ void QSODetailDialog::enableWidgetChangeHandlers()
             connect(datetime, &QDateTimeEdit::dateTimeChanged, this, &QSODetailDialog::doValidationDateTime);
             connect(datetime, &QDateTimeEdit::dateTimeChanged, this, [datetime](QDateTime)
             {
-                datetime->setStyleSheet(CHANGECSS);
+                setHighlight(datetime, "qsoEdited");
             });
         }
         else if ( QComboBox *combo = qobject_cast<QComboBox*>(widget) )
@@ -1528,7 +1488,7 @@ void QSODetailDialog::enableWidgetChangeHandlers()
             connect(combo, &QComboBox::currentTextChanged, this, &QSODetailDialog::doValidation);
             connect(combo, &QComboBox::currentTextChanged, this, [combo](QString)
             {
-                combo->setStyleSheet(CHANGECSS);
+                setHighlight(combo, "qsoEdited");
             });
         }
         else if ( SmartSearchBox *combo = qobject_cast<SmartSearchBox*>(widget) )
@@ -1536,7 +1496,7 @@ void QSODetailDialog::enableWidgetChangeHandlers()
             connect(combo, &SmartSearchBox::currentTextChanged, this, &QSODetailDialog::doValidation);
             connect(combo, &SmartSearchBox::currentTextChanged, this, [combo](QString)
             {
-                combo->setStyleSheet(CHANGECSS);
+                setHighlight(combo, "qsoEdited");
             });
         }
     }
@@ -1563,9 +1523,7 @@ void QSODetailDialog::lookupButtonWaitingStyle(bool isWaiting)
     {
         lookupButtonMovie->stop();
 
-        QIcon icon;
-        icon.addFile(QString::fromUtf8(":/icons/baseline-search-24px.svg"));
-        lookupButton->setIcon(icon);
+        ui->lookupButton->setIcon(lookupIdleIcon);
     }
 }
 
@@ -1576,7 +1534,7 @@ QSODetailDialog::SubmitError QSODetailDialog::submitAllChanges()
     if ( ! doValidation() )
     {
         QMessageBox::StandardButton reply;
-        reply = QMessageBox::question(this, tr("Validation"), tr("Yellow marked fields are invalid.<p>Nevertheless, save the changes?</p>"),
+        reply = QMessageBox::question(this, tr("Validation"), tr("Some fields need your attention.<p>Save the changes anyway?</p>"),
                                       QMessageBox::Yes|QMessageBox::No);
 
         if (reply != QMessageBox::Yes) return QSODetailDialog::SubmitCancelledByUser;
@@ -1601,9 +1559,9 @@ void QSODetailDialog::callbookLookupFinished()
 {
     FCT_IDENTIFICATION;
 
-    lookupButton->setEnabled(true);
-    resetButton->setEnabled(true);
-    editButton->setEnabled(true);
+    ui->lookupButton->setEnabled(true);
+    ui->resetButton->setEnabled(true);
+    ui->editButton->setEnabled(true);
     lookupButtonWaitingStyle(false);
 }
 
@@ -1611,9 +1569,9 @@ void QSODetailDialog::callbookLookupStart()
 {
     FCT_IDENTIFICATION;
 
-    lookupButton->setEnabled(false);
-    resetButton->setEnabled(false);
-    editButton->setEnabled(false);
+    ui->lookupButton->setEnabled(false);
+    ui->resetButton->setEnabled(false);
+    ui->editButton->setEnabled(false);
     lookupButtonWaitingStyle(true);
 }
 
@@ -1660,6 +1618,8 @@ const QString QSODetailDialog::getButtonText(int index) const
 void QSOEditMapperDelegate::setEditorData(QWidget *editor,
                                           const QModelIndex &index) const
 {
+    FCT_IDENTIFICATION;
+
     if ( editor->objectName() == "qslSentBox"
          || editor->objectName() == "qslSentViaBox"
          || editor->objectName() == "qslPaperSentStatusBox"
@@ -1719,9 +1679,7 @@ void QSOEditMapperDelegate::setEditorData(QWidget *editor,
         if ( label )
         {
             const bool confirmed = index.data().toString() == "Y";
-            label->setText(QStringLiteral("<span style='color:#ababab; font-size:20px'>%1</span>")
-                           .arg(confirmed ? QStringLiteral("&#10003;")
-                                          : QStringLiteral("&#10005;")));
+            label->setText(QString(QChar(confirmed ? 0x2713 : 0x2715)));
             label->setProperty("originvalue", index.data());
         }
         return;
@@ -1743,7 +1701,6 @@ void QSOEditMapperDelegate::setEditorData(QWidget *editor,
         {
             QString value = index.data().toString();
             textEdit->setPlainText(value);
-            textEdit->setAcceptRichText(false);
             return;
         }
     }
@@ -2243,4 +2200,73 @@ bool QSODetailDialog::LogbookModelPrivate::setData(const QModelIndex &index, con
     }
 
     return main_update_result && depend_update_result;
+}
+
+
+bool QSODetailDialog::validateConsistency()
+{
+    FCT_IDENTIFICATION;
+    QSqlRecord record = model->record(0);
+    QStringList columns;
+    QStringList enabled;
+    const QStringList configured = QSOValidationEngine::enabledRules();
+    for ( const QSOValidationRuleInfo &rule : QSOValidationEngine::rules() )
+        if ( rule.checkInDetail && configured.contains(rule.id) )
+        {
+            columns.append(rule.columns);
+            enabled.append(rule.id);
+        }
+    columns.removeDuplicates();
+    for ( const QString &name : columns )
+    {
+        const int column = record.indexOf(name);
+        QWidget *widget = mapper->mappedWidgetAt(column);
+        if ( !widget )
+            continue;
+        QByteArray property = mapper->mappedPropertyName(widget);
+        if ( property.isEmpty() )
+            property = widget->metaObject()->userProperty().name();
+        QVariant value = widget->property(property.constData());
+        if ( auto date = qobject_cast<QDateTimeEdit *>(widget) )
+            value = date->dateTime().toString("yyyy-MM-dd HH:mm:ss");
+        else if ( auto combo = qobject_cast<QComboBox *>(widget) )
+        {
+            if ( column == LogbookModel::COLUMN_PROP_MODE )
+                value = Data::instance()->propagationModeTextToID(combo->currentText());
+            else if ( column == LogbookModel::COLUMN_SAT_MODE )
+                value = Data::instance()->satModeTextToID(combo->currentText());
+            else if ( qobject_cast<SqlListModel *>(combo->model()) )
+                value = combo->currentData(Qt::UserRole + 1 + combo->modelColumn());
+        }
+        record.setValue(column, value);
+    }
+    const QSOValidationResult result = QSOValidationEngine::validateQSO(record, QSqlDatabase::database(), enabled);
+    const QHash<int, QLabel *> labels = {
+        {LogbookModel::COLUMN_TIME_ON, ui->timeOnLabel},
+        {LogbookModel::COLUMN_TIME_OFF, ui->timeOffLabel},
+        {LogbookModel::COLUMN_CALL, ui->callsignLabel},
+        {LogbookModel::COLUMN_FREQUENCY, ui->freqTXLabel},
+        {LogbookModel::COLUMN_FREQ_RX, ui->freqRXLabel},
+        {LogbookModel::COLUMN_BAND, ui->bandLabel},
+        {LogbookModel::COLUMN_BAND_RX, ui->bandLabel},
+        {LogbookModel::COLUMN_MODE, ui->modeLabel},
+        {LogbookModel::COLUMN_SUBMODE, ui->modeLabel},
+        {LogbookModel::COLUMN_STATION_CALLSIGN, ui->myCallsignLabel},
+        {LogbookModel::COLUMN_OPERATOR, ui->myOperatorCallsignLabel},
+        {LogbookModel::COLUMN_GRID, ui->gridLabel},
+        {LogbookModel::COLUMN_MY_GRIDSQUARE, ui->myGridLabel},
+        {LogbookModel::COLUMN_PROP_MODE, ui->propagationModeLabel},
+        {LogbookModel::COLUMN_SAT_MODE, ui->satModeLabel},
+        {LogbookModel::COLUMN_SAT_NAME, ui->satNameLabel}
+    };
+    for ( QLabel *label : labels )
+        highlightInvalid(label, false, QString());
+    if ( !result.error.isEmpty() )
+        highlightInvalid(ui->callsignLabel, true, result.error.toHtmlEscaped());
+    for ( const auto &item : result.items )
+        for ( const auto &finding : item.findings )
+            for ( const QString &field : finding.fields )
+                if ( QLabel *label = labels.value(record.indexOf(field)) )
+                    highlightInvalid(label, true, finding.message.toHtmlEscaped());
+    return result.error.isEmpty() && result.items.isEmpty();
 }

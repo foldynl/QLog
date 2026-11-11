@@ -5,6 +5,7 @@ TARGET = tst_qsofilterdetail
 INCLUDEPATH += $$PWD/../..
 SOURCES += tst_qsofilterdetail.cpp \
            ../../data/Accents.cpp \
+           ../../data/QSOFieldEnums.cpp \
            ../../core/QSOFilterManager.cpp \
            ../../core/QSOFilterDateRange.cpp \
            ../../core/LogLocale.cpp \

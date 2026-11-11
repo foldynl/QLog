@@ -619,53 +619,26 @@ bool LogbookModel::setData(const QModelIndex &index, const QVariant &value, int 
         }
 
         case COLUMN_SOTA_REF:
-        {
-            SOTAEntity sotaInfo = Data::instance()->lookupSOTA(value.toString());
-            if ( sotaInfo.summitCode.toUpper() == value.toString().toUpper()
-                 && !sotaInfo.summitName.isEmpty() )
-            {
-                depend_update_result = QSqlTableModel::setData(this->index(index.row(), COLUMN_ALTITUDE), sotaInfo.altm, role); // clazy:exclude=skipped-base-method
-            }
-            else
-            {
-                depend_update_result = QSqlTableModel::setData(this->index(index.row(), COLUMN_ALTITUDE), QVariant(), role); // clazy:exclude=skipped-base-method
-            }
-            break;
-        }
-
         case COLUMN_MY_SOTA_REF:
         {
-            SOTAEntity sotaInfo = Data::instance()->lookupSOTA(value.toString());
-            if ( sotaInfo.summitCode.toUpper() == value.toString().toUpper()
-                 && !sotaInfo.summitName.isEmpty() )
-            {
-                depend_update_result = QSqlTableModel::setData(this->index(index.row(), COLUMN_MY_ALTITUDE), sotaInfo.altm, role); // clazy:exclude=skipped-base-method
-            }
-            else
-            {
-                depend_update_result = QSqlTableModel::setData(this->index(index.row(), COLUMN_MY_ALTITUDE), QVariant(), role); // clazy:exclude=skipped-base-method
-            }
+            const SOTAEntity summit = Data::instance()->lookupSOTA(value.toString());
+            const ColumnID altitude = index.column() == COLUMN_SOTA_REF ? COLUMN_ALTITUDE : COLUMN_MY_ALTITUDE;
+            depend_update_result = QSqlTableModel::setData(this->index(index.row(), altitude), summit.altitudeFor(value.toString()), role); // clazy:exclude=skipped-base-method
             break;
         }
         case COLUMN_STATION_CALLSIGN:
+        case COLUMN_OPERATOR:
         {
-            DxccEntity dxccEntity = Data::instance()->lookupDxcc(value.toString().toUpper());
-
-            if ( dxccEntity.dxcc )
+            const QString station = QSqlTableModel::data(this->index(index.row(), COLUMN_STATION_CALLSIGN)).toString();
+            const QString operatorCall = QSqlTableModel::data(this->index(index.row(), COLUMN_OPERATOR)).toString();
+            const QString oldCall = Data::stationCallsign(station, operatorCall);
+            const QString newCall = Data::stationCallsign(index.column() == COLUMN_STATION_CALLSIGN ? value.toString() : station,
+                                                         index.column() == COLUMN_OPERATOR ? value.toString() : operatorCall);
+            if ( oldCall != newCall )
             {
-                depend_update_result = QSqlTableModel::setData(this->index(index.row(), COLUMN_MY_DXCC), dxccEntity.dxcc, role); // clazy:exclude=skipped-base-method
-                depend_update_result = depend_update_result && QSqlTableModel::setData(this->index(index.row(), COLUMN_MY_ITU_ZONE), dxccEntity.ituz, role); // clazy:exclude=skipped-base-method
-                depend_update_result = depend_update_result && QSqlTableModel::setData(this->index(index.row(), COLUMN_MY_CQ_ZONE), dxccEntity.cqz, role); // clazy:exclude=skipped-base-method
-                depend_update_result = depend_update_result && QSqlTableModel::setData(this->index(index.row(), COLUMN_MY_COUNTRY_INTL), dxccEntity.country, role); // clazy:exclude=skipped-base-method
-                depend_update_result = depend_update_result && QSqlTableModel::setData(this->index(index.row(), COLUMN_MY_COUNTRY), Data::removeAccents(dxccEntity.country), role); // clazy:exclude=skipped-base-method
-            }
-            else
-            {
-                depend_update_result = QSqlTableModel::setData(this->index(index.row(), COLUMN_MY_COUNTRY), QVariant(QString()),role); // clazy:exclude=skipped-base-method
-                depend_update_result = depend_update_result && QSqlTableModel::setData(this->index(index.row(), COLUMN_MY_CQ_ZONE), QVariant(QString()),role); // clazy:exclude=skipped-base-method
-                depend_update_result = depend_update_result && QSqlTableModel::setData(this->index(index.row(), COLUMN_MY_ITU_ZONE), QVariant(QString()),role); // clazy:exclude=skipped-base-method
-                depend_update_result = depend_update_result && QSqlTableModel::setData(this->index(index.row(), COLUMN_MY_DXCC), QVariant(QString()),role); // clazy:exclude=skipped-base-method
-                depend_update_result = depend_update_result && QSqlTableModel::setData(this->index(index.row(), COLUMN_MY_COUNTRY_INTL), QVariant(QString()),role); // clazy:exclude=skipped-base-method
+                const QVariantMap fields = Data::stationFields(Data::instance()->lookupDxcc(newCall));
+                for ( QVariantMap::const_iterator field = fields.constBegin(); field != fields.constEnd() && depend_update_result; ++field )
+                    depend_update_result = QSqlTableModel::setData(this->index(index.row(), fieldIndex(field.key())), field.value(), role);
             }
             break;
         }
@@ -703,6 +676,7 @@ bool LogbookModel::setData(const QModelIndex &index, const QVariant &value, int 
             case COLUMN_MY_GRIDSQUARE_EXT:
             case COLUMN_GRID_EXT:
             case COLUMN_STATION_CALLSIGN:
+            case COLUMN_OPERATOR:
                 main_update_result = QSqlTableModel::setData(index, ( !value.toString().isEmpty() ) ? value.toString().toUpper()
                                                                                                     : QVariant(), role);
                 break;

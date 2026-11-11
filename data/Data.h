@@ -34,74 +34,6 @@ public:
         PER_BAND = 2
     };
 
-    const QMap<QString, QString> qslSentEnum = {
-        {"Y", tr("Yes")},
-        {"N", tr("No")},
-        {"R", tr("Requested")},
-        {"Q", tr("Queued")},
-        {"I", tr("Invalid")}
-    };
-    const QMap<QString, QString> qslSentViaEnum = {
-        {"B", tr("Bureau")},
-        {"D", tr("Direct")},
-        {"E", tr("Electronic")},
-        {" ", tr("Blank")}
-    };
-    const QMap<QString, QString> qslRcvdEnum = {
-        {"Y", tr("Yes")},
-        {"N", tr("No")},
-        {"R", tr("Requested")},
-        {"I", tr("Invalid")}
-    };
-    const QMap<QString, QString> uploadStatusEnum = {
-        {"Y", tr("Yes")},
-        {"N", tr("No")},
-        {"M", tr("Modified")},
-        {" ", tr("Blank")}
-    };
-    const QMap<QString, QString> antPathEnum = {
-        {"G", tr("Grayline")},
-        {"O", tr("Other")},
-        {"S", tr("Short Path")},
-        {"L", tr("Long Path")},
-        {" ", tr("Blank")}
-    };
-    const QMap<QString, QString> boolEnum = {
-        {"Y", tr("Yes")},
-        {"N", tr("No")},
-        {" ", tr("Blank")}
-    };
-    const QMap<QString, QString> qsoCompleteEnum = {
-        {"Y", tr("Yes")},
-        {"N", tr("No")},
-        {"Nil", tr("Not Heard")},
-        {"?", tr("Uncertain")},
-        {" ", tr("Blank")}
-    };
-    const QMap<QString, QString> morseKeyTypeEnum = {
-        {"SK", tr("Straight Key")},
-        {"SS", tr("Sideswiper")},
-        {"BUG", tr("Mechanical semi-automatic keyer or Bug")},
-        {"FAB", tr("Mechanical fully-automatic keyer or Bug")},
-        {"SP", tr("Single Paddle")},
-        {"DP", tr("Dual Paddle")},
-        {"CPU", tr("Computer Driven")},
-        {" ", tr("Blank")}
-        };
-    const QMap<QString, QString> downloadStatusEnum = {
-        {"Y", tr("Yes")},
-        {"N", tr("No")},
-        {"I", tr("Invalid")},
-        {" ", tr("Blank")}
-    };
-
-    const QMap<QString, QString> eqslAgEnum = {
-        {"Y", tr("Confirmed (AG)")},
-        {"N", tr("Confirmed (no AG)")},
-        {"U", tr("Unknown")},
-        {" ", tr("Blank")}
-    };
-
     explicit Data(QObject *parent = nullptr);
     ~Data();
     static Data* instance()
@@ -145,10 +77,22 @@ public:
     static QString statusToText(const DxccStatus &status);
     static QString satelliteDxccStatusToText(const DxccStatus &status);
     static QString removeAccents(const QString &input);
-    static int getITUZMin();
-    static int getITUZMax();
-    static int getCQZMin();
-    static int getCQZMax();
+    static int getITUZMin()
+    {
+        return 1;
+    }
+    static int getITUZMax()
+    {
+        return 90;
+    }
+    static int getCQZMin()
+    {
+        return 1;
+    }
+    static int getCQZMax()
+    {
+        return 40;
+    }
     static QString debugFilename();
     static double MHz2UserFriendlyFreq(double,
                                        QString &unit,
@@ -191,6 +135,26 @@ public:
     QString propagationModeTextToID(const QString &propagationText) const { return propagationModes.key(propagationText);}
     QString propagationModeIDToText(const QString &propagationID) const { return propagationModes.value(propagationID);}
     DxccEntity lookupDxcc(const QString &callsign);
+    static QString stationCallsign(const QString &station, const QString &operatorCall)
+    {
+        const QString call = station.trimmed();
+        return (call.isEmpty() ? operatorCall.trimmed() : call).toUpper();
+    }
+    static QVariantMap stationFields(const DxccEntity &entity)
+    {
+        // A named DXCC 0 entry represents "None"; an empty entity is an unsuccessful lookup.
+        const bool known = entity.dxcc || !entity.country.isEmpty();
+        QVariantMap fields = stationCountryFields(known ? QVariant(entity.dxcc) : QVariant(), entity.country);
+        fields.insert("my_cq_zone", entity.dxcc ? QVariant(entity.cqz) : QVariant());
+        fields.insert("my_itu_zone", entity.dxcc ? QVariant(entity.ituz) : QVariant());
+        return fields;
+    }
+    static QVariantMap stationCountryFields(const QVariant &dxcc, const QString &country)
+    {
+        return {{"my_dxcc", dxcc},
+                {"my_country", dxcc.isNull() ? QVariant() : QVariant(removeAccents(country))},
+                {"my_country_intl", dxcc.isNull() ? QVariant() : QVariant(country)}};
+    }
     DxccEntity lookupDxccID(const int dxccID, const QString &callsign = QString());
     DxccEntity lookupDxccAD1C(const QString &callsign);
     DxccEntity lookupDxccIDAD1C(const int dxccID);
@@ -208,6 +172,15 @@ public:
     QPair<QString, QString> legacyMode(const QString &mode);
     QStringList submodesForMode(const QString &mode) const;
     bool isSubmodeForMode(const QString &mode, const QString &submode) const;
+    // Use an invocation-local catalog when checking many QSOs on a worker connection.
+    static bool isSubmodeForMode(const QString &mode, const QString &submode,
+                                 const QHash<QString, QString> &submodeParents)
+    {
+        if ( submode.isEmpty() )
+            return true;
+        const QHash<QString, QString>::const_iterator parent = submodeParents.constFind(submode);
+        return parent != submodeParents.constEnd() && parent.value() == mode;
+    }
     QStringList satModeList() { return satModes.values();}
     QStringList satModesIDList() { return satModes.keys(); }
     QString satModeTextToID(const QString &satModeText) { return satModes.key(satModeText);}

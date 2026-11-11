@@ -346,13 +346,17 @@ const Band BandPlan::resolveBand(double frequency, const QString &fallbackBandNa
 }
 
 const QList<Band> BandPlan::bandsList(const bool onlyDXCCBands,
-                                      const bool onlyEnabled)
+                                      const bool onlyEnabled,
+                                      QSqlDatabase database, bool *ok)
 {
     FCT_IDENTIFICATION;
 
     qCDebug(function_parameters) << onlyDXCCBands << onlyEnabled;
 
-    QSqlQuery query;
+    if ( ok )
+        *ok = false;
+
+    QSqlQuery query(database);
     QList<Band> ret;
 
     QString stmt(QLatin1String("SELECT name, start_freq, end_freq, sat_designator "
@@ -386,13 +390,13 @@ const QList<Band> BandPlan::bandsList(const bool onlyDXCCBands,
 
     if ( ! query.prepare(stmt) )
     {
-        qWarning() << "Cannot prepare Select statement";
+        qCWarning(runtime) << "Cannot prepare Select statement" << query.lastError();
         return ret;
     }
 
     if ( ! query.exec() )
     {
-        qWarning() << "Cannot execute select statement" << query.lastError();
+        qCWarning(runtime) << "Cannot execute select statement" << query.lastError();
         return ret;
     }
 
@@ -405,6 +409,11 @@ const QList<Band> BandPlan::bandsList(const bool onlyDXCCBands,
         band.satDesignator = query.value(3).toString();
         ret << band;
     }
+
+    if ( query.lastError().isValid() )
+        qCWarning(runtime) << "Cannot finish reading bands" << query.lastError();
+    else if ( ok )
+        *ok = true;
 
     return ret;
 }

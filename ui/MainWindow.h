@@ -20,6 +20,8 @@ class MainWindow;
 class QLabel;
 class WsjtxUDPReceiver;
 class AdifRecoveryManager;
+class QSOValidationEngine;
+class QSOValidationDialog;
 
 class MainWindow : public QMainWindow {
     Q_OBJECT
@@ -31,6 +33,7 @@ public:
     void closeEvent(QCloseEvent* event) override;
     void keyReleaseEvent(QKeyEvent *event) override;
     void changeEvent(QEvent *event) override;
+    bool eventFilter(QObject *watched, QEvent *event) override;
 
     QList<QAction *> getUserDefinedShortcutActionList();
     QStringList getBuiltInStaticShortcutList() const;
@@ -65,6 +68,8 @@ private slots:
     void cwKeyerDisconnectProfile(QString);
     void showSettings();
     void showStatistics();
+    void showQSOValidation();
+    void updateQSOValidationStatus();
     void importLog();
     void exportLog();
     void showAwards();
@@ -130,6 +135,9 @@ private:
     bool isFusionStyle;
     ClubLogUploader* clublogRT;
     AdifRecoveryManager* adifRecoveryManager;
+    QSOValidationEngine *validationEngine;
+    QSOValidationDialog *validationDialog = nullptr;
+    bool validationResultsPending = false;
     WsjtxUDPReceiver* wsjtx;
     QActionGroup *seqGroup;
     QActionGroup *dupeGroup;

@@ -2,6 +2,10 @@
 <ui version="4.0">
  <class>QSODetailDialog</class>
  <widget class="QDialog" name="QSODetailDialog">
+  <property name="styleSheet">
+   <string notr="true">QLabel[validationWarning="true"] { color: black; border-radius: 5px; background: yellow; }
+*[qsoEdited="true"], *[qsoEdited="true"] * { color: orange; }</string>
+  </property>
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -1795,6 +1799,10 @@
            </item>
            <item>
             <widget class="QLabel" name="qslLotwReceiveStatusLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #ababab; font-size: 20px;</string>
+             </property>
+             <property name="textFormat"><enum>Qt::PlainText</enum></property>
              <property name="text">
               <string>-</string>
              </property>
@@ -2003,6 +2011,10 @@
            </item>
            <item>
             <widget class="QLabel" name="qslEqslReceiveStatusLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #ababab; font-size: 20px;</string>
+             </property>
+             <property name="textFormat"><enum>Qt::PlainText</enum></property>
              <property name="text">
               <string>-</string>
              </property>
@@ -2303,17 +2315,39 @@
     </layout>
    </item>
    <item>
-    <widget class="QDialogButtonBox" name="buttonBox">
-     <property name="orientation">
-      <enum>Qt::Horizontal</enum>
-     </property>
-     <property name="standardButtons">
-      <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
-     </property>
-     <property name="centerButtons">
-      <bool>false</bool>
-     </property>
-    </widget>
+    <layout class="QHBoxLayout" name="buttonLayout">
+     <item>
+      <widget class="QPushButton" name="editButton">
+       <property name="text"><string>&amp;Edit</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="resetButton">
+       <property name="text"><string>&amp;Reset</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="lookupButton">
+       <property name="icon">
+        <iconset resource="../res/icons/icons.qrc"><normaloff>:/icons/baseline-search-24px.svg</normaloff>:/icons/baseline-search-24px.svg</iconset>
+       </property>
+       <property name="text"><string>&amp;Lookup</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QDialogButtonBox" name="buttonBox">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="standardButtons">
+        <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
+       </property>
+       <property name="centerButtons">
+        <bool>false</bool>
+       </property>
+      </widget>
+     </item>
+    </layout>
    </item>
   </layout>
  </widget>
@@ -2435,6 +2469,10 @@
   <tabstop>stationTableWidget</tabstop>
   <tabstop>qslReceivedMsgEdit</tabstop>
   <tabstop>qslSentMsgEdit</tabstop>
+  <tabstop>editButton</tabstop>
+  <tabstop>resetButton</tabstop>
+  <tabstop>lookupButton</tabstop>
+  <tabstop>buttonBox</tabstop>
  </tabstops>
  <resources>
   <include location="../res/icons/icons.qrc"/>
@@ -2792,6 +2830,24 @@
     </hint>
    </hints>
   </connection>
+  <connection>
+   <sender>editButton</sender>
+   <signal>clicked()</signal>
+   <receiver>QSODetailDialog</receiver>
+   <slot>editButtonPressed()</slot>
+  </connection>
+  <connection>
+   <sender>resetButton</sender>
+   <signal>clicked()</signal>
+   <receiver>QSODetailDialog</receiver>
+   <slot>resetButtonPressed()</slot>
+  </connection>
+  <connection>
+   <sender>lookupButton</sender>
+   <signal>clicked()</signal>
+   <receiver>QSODetailDialog</receiver>
+   <slot>lookupButtonPressed()</slot>
+  </connection>
  </connections>
  <slots>
   <slot>modeChanged(QString)</slot>
@@ -2814,5 +2870,8 @@
   <slot>potaChanged(QString)</slot>
   <slot>myPOTAChanged(QString)</slot>
   <slot>callsignEditFinished()</slot>
+  <slot>editButtonPressed()</slot>
+  <slot>resetButtonPressed()</slot>
+  <slot>lookupButtonPressed()</slot>
  </slots>
 </ui>

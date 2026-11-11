@@ -1,0 +1,5 @@
+<RCC>
+ <qresource prefix="/res/data">
+  <file alias="propagation_modes.json">../../res/data/propagation_modes.json</file>
+ </qresource>
+</RCC>

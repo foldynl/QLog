@@ -2372,6 +2372,16 @@ void LogParam::setQslLabelFontSizeData(double size)
     setParam("qsllabel/font_size_data", size);
 }
 
+bool LogParam::qsoValidationRuleEnabled(const QString &id, bool defaultValue)
+{
+    return getParam("qsovalidation/rules/rule" + id, defaultValue).toBool();
+}
+
+bool LogParam::setQSOValidationRuleEnabled(const QString &id, bool enabled)
+{
+    return setParam("qsovalidation/rules/rule" + id, enabled);
+}
+
 bool LogParam::setParam(const QString &name, const QVariant &value)
 {
     FCT_IDENTIFICATION;

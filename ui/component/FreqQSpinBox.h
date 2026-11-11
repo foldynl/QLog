@@ -13,7 +13,7 @@ class FreqQSpinBox : public BaseDoubleSpinBox
     Q_OBJECT
 
 public:
-    FreqQSpinBox(QWidget *parent = nullptr);
+    FreqQSpinBox(QWidget *parent = nullptr, bool loadBandList = true);
     virtual ~FreqQSpinBox() {};
     void setSelectionModeEnabled(bool enabled);
     void setMousePositionStepEnabled(bool enabled);

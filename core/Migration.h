@@ -15,7 +15,7 @@ public:
     bool run(QString *backupSnapshot = nullptr);
     QString errorString() const { return error; }
 
-    static constexpr int latestVersion = 44;
+    static constexpr int latestVersion = 45;
 
 private:
     bool failMigration(const QString &message);
