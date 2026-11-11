@@ -1,4 +1,5 @@
 TBC - 0.55.0
+- Fixed Halt Button when F2-F7 are used (issue #1228)
 
 2026/11/06 - 0.54.2
 - Fixed inaccessible rig and rotator error dialogs. (PR #1237 @aa5sh)
