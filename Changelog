@@ -1,4 +1,8 @@
 TBC - 0.55.0
+- [NEW] BandMap - Added Editable Notes to spot
+- [NEW] BandMap - Emphasize hovered spots and their connectors
+- [NEW] BandMap - Add native drag panning and preserve navigation behavior
+- [NEW] DX Cluster - Add optional comment takeover for new QSOs
 - Fixed Halt Button when F2-F7 are used (issue #1228)
 
 2026/11/06 - 0.54.2
