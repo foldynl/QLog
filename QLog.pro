@@ -10,7 +10,7 @@ greaterThan(QT_MAJOR_VERSION, 5): QT += widgets
 
 TARGET = qlog
 TEMPLATE = app
-VERSION = 0.54.2
+VERSION = 0.55.0dev
 
 DEFINES += VERSION=\\\"$$VERSION\\\"
 
