@@ -39,6 +39,7 @@ QSOFilterDetail::QSOFilterDetail(const QString &filterName, QWidget *parent, boo
     FCT_IDENTIFICATION;
 
     ui->setupUi(this);
+    ui->parameterTitleLabel->hide();
     ui->conditionsWidget->installEventFilter(this);
     ui->parameterButtonBox->hide();
     ui->periodErrorLabel->hide();
@@ -63,9 +64,16 @@ QSOFilterDetail::QSOFilterDetail(const QString &filterName, QWidget *parent, boo
 QSOFilterDetail::QSOFilterDetail(const QSOFilter &filter, QWidget *parent)
     : QSOFilterDetail(QString(), parent)
 {
+    FCT_IDENTIFICATION;
+
     parametersOnly = true;
     filterName = filter.filterName;
     setWindowTitle(tr("Filter Parameters: %1").arg(filterName));
+    ui->parameterTitleLabel->setText(windowTitle());
+    ui->parameterTitleLabel->show();
+    setProperty("parameterPopup", true);
+    // Reapply the Designer stylesheet after selecting the popup presentation.
+    setStyleSheet(styleSheet());
     ui->filterNameLabel->hide();
     ui->filterLineEdit->hide();
     ui->matchingCombo->hide();
@@ -80,7 +88,8 @@ QSOFilterDetail::QSOFilterDetail(const QSOFilter &filter, QWidget *parent)
         loadFilter(QSOFilterManager::instance()->getFilter(filterName));
     });
     loadFilter(filter);
-    setWindowFlags(Qt::Popup);
+    setWindowFlags(Qt::Popup | Qt::FramelessWindowHint);
+    setAttribute(Qt::WA_TranslucentBackground);
     adjustSize();
 }
 

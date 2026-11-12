@@ -18,7 +18,6 @@
 QFrame#noteCard {
  background: palette(window);
  border: 1px solid palette(mid);
- border-top: 2px solid palette(highlight);
  border-radius: 8px;
 }
 QPlainTextEdit#noteEdit {
