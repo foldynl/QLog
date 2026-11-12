@@ -117,7 +117,7 @@ ClubLogUploader::~ClubLogUploader()
 {
     FCT_IDENTIFICATION;
 
-    abortRequest();
+    ClubLogUploader::abortRequest();
 }
 
 bool ClubLogUploader::sendRealtimeRequest(const OnlineUploadCommand command,

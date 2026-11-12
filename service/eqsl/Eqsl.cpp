@@ -97,7 +97,7 @@ EQSLUploader::~EQSLUploader()
 {
     FCT_IDENTIFICATION;
 
-    abortRequest();
+    EQSLUploader::abortRequest();
 }
 
 void EQSLUploader::uploadNextQSO()
