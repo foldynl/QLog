@@ -29,6 +29,7 @@
 #include "data/WWVSpot.h"
 #include "data/ToAllSpot.h"
 #include "ui/ColumnSettingDialog.h"
+#include "ui/component/StyleItemDelegate.h"
 #include "core/CredentialStore.h"
 #include "ui/InputPasswordDialog.h"
 #include "ui/SpotCommentDialog.h"
@@ -631,6 +632,7 @@ DxWidget::DxWidget(QWidget *parent) :
     separator->setSeparator(true);
 
     ui->dxTable->setModel(dxTableProxyModel);
+    ui->dxTable->setItemDelegate(new HoverRowDelegate<>(ui->dxTable));
     ui->dxTable->addAction(ui->actionFilter);
     ui->dxTable->addAction(ui->actionSearch);
     ui->dxTable->addAction(ui->actionDisplayedColumns);

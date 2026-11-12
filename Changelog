@@ -1,5 +1,6 @@
 TBC - 0.55.0
 - [NEW] Added QSO Validation Checker
+- [NEW] Highlight hovered rows in DX Cluster, Alerts, WSJT-X, ON4KST and logbook
 - [NEW] BandMap - Added Editable Notes to spot
 - [NEW] BandMap - Emphasize hovered spots and their connectors
 - [NEW] BandMap - Added native drag panning and preserve navigation behavior

@@ -19,10 +19,44 @@
 #include <QLineEdit>
 #include <QMessageBox>
 #include <QAbstractItemView>
+#include <QTableView>
+#include <QCursor>
+#include <QFontMetrics>
 
 #include "core/LogLocale.h"
 #include "data/Gridsquare.h"
 #include "ui/component/BaseDoubleSpinBox.h"
+
+// Whole-row hover repainting relies on QAbstractItemView::SelectRows.
+template<class Delegate = QStyledItemDelegate>
+class HoverRowDelegate : public Delegate
+{
+public:
+    template<typename... Args>
+    explicit HoverRowDelegate(QTableView *table, const Args &... args) :
+        Delegate(args..., table), table(table)
+    {
+        table->setMouseTracking(true);
+    }
+
+protected:
+    void initStyleOption(QStyleOptionViewItem *option, const QModelIndex &index) const override
+    {
+        Delegate::initStyleOption(option, index);
+        if ( !table->viewport()->underMouse() )
+            return;
+
+        const QPoint position = table->viewport()->mapFromGlobal(QCursor::pos());
+        if ( table->rowAt(position.y()) == index.row() )
+        {
+            option->font.setBold(true);
+            option->fontMetrics = QFontMetrics(option->font);
+        }
+    }
+
+private:
+    QTableView *table;
+};
 
 class CallsignDelegate : public QStyledItemDelegate {
 public:

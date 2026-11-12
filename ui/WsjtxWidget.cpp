@@ -108,14 +108,15 @@ WsjtxWidget::WsjtxWidget(QWidget *parent) :
     proxyModel->setSortRole(Qt::UserRole);
 
     ui->tableView->setModel(proxyModel);
+    ui->tableView->setItemDelegate(new HoverRowDelegate<>(ui->tableView));
     ui->tableView->setSortingEnabled(true);
     ui->tableView->sortByColumn(WsjtxTableModel::COLUMN_ACTIVITY, Qt::DescendingOrder);
     ui->tableView->setItemDelegateForColumn(WsjtxTableModel::COLUMN_ACTIVITY,
                                             new WsjtxActivityDelegate(ui->tableView));
     ui->tableView->setItemDelegateForColumn(WsjtxTableModel::COLUMN_DISTANCE,
-                                            new DistanceFormatDelegate(1, 0.1, ui->tableView));
+                                            new HoverRowDelegate<DistanceFormatDelegate>(ui->tableView, 1, 0.1));
     ui->tableView->setItemDelegateForColumn(WsjtxTableModel::COLUMN_FREQUENCY,
-                                            new UnitFormatDelegate("", 6, 0.001, ui->tableView));
+                                            new HoverRowDelegate<UnitFormatDelegate>(ui->tableView, QString(), 6, 0.001));
     ui->tableView->horizontalHeader()->setSectionsMovable(true);
     ui->tableView->addAction(ui->actionFilter);
     ui->tableView->addAction(ui->actionDisplayedColumns);

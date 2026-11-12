@@ -6,6 +6,7 @@
 #include "AlertSettingDialog.h"
 #include "ui/ColumnSettingDialog.h"
 #include "core/LogParam.h"
+#include "ui/component/StyleItemDelegate.h"
 
 MODULE_IDENTIFICATION("qlog.ui.alertwidget");
 
@@ -25,6 +26,7 @@ AlertWidget::AlertWidget(QWidget *parent) :
     proxyModel->setSortRole(Qt::UserRole);
 
     ui->alertTableView->setModel(proxyModel);
+    ui->alertTableView->setItemDelegate(new HoverRowDelegate<>(ui->alertTableView));
     ui->alertTableView->setSortingEnabled(true);
     ui->alertTableView->sortByColumn(AlertTableModel::COLUMN_UPDATED, Qt::DescendingOrder);
     ui->alertTableView->horizontalHeader()->setSectionsMovable(true);
