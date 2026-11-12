@@ -2,9 +2,15 @@ TBC - 0.55.0
 - [NEW] Added QSO Validation Checker
 - [NEW] BandMap - Added Editable Notes to spot
 - [NEW] BandMap - Emphasize hovered spots and their connectors
-- [NEW] BandMap - Add native drag panning and preserve navigation behavior
-- [NEW] DX Cluster - Add optional comment takeover for new QSOs
+- [NEW] BandMap - Added native drag panning and preserve navigation behavior
+- [NEW] DX Cluster - Added optional comment takeover for new QSOs
+- [NEW] QSO Upload - Added upload monitoring
+- [CHANGED] - eQSL - Process uploads individually and preserve partial results
+- [CHANGED] - QSO Upload - Removed unnecessary Club Log dependency on LoTW
+- [CHANGED] - Club Log Realtime Upload - Disable realtime uploads after HTTP 403
 - Fixed Halt Button when F2-F7 are used (issue #1228)
+- Fixed Upload QSO dependencies overriding No status
+- Fixed Club Log callsign for station profile filter
 
 2026/11/06 - 0.54.2
 - Fixed inaccessible rig and rotator error dialogs. (PR #1237 @aa5sh)
