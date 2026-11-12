@@ -5,6 +5,7 @@ TBC - 0.55.0
 - [NEW] BandMap - Emphasize hovered spots and their connectors
 - [NEW] BandMap - Added native drag panning and preserve navigation behavior
 - [NEW] DX Cluster - Added optional comment takeover for new QSOs
+- [NEW] DX Cluster - Keep DX Cluster spots stable on hover
 - [NEW] QSO Upload - Added upload monitoring
 - [CHANGED] - eQSL - Process uploads individually and preserve partial results
 - [CHANGED] - QSO Upload - Removed unnecessary Club Log dependency on LoTW

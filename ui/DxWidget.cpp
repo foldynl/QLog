@@ -5,6 +5,11 @@
 #include <QActionGroup>
 #include <QAbstractItemView>
 #include <QToolTip>
+#include <QCursor>
+#include <QPersistentModelIndex>
+#include <QScrollBar>
+#include <QPainter>
+#include <QStyle>
 
 #ifdef Q_OS_WIN
 #include <Ws2tcpip.h>
@@ -45,6 +50,45 @@
 #define RECONNECT_TIMEOUT 10000
 
 MODULE_IDENTIFICATION("qlog.ui.dxwidget");
+
+class DxSpotDelegate : public HoverRowDelegate<>
+{
+public:
+    explicit DxSpotDelegate(QTableView *table) : HoverRowDelegate<>(table) {}
+
+    void shiftStripePattern(int rows)
+    {
+        if ( rows % 2 )
+            invertStripes = !invertStripes;
+    }
+
+    void resetStripePattern()
+    {
+        invertStripes = false;
+    }
+
+    void paint(QPainter *painter, const QStyleOptionViewItem &option,
+               const QModelIndex &index) const override
+    {
+        if ( !invertStripes )
+        {
+            HoverRowDelegate<>::paint(painter, option, index);
+            return;
+        }
+
+        QStyleOptionViewItem adjusted(option);
+        adjusted.features ^= QStyleOptionViewItem::Alternate;
+        // QTableView paints the row background before calling the delegate.
+        painter->fillRect(adjusted.rect, adjusted.palette.brush(
+            adjusted.features.testFlag(QStyleOptionViewItem::Alternate) ? QPalette::AlternateBase : QPalette::Base));
+        QStyle *style = adjusted.widget ? adjusted.widget->style() : QApplication::style();
+        style->drawPrimitive(QStyle::PE_PanelItemViewRow, &adjusted, painter, adjusted.widget);
+        HoverRowDelegate<>::paint(painter, adjusted, index);
+    }
+
+private:
+    bool invertStripes = false;
+};
 
 QString dxClusterDefaultUsername()
 {
@@ -632,7 +676,10 @@ DxWidget::DxWidget(QWidget *parent) :
     separator->setSeparator(true);
 
     ui->dxTable->setModel(dxTableProxyModel);
-    ui->dxTable->setItemDelegate(new HoverRowDelegate<>(ui->dxTable));
+    DxSpotDelegate *dxDelegate = new DxSpotDelegate(ui->dxTable);
+    ui->dxTable->setItemDelegate(dxDelegate);
+    connect(dxTableProxyModel, &QAbstractItemModel::modelReset, dxDelegate, &DxSpotDelegate::resetStripePattern);
+    ui->dxTable->installEventFilter(this);
     ui->dxTable->addAction(ui->actionFilter);
     ui->dxTable->addAction(ui->actionSearch);
     ui->dxTable->addAction(ui->actionDisplayedColumns);
@@ -1670,6 +1717,13 @@ bool DxWidget::eventFilter(QObject *object, QEvent *event)
 {
     FCT_IDENTIFICATION;
 
+    if ( object == ui->dxTable && event->type() == QEvent::Leave )
+    {
+        static_cast<DxSpotDelegate *>(ui->dxTable->itemDelegate())->resetStripePattern();
+        ui->dxTable->scrollToTop();
+        ui->dxTable->viewport()->update();
+    }
+
     if ( (object == ui->serverSelect || object == ui->serverSelect->popup())
          && event->type() == QEvent::KeyPress )
     {
@@ -2178,8 +2232,27 @@ void DxWidget::processDxSpot(const QString &spotter,
          && Data::instance()->matchesDxccLogStatus(spot, logStatusFilter)
         )
     {
+        QPersistentModelIndex hoveredSpot;
+        int hoveredTop = 0;
+        if ( ui->dxTable->viewport()->underMouse() )
+        {
+            hoveredSpot = ui->dxTable->indexAt(ui->dxTable->viewport()->mapFromGlobal(QCursor::pos()));
+            hoveredTop = ui->dxTable->visualRect(hoveredSpot).top();
+        }
+        const int hoveredRow = hoveredSpot.row();
+
         if ( dxTableModel->addEntry(spot, deduplicateSpots, deduplicatetime, deduplicatefreq) )
+        {
+            if ( hoveredSpot.isValid() )
+            {
+                static_cast<DxSpotDelegate *>(ui->dxTable->itemDelegate())->shiftStripePattern(hoveredSpot.row() - hoveredRow);
+                // Preserve the spot's pixel position, including partially visible rows.
+                const int scrollDelta = ui->dxTable->visualRect(hoveredSpot).top() - hoveredTop;
+                QScrollBar *scrollBar = ui->dxTable->verticalScrollBar();
+                scrollBar->setValue(scrollBar->value() + scrollDelta);
+            }
             emit newFilteredSpot(spot);
+        }
     }
 }
 
