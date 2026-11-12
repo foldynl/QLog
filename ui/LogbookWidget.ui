@@ -227,14 +227,14 @@
      </item>
      <item>
       <widget class="QTableQSOView" name="contactTable">
-       <property name="styleSheet">
-        <string notr="true">QToolTip {}</string>
-       </property>
        <property name="focusPolicy">
         <enum>Qt::ClickFocus</enum>
        </property>
        <property name="contextMenuPolicy">
         <enum>Qt::ActionsContextMenu</enum>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QToolTip {}</string>
        </property>
        <property name="editTriggers">
         <set>QAbstractItemView::EditKeyPressed</set>
@@ -273,8 +273,7 @@
   </layout>
   <action name="actionDeleteContact">
    <property name="icon">
-    <iconset theme="edit-delete">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="edit-delete"/>
    </property>
    <property name="text">
     <string>Delete</string>
@@ -364,8 +363,7 @@
   </action>
   <action name="actionExportAs">
    <property name="icon">
-    <iconset theme="document-export">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="document-export"/>
    </property>
    <property name="text">
     <string>Export Selected</string>

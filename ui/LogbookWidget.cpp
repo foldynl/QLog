@@ -293,6 +293,7 @@ LogbookWidget::LogbookWidget(QWidget *parent) :
     }
     ui->contactTable->setSortingEnabled(true);
     ui->contactTable->horizontalHeader()->setSectionsMovable(true);
+    ui->contactTable->horizontalHeader()->setStretchLastSection(true);
     ui->contactTable->setStyle(new ProxyStyle(ui->contactTable->style()));
     ui->contactTable->installEventFilter(this);
     setDefaultSort();
