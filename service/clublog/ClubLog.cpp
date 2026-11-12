@@ -279,7 +279,12 @@ void ClubLogUploader::processReply(QNetworkReply* reply)
 {
     FCT_IDENTIFICATION;
 
-    activeReplies.removeAll(reply);
+    // abortRequest() removes replies before aborting them; ignore late completions too.
+    if ( !activeReplies.removeOne(reply) )
+    {
+        reply->deleteLater();
+        return;
+    }
 
     int replyStatusCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
     const QString messageType = reply->property("messageType").toString();
@@ -294,6 +299,24 @@ void ClubLogUploader::processReply(QNetworkReply* reply)
         qCDebug(runtime) << "Clublog error URL " << reply->request().url().toString();
         qCDebug(runtime) << "Clublog error" << reply->errorString();
         qCDebug(runtime) << "HTTP Status Code" << replyStatusCode;
+
+        if ( replyStatusCode == 403 && messageType != "uploadADIFFile"
+             && reply->error() != QNetworkReply::OperationCanceledError )
+        {
+            // Disable durably before abort() can synchronously re-enter this slot.
+            saveUploadImmediatelyConfig(false);
+            abortRequest();
+            const QString reason = QString::fromUtf8(reply->readAll()).trimmed().left(1024);
+            emit uploadError(tr("Club Log denied access for callsign %1. Automatic QSO uploads have been turned off."
+                                "<br><br>Open Settings and check your Club Log email, password and callsign. "
+                                "Use an application password generated on the Club Log website. "
+                                "After correcting the settings, turn on Immediately Upload again."
+                                "<br><br>Club Log response: %2")
+                             .arg(reply->property("uploadCallsign").toString().toHtmlEscaped(),
+                                  (reason.isEmpty() ? reply->errorString() : reason).toHtmlEscaped()));
+            reply->deleteLater();
+            return;
+        }
 
         if ( reply->error() != QNetworkReply::OperationCanceledError )
             emit uploadError(tr("Clublog Operation for Callsign %1 failed.<br>%2").arg(reply->property("uploadCallsign").toString(),

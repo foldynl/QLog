@@ -23,8 +23,9 @@ public:
         open(QIODevice::ReadOnly);
     }
 
-    void complete(int status = 200)
+    void complete(int status = 200, const QByteArray &response = QByteArray())
     {
+        body = response;
         setAttribute(QNetworkRequest::HttpStatusCodeAttribute, status);
         if ( status >= 400 )
             setError(QNetworkReply::ContentAccessDenied, QStringLiteral("Scripted rejection"));
@@ -34,13 +35,28 @@ public:
 
     void abort() override
     {
+        aborted = true;
         setError(QNetworkReply::OperationCanceledError, QStringLiteral("Scripted cancellation"));
         setFinished(true);
         emit finished();
     }
 
+    bool aborted = false;
+
 protected:
-    qint64 readData(char *, qint64) override { return -1; }
+    qint64 readData(char *data, qint64 maxSize) override
+    {
+        const qint64 size = qMin(maxSize, qint64(body.size()) - offset);
+        if ( size <= 0 )
+            return -1;
+        memcpy(data, body.constData() + offset, size);
+        offset += size;
+        return size;
+    }
+
+private:
+    QByteArray body;
+    qint64 offset = 0;
 };
 
 class ScriptedNetwork : public QNetworkAccessManager
@@ -87,6 +103,10 @@ private slots:
     void operatorFallback();
     void newQSOUsesOperatorFallback();
     void deletionUsesOperatorFallback();
+    void forbiddenDisablesRealtime_data();
+    void forbiddenDisablesRealtime();
+    void serverFailureKeepsRealtimeEnabled();
+    void forbiddenBatchKeepsRealtimeEnabled();
 
 private:
     QSqlRecord original;
@@ -479,6 +499,84 @@ void ClubLogUploaderTest::deletionUsesOperatorFallback()
     QCOMPARE(fixture.network->urls.size(), 1);
     QCOMPARE(fixture.network->urls.first().path(), QString("/delete.php"));
     QCOMPARE(fixture.network->bodies.first().queryItemValue("callsign"), QString("OK1ABC"));
+}
+
+void ClubLogUploaderTest::forbiddenDisablesRealtime_data()
+{
+    QTest::addColumn<int>("command");
+    QTest::newRow("insert") << int(ClubLogUploader::INSERT_QSO);
+    QTest::newRow("update") << int(ClubLogUploader::UPDATE_QSO);
+    QTest::newRow("delete") << int(ClubLogUploader::DELETE_QSO);
+}
+
+void ClubLogUploaderTest::forbiddenDisablesRealtime()
+{
+    QFETCH(int, command);
+    UploadFixture fixture;
+    save(original);
+    QSignalSpy errors(&fixture.uploader, &GenericQSOUploader::uploadError);
+    QSignalSpy uploaded(&fixture.uploader, &GenericQSOUploader::uploadedQSO);
+    QSqlRecord changed = original;
+    changed.setValue("callsign", "W2AW");
+    if ( command == ClubLogUploader::UPDATE_QSO )
+        fixture.uploader.updateQSOImmediately(changed);
+    else
+        QVERIFY(fixture.uploader.sendRealtimeRequest(static_cast<ClubLogUploader::OnlineUploadCommand>(command), original, "OK1ABC"));
+    fixture.uploader.insertQSOImmediately(original);
+    QCOMPARE(fixture.network->urls.size(), 2);
+    fixture.network->replies.first()->complete(403, "Access denied: <account>");
+    QVERIFY(!instantUploadEnabled);
+    QVERIFY(fixture.network->replies.at(1)->aborted);
+    QCOMPARE(errors.size(), 1);
+    const QString error = errors.first().first().toString();
+    QVERIFY(error.contains("OK1ABC"));
+    QVERIFY(error.contains("&lt;account&gt;"));
+    // A reply may have finished before cancellation and deliver its notification later.
+    fixture.network->replies.at(1)->complete(403);
+    fixture.uploader.onNetworkReply(fixture.network->replies.at(1));
+    QCOMPARE(errors.size(), 1);
+    QCOMPARE(uploaded.size(), 0);
+    QCOMPARE(status(), QString("M"));
+    fixture.uploader.insertQSOImmediately(original);
+    fixture.uploader.updateQSOImmediately(changed);
+    fixture.uploader.deleteQSOImmediately(original);
+    QCOMPARE(fixture.network->urls.size(), 2);
+    {
+        UploadFixture restarted;
+        restarted.uploader.insertQSOImmediately(original);
+        QVERIFY(restarted.network->urls.isEmpty());
+    }
+    // Manual batches remain available while realtime uploads are disabled.
+    fixture.uploader.uploadQSOList({original}, ClubLogUploader::generateUploadConfigMap("OK1ABC", false));
+    QCOMPARE(fixture.network->urls.size(), 3);
+    fixture.network->replies.last()->complete();
+    instantUploadEnabled = true;
+    fixture.uploader.insertQSOImmediately(original);
+    QCOMPARE(fixture.network->urls.size(), 4);
+    fixture.network->replies.last()->complete();
+}
+
+void ClubLogUploaderTest::serverFailureKeepsRealtimeEnabled()
+{
+    UploadFixture fixture;
+    QSignalSpy errors(&fixture.uploader, &GenericQSOUploader::uploadError);
+    fixture.uploader.insertQSOImmediately(original);
+    fixture.network->replies.first()->complete(500);
+    QVERIFY(instantUploadEnabled);
+    QCOMPARE(errors.size(), 1);
+    fixture.uploader.insertQSOImmediately(original);
+    QCOMPARE(fixture.network->urls.size(), 2);
+    fixture.network->replies.last()->complete();
+}
+
+void ClubLogUploaderTest::forbiddenBatchKeepsRealtimeEnabled()
+{
+    UploadFixture fixture;
+    QSignalSpy errors(&fixture.uploader, &GenericQSOUploader::uploadError);
+    fixture.uploader.uploadQSOList({original}, ClubLogUploader::generateUploadConfigMap("OK1ABC", false));
+    fixture.network->replies.first()->complete(403);
+    QVERIFY(instantUploadEnabled);
+    QCOMPARE(errors.size(), 1);
 }
 
 QTEST_GUILESS_MAIN(ClubLogUploaderTest)
