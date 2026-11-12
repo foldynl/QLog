@@ -204,10 +204,22 @@ void BandmapSpotItem::updateSpot(const DxSpot &spot, const QString &text, qreal 
     QString unit;
     unsigned char decimals;
     const double frequency = Data::MHz2UserFriendlyFreq(spot.freq, unit, decimals);
-    QString tooltip = QStringLiteral("<b>%1</b> de %2<br/>%3 %4; %5<br/>%6")
-                      .arg(spot.callsign.toHtmlEscaped(), spot.spotter.toHtmlEscaped(),
-                           QString::number(frequency, 'f', decimals), unit.toHtmlEscaped(),
-                           spot.modeGroupString.toHtmlEscaped(), spot.comment.toHtmlEscaped());
+    QString tooltip = BandmapWidget::tr("<b>%1</b> de %2").arg(spot.callsign.toHtmlEscaped(), spot.spotter.toHtmlEscaped());
+    tooltip += "<br/>" + QString::number(frequency, 'f', decimals) + " " + unit.toHtmlEscaped();
+    if ( !spot.modeGroupString.isEmpty() )
+        tooltip += " &middot; " + spot.modeGroupString.toHtmlEscaped();
+    if ( !spot.comment.isEmpty() )
+    {
+        QString comment = spot.comment.toHtmlEscaped();
+        comment.replace('\n', "<br/>");
+        const QFontMetrics metrics(normalFont);
+        const int commentWidth = metrics.averageCharWidth() * 38;
+        if ( metrics.horizontalAdvance(spot.comment) > commentWidth )
+            tooltip += QString("<table width='%1' cellspacing='0' cellpadding='0'><tr><td>%2</td></tr></table>")
+                       .arg(commentWidth).arg(comment);
+        else
+            tooltip += "<br/>" + comment;
+    }
     if ( !spot.localNote.isEmpty() )
         tooltip += QStringLiteral("<hr/><b>%1</b><br/>%2").arg(BandmapWidget::tr("My note"),
                                                                spot.localNote.toHtmlEscaped().replace(QLatin1Char('\n'), QStringLiteral("<br/>")));

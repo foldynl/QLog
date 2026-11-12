@@ -1271,8 +1271,8 @@ void QSODetailDialog::clubQueryResult(const QString &in_callsign,
     }
 
     QString memberText;
-    QString memberListToolTip = QString("<qt><b>%1</b><table cellspacing='2' cellpadding='0'>")
-                                .arg(tr("Member").toHtmlEscaped());
+    QString memberListToolTip = QString("<qt><b>%1</b><table cellspacing='0' cellpadding='2'>")
+                                .arg(tr("Memberships").toHtmlEscaped());
 
     QMapIterator<QString, ClubStatusQuery::ClubInfo> clubs(data);
 
@@ -1286,12 +1286,12 @@ void QSODetailDialog::clubQueryResult(const QString &in_callsign,
                                  : clubName;
 
         memberText.append(QString("%1&nbsp;&nbsp;&nbsp;").arg(clubHtml));
-        memberListToolTip += QString("<tr><td>%1</td>").arg(clubHtml);
+        memberListToolTip += QString("<tr><td>%1</td><td align='right' style='padding-left:12px'>").arg(clubHtml);
 
         if ( !clubs.value().membershipID.isEmpty() )
-            memberListToolTip += QString("<td>&nbsp;&nbsp;#%1</td>").arg(clubs.value().membershipID.toHtmlEscaped());
+            memberListToolTip += "#" + clubs.value().membershipID.toHtmlEscaped();
 
-        memberListToolTip += "</tr>";
+        memberListToolTip += "</td></tr>";
     }
 
     memberListToolTip += "</table></qt>";

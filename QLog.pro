@@ -272,6 +272,9 @@ SOURCES += \
         ui/SettingsDialog.cpp \
         ui/ShowUploadDialog.cpp \
         ui/StatisticsWidget.cpp \
+        service/UploadSelection.cpp \
+        service/UploadStatusMonitor.cpp \
+        ui/component/UploadStatusWidget.cpp \
         ui/UploadQSODialog.cpp \
         ui/WebEnginePage.cpp \
         ui/WsjtxFilterDialog.cpp \
@@ -545,6 +548,9 @@ HEADERS += \
         ui/RotatorWidget.h \
         ui/SettingsDialog.h \
         ui/StatisticsWidget.h \
+        service/UploadSelection.h \
+        service/UploadStatusMonitor.h \
+        ui/component/UploadStatusWidget.h \
         ui/UploadQSODialog.h \
         ui/WebEnginePage.h \
         ui/WsjtxFilterDialog.h \

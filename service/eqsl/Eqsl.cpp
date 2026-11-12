@@ -97,43 +97,44 @@ EQSLUploader::~EQSLUploader()
 {
     FCT_IDENTIFICATION;
 
-    if ( currentReply )
-    {
-        currentReply->abort();
-        currentReply->deleteLater();
-    }
+    abortRequest();
 }
 
-void EQSLUploader::uploadAdif(const QByteArray &data)
+void EQSLUploader::uploadNextQSO()
 {
     FCT_IDENTIFICATION;
 
-    const QString &username = getUsername();
-    const QString &password = getPassword(EQSLUploader::SECURE_STORAGE_KEY, username);
+    if ( currentContactIndex < 0 )
+        return;
+
+    if ( currentContactIndex == queuedContacts.size() )
+    {
+        finishUpload();
+        return;
+    }
+
+    QMap<QString, QString> applTags;
+    if ( !qthProfile.isEmpty() )
+        applTags.insert("app_eqsl_qth_nickname", qthProfile);
+
+    const QByteArray data = generateADIF({queuedContacts.at(currentContactIndex)}, &applTags);
 
     /* http://www.eqsl.cc/qslcard/ImportADIF.txt */
-    QHttpMultiPart *multiPart = new QHttpMultiPart(QHttpMultiPart::FormDataType, this);
+    QHttpMultiPart *multiPart = new QHttpMultiPart(QHttpMultiPart::FormDataType);
 
     /* UserName */
     QHttpPart userPart;
     userPart.setHeader(QNetworkRequest::ContentDispositionHeader, QVariant("form-data; name=\"eqsl_user\""));
-    userPart.setBody(username.toUtf8());
+    userPart.setBody(uploadUsername.toUtf8());
 
     /* Password */
     QHttpPart passPart;
     passPart.setHeader(QNetworkRequest::ContentDispositionHeader, QVariant("form-data; name=\"eqsl_pswd\""));
-    passPart.setBody(password.toUtf8());
-
-    /* File */
-    QTemporaryFile file;
-    file.open();
-    file.write(data);
-    file.flush();
+    passPart.setBody(uploadPassword.toUtf8());
 
     QHttpPart filePart;
-    QString aux = QString("form-data; name=\"Filename\"; filename=\"%1\"").arg(file.fileName());
     filePart.setHeader(QNetworkRequest::ContentTypeHeader, QVariant("application/octet-stream"));
-    filePart.setHeader(QNetworkRequest::ContentDispositionHeader, QVariant(aux));
+    filePart.setHeader(QNetworkRequest::ContentDispositionHeader, QVariant("form-data; name=\"Filename\"; filename=\"eqsl.adi\""));
     filePart.setBody(data);
 
     multiPart->append(userPart);
@@ -143,11 +144,8 @@ void EQSLUploader::uploadAdif(const QByteArray &data)
     QUrl url(UPLOAD_ADIF_PAGE);
     QNetworkRequest request(url);
 
-    if ( currentReply )
-        qCWarning(runtime) << "processing a new request but the previous one hasn't been completed yet !!!";
-
     currentReply = getNetworkAccessManager()->post(request, multiPart);
-    currentReply->setProperty("messageType", QVariant("uploadADIFFile"));
+    multiPart->setParent(currentReply);
 }
 
 const QSqlRecord EQSLUploader::stripRecord(const QSqlRecord &record)
@@ -171,110 +169,187 @@ void EQSLUploader::uploadQSOList(const QList<QSqlRecord> &qsos, const QVariantMa
 {
     FCT_IDENTIFICATION;
 
-    QString qthProfile = addlParams["qthprofile"].toString();
-    commentAsQSLMSG = addlParams["commentasqslmsg"].toBool();
-    disableqslmsg = addlParams["disableqslmsg"].toBool();
-
-    QMap<QString, QString> *applTags = nullptr;
-    if ( !qthProfile.isEmpty() )
+    if ( currentContactIndex >= 0 )
     {
-        applTags = new QMap<QString, QString>;
-        applTags->insert("app_eqsl_qth_nickname", qthProfile);
+        qCWarning(runtime) << "eQSL upload is already in progress";
+        return;
     }
 
-    QByteArray data = generateADIF(qsos, applTags);
+    queuedContacts = qsos;
+    currentContactIndex = 0;
+    uploadedCount = 0;
+    duplicateCount = 0;
+    rejectedCount = 0;
+    uploadSummary.clear();
+    uploadDetails.clear();
+    qthProfile = addlParams["qthprofile"].toString();
+    commentAsQSLMSG = addlParams["commentasqslmsg"].toBool();
+    disableqslmsg = addlParams["disableqslmsg"].toBool();
+    uploadUsername = getUsername();
+    uploadPassword = getPasswd();
 
-    if ( applTags )
-        delete applTags;
+    if ( !qsos.isEmpty() && (uploadUsername.isEmpty() || uploadPassword.isEmpty()) )
+    {
+        finishUpload(tr("eQSL username or password is missing"));
+        return;
+    }
 
-    uploadAdif(data);
+    uploadNextQSO();
+}
+
+EQSLUploader::UploadResult EQSLUploader::parseUploadResponse(QString response, QStringList &messages)
+{
+    FCT_IDENTIFICATION;
+
+    static const QRegularExpression breaks("<br\\s*/?>", QRegularExpression::CaseInsensitiveOption);
+    static const QRegularExpression tags("<[^>]*>");
+    static const QRegularExpression messagePattern("\\b(Error|Warning|Caution):[^\\r\\n]*");
+    static const QRegularExpression resultPattern("\\bResult:\\s*(\\d+) out of (\\d+) records added\\b");
+    static const QRegularExpression duplicatePattern("\\bBad record:\\s*Duplicate\\s*$");
+    static const QRegularExpression rejectionPattern("\\b(?:Bad (?:QSO Date|QSO Time|Callsign|Mode|Band/Freq|Sat_Mode):|QSO Date/Time in Future:)");
+    response.replace(breaks, "\n");
+    response.remove(tags);
+
+    bool fatal = false;
+    bool rejected = false;
+    bool duplicate = false;
+    auto messageMatches = messagePattern.globalMatch(response);
+    while ( messageMatches.hasNext() )
+    {
+        const auto match = messageMatches.next();
+        const QString message = match.captured().trimmed();
+        messages.append(message);
+        if ( match.captured(1) == "Error" )
+        {
+            // Account date mismatches affect this QSO; authentication failures affect the whole run.
+            if ( message.startsWith("Error: No match on eQSL_User/eQSL_Pswd for date ")
+                 || message.startsWith("Error: Multiple accounts match eQSL_User/eQSL_Pswd for date ") )
+                rejected = true;
+            else
+                fatal = true;
+        }
+        else if ( match.captured(1) == "Warning" )
+        {
+            duplicate = duplicate || duplicatePattern.match(message).hasMatch();
+            rejected = rejected || rejectionPattern.match(message).hasMatch();
+        }
+    }
+
+    if ( fatal || (duplicate && rejected) )
+        return FAILED;
+
+    auto results = resultPattern.globalMatch(response);
+    if ( !results.hasNext() )
+    {
+        if ( duplicate )
+            return DUPLICATE;
+        return rejected ? REJECTED : FAILED;
+    }
+
+    const auto result = results.next();
+    if ( results.hasNext() || result.captured(2) != "1" )
+        return FAILED;
+
+    if ( result.captured(1) == "1" )
+        return (duplicate || rejected) ? FAILED : ACCEPTED;
+
+    if ( result.captured(1) == "0" )
+        return duplicate ? DUPLICATE : REJECTED;
+
+    return FAILED;
 }
 
 void EQSLUploader::processReply(QNetworkReply* reply)
 {
     FCT_IDENTIFICATION;
 
-    /* always process one requests per class */
-    currentReply = nullptr;
-
-    int replyStatusCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
-
-    if ( reply->error() != QNetworkReply::NoError
-         || replyStatusCode < 200
-         || replyStatusCode >= 300)
+    if ( reply != currentReply || currentContactIndex < 0 )
     {
-        qCDebug(runtime) << "eQSL error URL " << reply->request().url().toString();
-        qCDebug(runtime) << "eQSL error" << reply->errorString();
-        qCDebug(runtime) << "HTTP Status Code" << replyStatusCode;
-
-        if ( reply->error() != QNetworkReply::OperationCanceledError )
-        {
-            emit uploadError(reply->errorString());
-            reply->deleteLater();
-        }
+        reply->deleteLater();
         return;
     }
 
-    const QString &messageType = reply->property("messageType").toString();
-
-    qCDebug(runtime) << "Received Message Type: " << messageType;
-
-    /******************/
-    /* uploadADIFFile */
-    /******************/
-    if ( messageType == "uploadADIFFile" )
+    currentReply = nullptr;
+    reply->deleteLater();
+    const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+    if ( reply->error() != QNetworkReply::NoError || status != 200 )
     {
-        const QString replyString(reply->readAll());
-        qCDebug(runtime) << replyString;
-
-        static QRegularExpression rOK("Result: (.*)");
-        QRegularExpressionMatch matchOK = rOK.match(replyString);
-        static QRegularExpression rError("Error: (.*)");
-        QRegularExpressionMatch matchError = rError.match(replyString);
-        static QRegularExpression rWarning("Warning: (.*)");
-        QRegularExpressionMatch matchWarning = rWarning.match(replyString);
-        static QRegularExpression rCaution("Caution: (.*)");
-        QRegularExpressionMatch matchCaution = rCaution.match(replyString);
-        QString msg;
-
-        if ( matchOK.hasMatch() )
-        {
-            emit uploadFinished();
-        }
-        else if (matchError.hasMatch() )
-        {
-            msg = matchError.captured(1);
-            emit uploadError(msg);
-        }
-        else if (matchWarning.hasMatch() )
-        {
-            emit uploadFinished();
-        }
-        else if (matchCaution.hasMatch() )
-        {
-            msg = matchCaution.captured(1);
-            emit uploadError(msg);
-        }
-        else
-        {
-            qCInfo(runtime) << "Unknown Reply ";
-            qCInfo(runtime) << replyString;
-            emit uploadError(tr("Unknown Reply from eQSL"));
-        }
+        finishUpload(tr("eQSL request failed (HTTP %1): %2").arg(status).arg(reply->errorString()));
+        return;
     }
 
-    reply->deleteLater();
+    QStringList messages;
+    const UploadResult result = parseUploadResponse(QString::fromUtf8(reply->readAll()), messages);
+    const QSqlRecord qso = queuedContacts.at(currentContactIndex);
+    const QString description = tr("%1 (%2 UTC)").arg(qso.value("callsign").toString(),
+                                                    qso.value("start_time").toDateTime().toUTC().toString("yyyy-MM-dd HH:mm:ss"));
+
+    if ( result == FAILED )
+    {
+        const QString reason = messages.isEmpty() ? tr("Unknown reply from eQSL") : messages.join("\n");
+        finishUpload(tr("%1: %2").arg(description, reason));
+        return;
+    }
+
+    if ( result == REJECTED && messages.isEmpty() )
+        messages.append(tr("eQSL did not accept the QSO"));
+    if ( result != DUPLICATE && !messages.isEmpty() )
+        uploadDetails.append(tr("%1: %2").arg(description, messages.join("\n")));
+
+    if ( result == REJECTED )
+        ++rejectedCount;
+    else
+    {
+        if ( result == DUPLICATE )
+            ++duplicateCount;
+        else
+            ++uploadedCount;
+        emit uploadedQSO(qso.value("id").toULongLong(), result == ACCEPTED);
+    }
+
+    // A status-write failure or user cancellation may abort from a signal handler.
+    if ( currentContactIndex < 0 )
+        return;
+
+    ++currentContactIndex;
+    emit uploadProgress(currentContactIndex);
+    if ( currentContactIndex >= 0 )
+        uploadNextQSO();
+}
+
+void EQSLUploader::finishUpload(const QString &error)
+{
+    FCT_IDENTIFICATION;
+
+    if ( currentContactIndex < 0 )
+        return;
+
+    abortRequest();
+    if ( !error.isEmpty() || rejectedCount > 0 )
+        emit uploadError(error.isEmpty() ? tr("Some QSOs were rejected by eQSL") : error);
+    else
+        emit uploadFinished();
 }
 
 void EQSLUploader::abortRequest()
 {
     FCT_IDENTIFICATION;
 
-    if ( currentReply )
+    if ( currentContactIndex >= 0 )
     {
-        currentReply->abort();
-        currentReply = nullptr;
+        uploadSummary = tr("eQSL: %1 added, %2 already present, %3 rejected, %4 not processed.")
+                            .arg(uploadedCount).arg(duplicateCount).arg(rejectedCount)
+                            .arg(queuedContacts.size() - uploadedCount - duplicateCount - rejectedCount);
     }
+    currentContactIndex = -1;
+    queuedContacts.clear();
+    uploadUsername.clear();
+    uploadPassword.clear();
+
+    QNetworkReply *reply = currentReply;
+    currentReply = nullptr;
+    if ( reply )
+        reply->abort();
 }
 
 EQSLQSLDownloader::EQSLQSLDownloader(QObject *parent) :

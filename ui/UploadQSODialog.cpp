@@ -1,6 +1,9 @@
 #include <qpushbutton.h>
 #include <QProgressDialog>
 #include <QMessageBox>
+#include <QWidgetAction>
+#include <QTimer>
+#include <QStyle>
 #include "UploadQSODialog.h"
 #include "ui_UploadQSODialog.h"
 #include "core/debug.h"
@@ -13,6 +16,7 @@
 #include "service/qrzcom/QRZ.h"
 #include "service/hrdlog/HRDLog.h"
 #include "service/cloudlog/Cloudlog.h"
+#include "service/UploadStatusMonitor.h"
 
 MODULE_IDENTIFICATION("qlog.ui.uploadqsodialog");
 
@@ -26,7 +30,28 @@ UploadQSODialog::UploadQSODialog(QWidget *parent) :
 
     ui->setupUi(this);
 
-    onlineServices.insert(LOTWID, UploadTask(LOTWID,
+    monitoringMenu = new QMenu(ui->monitoringButton);
+    ui->monitoringButton->setMenu(monitoringMenu);
+    // QWidgetAction content cannot be expressed by Designer. Keep the commands
+    // in .ui and wrap only the runtime saved-scope description here.
+    auto summaryAction = new QWidgetAction(monitoringMenu);
+    monitoringSummary = new QLabel(monitoringMenu);
+    monitoringSummary->setTextFormat(Qt::RichText);
+    monitoringSummary->setWordWrap(true);
+    monitoringSummary->setMargin(style()->pixelMetric(QStyle::PM_LayoutLeftMargin));
+    monitoringSummary->setMaximumWidth(fontMetrics().averageCharWidth() * 60);
+    summaryAction->setDefaultWidget(monitoringSummary);
+    monitoringMenu->addAction(summaryAction);
+    monitoringMenu->addSeparator();
+    monitoringMenu->addAction(ui->actionWatchUnrestricted);
+    monitoringMenu->addAction(ui->actionWatchSelection);
+    monitoringMenu->addAction(ui->actionStopWatching);
+    connect(monitoringMenu, &QMenu::aboutToShow, this, &UploadQSODialog::updateMonitoringMenu);
+    connect(ui->actionWatchSelection, &QAction::triggered, this, [this]() { saveMonitoring(false, false); });
+    connect(ui->actionWatchUnrestricted, &QAction::triggered, this, [this]() { saveMonitoring(true, false); });
+    connect(ui->actionStopWatching, &QAction::triggered, this, [this]() { saveMonitoring(false, true); });
+
+    onlineServices.insert(ServiceID::LOTWID, UploadTask(ServiceID::LOTWID,
                                        tr("LoTW"),
                                        new LotwUploader(this),
                                        "lotw_qsl_sent",
@@ -35,7 +60,7 @@ UploadQSODialog::UploadQSODialog(QWidget *parent) :
                                        ui->lotwNumberLabel,
                                        !LotwBase::getUsername().isEmpty()));
 
-    onlineServices.insert(EQSLID, UploadTask(EQSLID,
+    onlineServices.insert(ServiceID::EQSLID, UploadTask(ServiceID::EQSLID,
                                        tr("eQSL"),
                                        new EQSLUploader(this),
                                        "eqsl_qsl_sent",
@@ -44,7 +69,7 @@ UploadQSODialog::UploadQSODialog(QWidget *parent) :
                                        ui->eqslNumberLabel,
                                        !EQSLBase::getUsername().isEmpty()));
 
-    onlineServices.insert(CLUBLOGID, UploadTask(CLUBLOGID,
+    onlineServices.insert(ServiceID::CLUBLOGID, UploadTask(ServiceID::CLUBLOGID,
                                           tr("Clublog"),
                                           new ClubLogUploader(this),
                                           "clublog_qso_upload_status",
@@ -53,7 +78,7 @@ UploadQSODialog::UploadQSODialog(QWidget *parent) :
                                           ui->clublogNumberLabel,
                                           !ClubLogBase::getEmail().isEmpty()));
 
-    onlineServices.insert(HRDLOGID, UploadTask(HRDLOGID,
+    onlineServices.insert(ServiceID::HRDLOGID, UploadTask(ServiceID::HRDLOGID,
                                          tr("HRDLog"),
                                          new HRDLogUploader(this),
                                          "hrdlog_qso_upload_status",
@@ -62,7 +87,7 @@ UploadQSODialog::UploadQSODialog(QWidget *parent) :
                                          ui->hrdlogNumberLabel,
                                          !HRDLogBase::getRegisteredCallsign().isEmpty()));
 
-    onlineServices.insert(QRZCOMID, UploadTask(QRZCOMID,
+    onlineServices.insert(ServiceID::QRZCOMID, UploadTask(ServiceID::QRZCOMID,
                                          tr("QRZ.com"),
                                          new QRZUploader(this),
                                          "qrzcom_qso_upload_status",
@@ -71,7 +96,7 @@ UploadQSODialog::UploadQSODialog(QWidget *parent) :
                                          ui->qrzNumberLabel,
                                         !QRZBase::getLogbookAPIKey(QRZBase::getInternalAPIUsername()).isEmpty()));
 
-    onlineServices.insert(WAVELOGID, UploadTask(WAVELOGID,
+    onlineServices.insert(ServiceID::WAVELOGID, UploadTask(ServiceID::WAVELOGID,
                                          tr("Wavelog"),
                                          new CloudlogUploader(this),
                                          "contacts_autovalue.wavelog_qso_upload_status",
@@ -132,6 +157,85 @@ UploadQSODialog::~UploadQSODialog()
     allSelectedQSOs.clear();
     detailQSOsModel->deleteLater();
     delete ui;
+}
+
+void UploadQSODialog::updateMonitoringMenu()
+{
+    FCT_IDENTIFICATION;
+
+    UploadStatusMonitor::Configuration saved;
+    UploadStatusMonitor::loadConfiguration(saved);
+    QStringList names;
+    bool selected = false;
+
+    for ( auto it = onlineServices.begin(); it != onlineServices.end(); ++it )
+    {
+        selected = selected || it->isChecked();
+        if ( saved.services.contains(it.key()) )
+            names << UploadSelection::serviceName(it.key());
+    }
+
+    QString summary = saved.services.isEmpty() ? tr("Monitoring is off").toHtmlEscaped()
+                                               : UploadStatusMonitor::describeScope(saved);
+    if ( !names.isEmpty() )
+        summary += "<p>" + names.join(QString::fromUtf8(" · ")).toHtmlEscaped() + "</p>";
+
+    if ( !monitoringError.isEmpty() )
+        summary += "<p><b>" + monitoringError.toHtmlEscaped() + "</b></p>";
+
+    monitoringSummary->setText(summary);
+    const bool stationSelected = ui->myStationProfileCheckbox->isChecked()
+            ? !StationProfilesManager::instance()->getProfile(ui->myStationProfileCombo->currentText()).profileName.isEmpty()
+            : !ui->myCallsignCombo->currentText().trimmed().isEmpty();
+    ui->actionWatchSelection->setEnabled(selected && stationSelected);
+    ui->actionWatchUnrestricted->setEnabled(selected);
+    ui->actionStopWatching->setEnabled(!saved.services.isEmpty());
+}
+
+void UploadQSODialog::saveMonitoring(bool unrestricted, bool stop)
+{
+    FCT_IDENTIFICATION;
+
+    UploadStatusMonitor::Configuration configuration;
+
+    if ( !stop )
+    {
+        for ( auto it = onlineServices.begin(); it != onlineServices.end(); ++it )
+            if ( it->isChecked() )
+                configuration.services.insert(it.key());
+
+        if ( !unrestricted )
+        {
+            if ( ui->myStationProfileCheckbox->isChecked() )
+            {
+                configuration.scope = UploadStatusMonitor::PROFILE;
+                configuration.profileName = ui->myStationProfileCombo->currentText();
+            }
+            else
+            {
+                configuration.scope = UploadStatusMonitor::CALLSIGN;
+                configuration.callsign = ui->myCallsignCombo->currentText().trimmed();
+
+                if ( ui->myGridCombo->currentIndex() > 0 )
+                    configuration.gridsquare = ui->myGridCombo->currentText().trimmed();
+            }
+        }
+    }
+    monitoringError.clear();
+
+    if ( UploadStatusMonitor::saveConfiguration(configuration) )
+    {
+        emit monitoringConfigurationChanged();
+        return;
+    }
+
+    monitoringError = tr("Monitoring could not be saved. The previous selection is still active.");
+    // QAction closes its menu. Reopen the same menu to keep failure feedback
+    // beside the saved selection without changing the manual upload layout.
+    QTimer::singleShot(0, this, [this]()
+    {
+        monitoringMenu->popup(ui->monitoringButton->mapToGlobal(QPoint(0, ui->monitoringButton->height())));
+    });
 }
 
 void UploadQSODialog::showQSODetails()
@@ -256,8 +360,9 @@ void UploadQSODialog::processNextUploader()
 
     if ( !uploader )
     {
-        qWarning() << "Uploader is null - skipping";
-        uploadFinished();
+        qCWarning(runtime) << "Uploader is null - skipping";
+        uploadErrors.append(tr("%1: uploader is unavailable").arg(currentTask.getServiceName()));
+        processNextUploader();
         return;
     }
 
@@ -271,7 +376,7 @@ void UploadQSODialog::processNextUploader()
     dialog->setAttribute(Qt::WA_DeleteOnClose, true);
     dialog->show();
 
-    connect(uploader, &GenericQSOUploader::uploadedQSO, this, [this, dialog, uploader](qulonglong qsoID)
+    connect(uploader, &GenericQSOUploader::uploadedQSO, dialog, [this, dialog, uploader](qulonglong qsoID, bool updateUploadDate)
     {
         // this part updates one QSO - it is use in case of services when a batch upload
         // is not supported
@@ -282,7 +387,7 @@ void UploadQSODialog::processNextUploader()
         QString statusField = currentTask.getDBUploadStatusFieldName();
         QString dateField = currentTask.getDBUploadDateFieldName();
 
-        if ( currentTask.getServiceID() == WAVELOGID )
+        if ( currentTask.getServiceID() == ServiceID::WAVELOGID )
         {
              statusField.remove("contacts_autovalue."); // sqlite does not support aliases in the Update statement.
              dateField.remove("contacts_autovalue.");
@@ -291,53 +396,54 @@ void UploadQSODialog::processNextUploader()
         }
 
         const QString &statement = QString("UPDATE %1 "
-                                          "SET %2='Y', %3 = strftime('%Y-%m-%d',DATETIME('now', 'utc')) "
+                                          "SET %2='Y', %3 = CASE WHEN :updateUploadDate THEN strftime('%Y-%m-%d',DATETIME('now', 'utc')) ELSE %3 END "
                                           "WHERE %4 = :qsoID").arg(tableName, statusField, dateField, contactIDField);
 
         qCDebug(runtime) << statement;
 
         // update in-DB record
         QSqlQuery updateQuery;
-        updateQuery.prepare(statement);
-        updateQuery.bindValue(":qsoID", qsoID);
-
-        if ( ! updateQuery.exec() )
+        bool updated = updateQuery.prepare(statement);
+        if ( updated )
         {
-            const QString &taskName = currentTask.getServiceName();
-            qWarning() << "Cannot Update" << taskName
-                       << "Upload status for QSO number " << qsoID
-                       << updateQuery.lastError().text();
+            updateQuery.bindValue(":qsoID", qsoID);
+            updateQuery.bindValue(":updateUploadDate", updateUploadDate);
+            updated = updateQuery.exec() && updateQuery.numRowsAffected() == 1;
+        }
+
+        if ( updated )
+            updated = refreshUploadStates({qsoID});
+
+        if ( !updated )
+        {
+            const QString taskName = currentTask.getServiceName();
+            qCWarning(runtime) << "Cannot update" << taskName << "upload status for QSO" << qsoID << updateQuery.lastError();
+            uploadErrors.append(tr("Cannot update %1 status for QSO %2").arg(taskName).arg(qsoID));
+            disconnect(uploader, nullptr, dialog, nullptr);
             uploader->abortRequest();
             dialog->done(QDialog::Accepted);
-            QMessageBox::warning(this, tr("QLog Warning - %1").arg(taskName), tr("Cannot update QSO Status"));
-            processNextUploader();
+            uploadTaskQueue.clear();
+            uploadFinished();
+            return;
         }
 
-        // update in-memory record
-        auto recordRef = allSelectedQSOs.value(qsoID);
-        if ( !recordRef.isNull() )
-        {
-            recordRef->setValue(statusField, "Y");
-
-            // I don't know but it seems that RETURNING clause does not work under QT.
-            // So I'll set it to the current QT date.
-            recordRef->setValue(dateField, QDateTime::currentDateTimeUtc().date().toString(Qt::ISODate));
-        }
-
-        dialog->setValue(dialog->value() + 1);
+        if ( currentTask.getServiceID() != ServiceID::EQSLID )
+            dialog->setValue(dialog->value() + 1);
     });
 
-    connect(uploader, &GenericQSOUploader::uploadFinished, this, [dialog, this]()
+    connect(uploader, &GenericQSOUploader::uploadFinished, dialog, [dialog, this, uploader]()
     {
         qCDebug(runtime) << "signal uploadFinished";
 
         // this part updates all uploaded QSOs - it is use in case of services when a batch upload
         // is supported
 
+        disconnect(uploader, nullptr, dialog, nullptr);
         dialog->done(QDialog::Accepted);
-        if ( currentTask.getServiceID() != HRDLOGID
-             && currentTask.getServiceID() != QRZCOMID
-             && currentTask.getServiceID() != WAVELOGID )
+        if ( currentTask.getServiceID() != ServiceID::HRDLOGID
+             && currentTask.getServiceID() != ServiceID::QRZCOMID
+             && currentTask.getServiceID() != ServiceID::EQSLID
+             && currentTask.getServiceID() != ServiceID::WAVELOGID )
         {
 
             const QString statusField = currentTask.getDBUploadStatusFieldName();
@@ -354,31 +460,33 @@ void UploadQSODialog::processNextUploader()
                                         "WHERE id IN (%3) ").arg(statusField, dateField, idStrings.join(","));
 
             QSqlQuery updateQuery;
-            updateQuery.prepare(statement);
-
-            if ( !updateQuery.exec() )
-                qWarning() << "Cannot update" << currentTask.getServiceName()
-                           << "Upload status in DB" << updateQuery.lastError().text();
-            else
-                currentTask.updateAllDBFieldValue(statusField, "Y",
-                                                  dateField, QDateTime::currentDateTimeUtc().date().toString(Qt::ISODate));
+            if ( !updateQuery.prepare(statement) || !updateQuery.exec()
+                 || !refreshUploadStates(idsToUpdate) )
+            {
+                qCWarning(runtime) << "Cannot update" << currentTask.getServiceName()
+                                   << "upload status in DB" << updateQuery.lastError();
+                uploadErrors.append(tr("Cannot update %1 upload status").arg(currentTask.getServiceName()));
+                uploadTaskQueue.clear();
+                uploadFinished();
+                return;
+            }
         }
         processNextUploader();
     });
 
-    connect(uploader, &GenericQSOUploader::uploadError, this, [this, dialog](const QString &msg)
+    connect(uploader, &GenericQSOUploader::uploadError, dialog, [this, dialog, uploader](const QString &msg)
     {
-        qWarning() <<  currentTask.getServiceName() << "Upload Error: " << msg;
+        qCWarning(runtime) << currentTask.getServiceName() << "Upload error:" << msg;
+        uploadErrors.append(tr("%1: %2").arg(currentTask.getServiceName(), msg));
+        disconnect(uploader, nullptr, dialog, nullptr);
         dialog->done(QDialog::Accepted);
-        QMessageBox::warning(this, tr("QLog Warning - %1").arg(currentTask.getServiceName()),
-                             tr("Cannot upload the QSO(s): ") + msg);
         processNextUploader();
     });
 
     connect(dialog, &QProgressDialog::canceled, this, [this, uploader]()
     {
         qCDebug(runtime)<< "Operation canceled";
-        disconnect(uploader, nullptr, this, nullptr);
+        disconnect(uploader, nullptr, nullptr, nullptr);
         uploader->abortRequest();
         reject();
     });
@@ -388,23 +496,28 @@ void UploadQSODialog::processNextUploader()
     // Special params for selected services
     switch ( currentTask.getServiceID() )
     {
-    case LOTWID:
+    case ServiceID::LOTWID:
     {
         // Pass the selected TQSL location as -l argument; index 0 = let TQSL choose
         if ( ui->lotwLocationCombo->currentIndex() > 0)
             uploadConfig = LotwUploader::generateUploadConfigMap(ui->lotwLocationCombo->currentData().toString());
         break;
     }
-    case EQSLID:
+    case ServiceID::EQSLID:
+        dialog->setAutoClose(false);
+        dialog->setAutoReset(false);
+        connect(qobject_cast<EQSLUploader *>(uploader), &EQSLUploader::uploadProgress, dialog, &QProgressDialog::setValue);
         uploadConfig = EQSLUploader::generateUploadConfigMap(ui->eqslQTHProfileEdit->text(),
                                                              ui->eqslQSLNone->isChecked(),
                                                              ui->eqslQSLComment->isChecked());
         break;
-    case CLUBLOGID:
-        uploadConfig = ClubLogUploader::generateUploadConfigMap(ui->myCallsignCombo->currentText(),
+    case ServiceID::CLUBLOGID:
+        uploadConfig = ClubLogUploader::generateUploadConfigMap(ui->myCallsignCheckbox->isChecked()
+                                                                ? ui->myCallsignCombo->currentText()
+                                                                : StationProfilesManager::instance()->getProfile(ui->myStationProfileCombo->currentText()).callsign,
                                                                 ui->clublogClearCheckbox->isChecked());
         break;
-    case WAVELOGID:
+    case ServiceID::WAVELOGID:
         uploadConfig = CloudlogUploader::generateUploadConfigMap(ui->wavelogStationIDSpin->value());
         break;
     default:
@@ -414,12 +527,99 @@ void UploadQSODialog::processNextUploader()
     const QList<QSqlRecord> &list = currentTask.getQSOList();
 
     // set progress bar range for services that do not support the batch upload
-    if ( currentTask.getServiceID() == HRDLOGID
-         || currentTask.getServiceID() == QRZCOMID
-         || currentTask.getServiceID() == WAVELOGID )
+    if ( currentTask.getServiceID() == ServiceID::HRDLOGID
+         || currentTask.getServiceID() == ServiceID::QRZCOMID
+         || currentTask.getServiceID() == ServiceID::EQSLID
+         || currentTask.getServiceID() == ServiceID::WAVELOGID )
         dialog->setRange(0, list.size());
 
     uploader->uploadQSOList(list, uploadConfig);
+}
+
+bool UploadQSODialog::refreshUploadStates(const QList<qulonglong> &qsoIDs)
+{
+    FCT_IDENTIFICATION;
+    qCDebug(function_parameters) << qsoIDs.size();
+
+    if ( qsoIDs.isEmpty() )
+        return true;
+
+    const auto firstRecord = allSelectedQSOs.value(qsoIDs.first());
+    if ( firstRecord.isNull() )
+    {
+        qCWarning(runtime) << "Cannot find QSO for upload state refresh" << qsoIDs.first();
+        return false;
+    }
+
+    QStringList fields;
+    QList<int> fieldIndexes;
+    for ( const UploadTask &task : onlineServices )
+    {
+        const QStringList taskFields = {task.getDBUploadStatusFieldName(), task.getDBUploadDateFieldName()};
+        for ( const QString &field : taskFields )
+        {
+            const int index = firstRecord->indexOf(field.section('.', -1));
+            if ( index < 0 )
+            {
+                qCWarning(runtime) << "Missing upload state field in selected QSO" << field;
+                return false;
+            }
+            fields.append(field);
+            fieldIndexes.append(index);
+        }
+    }
+
+    const int qsoCount = qsoIDs.size();
+    const int batchSize = qMin(500, qsoCount);
+    QString placeholders = QString("?,").repeated(batchSize);
+    placeholders.chop(1);
+
+    QSqlQuery query;
+    query.setForwardOnly(true);
+    // Read AFTER-trigger results by primary key without repeating the dialog filters.
+    if ( !query.prepare(QString("SELECT contacts.id, %1 FROM contacts "
+                                "INNER JOIN contacts_autovalue ON contacts.id = contacts_autovalue.contactid "
+                                "WHERE contacts.id IN (%2)").arg(fields.join(','), placeholders)) )
+    {
+        qCWarning(runtime) << "Cannot prepare upload state refresh" << query.lastError();
+        return false;
+    }
+
+    for ( int offset = 0; offset < qsoCount; offset += batchSize )
+    {
+        const int count = qMin(batchSize, qsoCount - offset);
+        for ( int i = 0; i < batchSize; ++i )
+            query.bindValue(i, i < count ? QVariant::fromValue(qsoIDs.at(offset + i)) : QVariant());
+
+        if ( !query.exec() )
+        {
+            qCWarning(runtime) << "Cannot refresh upload states" << query.lastError();
+            return false;
+        }
+
+        int received = 0;
+        while ( query.next() )
+        {
+            const auto record = allSelectedQSOs.constFind(query.value(0).toULongLong());
+            if ( record == allSelectedQSOs.constEnd() || record.value().isNull() )
+            {
+                qCWarning(runtime) << "Cannot find selected QSO during upload state refresh" << query.value(0);
+                return false;
+            }
+
+            // Selected records share one column layout; resolve field positions once per refresh.
+            for ( int i = 0; i < fieldIndexes.size(); ++i )
+                record.value()->setValue(fieldIndexes.at(i), query.value(i + 1));
+            ++received;
+        }
+
+        if ( query.lastError().isValid() || received != count )
+        {
+            qCWarning(runtime) << "Incomplete upload state refresh" << received << "of" << count << query.lastError();
+            return false;
+        }
+    }
+    return true;
 }
 
 void UploadQSODialog::startUploadQueue()
@@ -427,6 +627,7 @@ void UploadQSODialog::startUploadQueue()
     FCT_IDENTIFICATION;
 
     saveDialogState();
+    uploadErrors.clear();
 
     for ( auto it = onlineServices.begin(); it != onlineServices.end(); ++it )
         if ( !it.value().isQSOListEmpty() )
@@ -445,7 +646,23 @@ void UploadQSODialog::uploadFinished()
 {
     FCT_IDENTIFICATION;
 
-    QMessageBox::information(this, tr("QLog Information"), tr("QSO(s) were uploaded to the selected services"));
+    QString text = uploadErrors.isEmpty() ? tr("QSO(s) were uploaded to the selected services")
+                                         : tr("QSO upload completed with errors. Some QSOs may not have been uploaded.");
+    QStringList details(uploadErrors);
+    const EQSLUploader *eqsl = qobject_cast<EQSLUploader *>(onlineServices.value(ServiceID::EQSLID).getUploader());
+    if ( eqsl && !eqsl->getUploadSummary().isEmpty() )
+    {
+        text += "\n\n" + eqsl->getUploadSummary();
+        details.append(eqsl->getUploadDetails());
+    }
+
+    QMessageBox result(uploadErrors.isEmpty() ? QMessageBox::Information : QMessageBox::Warning,
+                       uploadErrors.isEmpty() ? tr("QLog Information") : tr("QLog Warning"),
+                       text, QMessageBox::Ok, this);
+    result.setTextFormat(Qt::PlainText);
+    if ( !details.isEmpty() )
+        result.setDetailedText(details.join("\n\n"));
+    result.exec();
     accept();
 }
 
@@ -461,7 +678,7 @@ void UploadQSODialog::getWavelogStationID()
 {
     FCT_IDENTIFICATION;
 
-    CloudlogUploader *ptr = qobject_cast<CloudlogUploader*>(onlineServices.value(WAVELOGID).getUploader());
+    CloudlogUploader *ptr = qobject_cast<CloudlogUploader*>(onlineServices.value(ServiceID::WAVELOGID).getUploader());
 
     if ( ptr )
     {
@@ -489,11 +706,12 @@ void UploadQSODialog::executeQuery()
     detailQSOsModel->clear();
     detailQSOsModel->setHorizontalHeaderLabels({tr("Time"), tr("Callsign"), tr("Mode"), tr("Upload to")});
 
-    QStringList qslUploadStatuses = {"'M'", "'R'", "'Q'"}; // joined "Upload status" and "sent status"
-    if ( ui->includeStatusNoCheckbox->isChecked() ) qslUploadStatuses << "'N'";
-    if ( ui->includeIgnoreCheckbox->isChecked() ) qslUploadStatuses << "'I'";
-
-    const QString whereTemplate("((UPPER(%1) in (%2) OR %1 IS NULL) %3)");
+    UploadSelection::Options options;
+    options.includeNo = ui->includeStatusNoCheckbox->isChecked();
+    options.includeIgnored = ui->includeIgnoreCheckbox->isChecked();
+    options.clearClublog = ui->clublogClearCheckbox->isChecked();
+    options.reuploadWavelog = ui->wavelogReuploadCheckbox->isChecked();
+    QSet<ServiceID> selectedServices;
     const QString statusColumnTemplate("CASE WHEN (%1) THEN 1 ELSE 0 END AS status_%2");
     QStringList serviceSelectConditions;
     QStringList serviceStatusColumns;
@@ -506,34 +724,8 @@ void UploadQSODialog::executeQuery()
 
         if ( !task.isChecked() ) continue;
 
-        QStringList uploadStatuses(qslUploadStatuses);
-
-        if ( it.key() == WAVELOGID )
-        {
-            if ( ui->wavelogReuploadCheckbox->isChecked() )
-                uploadStatuses << "'Y'";
-            else
-                // Wavelog reports duplicates as errors with translated error messages.
-                // QLog cannot reliably distinguish between a duplicate and a real error.
-                // Therefore, it is necessary to ensure that QLog sends only
-                // new QSOs to Cloudlog/Wavelog.
-                // Currently only two statues are use for Wavelog - Y/M - removing M (Modified)
-                uploadStatuses.removeAll("'M'");
-        }
-
-        if ( it.key() == CLUBLOGID && ui->clublogClearCheckbox->isChecked() )
-        {
-            //reupload all QSOs (except N)
-            uploadStatuses << "'Y'";
-        }
-
-        QString addlCondition = ( it.key() == LOTWID && ui->lotwCheckbox->isChecked() )
-                                ? "AND (upper(prop_mode) NOT IN ('INTERNET', 'RPT', 'ECH', 'IRL') OR prop_mode IS NULL)"
-                                : "";
-
-        const QString serviceSelectCondition = whereTemplate.arg(task.getDBUploadStatusFieldName(),
-                                                                 uploadStatuses.join(","),
-                                                                 addlCondition);
+        selectedServices.insert(it.key());
+        const QString serviceSelectCondition = UploadSelection::ownCondition(it.key(), options);
         serviceSelectConditions << serviceSelectCondition;
         serviceStatusColumns << statusColumnTemplate.arg(serviceSelectCondition,
                                                          QString::number(task.getServiceID()));
@@ -566,7 +758,7 @@ void UploadQSODialog::executeQuery()
 
     if ( ui->myCallsignCheckbox->isChecked() )
     {
-        whereParts << QLatin1String("COALESCE(NULLIF(TRIM(station_callsign), ''), TRIM(operator)) = :station_callsign");
+        whereParts << UploadSelection::callsignCondition();
 
         if ( !ui->myGridCombo->currentText().isEmpty() && ui->myGridCombo->currentIndex() > 0 )
             whereParts << QLatin1String("my_gridsquare = :my_gridsquare");
@@ -621,34 +813,23 @@ void UploadQSODialog::executeQuery()
         auto rec = QSharedPointer<QSqlRecord>::create(uploadQSOQuery.record());
         allSelectedQSOs.insert(rec->value("id").toULongLong(), rec);
 
-        bool eqslUploadStatus = rec->value("status_" + QString::number(ServiceID::EQSLID)).toBool();
-        bool lotwUploadStatus = rec->value("status_" + QString::number(ServiceID::LOTWID)).toBool();
-
+        QSet<ServiceID> ownEligible;
+        QSet<ServiceID> blocked;
+        for ( ServiceID service : selectedServices )
+        {
+            if ( rec->value("status_" + QString::number(service)).toBool() )
+                ownEligible.insert(service);
+            const QString field = UploadSelection::statusField(service).section('.', -1);
+            if ( rec->value(field).toString().toUpper() == "N" && !options.includeNo )
+                blocked.insert(service);
+        }
+        const QSet<ServiceID> selected = UploadSelection::selectedServices(selectedServices, ownEligible, blocked);
         for ( auto it = onlineServices.begin(); it != onlineServices.end(); ++it )
         {
-            UploadTask &task = it.value();
-
-            if ( !task.isChecked() ) continue;
-
-            ServiceID taskID = task.getServiceID();
-            bool forUploadMarked = false;
-
-            // set forUploadMarked according to service dependency.
-            switch (taskID)
+            if ( selected.contains(it.key()) )
             {
-            case EQSLID: forUploadMarked = eqslUploadStatus; break;
-            case LOTWID: forUploadMarked = lotwUploadStatus; break;
-            case CLUBLOGID: forUploadMarked = lotwUploadStatus || rec->value("status_" + QString::number(taskID)).toBool(); break; // depends on the LoTW Receive field
-            case HRDLOGID: forUploadMarked = eqslUploadStatus || lotwUploadStatus || rec->value("status_" + QString::number(taskID)).toBool(); break; //depends on EQSL and LoTW fields
-            case QRZCOMID: forUploadMarked = (! serviceNames.empty()) || rec->value("status_" + QString::number(taskID)).toBool(); break; // all fields are sent
-            case WAVELOGID: forUploadMarked = rec->value("status_" + QString::number(taskID)).toBool(); break;
-            default: forUploadMarked = false;
-            }
-
-            if ( forUploadMarked )
-            {
-                serviceNames << task.getServiceName();
-                task.addQSO(rec);
+                serviceNames << it->getServiceName();
+                it->addQSO(rec);
             }
         }
         rowItems << new QStandardItem(rec->value("start_time").toDateTime()

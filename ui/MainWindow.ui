@@ -169,6 +169,33 @@
    <addaction name="menuHelp"/>
   </widget>
   <widget class="QStatusBar" name="statusBar">
+   <widget class="QWidget" name="uploadStatusArea" native="true">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>100</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <layout class="QHBoxLayout" name="uploadStatusLayout">
+     <property name="leftMargin">
+      <number>12</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="UploadStatusWidget" name="uploadStatusWidget"/>
+     </item>
+    </layout>
+   </widget>
    <widget class="QProgressBar" name="validationProgressBar">
     <property name="geometry">
      <rect>
@@ -217,6 +244,9 @@
       <weight>75</weight>
       <bold>true</bold>
      </font>
+    </property>
+    <property name="cursor">
+     <cursorShape>PointingHandCursor</cursorShape>
     </property>
     <property name="toolTip">
      <string>Backup could not be completed. Check Settings → Backup.</string>
@@ -1334,11 +1364,32 @@ QPushButton#backupWarningButton:pressed {
    <header>ui/AlertWidget.h</header>
    <container>1</container>
   </customwidget>
+  <customwidget>
+   <class>UploadStatusWidget</class>
+   <extends>QToolButton</extends>
+   <header>ui/component/UploadStatusWidget.h</header>
+  </customwidget>
  </customwidgets>
  <resources>
   <include location="../res/icons/icons.qrc"/>
  </resources>
  <connections>
+  <connection>
+   <sender>uploadStatusWidget</sender>
+   <signal>clicked()</signal>
+   <receiver>MainWindow</receiver>
+   <slot>showServiceUpload()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+   </hints>
+  </connection>
   <connection>
    <sender>actionCheckLogbook</sender>
    <signal>triggered()</signal>

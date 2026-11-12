@@ -333,6 +333,7 @@ bool DBSchemaMigration::functionMigration(int version)
         ret = removeSettings2DB();
         break;
     case 44:
+    case 45:
         ret = refreshUploadStatusTrigger();
         break;
     default:
@@ -1186,7 +1187,9 @@ bool DBSchemaMigration::refreshUploadStatusTrigger()
                             "END").arg(afterUpdateClause.join(","),
                                        whenClause.join(" OR "),
                                        generateListSpecificConditions(HRDLogUploader::uploadedFields),
-                                       generateListSpecificConditions(ClubLogUploader::uploadedFields))) )
+                                       // station_callsign selects the target log through the API callsign parameter.
+                                       // Track it separately to keep uploadedFields limited to the exported ADIF payload.
+                                       generateListSpecificConditions(ClubLogUploader::uploadedFields + QStringList{"station_callsign"}))) )
     {
         qCDebug(runtime) << stmt.lastQuery();
         return failMigration(tr("Cannot create the updated logbook upload rules in %1:\n%2")

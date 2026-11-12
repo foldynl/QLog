@@ -8,9 +8,11 @@
 #include <QSqlQuery>
 #include <QStandardItemModel>
 #include <QLabel>
+#include <QMenu>
 
 #include "core/LogLocale.h"
 #include "service/GenericQSOUploader.h"
+#include "service/UploadSelection.h"
 #include "service/cloudlog/Cloudlog.h"
 #include "service/lotw/Lotw.h"
 
@@ -26,6 +28,9 @@ public:
     explicit UploadQSODialog(QWidget *parent = nullptr);
     ~UploadQSODialog();
 
+signals:
+    void monitoringConfigurationChanged();
+
 private slots:
     void showQSODetails();
     void setEQSLSettingVisible(bool visible);
@@ -39,23 +44,12 @@ private slots:
 
 private:
 
-    // The order is important here, because some services
-    // send fields from other services.
-    enum ServiceID
-    {
-        UNKNOWN = 0,
-        LOTWID = 1,     // independent
-        EQSLID = 2,     // independent
-        CLUBLOGID = 3,  // depends on the LoTW Receive field
-        HRDLOGID = 4,   // depends on EQSL and LoTW fields
-        QRZCOMID = 5,   // all fields are sent
-        WAVELOGID = 6,    // all fiedls are sent
-    };
+    using ServiceID = UploadSelection::ServiceID;
 
     class UploadTask
     {
     public:
-        UploadTask() : serviceID(UNKNOWN), uploader(nullptr), controElement(nullptr),
+        UploadTask() : serviceID(ServiceID::UNKNOWN), uploader(nullptr), controElement(nullptr),
                        qsoNumberLabel(nullptr) {};
 
         UploadTask(ServiceID id,
@@ -101,20 +95,6 @@ private:
         void updateQSONumberLabel() {qsoNumberLabel->setText((isChecked()) ? "(" + QString::number(qsoRefs.size()) + ")"
                                                                          : "");};
         bool isQSOListEmpty() const {return qsoRefs.isEmpty(); };
-        void updateAllDBFieldValue(const QString &column1, const QVariant &value1,
-                                   const QString &column2, const QVariant &value2) const
-        {
-            const QList<QWeakPointer<QSqlRecord>> localRefs = qsoRefs;
-            for ( const QWeakPointer<QSqlRecord>& weak : localRefs )
-            {
-                QSharedPointer<QSqlRecord> shared = weak.toStrongRef();
-                if ( shared )
-                {
-                    shared->setValue(column1, value1);
-                    shared->setValue(column2, value2);
-                }
-            }
-        };
 
     private:
         ServiceID serviceID;
@@ -133,15 +113,22 @@ private:
     Ui::UploadQSODialog *ui;
     LogLocale locale;
     QList<UploadTask> uploadTaskQueue;
+    QStringList uploadErrors;
     QStandardItemModel *detailQSOsModel;
     UploadTask currentTask;
     QMap<uint, CloudlogUploader::StationProfile> availableWavelogStationIDs;
     QList<TQSLStationLocation> tqslLocations;
     bool executeQueryEnabled;
+    QMenu *monitoringMenu;
+    QLabel *monitoringSummary;
+    QString monitoringError;
+    void updateMonitoringMenu();
+    void saveMonitoring(bool unrestricted, bool stop);
     void updateLotwLocationWarning();
     void setQSODetailVisible(bool visible);
     void loadDialogState();
     void saveDialogState();
+    bool refreshUploadStates(const QList<qulonglong> &qsoIDs);
     void processNextUploader();
     void uploadFinished();
     void updateQSONumbers();

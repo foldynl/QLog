@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>597</width>
-    <height>819</height>
+    <height>885</height>
    </rect>
   </property>
   <property name="sizePolicy">
@@ -440,7 +440,7 @@
          </sizepolicy>
         </property>
         <property name="toolTip">
-         <string>This option deletes all QSOs in the Clublog&lt;br&gt;and based on filter, it uploads all QSOs regardless of their status.</string>
+         <string>Deletes all QSOs from the Club Log logbook for the selected callsign, then reuploads only QSOs matching the current filters and status options, including previously uploaded QSOs. QSOs outside this selection are not restored.</string>
         </property>
         <property name="text">
          <string notr="true"/>
@@ -649,6 +649,51 @@
       </widget>
      </item>
      <item>
+      <spacer name="horizontalSpacer_3">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QToolButton" name="monitoringButton">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="text">
+        <string>Monitoring</string>
+       </property>
+       <property name="popupMode">
+        <enum>QToolButton::InstantPopup</enum>
+       </property>
+       <property name="toolButtonStyle">
+        <enum>Qt::ToolButtonTextOnly</enum>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer_5">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
       <widget class="QDialogButtonBox" name="buttonBox">
        <property name="orientation">
         <enum>Qt::Horizontal</enum>
@@ -661,6 +706,21 @@
     </layout>
    </item>
   </layout>
+  <action name="actionWatchSelection">
+   <property name="text">
+    <string>Watch QSOs matching the selected filter</string>
+   </property>
+  </action>
+  <action name="actionWatchUnrestricted">
+   <property name="text">
+    <string>Watch all QSOs without filter</string>
+   </property>
+  </action>
+  <action name="actionStopWatching">
+   <property name="text">
+    <string>Stop watching</string>
+   </property>
+  </action>
  </widget>
  <tabstops>
   <tabstop>eqslCheckbox</tabstop>
@@ -1037,11 +1097,11 @@
   <slot>updateWavelogStationLabel()</slot>
  </slots>
  <buttongroups>
+  <buttongroup name="filterButtonGroup"/>
   <buttongroup name="uploadButtonGroup">
    <property name="exclusive">
     <bool>false</bool>
    </property>
   </buttongroup>
-  <buttongroup name="filterButtonGroup"/>
  </buttongroups>
 </ui>

@@ -22,6 +22,7 @@ class WsjtxUDPReceiver;
 class AdifRecoveryManager;
 class QSOValidationEngine;
 class QSOValidationDialog;
+class UploadStatusMonitor;
 
 class MainWindow : public QMainWindow {
     Q_OBJECT
@@ -138,6 +139,7 @@ private:
     QSOValidationEngine *validationEngine;
     QSOValidationDialog *validationDialog = nullptr;
     bool validationResultsPending = false;
+    UploadStatusMonitor *uploadStatusMonitor;
     WsjtxUDPReceiver* wsjtx;
     QActionGroup *seqGroup;
     QActionGroup *dupeGroup;

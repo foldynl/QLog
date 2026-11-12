@@ -5,3 +5,4 @@ UPDATE modes SET submodes = '["JT9-1", "JT9-2", "JT9-5", "JT9-10", "JT9-30", "JT
 UPDATE modes SET submodes = '["ASCI"]' WHERE name = 'RTTY';
 UPDATE modes SET submodes = '["AMTORFEC", "GTOR", "NAVTEX", "SITORB"]' WHERE name = 'TOR';
 UPDATE modes SET name = 'PSK2K' WHERE name = 'PSK2';
+DROP TRIGGER IF EXISTS update_contacts_upload_status;
