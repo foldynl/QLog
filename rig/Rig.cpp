@@ -428,10 +428,15 @@ void Rig::__openRig()
                              << "output"
                              << CWKey::outputName(CWKey::intToOutputID(newRigProfile.cwKeyOutput));
             emit rigCWKeyOpenRequest(newRigProfile.assignedCWKey,
-                                     newRigProfile.cwKeyOutput);
+                                     newRigProfile.cwKeyOutput, newRigProfile.cwPTTTimingEnabled,
+                                     newRigProfile.cwPTTLeadInMs.isNull() ? -1 : newRigProfile.cwPTTLeadInMs.toInt(),
+                                     newRigProfile.cwPTTTailMs.isNull() ? -1 : newRigProfile.cwPTTTailMs.toInt());
         }
 
         rigStatus.profile = newRigProfile.profileName;
+        rigStatus.cwPTTTimingEnabled = newRigProfile.cwPTTTimingEnabled;
+        rigStatus.cwPTTLeadInMs = newRigProfile.cwPTTLeadInMs;
+        rigStatus.cwPTTTailMs = newRigProfile.cwPTTTailMs;
         rigStatus.rxOffset = newRigProfile.ritOffset;
         rigStatus.txOffset = newRigProfile.xitOffset;
         rigStatus.backend = drvMapping.value(newRigProfile.driver).driverName;

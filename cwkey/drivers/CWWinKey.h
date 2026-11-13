@@ -20,6 +20,7 @@ public:
                       QObject *parent = nullptr);
     virtual ~CWWinKey();
 
+    bool setPTTTiming(qint32 leadInMs, qint32 tailMs) override;
     virtual bool open() override;
     virtual bool close() override;
     virtual QString lastError() override;

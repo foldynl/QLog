@@ -1862,25 +1862,15 @@
                     <widget class="QComboBox" name="rigAssignedCWKeyCombo"/>
                    </item>
                    <item>
-                    <widget class="QLabel" name="rigCWKeyOutputLabel">
-                     <property name="text">
-                      <string>Output</string>
-                     </property>
-                     <property name="alignment">
-                      <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-                     </property>
-                     <property name="buddy">
-                      <cstring>rigCWKeyOutputCombo</cstring>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QComboBox" name="rigCWKeyOutputCombo">
+                    <widget class="QPushButton" name="rigCWSettingsButton">
                      <property name="sizePolicy">
                       <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
                        <horstretch>0</horstretch>
                        <verstretch>0</verstretch>
                       </sizepolicy>
+                     </property>
+                     <property name="text">
+                      <string>Output Setup</string>
                      </property>
                     </widget>
                    </item>
@@ -5334,70 +5324,83 @@
         </widget>
        </item>
        <item>
-        <widget class="QWidget" name="backupOptionsWidget">
-         <layout class="QFormLayout" name="backupOptionsLayout">
-          <item row="0" column="0">
-           <widget class="QLabel" name="backupDirectoryLabel">
-            <property name="text">
-             <string>Folder</string>
-            </property>
-            <property name="buddy">
-             <cstring>backupDirectoryEdit</cstring>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="1">
-           <layout class="QHBoxLayout" name="backupDirectoryLayout">
-            <item>
-             <widget class="QLineEdit" name="backupDirectoryEdit">
-              <property name="clearButtonEnabled">
-               <bool>true</bool>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QPushButton" name="backupBrowseButton">
-              <property name="text">
-               <string>Browse</string>
-              </property>
-              <property name="icon">
-               <iconset theme="folder-open"/>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-          <item row="1" column="0">
-           <widget class="QLabel" name="backupCopiesLabel">
-            <property name="text">
-             <string>Copies to keep</string>
-            </property>
-            <property name="buddy">
-             <cstring>backupCopiesSpinBox</cstring>
-            </property>
-           </widget>
-          </item>
-          <item row="1" column="1">
-           <widget class="QSpinBox" name="backupCopiesSpinBox">
-            <property name="sizePolicy">
-             <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
-              <horstretch>0</horstretch>
-              <verstretch>0</verstretch>
-             </sizepolicy>
-            </property>
-            <property name="minimum">
-             <number>1</number>
-            </property>
-            <property name="maximum">
-             <number>1000</number>
-            </property>
-            <property name="value">
-             <number>10</number>
-            </property>
-           </widget>
-          </item>
-         </layout>
-        </widget>
+        <layout class="QFormLayout" name="backupOptionsLayout">
+         <item row="0" column="0">
+          <widget class="QLabel" name="backupDirectoryLabel">
+           <property name="enabled">
+            <bool>false</bool>
+           </property>
+           <property name="text">
+            <string>Folder</string>
+           </property>
+           <property name="buddy">
+            <cstring>backupDirectoryEdit</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <layout class="QHBoxLayout" name="backupDirectoryLayout">
+           <item>
+            <widget class="QLineEdit" name="backupDirectoryEdit">
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
+             <property name="clearButtonEnabled">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="backupBrowseButton">
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
+             <property name="text">
+              <string>Browse</string>
+             </property>
+             <property name="icon">
+              <iconset theme="folder-open"/>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="backupCopiesLabel">
+           <property name="enabled">
+            <bool>false</bool>
+           </property>
+           <property name="text">
+            <string>Copies to keep</string>
+           </property>
+           <property name="buddy">
+            <cstring>backupCopiesSpinBox</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QSpinBox" name="backupCopiesSpinBox">
+           <property name="enabled">
+            <bool>false</bool>
+           </property>
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimum">
+            <number>1</number>
+           </property>
+           <property name="maximum">
+            <number>1000</number>
+           </property>
+           <property name="value">
+            <number>10</number>
+           </property>
+          </widget>
+         </item>
+        </layout>
        </item>
        <item>
         <widget class="QLabel" name="backupLastSuccessLabel">
@@ -5662,7 +5665,7 @@
   <tabstop>rigTXOffsetSpinBox</tabstop>
   <tabstop>rigPWRDefaultSpinBox</tabstop>
   <tabstop>rigAssignedCWKeyCombo</tabstop>
-  <tabstop>rigCWKeyOutputCombo</tabstop>
+  <tabstop>rigCWSettingsButton</tabstop>
   <tabstop>rigGetModeCheckBox</tabstop>
   <tabstop>rigGetVFOCheckBox</tabstop>
   <tabstop>rigGetFreqCheckBox</tabstop>
@@ -5798,14 +5801,98 @@
   <connection>
    <sender>backupEnabledCheckBox</sender>
    <signal>toggled(bool)</signal>
-   <receiver>backupOptionsWidget</receiver>
+   <receiver>backupDirectoryLabel</receiver>
    <slot>setEnabled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>backupEnabledCheckBox</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>backupDirectoryEdit</receiver>
+   <slot>setEnabled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>backupEnabledCheckBox</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>backupBrowseButton</receiver>
+   <slot>setEnabled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>backupEnabledCheckBox</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>backupCopiesLabel</receiver>
+   <slot>setEnabled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>backupEnabledCheckBox</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>backupCopiesSpinBox</receiver>
+   <slot>setEnabled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+   </hints>
   </connection>
   <connection>
    <sender>backupEnabledCheckBox</sender>
    <signal>toggled(bool)</signal>
    <receiver>backupOpenFolderButton</receiver>
    <slot>setEnabled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>20</x>
+     <y>20</y>
+    </hint>
+   </hints>
   </connection>
   <connection>
    <sender>backupBrowseButton</sender>

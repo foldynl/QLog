@@ -134,8 +134,9 @@ void CWKeyProfilesManager::save()
     saveCurProfile1();
 }
 
-bool CWKeyProfile::operator==(const CWKeyProfile &profile)
+bool CWKeyProfile::operator==(const CWKeyProfile &profile) const
 {
+    FCT_IDENTIFICATION;
     return (profile.profileName == this->profileName
             && profile.model == this->model
             && profile.defaultSpeed == this->defaultSpeed
@@ -149,7 +150,8 @@ bool CWKeyProfile::operator==(const CWKeyProfile &profile)
             && profile.sidetoneFrequency == this->sidetoneFrequency);
 }
 
-bool CWKeyProfile::operator!=(const CWKeyProfile &profile)
+bool CWKeyProfile::operator!=(const CWKeyProfile &profile) const
 {
+    FCT_IDENTIFICATION;
     return !operator==(profile);
 }

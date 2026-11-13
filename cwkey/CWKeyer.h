@@ -32,6 +32,11 @@ public slots:
     void update();
     void open();
     void open(qint32 cwKeyOutput);
+    void open(const CWKeyProfile &profile,
+              qint32 cwKeyOutput,
+              bool timingEnabled,
+              qint32 leadInMs,
+              qint32 tailMs);
     void close();
     void shutdown();
     bool canStopSending();
@@ -44,7 +49,7 @@ public slots:
     void immediatelyStop();
 
 private slots:
-    void openImpl(qint32 cwKeyOutput);
+    void openImpl(const CWKeyProfile &profile, qint32 cwKeyOutput);
     void closeImpl();
     void shutdownImpl();
     void setSpeedImpl(const qint16 wpm);
@@ -66,7 +71,11 @@ private:
     ~CWKeyer();
 
     void __closeCWKey();
-    void __openCWKey(CWKey::CWKeyOutputID cwKeyOutput);
+    void __openCWKey(const CWKeyProfile &profile, CWKey::CWKeyOutputID cwKeyOutput);
+    bool applyPTTTiming(CWKey::CWKeyTypeID type);
+    bool timingEnabled = false;
+    qint32 leadInMs = 0;
+    qint32 tailMs = 0;
     bool setCWKeyOutput(CWKey::CWKeyOutputID cwKeyOutput);
 
     CWKey *cwKey;

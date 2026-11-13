@@ -242,6 +242,7 @@ SOURCES += \
         ui/PlatformSettingsDialog.cpp \
         ui/QSLGalleryDialog.cpp \
         ui/QSLPrintLabelDialog.cpp \
+        ui/RigCWSettingsDialog.cpp \
         ui/RigctldAdvancedDialog.cpp \
         ui/ImportDialog.cpp \
         ui/InputPasswordDialog.cpp \
@@ -516,6 +517,7 @@ HEADERS += \
         ui/PlatformSettingsDialog.h \
         ui/QSLGalleryDialog.h \
         ui/QSLPrintLabelDialog.h \
+        ui/RigCWSettingsDialog.h \
         ui/RigctldAdvancedDialog.h \
         ui/ImportDialog.h \
         ui/InputPasswordDialog.h \
@@ -628,6 +630,7 @@ FORMS += \
         ui/PlatformSettingsDialog.ui \
         ui/QSLGalleryDialog.ui \
         ui/QSLPrintLabelDialog.ui \
+        ui/RigCWSettingsDialog.ui \
         ui/RigctldAdvancedDialog.ui \
         ui/ImportDialog.ui \
         ui/InputPasswordDialog.ui \

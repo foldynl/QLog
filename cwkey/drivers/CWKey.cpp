@@ -322,3 +322,60 @@ CWKeyIPInterface::CWKeyIPInterface(const QString &hostname,
         hasIPAddress = true;
     }
 }
+
+CWKey::PTTTimingLimits CWKey::pttTimingLimits(CWKeyTypeID type)
+{
+    FCT_IDENTIFICATION;
+
+    if ( type == WINKEY_KEYER )
+        return {2500, 2500, 10};
+
+    if ( type == CWDAEMON_KEYER )
+        return {50, -1, 1};
+
+    return {-1, -1, 1};
+}
+
+bool CWKey::isPTTTimingValid(CWKeyTypeID type, qint32 leadInMs, qint32 tailMs)
+{
+    FCT_IDENTIFICATION;
+
+    qCDebug(function_parameters) << leadInMs << tailMs;
+
+    const PTTTimingLimits limits = pttTimingLimits(type);
+
+    return limits.maxLeadInMs >= 0 && leadInMs >= 0 && leadInMs <= limits.maxLeadInMs
+           && leadInMs % limits.stepMs == 0
+           && (limits.maxTailMs < 0 || (tailMs >= 0 && tailMs <= limits.maxTailMs
+                                        && tailMs % limits.stepMs == 0));
+}
+
+bool CWKey::setPTTTiming(qint32 leadInMs, qint32 tailMs)
+{
+    FCT_IDENTIFICATION;
+    qCDebug(function_parameters) << leadInMs << tailMs;
+    return false;
+}
+
+bool CWKey::normalizePTTTiming(CWKeyTypeID type, bool &enabled, QVariant &leadInMs, QVariant &tailMs)
+{
+    FCT_IDENTIFICATION;
+
+    const PTTTimingLimits limits = pttTimingLimits(type);
+
+    if ( limits.maxLeadInMs < 0 )
+        enabled = false;
+
+    if ( !enabled )
+    {
+        leadInMs = QVariant();
+        tailMs = QVariant();
+        return true;
+    }
+
+    if ( limits.maxTailMs < 0 )
+        tailMs = QVariant();
+
+    return isPTTTimingValid(type, leadInMs.isNull() ? -1 : leadInMs.toInt(),
+                           tailMs.isNull() ? -1 : tailMs.toInt());
+}

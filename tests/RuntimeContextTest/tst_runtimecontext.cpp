@@ -37,6 +37,7 @@ private slots:
     void initTestCase();
     void init();
     void rigSchemaAndSnapshot();
+    void rigCWTiming();
     void disconnectedRigDoesNotExposeOldValues();
     void invalidFrequencyIsUnavailable();
     void simplexTxFrequencyWithoutCatOffsets();
@@ -475,7 +476,7 @@ void RuntimeContextTest::rigSchemaAndSnapshot()
     RuntimeContext context;
     QVERIFY(context.addProvider("provider", "Test source provider", provider));
     const QJsonObject fields = context.schema().value("fields").toObject();
-    QCOMPARE(fields.size(), 17);
+    QCOMPARE(fields.size(), 20);
     for ( const QJsonValue &field : fields )
     {
         const QJsonObject metadata = field.toObject();
@@ -1396,3 +1397,45 @@ void RuntimeContextTest::selectionCanBeRequestedFromAnotherThread()
 QTEST_GUILESS_MAIN(RuntimeContextTest)
 
 #include "tst_runtimecontext.moc"
+
+void RuntimeContextTest::rigCWTiming()
+{
+    QObject owner;
+    Rig::Status status;
+    RuntimeProvider *provider = createRigRuntimeProvider(&owner, status);
+    RuntimeContext context;
+    QVERIFY(context.addProvider("rig", "Radio", provider));
+    QSignalSpy ready(&context, &RuntimeContext::contextReady);
+    context.collect(1);
+    QTRY_COMPARE(ready.count(), 1);
+    QJsonObject values = ready.last().at(1).toJsonObject().value("values").toObject();
+    QVERIFY(values.value("rig_cw_ptt_timing_enabled").isNull());
+    QVERIFY(values.value("rig_cw_ptt_lead_in").isNull());
+    QVERIFY(values.value("rig_cw_ptt_tail").isNull());
+    status.isConnected = true;
+    status.cwPTTTimingEnabled = true;
+    status.cwPTTLeadInMs = 0;
+    status.cwPTTTailMs = 0;
+    context.collect(2);
+    QTRY_COMPARE(ready.count(), 2);
+    values = ready.last().at(1).toJsonObject().value("values").toObject();
+    QCOMPARE(values.value("rig_cw_ptt_timing_enabled"), QJsonValue(true));
+    QCOMPARE(values.value("rig_cw_ptt_lead_in"), QJsonValue(0));
+    status.cwPTTLeadInMs = 100;
+    status.cwPTTTailMs = 50;
+    context.collect(3);
+    QTRY_COMPARE(ready.count(), 3);
+    values = ready.last().at(1).toJsonObject().value("values").toObject();
+    QCOMPARE(values.value("rig_cw_ptt_timing_enabled"), QJsonValue(true));
+    QCOMPARE(values.value("rig_cw_ptt_lead_in"), QJsonValue(100));
+    QCOMPARE(values.value("rig_cw_ptt_tail"), QJsonValue(50));
+    status.cwPTTTimingEnabled = false;
+    status.cwPTTLeadInMs = QVariant();
+    status.cwPTTTailMs = QVariant();
+    context.collect(4);
+    QTRY_COMPARE(ready.count(), 4);
+    values = ready.last().at(1).toJsonObject().value("values").toObject();
+    QCOMPARE(values.value("rig_cw_ptt_timing_enabled"), QJsonValue(false));
+    QVERIFY(values.value("rig_cw_ptt_lead_in").isNull());
+    QVERIFY(values.value("rig_cw_ptt_tail").isNull());
+}

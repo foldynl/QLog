@@ -911,3 +911,24 @@ bool CWWinKey::__setOutput(CWKeyOutputID newOutput)
 
     return true;
 }
+
+bool CWWinKey::setPTTTiming(qint32 leadInMs, qint32 tailMs)
+{
+    FCT_IDENTIFICATION;
+
+    qCDebug(function_parameters) << leadInMs << tailMs;
+
+    QMutexLocker locker(&commandMutex);
+
+    if ( !isInHostMode || !isPTTTimingValid(WINKEY_KEYER, leadInMs, tailMs) )
+    {
+        lastLogicalError = tr("Cannot apply CW PTT timing");
+        return false;
+    }
+
+    QByteArray command;
+    command.append(char(0x04));
+    command.append(static_cast<char>(leadInMs / 10));
+    command.append(static_cast<char>(tailMs / 10));
+    return writeAsyncData(command) == command.size();
+}

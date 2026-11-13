@@ -128,3 +128,19 @@ bool CWDaemonKey::immediatelyStop()
     QString sentString(ESCChar + QString("4"));
     return (sendData(sentString.toLatin1()) > 0) ? true : false;
 }
+
+bool CWDaemonKey::setPTTTiming(qint32 leadInMs, qint32 tailMs)
+{
+    FCT_IDENTIFICATION;
+
+    qCDebug(function_parameters) << leadInMs << tailMs;
+
+    if ( !isOpen || !isPTTTimingValid(CWDAEMON_KEYER, leadInMs, tailMs) )
+    {
+        lastLogicalError = tr("Cannot apply CW PTT timing");
+        return false;
+    }
+
+    const QByteArray command = QByteArray(1, ESCChar.toLatin1()) + 'd' + QByteArray::number(leadInMs);
+    return sendData(command) == command.size();
+}

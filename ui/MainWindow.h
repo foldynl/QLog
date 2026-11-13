@@ -60,12 +60,12 @@ public slots:
 
 private slots:
     void rigConnect();
-    void updateCWKeyOutputForRigProfile();
+    void updateCWKeyForRigProfile();
     void rotConnect();
     void selectEquipmentProfilesForBand(const QString &bandName);
     void selectEffectiveRotatorProfile(const QString &antennaProfileName);
     void cwKeyerConnect();
-    void cwKeyerConnectProfile(QString, qint32);
+    void cwKeyerConnectProfile(QString, qint32, bool, qint32, qint32);
     void cwKeyerDisconnectProfile(QString);
     void showSettings();
     void showStatistics();
@@ -164,7 +164,7 @@ private:
 
     QString stationCallsignStatus(const StationProfile &profile) const;
     void applyRotatorProfile(const QString &profileName, bool connectRotator);
-    qint32 currentRigCWKeyOutput() const;
+    void openCurrentCWKeyer();
 
     void openNonVfoBandmaps(const QList<QPair<QString, QString>> &list);
     void clearNonVfoBandmaps();

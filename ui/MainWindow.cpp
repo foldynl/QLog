@@ -327,7 +327,7 @@ MainWindow::MainWindow(QWidget* parent) :
     connect(RigProfilesManager::instance(), &RigProfilesManager::profileChanged,
             ui->rigWidget, &RigWidget::refreshRigProfileCombo);
     connect(RigProfilesManager::instance(), &RigProfilesManager::profileChanged,
-            this, &MainWindow::updateCWKeyOutputForRigProfile);
+            this, &MainWindow::updateCWKeyForRigProfile);
 
     ui->newContactWidget->reportTXBand();
     ui->newContactWidget->reportRXBand();
@@ -839,23 +839,20 @@ void MainWindow::rigConnect()
     }
 }
 
-void MainWindow::updateCWKeyOutputForRigProfile()
+void MainWindow::updateCWKeyForRigProfile()
 {
     FCT_IDENTIFICATION;
 
     if ( ui->actionConnectRig->isChecked()
          || !ui->actionConnectCWKeyer->isChecked() )
     {
-        qCDebug(runtime) << "Skipping CW key output update; rig connected"
+        qCDebug(runtime) << "Skipping CW keyer update; rig connected"
                          << ui->actionConnectRig->isChecked()
                          << "keyer connected" << ui->actionConnectCWKeyer->isChecked();
         return;
     }
 
-    const qint32 output = currentRigCWKeyOutput();
-    qCDebug(runtime) << "Updating connected CW keyer output after rig profile change to"
-                     << CWKey::outputName(CWKey::intToOutputID(output));
-    CWKeyer::instance()->open(output);
+    openCurrentCWKeyer();
 }
 
 void MainWindow::rigErrorHandler(const QString &error, const QString &errorDetail)
@@ -2383,11 +2380,7 @@ void MainWindow::cwKeyerConnect()
 
     if ( ui->actionConnectCWKeyer->isChecked() )
     {
-        const qint32 output = currentRigCWKeyOutput();
-        qCDebug(runtime) << "Manually opening CW keyer profile"
-                         << CWKeyProfilesManager::instance()->getCurProfile1().profileName
-                         << "with output" << CWKey::outputName(CWKey::intToOutputID(output));
-        CWKeyer::instance()->open(output);
+        openCurrentCWKeyer();
     }
     else
     {
@@ -2398,7 +2391,8 @@ void MainWindow::cwKeyerConnect()
 }
 
 void MainWindow::cwKeyerConnectProfile(QString requestedProfile,
-                                       qint32 cwKeyOutput)
+                                       qint32 cwKeyOutput, bool timingEnabled,
+                                       qint32 leadInMs, qint32 tailMs)
 {
     FCT_IDENTIFICATION;
     qCDebug(function_parameters) << requestedProfile << cwKeyOutput;
@@ -2424,7 +2418,7 @@ void MainWindow::cwKeyerConnectProfile(QString requestedProfile,
     qCDebug(runtime) << "Rig requests opening CW keyer profile" << requestedProfile
                      << "with output"
                      << CWKey::outputName(CWKey::intToOutputID(cwKeyOutput));
-    CWKeyer::instance()->open(cwKeyOutput);
+    CWKeyer::instance()->open(testingProfile, cwKeyOutput, timingEnabled, leadInMs, tailMs);
 }
 
 void MainWindow::cwKeyerDisconnectProfile(QString requestedProfile)
@@ -2458,22 +2452,23 @@ void MainWindow::cwKeyerDisconnectProfile(QString requestedProfile)
     CWKeyer::instance()->close();
 }
 
-qint32 MainWindow::currentRigCWKeyOutput() const
+void MainWindow::openCurrentCWKeyer()
 {
     FCT_IDENTIFICATION;
 
     const RigProfile &rigProfile = RigProfilesManager::instance()->getCurProfile1();
-
-    if ( !rigProfile.profileName.isEmpty() )
-    {
-        qCDebug(runtime) << "Resolved CW key output from selected rig profile"
-                         << rigProfile.profileName << "as"
-                         << CWKey::outputName(CWKey::intToOutputID(rigProfile.cwKeyOutput));
-        return rigProfile.cwKeyOutput;
-    }
-
-    qCDebug(runtime) << "Using default CW key output because no rig profile is selected";
-    return CWKey::CWKEY_OUTPUT_DEFAULT;
+    const CWKeyProfile &keyProfile = CWKeyProfilesManager::instance()->getCurProfile1();
+    const qint32 output = rigProfile.profileName.isEmpty() ? CWKey::CWKEY_OUTPUT_DEFAULT
+                                                         : rigProfile.cwKeyOutput;
+    const bool useRigTiming = !rigProfile.profileName.isEmpty()
+                             && !keyProfile.profileName.isEmpty()
+                             && rigProfile.assignedCWKey == keyProfile.profileName;
+    qCDebug(runtime) << "Opening CW keyer profile" << keyProfile.profileName
+                     << "with output" << CWKey::outputName(CWKey::intToOutputID(output))
+                     << "using timing from rig profile" << useRigTiming;
+    CWKeyer::instance()->open(keyProfile, output, useRigTiming && rigProfile.cwPTTTimingEnabled,
+                             rigProfile.cwPTTLeadInMs.isNull() ? -1 : rigProfile.cwPTTLeadInMs.toInt(),
+                             rigProfile.cwPTTTailMs.isNull() ? -1 : rigProfile.cwPTTTailMs.toInt());
 }
 
 void MainWindow::updateBackupStatus()

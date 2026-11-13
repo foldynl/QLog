@@ -31,6 +31,7 @@ public:
                    driver = 0, dxSpot2Rig = false, civAddr = -1;
                    shareRigctld = false; rigctldPort = 4532; getSplitInfo = false;
                    cwKeyOutput = CWKey::CWKEY_OUTPUT_DEFAULT;
+                   cwPTTTimingEnabled = false;
                  };
 
     RigProfile(qint32 model,
@@ -80,6 +81,9 @@ public:
 
     qint32 model;
     qint32 cwKeyOutput;
+    bool cwPTTTimingEnabled;
+    QVariant cwPTTLeadInMs;
+    QVariant cwPTTTailMs;
     quint32 baudrate;
     float stopbits;
     quint32 pollInterval;

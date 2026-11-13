@@ -113,7 +113,9 @@ void CWKeyer::update()
                              << currCWProfile.profileName << "with output"
                              << CWKey::outputName(reconnectCWKeyOutput);
         }
-        __openCWKey(reconnectCWKeyOutput);
+        if ( !sameProfileName )
+            timingEnabled = false;
+        __openCWKey(currCWProfile, reconnectCWKeyOutput);
     }
     timer->start(TIME_PERIOD);
     cwKeyLock.unlock();
@@ -131,21 +133,33 @@ void CWKeyer::open(qint32 cwKeyOutput)
     FCT_IDENTIFICATION;
     qCDebug(function_parameters) << cwKeyOutput;
 
-    qCDebug(runtime) << "Queueing CW keyer open with output"
-                     << CWKey::outputName(CWKey::intToOutputID(cwKeyOutput));
-    QMetaObject::invokeMethod(this,
-                              [this, cwKeyOutput]() { openImpl(cwKeyOutput); },
-                              Qt::QueuedConnection);
+    open(CWKeyProfilesManager::instance()->getCurProfile1(), cwKeyOutput, false, 0, 0);
 }
 
-void CWKeyer::openImpl(qint32 cwKeyOutput)
+void CWKeyer::open(const CWKeyProfile &profile,
+                   qint32 cwKeyOutput,
+                   bool timingEnabled,
+                   qint32 leadInMs,
+                   qint32 tailMs)
+{
+    FCT_IDENTIFICATION;
+
+    QMetaObject::invokeMethod(this, [this, profile, cwKeyOutput, timingEnabled, leadInMs, tailMs]()
+    {
+        this->timingEnabled = timingEnabled;
+        this->leadInMs = leadInMs;
+        this->tailMs = tailMs;
+        openImpl(profile, cwKeyOutput);
+    }, Qt::QueuedConnection);
+}
+
+void CWKeyer::openImpl(const CWKeyProfile &newProfile, qint32 cwKeyOutput)
 {
     FCT_IDENTIFICATION;
     qCDebug(function_parameters) << cwKeyOutput;
 
     QMutexLocker locker(&cwKeyLock);
 
-    CWKeyProfile newProfile = CWKeyProfilesManager::instance()->getCurProfile1();
     const CWKey::CWKeyOutputID output = CWKey::intToOutputID(cwKeyOutput);
     qCDebug(runtime) << "Processing CW keyer open for profile"
                      << newProfile.profileName << "model" << newProfile.model
@@ -157,12 +171,12 @@ void CWKeyer::openImpl(qint32 cwKeyOutput)
         qCDebug(runtime) << "Reusing CW keyer instance" << cwKey
                          << "because profile" << newProfile.profileName
                          << "is already open; applying output without disconnect";
-        if ( !setCWKeyOutput(output) )
+        if ( !setCWKeyOutput(output) || !applyPTTTiming(newProfile.model) )
             __closeCWKey();
         return;
     }
 
-    __openCWKey(output);
+    __openCWKey(newProfile, output);
 }
 
 bool CWKeyer::setCWKeyOutput(CWKey::CWKeyOutputID cwKeyOutput)
@@ -199,7 +213,7 @@ bool CWKeyer::setCWKeyOutput(CWKey::CWKeyOutputID cwKeyOutput)
     return true;
 }
 
-void CWKeyer::__openCWKey(CWKey::CWKeyOutputID cwKeyOutput)
+void CWKeyer::__openCWKey(const CWKeyProfile &newProfile, CWKey::CWKeyOutputID cwKeyOutput)
 {
     FCT_IDENTIFICATION;
     qCDebug(function_parameters) << cwKeyOutput;
@@ -207,7 +221,6 @@ void CWKeyer::__openCWKey(CWKey::CWKeyOutputID cwKeyOutput)
     // if cw keys is active then close it
     __closeCWKey();
 
-    CWKeyProfile newProfile = CWKeyProfilesManager::instance()->getCurProfile1();
     if ( newProfile == CWKeyProfile() )
     {
         emit cwKeyerError(tr("No CW Keyer Profile selected"),
@@ -292,6 +305,12 @@ void CWKeyer::__openCWKey(CWKey::CWKeyOutputID cwKeyOutput)
                           keyError.isEmpty() ? tr("Cannot open the Keyer connection")
                                              : keyError);
         qWarning() << keyError;
+        __closeCWKey();
+        return;
+    }
+
+    if ( !applyPTTTiming(newProfile.model) )
+    {
         __closeCWKey();
         return;
     }
@@ -602,4 +621,19 @@ CWKeyer::~CWKeyer()
     }
 
     shutdownImpl();
+}
+
+bool CWKeyer::applyPTTTiming(CWKey::CWKeyTypeID type)
+{
+    FCT_IDENTIFICATION;
+
+    if ( !timingEnabled || CWKey::pttTimingLimits(type).maxLeadInMs < 0 )
+        return true;
+
+    if ( CWKey::isPTTTimingValid(type, leadInMs, tailMs)
+         && cwKey->setPTTTiming(leadInMs, tailMs) )
+        return true;
+
+    emit cwKeyerError(tr("CW PTT Timing Error"), tr("Cannot apply the rig profile's CW PTT timing"));
+    return false;
 }

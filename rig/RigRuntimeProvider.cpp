@@ -8,13 +8,31 @@ RuntimeProvider *createRigRuntimeProvider(QObject *owner, const Rig::Status &sta
 {
     FCT_IDENTIFICATION;
 
-    auto provider = new RuntimeProvider(owner);
+    RuntimeProvider *provider = new RuntimeProvider(owner);
     provider->addBoolean("rig_connected",
                          QStringLiteral("Whether QLog's radio driver has a ready connection to the controlled "
                                          "transceiver. False means no ready radio connection; this value does "
                                          "not indicate whether the radio is powered on or transmitting. "
                                          "Null if the status could not be collected."),
                         [&status]() { return QJsonValue(status.isConnected); });
+
+    provider->addBoolean("rig_cw_ptt_timing_enabled",
+                         QStringLiteral("Whether the connected rig profile requests native CW PTT timing. "
+                                        "False leaves current keyer timing unchanged, including values set "
+                                        "by another rig or application. This is not device acknowledgement "
+                                        "or measured PTT. Null when disconnected."),
+                         [&status]() { return status.isConnected ? QJsonValue(status.cwPTTTimingEnabled) : QJsonValue(); });
+    provider->addNumber("rig_cw_ptt_lead_in",
+                        QStringLiteral("Stored CW PTT lead-in requested by the connected rig profile, in ms. "
+                                       "Only applied when timing is enabled and supported by the keyer. "
+                                       "Not device readback or measured PTT. Null means no change or disconnected."), "ms",
+                        [&status]() { return status.isConnected ? QJsonValue::fromVariant(status.cwPTTLeadInMs) : QJsonValue(); });
+    provider->addNumber("rig_cw_ptt_tail",
+                        QStringLiteral("Stored CW PTT tail requested by the connected rig profile, in ms. "
+                                       "Only applied when timing is enabled and supported by the keyer. "
+                                       "WinKey adds three dot lengths for host messages. Not device readback "
+                                       "or measured PTT. Null means no change or disconnected."), "ms",
+                        [&status]() { return status.isConnected ? QJsonValue::fromVariant(status.cwPTTTailMs) : QJsonValue(); });
 
     provider->addString("rig_profile",
                         QStringLiteral("Name of the radio-control profile used for the connected transceiver "

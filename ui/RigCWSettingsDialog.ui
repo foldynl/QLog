@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>RigCWSettingsDialog</class>
+ <widget class="QDialog" name="RigCWSettingsDialog">
+  <property name="windowTitle"><string>CW Settings</string></property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="sizeConstraint"><enum>QLayout::SetFixedSize</enum></property>
+   <item><layout class="QFormLayout" name="formLayout">
+    <item row="0" column="0"><widget class="QLabel" name="keyerTitle"><property name="text"><string>Keyer</string></property></widget></item>
+    <item row="0" column="1"><widget class="QLabel" name="keyerLabel"><property name="text"><string/></property></widget></item>
+    <item row="1" column="0"><widget class="QLabel" name="outputLabel"><property name="text"><string>Output</string></property><property name="buddy"><cstring>outputCombo</cstring></property></widget></item>
+    <item row="1" column="1"><widget class="QComboBox" name="outputCombo">
+     <property name="toolTip"><string>Unchanged does not send an output-selection command. Select A or B in every rig profile that shares the WinKeyer.</string></property>
+     <item><property name="text"><string>Unchanged</string></property></item>
+     <item><property name="text"><string>A</string></property></item>
+     <item><property name="text"><string>B</string></property></item>
+    </widget></item>
+   </layout></item>
+   <item><widget class="QCheckBox" name="timingCheck"><property name="text"><string>Set PTT timing for this rig</string></property></widget></item>
+   <item><layout class="QFormLayout" name="timingLayout">
+    <item row="0" column="0"><widget class="QLabel" name="leadLabel"><property name="text"><string>PTT lead-in</string></property><property name="buddy"><cstring>leadSpin</cstring></property></widget></item>
+    <item row="0" column="1"><widget class="QSpinBox" name="leadSpin"><property name="suffix"><string> ms</string></property></widget></item>
+    <item row="1" column="0"><widget class="QLabel" name="tailLabel"><property name="text"><string>PTT tail</string></property><property name="buddy"><cstring>tailSpin</cstring></property></widget></item>
+    <item row="1" column="1"><widget class="QSpinBox" name="tailSpin"><property name="suffix"><string> ms</string></property></widget></item>
+   </layout></item>
+   <item><widget class="QLabel" name="validationLabel"><property name="text"><string>Adjust the PTT timing to match the selected keyer.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+   <item><widget class="QLabel" name="inheritLabel"><property name="text"><string>Keep the keyer's current PTT timing. Values previously set by another rig or application may remain active.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+   <item><widget class="QLabel" name="backendLabel"><property name="text"><string/></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+   <item><widget class="QDialogButtonBox" name="buttonBox"><property name="standardButtons"><set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set></property></widget></item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection><sender>buttonBox</sender><signal>accepted()</signal><receiver>RigCWSettingsDialog</receiver><slot>accept()</slot></connection>
+  <connection><sender>buttonBox</sender><signal>rejected()</signal><receiver>RigCWSettingsDialog</receiver><slot>reject()</slot></connection>
+ </connections>
+</ui>

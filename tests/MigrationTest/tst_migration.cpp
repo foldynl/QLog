@@ -36,6 +36,7 @@ private slots:
     void upgradesLegacyDatabase_data();
     void upgradesLegacyDatabase();
     void canonicalModeCatalog();
+    void cwTimingDefaults();
     void rejectsForeignKeyViolation();
     void migrationFailureRestoresForeignKeys();
     void cppMigrationFailureReportsSqlCause();
@@ -595,3 +596,29 @@ void MigrationSqlTest::clubLogStationChanges()
 QTEST_MAIN(MigrationSqlTest)
 
 #include "tst_migration.moc"
+
+void MigrationSqlTest::cwTimingDefaults()
+{
+    createDatabase(44);
+    if ( QTest::currentTestFailed() )
+        return;
+    QSqlQuery query;
+    QVERIFY(query.exec("INSERT INTO rig_profiles (profile_name, model, assigned_cw_key, cwkey_output) VALUES ('CW rig', 1, 'Shared WinKey', 2)"));
+    DBSchemaMigration migration;
+    QVERIFY2(migration.run(), qPrintable(migration.errorString()));
+    QCOMPARE(currentVersion(), 45);
+    QVERIFY(query.exec("SELECT assigned_cw_key, cwkey_output, cw_ptt_timing_enabled, cw_ptt_lead_in_ms, cw_ptt_tail_ms FROM rig_profiles WHERE profile_name='CW rig'"));
+    QVERIFY(query.next());
+    QCOMPARE(query.value(0).toString(), QString("Shared WinKey"));
+    QCOMPARE(query.value(1).toInt(), 2);
+    QCOMPARE(query.value(2).toInt(), 0);
+    QVERIFY(query.value(3).isNull());
+    QVERIFY(query.value(4).isNull());
+    QVERIFY(query.exec("UPDATE rig_profiles SET cw_ptt_timing_enabled=1, cw_ptt_lead_in_ms=100, cw_ptt_tail_ms=50 WHERE profile_name='CW rig'"));
+    QVERIFY(query.exec("UPDATE rig_profiles SET cw_ptt_timing_enabled=0, cw_ptt_lead_in_ms=NULL, cw_ptt_tail_ms=NULL WHERE profile_name='CW rig'"));
+    QVERIFY(query.exec("SELECT cw_ptt_timing_enabled, cw_ptt_lead_in_ms, cw_ptt_tail_ms FROM rig_profiles WHERE profile_name='CW rig'"));
+    QVERIFY(query.next());
+    QCOMPARE(query.value(0).toInt(), 0);
+    QVERIFY(query.value(1).isNull());
+    QVERIFY(query.value(2).isNull());
+}

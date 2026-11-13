@@ -32,6 +32,9 @@ public:
     struct Status
     {
         QString profile;
+        bool cwPTTTimingEnabled = false;
+        QVariant cwPTTLeadInMs;
+        QVariant cwPTTTailMs;
         QString backend;
         QString modelName;
         double freq = 0.0;
@@ -126,7 +129,7 @@ signals:
     void ritChanged(VFOID, double);
     void xitChanged(VFOID, double);
     void pttChanged(VFOID, bool);
-    void rigCWKeyOpenRequest(QString, qint32);
+    void rigCWKeyOpenRequest(QString, qint32, bool, qint32, qint32);
     void rigCWKeyCloseRequest(QString);
     void rigDisconnected();
     void rigConnected();

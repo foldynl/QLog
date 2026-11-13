@@ -63,6 +63,7 @@
 #include "ui/BandmapGuideDialog.h"
 #include "ui/BandmapWidget.h"
 #include "ui/RigctldAdvancedDialog.h"
+#include "ui/RigCWSettingsDialog.h"
 #include "cwkey/drivers/CWWinKey.h"
 
 MODULE_IDENTIFICATION("qlog.ui.settingsdialog");
@@ -141,24 +142,20 @@ void SettingsDialog::setComboByData(QComboBox *combo, const QVariant &data, int 
     combo->setCurrentIndex((idx < 0) ? fallback : idx);
 }
 
+CWKeyProfile SettingsDialog::assignedCWKeyProfile(const QString &name) const
+{
+    FCT_IDENTIFICATION;
+    return name.trimmed().isEmpty() ? CWKeyProfile() : cwKeyProfManager->getProfile(name);
+}
+
 void SettingsDialog::updateRigCWKeyOutputEnabled()
 {
-    bool supportsOutput = false;
-    const QString cwKeyName = ui->rigAssignedCWKeyCombo->currentText();
-
-    if ( cwKeyName != EMPTY_CWKEY_PROFILE && !cwKeyName.isEmpty() )
-    {
-        const CWKeyProfile selectedKeyProfile = cwKeyProfManager->getProfile(cwKeyName);
-        supportsOutput = !selectedKeyProfile.profileName.isEmpty() && CWKey::supportsOutputSelection(selectedKeyProfile.model);
-        qCDebug(runtime) << "CW key output selection for profile" << cwKeyName
-                         << "model" << selectedKeyProfile.model
-                         << "enabled" << supportsOutput;
-    }
-
-    ui->rigCWKeyOutputCombo->setEnabled(supportsOutput);
-    ui->rigCWKeyOutputLabel->setEnabled(supportsOutput);
-    if ( !supportsOutput )
-        setComboByData(ui->rigCWKeyOutputCombo, CWKey::CWKEY_OUTPUT_DEFAULT);
+    FCT_IDENTIFICATION;
+    const CWKeyProfile profile = assignedCWKeyProfile(ui->rigAssignedCWKeyCombo->currentText());
+    ui->rigCWSettingsButton->setEnabled(!profile.profileName.isEmpty());
+    CWKey::normalizePTTTiming(profile.model, rigCWPTTTimingEnabled, rigCWPTTLeadInMs, rigCWPTTTailMs);
+    if ( !CWKey::supportsOutputSelection(profile.model) )
+        rigCWKeyOutput = CWKey::CWKEY_OUTPUT_DEFAULT;
 }
 
 void SettingsDialog::updateOffsetSpinBox(QCheckBox *checkbox, QDoubleSpinBox *spinBox)
@@ -498,14 +495,7 @@ SettingsDialog::SettingsDialog(MainWindow *parent) :
     populateSignalCombo(ui->rigDTRCombo);
     populateSignalCombo(ui->rigRTSCombo);
 
-    ui->rigCWKeyOutputCombo->addItem(tr("Unchanged"), CWKey::CWKEY_OUTPUT_DEFAULT);
-    ui->rigCWKeyOutputCombo->addItem(tr("A"), CWKey::CWKEY_OUTPUT_A);
-    ui->rigCWKeyOutputCombo->addItem(tr("B"), CWKey::CWKEY_OUTPUT_B);
-    ui->rigCWKeyOutputCombo->setToolTip( tr("Unchanged does not send an output-selection command. "
-                                            "Select A or B in every rig profile that shares the WinKeyer."));
-    setComboByData(ui->rigCWKeyOutputCombo, CWKey::CWKEY_OUTPUT_DEFAULT);
-    ui->rigCWKeyOutputCombo->setEnabled(false);
-    ui->rigCWKeyOutputLabel->setEnabled(false);
+    connect(ui->rigCWSettingsButton, &QPushButton::clicked, this, &SettingsDialog::editRigCWSettings);
 
     /* Rig Models must be initialized after rigAssignedCWKeyCombo model !!!! */
     /* becase rigChanged is called and it constain uninitialized
@@ -1025,6 +1015,16 @@ void SettingsDialog::addRigProfile()
         return;
     }
 
+    const CWKeyProfile keyProfile = assignedCWKeyProfile(ui->rigAssignedCWKeyCombo->currentText());
+    if ( !CWKey::normalizePTTTiming(keyProfile.model, rigCWPTTTimingEnabled,
+                                   rigCWPTTLeadInMs, rigCWPTTTailMs) )
+    {
+        QMessageBox::warning(this, tr("CW Settings"),
+                             tr("The stored PTT timing is not supported by the assigned keyer. "
+                                "Adjust it in CW Settings before saving the rig profile."));
+        return;
+    }
+
     if ( ui->rigAddProfileButton->text() == tr("Modify"))
         ui->rigAddProfileButton->setText(tr("Add"));
 
@@ -1066,8 +1066,10 @@ void SettingsDialog::addRigProfile()
     profile.xitOffset = ui->rigTXOffsetSpinBox->value();
     profile.defaultPWR = ui->rigPWRDefaultSpinBox->value();
     profile.assignedCWKey = ui->rigAssignedCWKeyCombo->currentText();
-    profile.cwKeyOutput = ui->rigCWKeyOutputCombo->isEnabled() ? ui->rigCWKeyOutputCombo->currentData().toInt()
-                                                               : CWKey::CWKEY_OUTPUT_DEFAULT;
+    profile.cwKeyOutput = rigCWKeyOutput;
+    profile.cwPTTTimingEnabled = rigCWPTTTimingEnabled;
+    profile.cwPTTLeadInMs = rigCWPTTLeadInMs;
+    profile.cwPTTTailMs = rigCWPTTTailMs;
 
     profile.getFreqInfo = ui->rigGetFreqCheckBox->isChecked();
     profile.getModeInfo = ui->rigGetModeCheckBox->isChecked();
@@ -1145,7 +1147,10 @@ void SettingsDialog::doubleClickRigProfile(QModelIndex i)
     ui->rigTXFreqMaxSpinBox->setValue(profile.txFreqEnd);
     ui->rigPWRDefaultSpinBox->setValue(profile.defaultPWR);
     ui->rigAssignedCWKeyCombo->setCurrentText(profile.assignedCWKey);
-    setComboByData(ui->rigCWKeyOutputCombo, profile.cwKeyOutput, CWKey::CWKEY_OUTPUT_DEFAULT);
+    rigCWKeyOutput = profile.cwKeyOutput;
+    rigCWPTTTimingEnabled = profile.cwPTTTimingEnabled;
+    rigCWPTTLeadInMs = profile.cwPTTLeadInMs;
+    rigCWPTTTailMs = profile.cwPTTTailMs;
     ui->rigGetFreqCheckBox->setChecked(profile.getFreqInfo);
     ui->rigGetModeCheckBox->setChecked(profile.getModeInfo);
     ui->rigGetVFOCheckBox->setChecked(profile.getVFOInfo);
@@ -1201,7 +1206,10 @@ void SettingsDialog::clearRigProfileForm()
     ui->rigTXFreqMaxSpinBox->setValue(0.0);
     ui->rigPWRDefaultSpinBox->setValue(100.0);
     ui->rigAssignedCWKeyCombo->setCurrentIndex(0);
-    setComboByData(ui->rigCWKeyOutputCombo, CWKey::CWKEY_OUTPUT_DEFAULT);
+    rigCWKeyOutput = CWKey::CWKEY_OUTPUT_DEFAULT;
+    rigCWPTTTimingEnabled = false;
+    rigCWPTTLeadInMs = QVariant();
+    rigCWPTTTailMs = QVariant();
     ui->rigPollIntervalSpinBox->setValue(500.0);
     ui->rigPortEdit->clear();
     ui->rigHostNameEdit->clear();
@@ -1800,6 +1808,21 @@ void SettingsDialog::addCWKeyProfile()
         QMessageBox::warning(this, QMessageBox::tr("QLog Warning"),
                              QMessageBox::tr("Cannot change the CW Keyer Model to <b>Morse over CAT</b><br>No Morse over CAT support for Rig(s) <b>%1</b>").arg(noMorseCATSupportRigs.join(", ")));
         return;
+    }
+
+    const QStringList rigNames = rigProfManager->profileNameList();
+    for ( const QString &name : rigNames )
+    {
+        RigProfile rig = rigProfManager->getProfile(name);
+        if ( rig.assignedCWKey == cwKeyNewProfile.profileName
+             && !CWKey::normalizePTTTiming(cwKeyNewProfile.model, rig.cwPTTTimingEnabled,
+                                          rig.cwPTTLeadInMs, rig.cwPTTTailMs) )
+        {
+            QMessageBox::warning(this, tr("CW Settings"),
+                                 tr("The PTT timing of rig profile %1 is not supported by this keyer. "
+                                    "Adjust or disable its timing before changing the CW keyer profile.").arg(name));
+            return;
+        }
     }
 
     if ( ui->cwAddProfileButton->text() == tr("Modify"))
@@ -2999,7 +3022,6 @@ void SettingsDialog::readSettings()
 
     const BackupConfig backupConfig = LogParam::getBackupConfig();
     ui->backupEnabledCheckBox->setChecked(backupConfig.enabled);
-    ui->backupOptionsWidget->setEnabled(backupConfig.enabled);
     ui->backupOpenFolderButton->setEnabled(backupConfig.enabled);
     ui->backupDirectoryEdit->setText(backupConfig.directory);
     ui->backupCopiesSpinBox->setValue(backupConfig.copies);
@@ -3183,6 +3205,16 @@ void SettingsDialog::openInternalBackupFolder()
 void SettingsDialog::writeSettings()
 {
     FCT_IDENTIFICATION;
+
+    const QStringList rigNames = rigProfManager->profileNameList();
+    for ( const QString &name : rigNames )
+    {
+        RigProfile profile = rigProfManager->getProfile(name);
+        const CWKeyProfile key = assignedCWKeyProfile(profile.assignedCWKey);
+        CWKey::normalizePTTTiming(key.model, profile.cwPTTTimingEnabled,
+                                 profile.cwPTTLeadInMs, profile.cwPTTTailMs);
+        rigProfManager->addProfile(name, profile);
+    }
 
     stationProfManager->save();
     rigProfManager->save();
@@ -3733,7 +3765,7 @@ void SettingsDialog::setUIBasedOnRigCaps(const RigCaps &caps)
     if ( ui->rigAssignedCWKeyCombo->currentText() != EMPTY_CWKEY_PROFILE )
     {
         CWKeyProfile selectedKeyProfile;
-        selectedKeyProfile = cwKeyProfManager->getProfile(ui->rigAssignedCWKeyCombo->currentText());
+        selectedKeyProfile = assignedCWKeyProfile(ui->rigAssignedCWKeyCombo->currentText());
         if ( ! caps.canGetKeySpeed
              || (selectedKeyProfile.model == CWKey::MORSEOVERCAT) )
         {
@@ -3908,4 +3940,25 @@ SettingsDialog::~SettingsDialog() {
     if ( countyCompleter )
         countyCompleter->deleteLater();
     delete ui;
+}
+
+void SettingsDialog::editRigCWSettings()
+{
+    FCT_IDENTIFICATION;
+    RigProfile profile;
+    profile.profileName = ui->rigProfileNameEdit->text();
+    profile.assignedCWKey = ui->rigAssignedCWKeyCombo->currentText();
+    profile.cwKeyOutput = rigCWKeyOutput;
+    profile.cwPTTTimingEnabled = rigCWPTTTimingEnabled;
+    profile.cwPTTLeadInMs = rigCWPTTLeadInMs;
+    profile.cwPTTTailMs = rigCWPTTTailMs;
+    const CWKeyProfile key = assignedCWKeyProfile(profile.assignedCWKey);
+    RigCWSettingsDialog dialog(profile, key.model, this);
+    if ( dialog.exec() != QDialog::Accepted )
+        return;
+    dialog.applyToProfile(profile);
+    rigCWKeyOutput = profile.cwKeyOutput;
+    rigCWPTTTimingEnabled = profile.cwPTTTimingEnabled;
+    rigCWPTTLeadInMs = profile.cwPTTLeadInMs;
+    rigCWPTTTailMs = profile.cwPTTTailMs;
 }

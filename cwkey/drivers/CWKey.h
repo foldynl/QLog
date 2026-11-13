@@ -2,6 +2,7 @@
 #define QLOG_CWKEY_DRIVERS_CWKEY_H
 
 #include <QObject>
+#include <QVariant>
 #include <QRegularExpression>
 #include <QtSerialPort>
 #include <QUdpSocket>
@@ -104,6 +105,16 @@ public:
     virtual bool sendText(const QString &text) = 0;
     virtual bool setWPM(const qint16 wpm) = 0;
     virtual bool setOutput(CWKeyOutputID output);
+    virtual bool setPTTTiming(qint32 leadInMs, qint32 tailMs);
+    struct PTTTimingLimits
+    {
+        qint32 maxLeadInMs;
+        qint32 maxTailMs;
+        qint32 stepMs;
+    };
+    static PTTTimingLimits pttTimingLimits(CWKeyTypeID type);
+    static bool normalizePTTTiming(CWKeyTypeID type, bool &enabled, QVariant &leadInMs, QVariant &tailMs);
+    static bool isPTTTimingValid(CWKeyTypeID type, qint32 leadInMs, qint32 tailMs);
     virtual QString lastError() = 0;
     virtual bool immediatelyStop() = 0;
     virtual bool canStopSending() { return stopSendingCap;}
