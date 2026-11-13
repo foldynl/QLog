@@ -1401,6 +1401,9 @@
       <layout class="QVBoxLayout" name="previewLayout">
        <item>
         <widget class="QScrollArea" name="previewScrollArea">
+         <property name="cursor">
+          <cursorShape>OpenHandCursor</cursorShape>
+         </property>
          <property name="widgetResizable">
           <bool>true</bool>
          </property>
