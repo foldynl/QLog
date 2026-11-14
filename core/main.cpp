@@ -15,6 +15,7 @@
 #include <QTimer>
 #include <QEventLoop>
 #include <QProgressDialog>
+#include <QScreen>
 
 #include "debug.h"
 #include "ui/MainWindow.h"
@@ -607,9 +608,13 @@ int main(int argc, char* argv[])
         return 1;
     }
 
-    QPixmap pixmap(":/res/qlog.png");
+    const qreal dpr = QGuiApplication::primaryScreen()->devicePixelRatio();
+    QPixmap pixmap(":/res/qlog_splash.png");
+    pixmap = pixmap.scaled(QSize(qRound(256 * dpr), qRound(256 * dpr)),
+                           Qt::KeepAspectRatio,
+                           Qt::SmoothTransformation);
+    pixmap.setDevicePixelRatio(dpr);
     SplashScreen splash(pixmap);
-
     splash.show();
     splash.ensureFirstPaint();
 
