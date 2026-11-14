@@ -14,6 +14,7 @@ TBC - 0.55.0
 - Fixed Halt Button when F2-F7 are used (issue #1228)
 - Fixed Upload QSO dependencies overriding No status
 - Fixed Club Log callsign for station profile filter
+- Fixed Download QSLs - remembering All Log Callsigns for LoTW (issue #1218 @sq8bwm)
 
 2026/11/06 - 0.54.2
 - Fixed inaccessible rig and rotator error dialogs. (PR #1237 @aa5sh)
