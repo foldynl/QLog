@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>560</width>
-    <height>660</height>
+    <height>680</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -65,8 +65,7 @@
          <string>Browse</string>
         </property>
         <property name="icon">
-         <iconset theme="folder-open">
-          <normaloff>.</normaloff>.</iconset>
+         <iconset theme="folder-open"/>
         </property>
        </widget>
       </item>
@@ -312,7 +311,7 @@
          <string>QSL Sent status</string>
         </property>
         <property name="checked">
-         <bool>false</bool>
+         <bool>true</bool>
         </property>
        </widget>
       </item>
