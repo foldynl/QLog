@@ -33,6 +33,7 @@ public:
     virtual void setSplit(bool) override;
     virtual void setRawMode(const QString &) override;
     virtual void setMode(const QString &, const QString &, bool) override;
+    virtual void setFrequencyAndMode(double, const QString &, const QString &, bool) override;
     virtual void setPTT(bool) override;
     virtual void setKeySpeed(qint16 wpm) override;
     virtual void syncKeySpeed(qint16 wpm) override;
@@ -75,6 +76,7 @@ private:
 
     void __setKeySpeed(qint16 wpm);
     void __setMode(rmode_t newModeID);
+    QString getRawMode(const QString &mode, const QString &subMode, bool digiVariant) const;
     void commandSleep();
     bool isRigRespOK(int errorStatus,
                      const QString &errorName,

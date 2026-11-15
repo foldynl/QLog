@@ -3512,10 +3512,21 @@ void NewContactWidget::tuneDx(const DxSpot &spot)
     }
 #endif
 
-    // Fix #453
-    // it is necessary to have the sequence of Set Freq and Set Mode.
-    // Otherwise  it may happen that the mode is not set correctly on the Rig
-    ui->freqRXEdit->setValue(frequency);
+    const double previousFrequency = ui->freqRXEdit->value();
+    {
+        // Send one explicit tuning request below, including when the value is unchanged.
+        const QSignalBlocker blocker(ui->freqRXEdit);
+        ui->freqRXEdit->setValue(frequency);
+    }
+    const RigProfile profile = RigProfilesManager::instance()->getCurProfile1();
+    const double ritFreq = ui->freqRXEdit->value();
+    const double vfoFreq = ritFreq - profile.ritOffset;
+    const double xitFreq = vfoFreq + profile.xitOffset;
+    if ( ritFreq != previousFrequency )
+    {
+        __changeFrequency(VFO1, vfoFreq, ritFreq, xitFreq);
+        emit userFrequencyChanged(VFO1, vfoFreq, ritFreq, xitFreq);
+    }
 
     if ( frequency > 0.0 )
     {
@@ -3547,14 +3558,16 @@ void NewContactWidget::tuneDx(const DxSpot &spot)
                 // if rig is connected then FT8 mode is overwrotten by rig
                 // but if the rig is not connected then mode contains a correct
                 // mode
-                rig->setMode("SSB", "USB", true);
+                rig->setFrequencyAndMode(MHz2Hz(vfoFreq), "SSB", "USB", true);
             }
             else
             {
-                rig->setMode(ui->modeEdit->currentText(), ui->submodeEdit->currentText());
+                rig->setFrequencyAndMode(MHz2Hz(vfoFreq), ui->modeEdit->currentText(), ui->submodeEdit->currentText());
             }
             emit userModeChanged(VFO1, QString(), mode, subMode, bandwidthFilter);
         }
+        else if ( ritFreq != previousFrequency )
+            rig->setFrequency(MHz2Hz(vfoFreq));
     }
 
     resetContact();

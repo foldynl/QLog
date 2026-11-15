@@ -685,6 +685,33 @@ void Rig::setModeImpl(const QString &newMode, const QString &newSubMode, bool di
     rigDriver->setMode(newMode, newSubMode, digiVariant);
 }
 
+void Rig::setFrequencyAndMode(double frequency, const QString &mode,
+                              const QString &subMode, bool digiVariant)
+{
+    FCT_IDENTIFICATION;
+    qCDebug(function_parameters) << frequency << mode << subMode << digiVariant;
+
+    if ( frequency <= 0.0 )
+        return;
+
+    // Keep one tuning request together in the rig thread, including driver workarounds.
+    QMetaObject::invokeMethod(this, "setFrequencyAndModeImpl", Qt::QueuedConnection,
+                              Q_ARG(double, frequency), Q_ARG(QString, mode),
+                              Q_ARG(QString, subMode), Q_ARG(bool, digiVariant));
+}
+
+void Rig::setFrequencyAndModeImpl(double frequency, const QString &mode,
+                                  const QString &subMode, bool digiVariant)
+{
+    FCT_IDENTIFICATION;
+    qCDebug(function_parameters) << frequency << mode << subMode << digiVariant;
+
+    MUTEXLOCKER;
+
+    if ( rigDriver )
+        rigDriver->setFrequencyAndMode(frequency, mode, subMode, digiVariant);
+}
+
 void Rig::setPTT(bool active)
 {
     FCT_IDENTIFICATION;

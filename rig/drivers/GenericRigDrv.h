@@ -33,6 +33,7 @@ public:
     virtual void setSplit(bool);
     virtual void setRawMode(const QString &) = 0;
     virtual void setMode(const QString &, const QString &, bool) = 0;
+    virtual void setFrequencyAndMode(double, const QString &, const QString &, bool);
     virtual void setPTT(bool) = 0;
     virtual void setKeySpeed(qint16 wpm) = 0;
     virtual void syncKeySpeed(qint16 wpm) = 0;

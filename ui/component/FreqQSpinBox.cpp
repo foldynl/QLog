@@ -150,6 +150,8 @@ bool FreqQSpinBox::setBand(const QString &newBandName)
 
 void FreqQSpinBox::setValue(double newValue)
 {
+    FCT_IDENTIFICATION;
+
     if ( bandIndex >= 0 )
     {
         bandIndex = -1;
@@ -161,6 +163,10 @@ void FreqQSpinBox::setValue(double newValue)
         lastFrequency = newValue;
 
     QDoubleSpinBox::setValue(newValue);
+
+    // Programmatic updates may block valueChanged, including our internal styling slot.
+    if ( signalsBlocked() )
+        updateOutOfBandState();
 }
 
 bool FreqQSpinBox::hasBand() const

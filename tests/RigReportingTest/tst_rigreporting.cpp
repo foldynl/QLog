@@ -22,6 +22,8 @@ private slots:
     void tciRejectsInvalidKeySpeed();
     void hamlibDoesNotReportFailedOffsetsAsZero();
     void hamlibReportsFirstZeroPower();
+    void hamlibTunesFrequencyAndMode_data();
+    void hamlibTunesFrequencyAndMode();
 };
 
 void RigReportingTest::initTestCase()
@@ -193,6 +195,115 @@ void RigReportingTest::hamlibReportsFirstZeroPower()
     driver.rig->caps = originalCaps;
     QCOMPARE(power.count(), 1);
     QCOMPARE(power.at(0).at(0).toDouble(), 0.0);
+}
+
+void RigReportingTest::hamlibTunesFrequencyAndMode_data()
+{
+    QTest::addColumn<int>("model");
+    QTest::addColumn<bool>("sameFrequency");
+    QTest::addColumn<bool>("sameMode");
+    QTest::addColumn<int>("failure");
+    QTest::addColumn<QStringList>("expectedCommands");
+    const QStringList normal = {"frequency", "mode"};
+    const QStringList corrected = {"frequency", "mode", "frequency"};
+    QTest::newRow("other-rig") << int(RIG_MODEL_DUMMY) << false << false << 0 << normal;
+    QTest::newRow("other-rig-stale-mode") << int(RIG_MODEL_DUMMY) << false << true << 0 << normal;
+    QTest::newRow("other-rig-same-frequency-mode") << int(RIG_MODEL_DUMMY) << true << true << 0 << QStringList();
+    QTest::newRow("other-rig-same-frequency") << int(RIG_MODEL_DUMMY) << true << false << 0 << QStringList({"mode"});
+    QTest::newRow("other-rig-frequency-error") << int(RIG_MODEL_DUMMY) << false << false << 1 << QStringList({"frequency"});
+    QTest::newRow("unknown-rigctld") << int(RIG_MODEL_NETRIGCTL) << false << false << 0 << normal;
+    QTest::newRow("unknown-rigctld-stale-mode") << int(RIG_MODEL_NETRIGCTL) << false << true << 0 << normal;
+#ifdef RIG_MODEL_FTDX101MP
+    QTest::newRow("untested-ftdx101mp") << int(RIG_MODEL_FTDX101MP) << false << false << 0 << normal;
+#endif
+#ifdef RIG_MODEL_FTDX101D
+    QTest::newRow("ftdx101d") << int(RIG_MODEL_FTDX101D) << false << false << 0 << corrected;
+    QTest::newRow("ftdx101d-same-frequency") << int(RIG_MODEL_FTDX101D) << true << false << 0 << corrected;
+    QTest::newRow("ftdx101d-same-frequency-mode") << int(RIG_MODEL_FTDX101D) << true << true << 0 << QStringList();
+    QTest::newRow("ftdx101d-stale-mode") << int(RIG_MODEL_FTDX101D) << false << true << 0 << corrected;
+    QTest::newRow("frequency-error") << int(RIG_MODEL_FTDX101D) << false << false << 1 << QStringList({"frequency"});
+    QTest::newRow("mode-error") << int(RIG_MODEL_FTDX101D) << false << false << 2 << normal;
+    QTest::newRow("correction-error") << int(RIG_MODEL_FTDX101D) << false << false << 3 << corrected;
+#endif
+}
+
+void RigReportingTest::hamlibTunesFrequencyAndMode()
+{
+    QFETCH(int, model);
+    QFETCH(bool, sameFrequency);
+    QFETCH(bool, sameMode);
+    QFETCH(int, failure);
+    QFETCH(QStringList, expectedCommands);
+    RigProfile profile;
+    profile.model = RIG_MODEL_DUMMY;
+    profile.getFreqInfo = true;
+    profile.getModeInfo = true;
+    HamlibRigDrv driver(profile, model);
+    QVERIFY(driver.rig);
+    QCOMPARE(rig_open(driver.rig), RIG_OK);
+
+    // Simulate the FTDX dial shift below the real Hamlib API, without hardware.
+    static QStringList commands;
+    static freq_t dialFrequency;
+    static rmode_t dialMode;
+    static int commandFailure;
+    static bool shiftsFrequency;
+    commands.clear();
+    dialFrequency = sameFrequency ? 14025000 : 7100000;
+    dialMode = sameMode ? RIG_MODE_CW : RIG_MODE_USB;
+    commandFailure = failure;
+    shiftsFrequency = false;
+#ifdef RIG_MODEL_FTDX101D
+    shiftsFrequency = model == RIG_MODEL_FTDX101D;
+#endif
+    const freq_t originalFrequency = dialFrequency;
+    const auto originalCaps = driver.rig->caps;
+    struct rig_caps caps = *originalCaps;
+    caps.set_freq = [](RIG *, vfo_t, freq_t frequency) -> int
+    {
+        commands.append("frequency");
+        if ( commandFailure == 1 || (commandFailure == 3 && commands.size() == 3) )
+            return -RIG_EIO;
+        // The first frequency command can recall USB from the destination band.
+        if ( commands.size() == 1 && frequency != dialFrequency )
+            dialMode = RIG_MODE_USB;
+        dialFrequency = frequency;
+        return RIG_OK;
+    };
+    caps.set_mode = [](RIG *, vfo_t, rmode_t mode, pbwidth_t) -> int
+    {
+        commands.append("mode");
+        if ( commandFailure == 2 )
+            return -RIG_EIO;
+        dialMode = mode;
+        if ( shiftsFrequency )
+            dialFrequency += 600;
+        return RIG_OK;
+    };
+    driver.rig->caps = &caps;
+    driver.currFreq = originalFrequency;
+    driver.currModeId = sameMode ? RIG_MODE_CW : RIG_MODE_USB;
+    driver.setFrequencyAndMode(14025000, "CW", QString(), false);
+    const QStringList tuneCommands = commands;
+    const freq_t tunedFrequency = dialFrequency;
+    const rmode_t tunedMode = dialMode;
+
+    // A later mode-only request must never replay the spot frequency.
+    commands.clear();
+    driver.currModeId = RIG_MODE_CW;
+    driver.setMode("CW", QString(), false);
+    const QStringList unchangedModeCommands = commands;
+    dialFrequency = 14100000;
+    commandFailure = 0;
+    driver.setMode("SSB", "USB", false);
+    driver.rig->caps = originalCaps;
+    QCOMPARE(tuneCommands, expectedCommands);
+    QCOMPARE(tunedFrequency, failure == 1 ? originalFrequency :
+                            failure == 3 ? freq_t(14025600) : freq_t(14025000));
+    QCOMPARE(tunedMode, failure == 1 || failure == 2 ? RIG_MODE_USB : RIG_MODE_CW);
+    QVERIFY(unchangedModeCommands.isEmpty());
+    QCOMPARE(commands, QStringList({"mode"}));
+    QCOMPARE(dialFrequency, shiftsFrequency ? freq_t(14100600) : freq_t(14100000));
 }
 
 QTEST_GUILESS_MAIN(RigReportingTest)

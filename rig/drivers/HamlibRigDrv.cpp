@@ -495,6 +495,13 @@ void HamlibRigDrv::setMode(const QString &mode, const QString &subMode, bool dig
     FCT_IDENTIFICATION;
 
     qCDebug(function_parameters) << mode << subMode << digiVariant;
+    setRawMode(getRawMode(mode, subMode, digiVariant));
+}
+
+QString HamlibRigDrv::getRawMode(const QString &mode, const QString &subMode, bool digiVariant) const
+{
+    FCT_IDENTIFICATION;
+
     QString innerSubmode(subMode);
 
     if ( digiVariant
@@ -502,7 +509,70 @@ void HamlibRigDrv::setMode(const QString &mode, const QString &subMode, bool dig
         && modeList.contains("PKT" + subMode) )
         innerSubmode.prepend("PKT");
 
-    setRawMode((innerSubmode.isEmpty()) ? mode : innerSubmode);
+    return innerSubmode.isEmpty() ? mode : innerSubmode;
+}
+
+void HamlibRigDrv::setFrequencyAndMode(double frequency, const QString &mode,
+                                      const QString &subMode, bool digiVariant)
+{
+    FCT_IDENTIFICATION;
+    qCDebug(function_parameters) << frequency << mode << subMode << digiVariant;
+
+    if ( !rigProfile.getFreqInfo || !rigProfile.getModeInfo )
+    {
+        GenericRigDrv::setFrequencyAndMode(frequency, mode, subMode, digiVariant);
+        return;
+    }
+
+    MUTEXLOCKER;
+
+    if ( !rig )
+    {
+        qCWarning(runtime) << "Rig is not active";
+        return;
+    }
+
+    const rmode_t modeId = rig_parse_mode(getRawMode(mode, subMode, digiVariant).toLatin1());
+    const bool frequencyChanged = frequency != currFreq;
+    // An identical spot needs no commands, including on rigs requiring correction.
+    if ( !frequencyChanged && (modeId == RIG_MODE_NONE || modeId == currModeId) )
+        return;
+
+#ifdef RIG_MODEL_FTDX101D
+    const bool correctFrequency = controlledRigModel == RIG_MODEL_FTDX101D;
+#else
+    const bool correctFrequency = false;
+#endif
+
+    // Keep the complete F-M-F sequence for FTDX-101D whenever tuning is needed.
+    if ( frequencyChanged || correctFrequency )
+    {
+        const int status = rig_set_freq(rig, RIG_VFO_CURR, frequency);
+        commandSleep();
+        if ( !isRigRespOK(status, tr("Set Frequency Error"), false) )
+            return;
+    }
+
+    if ( modeId == RIG_MODE_NONE )
+        return;
+
+    // Setting frequency can recall another mode, making currModeId stale.
+    // Without a frequency command, keep the usual mode deduplication (#453).
+    int status = rig_set_mode(rig, RIG_VFO_CURR, modeId, RIG_PASSBAND_NOCHANGE);
+    commandSleep();
+    if ( !isRigRespOK(status, tr("Set Mode Error"), false) )
+        return;
+
+    if ( correctFrequency )
+    {
+        // FTDX-101D with CW FREQ DISPLAY=PITCH OFFSET moves the dial on SSB/CW
+        // changes (#453). Limit this workaround to the tested model and this
+        // tuning request: a later mode-only change must not replay an old frequency.
+        // Immediate readback can return Hamlib's cached frequency and hide the shift.
+        status = rig_set_freq(rig, RIG_VFO_CURR, frequency);
+        isRigRespOK(status, tr("Set Frequency Error"), false);
+        commandSleep();
+    }
 }
 
 void HamlibRigDrv::__setMode(rmode_t newModeID)

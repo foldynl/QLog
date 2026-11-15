@@ -44,3 +44,13 @@ void GenericRigDrv::setSplit(bool)
 
     // Default: do nothing — driver does not support split
 }
+
+void GenericRigDrv::setFrequencyAndMode(double frequency, const QString &mode,
+                                       const QString &subMode, bool digiVariant)
+{
+    FCT_IDENTIFICATION;
+
+    // A band change can recall a different mode, so frequency must go first (#453).
+    setFrequency(frequency);
+    setMode(mode, subMode, digiVariant);
+}
