@@ -50,7 +50,12 @@ QString Data::safeQueryString(const QUrlQuery &)
     return QString();
 }
 
-void LogFormat::runQSLImport(QSLFrom)
+void LogFormat::runQSLImport(QSLFrom, const bool *)
+{
+    QFAIL("The upload fixture must not invoke the downloader");
+}
+
+void LogFormat::setFilterMyCallsign(const QString &)
 {
     QFAIL("The upload fixture must not invoke the downloader");
 }

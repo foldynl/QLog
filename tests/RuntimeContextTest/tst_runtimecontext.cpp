@@ -1268,9 +1268,10 @@ void RuntimeContextTest::duplicateFieldsAreRejected()
     auto second = createRigRuntimeProvider(&owner, status);
     RuntimeContext context;
     QVERIFY(context.addProvider("first", "Test source first", first));
+    const QJsonObject schemaBefore = context.schema();
     QTest::ignoreMessage(QtWarningMsg, QRegularExpression(".*Duplicate runtime field.*"));
     QVERIFY(!context.addProvider("second", "Test source second", second));
-    QCOMPARE(context.schema().value("fields").toObject().size(), 17);
+    QCOMPARE(context.schema(), schemaBefore);
 }
 
 void RuntimeContextTest::overlappingRequestIsBusy()
