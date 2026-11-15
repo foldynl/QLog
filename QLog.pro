@@ -689,11 +689,8 @@ ICON = res/qlog.icns
 # https://stackoverflow.com/questions/56734224/qmake-and-pkg-config?rq=1
 defineReplace(findPackage) {
     pkg = $${1}Version
-    !defined($$pkg, var) {
-        $$pkg = $$system($$pkgConfigExecutable() --modversion $$1)
-        isEmpty($$pkg): $$pkg = 0
-        cache($$pkg, stash)
-    }
+    $$pkg = $$system($$pkgConfigExecutable() --modversion $$1)
+    isEmpty($$pkg): $$pkg = 0
     return($$eval($$pkg))
 }
 
