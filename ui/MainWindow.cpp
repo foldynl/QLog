@@ -639,6 +639,7 @@ MainWindow::MainWindow(QWidget* parent) :
     connect(ui->actionWipeContact, &QAction::triggered, ui->newContactWidget, &NewContactWidget::resetContact);
     connect(ui->actionSearchCallsign, &QAction::triggered, ui->logbookWidget, &LogbookWidget::focusSearchCallsign);
     connect(ui->actionAddBandmapMark, &QAction::triggered, ui->newContactWidget, &NewContactWidget::markContact);
+    connect(ui->actionEditBandmapSpotNote, &QAction::triggered, ui->bandmapWidget, &BandmapWidget::editNearestSpotNote);
     connect(ui->actionUseNearestCallsign, &QAction::triggered, ui->newContactWidget, &NewContactWidget::useNearestCallsign);
     connect(ui->actionBandSwitchUp, &QAction::triggered, ui->rigWidget, &RigWidget::bandUp);
     connect(ui->actionBandSwitchDown, &QAction::triggered, ui->rigWidget, &RigWidget::bandDown);
@@ -653,6 +654,7 @@ MainWindow::MainWindow(QWidget* parent) :
     // Register aditional action (global shortcuts)
     addAction(ui->actionSearchCallsign);
     addAction(ui->actionAddBandmapMark);
+    addAction(ui->actionEditBandmapSpotNote);
     addAction(ui->actionBandSwitchUp);
     addAction(ui->actionBandSwitchDown);
     addAction(ui->actionUseNearestCallsign);

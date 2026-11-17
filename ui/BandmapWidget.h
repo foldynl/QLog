@@ -89,6 +89,7 @@ public slots:
     void addSpot(DxSpot spot);
     void spotAgingChanged(int);
     void clearSpots();
+    void editNearestSpotNote();
     void setZoom(int);
     void updateSpotsStatusWhenQSOAdded(const QSqlRecord &record);
     void updateSpotsStatusWhenQSOUpdated(const QSqlRecord &);

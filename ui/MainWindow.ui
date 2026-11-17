@@ -906,6 +906,26 @@ QPushButton#backupWarningButton:pressed {
     <bool>true</bool>
    </property>
   </action>
+  <action name="actionEditBandmapSpotNote">
+   <property name="text">
+    <string>Bandmap - Add or Edit Note for Nearest Spot</string>
+   </property>
+   <property name="toolTip">
+    <string>Bandmap - Add or Edit Note for Nearest Spot</string>
+   </property>
+   <property name="shortcut">
+    <string notr="true">Ctrl+Shift+N</string>
+   </property>
+   <property name="shortcutContext">
+    <enum>Qt::ApplicationShortcut</enum>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::NoRole</enum>
+   </property>
+   <property name="changeableshortcut" stdset="0">
+    <bool>true</bool>
+   </property>
+  </action>
   <action name="actionBandSwitchDown">
    <property name="text">
     <string>Rig - Band Down</string>

@@ -17,6 +17,7 @@ public:
     explicit BandmapSpotNoteDialog(const DxSpot &spot, QWidget *parent = nullptr);
     ~BandmapSpotNoteDialog() override;
     void showAt(const QPoint &anchor);
+    void focusNoteEnd();
     void showUnavailableSpot();
     const quint64 spotId;
 

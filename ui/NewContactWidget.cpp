@@ -3588,6 +3588,13 @@ void NewContactWidget::tuneDx(const DxSpot &spot)
     fillRef(uiDynamic->wwffEdit, spot.wwffRef, [this] { wwffEditFinished(); });
     fillRef(uiDynamic->iotaEdit, spot.iotaRef);
 
+    applySpotText(spot);
+}
+
+void NewContactWidget::applySpotText(const DxSpot &spot)
+{
+    FCT_IDENTIFICATION;
+
     if ( LogParam::getDXCCopyCommentToQSO() )
         uiDynamic->commentEdit->setText(spot.comment);
 
@@ -3595,9 +3602,13 @@ void NewContactWidget::tuneDx(const DxSpot &spot)
     {
         if ( spot.localNoteTarget == SpotNoteTarget::MY_NOTES )
         {
+            const QString notes = ui->noteEdit->toPlainText();
+            if ( notes == spot.localNote || notes.endsWith(QLatin1Char('\n') + spot.localNote) )
+                return;
+
             QTextCursor cursor = ui->noteEdit->textCursor();
             cursor.movePosition(QTextCursor::End);
-            if ( !ui->noteEdit->document()->isEmpty() )
+            if ( !notes.isEmpty() )
                 cursor.insertText(QStringLiteral("\n"));
             cursor.insertText(spot.localNote);
         }
@@ -3607,6 +3618,9 @@ void NewContactWidget::tuneDx(const DxSpot &spot)
             note.replace(QLatin1Char('\r'), QLatin1Char(' '));
             note.replace(QLatin1Char('\n'), QLatin1Char(' '));
             const QString comment = uiDynamic->commentEdit->text();
+            if ( comment == note || comment.endsWith(QLatin1Char(' ') + note) )
+                return;
+
             uiDynamic->commentEdit->setText(comment.isEmpty() ? note : comment + QLatin1Char(' ') + note);
         }
     }
@@ -4583,8 +4597,11 @@ void NewContactWidget::useNearestCallsign()
 {
     FCT_IDENTIFICATION;
 
+    const DxSpot spot = nearestSpot;
     updateTime();
-    changeCallsignManually(ui->nearStationLabel->text());
+    changeCallsignManually(spot.callsign);
+    if ( !spot.callsign.isEmpty() )
+        applySpotText(spot);
     ui->callsignEdit->setFocus();
 }
 

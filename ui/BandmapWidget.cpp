@@ -1093,7 +1093,13 @@ void BandmapWidget::updateNearestSpot(bool force)
     if ( isNonVfo )
         return;
 
-    if ( force || currNearestSpot.callsign != lastNearestSpot.callsign )
+    // Notes and comments can change without changing the nearest callsign.
+    if ( force || currNearestSpot.callsign != lastNearestSpot.callsign
+         || currNearestSpot.localId != lastNearestSpot.localId
+         || currNearestSpot.freq != lastNearestSpot.freq
+         || currNearestSpot.comment != lastNearestSpot.comment
+         || currNearestSpot.localNote != lastNearestSpot.localNote
+         || currNearestSpot.localNoteTarget != lastNearestSpot.localNoteTarget )
     {
         emit nearestSpotFound(currNearestSpot);
         lastNearestSpot = currNearestSpot;
@@ -1135,6 +1141,15 @@ QMap<double, DxSpot>::iterator BandmapWidget::findSpotById(quint64 id)
     });
 }
 
+void BandmapWidget::editNearestSpotNote()
+{
+    FCT_IDENTIFICATION;
+
+    const DxSpot spot = nearestSpot(rx_freq);
+    if ( spot.localId != 0 )
+        editSpotNote(spot.localId);
+}
+
 void BandmapWidget::editSpotNote(quint64 id)
 {
     FCT_IDENTIFICATION;
@@ -1152,6 +1167,7 @@ void BandmapWidget::editSpotNote(quint64 id)
             editor->show();
             editor->raise();
             editor->activateWindow();
+            editor->focusNoteEnd();
             return;
         }
     }

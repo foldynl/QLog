@@ -6,6 +6,7 @@
 #include <QMenu>
 #include <QScreen>
 #include <QStyle>
+#include <QTextCursor>
 #include <QWindow>
 #include "data/Data.h"
 #include "core/debug.h"
@@ -107,6 +108,14 @@ void BandmapSpotNoteDialog::showAt(const QPoint &anchor)
           + frameOffset);
     raise();
     activateWindow();
+    focusNoteEnd();
+}
+
+void BandmapSpotNoteDialog::focusNoteEnd()
+{
+    FCT_IDENTIFICATION;
+
+    ui->noteEdit->moveCursor(QTextCursor::End);
     ui->noteEdit->setFocus();
 }
 

@@ -391,6 +391,7 @@ private:
     bool isWWFFValid(WWFFEntity *entity);
 
     void useNearestSpotInfo(const QString &in_callsign);
+    void applySpotText(const DxSpot &spot);
     void updateCountyCompleter(int dxcc);
 
     bool shouldStartContest();
