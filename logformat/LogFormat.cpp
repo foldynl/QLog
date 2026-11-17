@@ -1336,7 +1336,35 @@ void LogFormat::runQSLImport(QSLFrom fromService, const bool *canceled)
                     .arg(submode);
         }
         model.setFilter(modeFilter);
-        model.select();
+        if ( !model.select() )
+        {
+            failImport(tr("Cannot match QSL in logbook: ") + model.lastError().text());
+            return;
+        }
+
+        // eQSL SSB fallback: a missing sideband is compatible with USB or LSB,
+        // but explicit sidebands must agree. Keep exact and ambiguous matches intact.
+        if ( fromService == EQSL && model.rowCount() == 0
+             && mode.toString().compare(QLatin1String("SSB"), Qt::CaseInsensitive) == 0 )
+        {
+            const QString submode = QSLRecord.value("submode").toString().toUpper();
+            QString ssbSubmodeFilter;
+            if ( submode.isEmpty() )
+                ssbSubmodeFilter = " AND upper(submode) IN ('USB', 'LSB')";
+            else if ( submode == QLatin1String("USB") || submode == QLatin1String("LSB") )
+                ssbSubmodeFilter = " AND COALESCE(submode, '') = ''";
+
+            if ( !ssbSubmodeFilter.isEmpty() )
+            {
+                // The successful exact select leaves an active query, so setFilter re-selects it.
+                model.setFilter(baseFilter + " AND upper(mode) = 'SSB'" + ssbSubmodeFilter);
+                if ( model.lastError().isValid() )
+                {
+                    failImport(tr("Cannot match QSL in logbook: ") + model.lastError().text());
+                    return;
+                }
+            }
+        }
 
         // LoTW fallback: LoTW confirms QSOs when both sides specify modes in the same
         // group (CW / PHONE / DATA).
