@@ -1584,7 +1584,7 @@ void BandmapWidget::showContextMenu(const QPoint &point)
 
         QMenu contextMenu(this);
         QAction *editNote = contextMenu.addAction(spot.value().localNote.isEmpty()
-                                                ? tr("Add note…") : tr("Edit note…"));
+                                                ? tr("Add note") : tr("Edit note"));
         connect(editNote, &QAction::triggered, this, [this, id]() { editSpotNote(id); });
         if ( !spot.value().localNote.isEmpty() )
         {
@@ -1676,7 +1676,7 @@ void BandmapWidget::showContextMenu(const QPoint &point)
         }
     }
 
-    QAction* editGuideAction = new QAction(tr("Edit Guide..."), &contextMenu);
+    QAction* editGuideAction = new QAction(tr("Edit Guide"), &contextMenu);
     connect(editGuideAction, &QAction::triggered, this, &BandmapWidget::editGuide);
 
     contextMenu.addMenu(&bandsMenu);
