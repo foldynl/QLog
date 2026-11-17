@@ -1412,6 +1412,20 @@ void LogFormat::runQSLImport(QSLFrom fromService, const bool *canceled)
             ).arg(startTimeStr));
             model.select();
         }
+        else if ( multipleMatches && fromService == EQSL )
+        {
+            // Resolve ambiguous eQSL matches only when one candidate is within 60 seconds.
+            // setFilter re-selects the active query without a second explicit select.
+            model.setFilter(model.filter() + QString(
+                " AND ABS(STRFTIME('%s', start_time) - "
+                "STRFTIME('%s', datetime('%1'))) <= 60"
+            ).arg(startTimeStr));
+            if ( model.lastError().isValid() )
+            {
+                failImport(tr("Cannot match QSL in logbook: ") + model.lastError().text());
+                return;
+            }
+        }
 
         if ( model.rowCount() != 1 )
         {
