@@ -13,7 +13,7 @@ TBC - 0.55.0
 - [CHANGED] - QSO Upload - Removed unnecessary Club Log dependency on LoTW
 - [CHANGED] - Club Log Realtime Upload - Disable realtime uploads after HTTP 403
 - [CHANGED] - Hamlib - Preserve spot frequency across FTDX-101D mode changes (issue #453 PR #1191 @oh2gba)
-- [CHANGED] - Import QSO - Changed QSL Sent Status default value from Disabled to N (issue #1240)
+- [CHANGED] - Import QSO - Changed QSL Sent Status default value from Disabled to Queued (issue #1240)
 - Fixed Halt Button when F2-F7 are used (issue #1228)
 - Fixed Upload QSO dependencies overriding No status
 - Fixed Club Log callsign for station profile filter
