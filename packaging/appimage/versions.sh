@@ -6,7 +6,7 @@ HAMLIB_REPOSITORY="https://github.com/Hamlib/Hamlib"
 HAMLIB_VERSION="4.7.2"
 
 QTKEYCHAIN_REPOSITORY="https://github.com/frankosterfeld/qtkeychain"
-QTKEYCHAIN_VERSION="0.17.0"
+QTKEYCHAIN_VERSION="0.18.0"
 
 LINUXDEPLOY_REPOSITORY="https://github.com/linuxdeploy/linuxdeploy"
 LINUXDEPLOY_QT_REPOSITORY="https://github.com/linuxdeploy/linuxdeploy-plugin-qt"
