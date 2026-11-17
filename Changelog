@@ -8,6 +8,7 @@ TBC - 0.55.0
 - [NEW] DX Cluster - Keep DX Cluster spots stable on hover
 - [NEW] QSO Upload - Added upload monitoring
 - [NEW] Settings - Rig - Added Lead-In/Tail setting for CW Keyer
+- [NEW] CW and DXC Comments - Added new macros MYNOTES and COMMENTS
 - [CHANGED] - eQSL - Process uploads individually and preserve partial results
 - [CHANGED] - QSO Upload - Removed unnecessary Club Log dependency on LoTW
 - [CHANGED] - Club Log Realtime Upload - Disable realtime uploads after HTTP 403

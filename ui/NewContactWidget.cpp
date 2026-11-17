@@ -3763,7 +3763,8 @@ MacroExpander::Context NewContactWidget::getMacroContext() const
         {"my_vucc_grids", getMyVUCC()}, {"tx_pwr", getMyPWR()},
         {"stx_string", getSentExch()}, {"stx", getSentNr()},
         {"gridsquare", getLocator()}, {"mode", getMode()},
-        {"prop_mode", getPropagationMode()}
+        {"prop_mode", getPropagationMode()},
+        {"comment_intl", uiDynamic->commentEdit->text()}, {"notes_intl", ui->noteEdit->toPlainText()}
     };
 }
 

@@ -15,6 +15,8 @@ const QList<MacroExpander::Definition> &MacroExpander::definitions()
         {"RSTN", "rst_sent", REPORT_N, QT_TR_NOOP("Sent Report (9 → N)")},
         {"GREETING", "greeting", UPPER_CASE, QT_TR_NOOP("Greeting GM/GA/GE (current QSO only)")},
         {"QTH", "qth_intl", UNCHANGED, QT_TR_NOOP("DX QTH")},
+        {"COMMENT", "comment_intl", SINGLE_LINE, QT_TR_NOOP("QSO Comment")},
+        {"MYNOTES", "notes_intl", SINGLE_LINE, QT_TR_NOOP("My Notes")},
         {"MYCALL", "station_callsign", UPPER_CASE, QT_TR_NOOP("My Callsign")},
         {"MYNAME", "my_name_intl", UPPER_CASE, QT_TR_NOOP("My Name")},
         {"MYQTH", "my_city_intl", UPPER_CASE, QT_TR_NOOP("My QTH")},
@@ -70,6 +72,9 @@ MacroExpander::Result MacroExpander::expand(const QString &text, const Context &
             {
             case UPPER_CASE:
                 replacement = replacement.toUpper();
+                break;
+            case SINGLE_LINE:
+                replacement.replace('\r', ' ').replace('\n', ' ');
                 break;
             case REPORT_N:
                 replacement.replace('9', 'N');
