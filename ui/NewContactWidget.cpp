@@ -11,6 +11,7 @@
 #include <QStackedWidget>
 #include <QRandomGenerator>
 #include <QTextDocument>
+#include <QTextCursor>
 #include <QSignalBlocker>
 
 #include "rig/Rig.h"
@@ -3589,6 +3590,26 @@ void NewContactWidget::tuneDx(const DxSpot &spot)
 
     if ( LogParam::getDXCCopyCommentToQSO() )
         uiDynamic->commentEdit->setText(spot.comment);
+
+    if ( !spot.localNote.isEmpty() )
+    {
+        if ( spot.localNoteTarget == SpotNoteTarget::MY_NOTES )
+        {
+            QTextCursor cursor = ui->noteEdit->textCursor();
+            cursor.movePosition(QTextCursor::End);
+            if ( !ui->noteEdit->document()->isEmpty() )
+                cursor.insertText(QStringLiteral("\n"));
+            cursor.insertText(spot.localNote);
+        }
+        else if ( spot.localNoteTarget == SpotNoteTarget::COMMENT )
+        {
+            QString note = spot.localNote;
+            note.replace(QLatin1Char('\r'), QLatin1Char(' '));
+            note.replace(QLatin1Char('\n'), QLatin1Char(' '));
+            const QString comment = uiDynamic->commentEdit->text();
+            uiDynamic->commentEdit->setText(comment.isEmpty() ? note : comment + QLatin1Char(' ') + note);
+        }
+    }
 }
 
 void NewContactWidget::fillCallsignGrid(const QString &callsign, const QString &grid)

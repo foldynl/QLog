@@ -157,7 +157,23 @@ QPlainTextEdit#noteEdit {
         <item>
          <widget class="QDialogButtonBox" name="buttonBox">
           <property name="standardButtons">
-           <set>QDialogButtonBox::Cancel|QDialogButtonBox::Save</set>
+           <set>QDialogButtonBox::Cancel</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="saveButton">
+          <property name="text">
+           <string>Save locally</string>
+          </property>
+          <property name="icon">
+           <iconset theme="document-save"/>
+          </property>
+          <property name="popupMode">
+           <enum>QToolButton::MenuButtonPopup</enum>
+          </property>
+          <property name="toolButtonStyle">
+           <enum>Qt::ToolButtonTextBesideIcon</enum>
           </property>
          </widget>
         </item>
@@ -178,12 +194,37 @@ QPlainTextEdit#noteEdit {
     <enum>Qt::WidgetWithChildrenShortcut</enum>
    </property>
   </action>
+  <action name="saveLocallyAction">
+   <property name="text">
+    <string>Save locally</string>
+   </property>
+   <property name="toolTip">
+    <string>Keep this note in Band Map only. Choose with the arrow; Save also remembers the choice for new notes.</string>
+   </property>
+  </action>
+  <action name="saveMyNotesAction">
+   <property name="text">
+    <string>Save to My Notes</string>
+   </property>
+   <property name="toolTip">
+    <string>Copy this note to My Notes in New Contact when selecting the spot. Choose with the arrow; Save also remembers the choice for new notes.</string>
+   </property>
+  </action>
+  <action name="saveCommentAction">
+   <property name="text">
+    <string>Save to Comment</string>
+   </property>
+   <property name="toolTip">
+    <string>Copy this note to Comment in New Contact when selecting the spot. Choose with the arrow; Save also remembers the choice for new notes.</string>
+   </property>
+  </action>
   <addaction name="saveNoteAction"/>
  </widget>
  <tabstops>
   <tabstop>noteEdit</tabstop>
   <tabstop>clearButton</tabstop>
   <tabstop>buttonBox</tabstop>
+  <tabstop>saveButton</tabstop>
  </tabstops>
  <resources/>
  <connections>
@@ -192,12 +233,6 @@ QPlainTextEdit#noteEdit {
    <signal>clicked()</signal>
    <receiver>BandmapSpotNoteDialog</receiver>
    <slot>clearNote()</slot>
-  </connection>
-  <connection>
-   <sender>buttonBox</sender>
-   <signal>accepted()</signal>
-   <receiver>BandmapSpotNoteDialog</receiver>
-   <slot>saveNote()</slot>
   </connection>
   <connection>
    <sender>buttonBox</sender>

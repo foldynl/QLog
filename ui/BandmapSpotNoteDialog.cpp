@@ -1,12 +1,15 @@
 #include "BandmapSpotNoteDialog.h"
 #include "ui_BandmapSpotNoteDialog.h"
 #include <QApplication>
+#include <QKeyEvent>
 #include <QMouseEvent>
-#include <QPushButton>
+#include <QMenu>
 #include <QScreen>
+#include <QStyle>
 #include <QWindow>
 #include "data/Data.h"
 #include "core/debug.h"
+#include "core/LogParam.h"
 
 MODULE_IDENTIFICATION("qlog.ui.bandmapspotnotedialog");
 
@@ -38,6 +41,30 @@ BandmapSpotNoteDialog::BandmapSpotNoteDialog(const DxSpot &spot, QWidget *parent
     ui->noteEdit->setMinimumHeight(ui->noteEdit->fontMetrics().lineSpacing() * 4
                                   + 2 * ui->noteEdit->frameWidth());
     ui->warningLabel->hide();
+
+    QMenu *saveMenu = new QMenu(this);
+    const QList<QAction *> actions = {ui->saveLocallyAction, ui->saveMyNotesAction, ui->saveCommentAction};
+    const SpotNoteTarget target = spot.localNote.isEmpty() ? LogParam::getBandmapNoteTarget()
+                                                         : spot.localNoteTarget;
+    ui->saveLocallyAction->setData(static_cast<int>(SpotNoteTarget::LOCAL_ONLY));
+    ui->saveMyNotesAction->setData(static_cast<int>(SpotNoteTarget::MY_NOTES));
+    ui->saveCommentAction->setData(static_cast<int>(SpotNoteTarget::COMMENT));
+    saveMenu->addActions(actions);
+    ui->saveButton->setMenu(saveMenu);
+    // Changing the target must not activate the save action.
+    const QAction *defaultAction = actions.at(static_cast<int>(target));
+    ui->saveNoteAction->setText(defaultAction->text());
+    ui->saveNoteAction->setToolTip(defaultAction->toolTip());
+    ui->saveNoteAction->setData(static_cast<int>(target));
+    ui->saveNoteAction->setIcon(style()->standardIcon(QStyle::SP_DialogSaveButton));
+    ui->saveButton->setDefaultAction(ui->saveNoteAction);
+    connect(saveMenu, &QMenu::triggered, this, [this](QAction *action)
+    {
+        ui->saveNoteAction->setText(action->text());
+        ui->saveNoteAction->setToolTip(action->toolTip());
+        ui->saveNoteAction->setData(action->data());
+        rememberTarget = true;
+    });
 }
 
 BandmapSpotNoteDialog::~BandmapSpotNoteDialog()
@@ -89,7 +116,7 @@ void BandmapSpotNoteDialog::showUnavailableSpot()
 
     ui->warningLabel->show();
     ui->clearButton->setEnabled(false);
-    ui->buttonBox->button(QDialogButtonBox::Save)->setEnabled(false);
+    ui->saveButton->setEnabled(false);
     ui->saveNoteAction->setEnabled(false);
     showAt(frameGeometry().topRight());
 }
@@ -98,14 +125,29 @@ void BandmapSpotNoteDialog::clearNote()
 {
     FCT_IDENTIFICATION;
 
-    emit saveRequested(QString());
+    emit saveRequested(QString(), SpotNoteTarget::LOCAL_ONLY, false);
 }
 
 void BandmapSpotNoteDialog::saveNote()
 {
     FCT_IDENTIFICATION;
 
-    emit saveRequested(ui->noteEdit->toPlainText());
+    emit saveRequested(ui->noteEdit->toPlainText(),
+                       static_cast<SpotNoteTarget>(ui->saveButton->defaultAction()->data().toInt()), rememberTarget);
+}
+
+void BandmapSpotNoteDialog::keyPressEvent(QKeyEvent *event)
+{
+    FCT_IDENTIFICATION;
+
+    if ( ui->saveButton->hasFocus() && ui->saveButton->isEnabled()
+         && (event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) )
+    {
+        event->accept();
+        ui->saveButton->click();
+        return;
+    }
+    QDialog::keyPressEvent(event);
 }
 
 #if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)

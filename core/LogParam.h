@@ -14,6 +14,7 @@
 struct AdifRecoveryConfig;
 struct AdifRecoveryState;
 struct BackupConfig;
+enum class SpotNoteTarget;
 
 class LogParam : public QObject
 {
@@ -83,6 +84,8 @@ public:
      * Bandmap
      *********/
     static QStringList bandmapsWidgets();
+    static SpotNoteTarget getBandmapNoteTarget();
+    static bool setBandmapNoteTarget(SpotNoteTarget target);
     static void removeBandmapWidgetGroup(const QString &group);
     static double getBandmapScrollFreq(const QString& widgetID, const QString &bandName);
     static bool setBandmapScrollFreq(const QString& widgetID, const QString &bandName, double scroll);

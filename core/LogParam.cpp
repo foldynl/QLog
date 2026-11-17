@@ -16,6 +16,7 @@
 #include "data/Data.h"
 #include "models/LogbookModel.h"
 #include "data/BandPlan.h"
+#include "data/DxSpot.h"
 
 MODULE_IDENTIFICATION("qlog.core.logparam");
 
@@ -233,10 +234,28 @@ void LogParam::removeDXCTrendContinent()
     removeParamGroup("dxc/trendContinent");
 }
 
+SpotNoteTarget LogParam::getBandmapNoteTarget()
+{
+    FCT_IDENTIFICATION;
+
+    const int target = getParam(QStringLiteral("bandmap/notetarget"), static_cast<int>(SpotNoteTarget::LOCAL_ONLY)).toInt();
+    return target >= static_cast<int>(SpotNoteTarget::LOCAL_ONLY) && target <= static_cast<int>(SpotNoteTarget::COMMENT)
+           ? static_cast<SpotNoteTarget>(target) : SpotNoteTarget::LOCAL_ONLY;
+}
+
+bool LogParam::setBandmapNoteTarget(SpotNoteTarget target)
+{
+    FCT_IDENTIFICATION;
+    qCDebug(function_parameters) << static_cast<int>(target);
+
+    return setParam(QStringLiteral("bandmap/notetarget"), static_cast<int>(target));
+}
+
 QStringList LogParam::bandmapsWidgets()
 {
     QStringList keys = getKeys("bandmap/");
     keys.removeAll("guide");
+    keys.removeAll("notetarget");
     return keys;
 }
 

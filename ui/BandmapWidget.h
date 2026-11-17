@@ -152,7 +152,7 @@ private:
     void updateNearestSpot(bool force = false);
     void updateTunedSpot(const DxSpot &spot);
     static QMap<double, DxSpot>::iterator findSpotById(quint64 id);
-    bool setSpotNote(quint64 id, const QString &note);
+    bool setSpotNote(quint64 id, const QString &note, SpotNoteTarget target = SpotNoteTarget::LOCAL_ONLY);
     void setBand(const Band &newBand, bool savePrevBandZoom = true);
     void saveCurrentZoom();
     BandmapWidget::BandmapZoom getSavedZoom(const Band &);

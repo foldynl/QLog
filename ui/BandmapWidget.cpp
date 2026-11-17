@@ -8,6 +8,7 @@
 #include <QtMath>
 #include <QMutableMapIterator>
 #include <QMenu>
+#include <QMessageBox>
 #include <QTextDocument>
 #include <QScrollBar>
 #include <QLinearGradient>
@@ -221,8 +222,16 @@ void BandmapSpotItem::updateSpot(const DxSpot &spot, const QString &text, qreal 
             tooltip += "<br/>" + comment;
     }
     if ( !spot.localNote.isEmpty() )
-        tooltip += QStringLiteral("<hr/><b>%1</b><br/>%2").arg(BandmapWidget::tr("My note"),
-                                                               spot.localNote.toHtmlEscaped().replace(QLatin1Char('\n'), QStringLiteral("<br/>")));
+    {
+        QString noteTitle = BandmapWidget::tr("My note (Band Map only)");
+        if ( spot.localNoteTarget == SpotNoteTarget::MY_NOTES )
+            noteTitle = BandmapWidget::tr("My note (copy to My Notes)");
+        else if ( spot.localNoteTarget == SpotNoteTarget::COMMENT )
+            noteTitle = BandmapWidget::tr("My note (copy to Comment)");
+        tooltip += QStringLiteral("<hr/><b>%1</b><br/>%2")
+                   .arg(noteTitle.toHtmlEscaped(),
+                        spot.localNote.toHtmlEscaped().replace(QLatin1Char('\n'), QStringLiteral("<br/>")));
+    }
     if ( toolTip() != tooltip )
         setToolTip(tooltip);
     const QString noteTooltip = hasNote ? tooltip : BandmapWidget::tr("Add a note");
@@ -964,6 +973,7 @@ void BandmapWidget::removeDuplicates(DxSpot &spot)
             {
                 spot.localId = lower.value().localId;
                 spot.localNote = lower.value().localNote;
+                spot.localNoteTarget = lower.value().localNoteTarget;
                 closestDistance = distance;
             }
             lower = spots.erase(lower);
@@ -1147,10 +1157,16 @@ void BandmapWidget::editSpotNote(quint64 id)
     }
 
     BandmapSpotNoteDialog *editor = new BandmapSpotNoteDialog(spot.value(), this);
-    connect(editor, &BandmapSpotNoteDialog::saveRequested, this, [this, editor, id](const QString &note)
+    connect(editor, &BandmapSpotNoteDialog::saveRequested, this,
+            [this, editor, id](const QString &note, SpotNoteTarget target, bool rememberTarget)
     {
-        if ( setSpotNote(id, note) )
+        if ( setSpotNote(id, note, target) )
+        {
+            if ( rememberTarget && !LogParam::setBandmapNoteTarget(target) )
+                QMessageBox::warning(editor, tr("Spot Note"),
+                                     tr("The note was saved, but the default for new notes could not be saved."));
             editor->accept();
+        }
         else
             editor->showUnavailableSpot();
     });
@@ -1160,21 +1176,24 @@ void BandmapWidget::editSpotNote(quint64 id)
     editor->showAt(anchor);
 }
 
-bool BandmapWidget::setSpotNote(quint64 id, const QString &note)
+bool BandmapWidget::setSpotNote(quint64 id, const QString &note, SpotNoteTarget target)
 {
     FCT_IDENTIFICATION;
 
-    qCDebug(function_parameters) << id;
+    qCDebug(function_parameters) << id << static_cast<int>(target);
 
     const auto spot = findSpotById(id);
     if ( spot == spots.end() )
         return false;
 
     const QString localNote = note.trimmed().isEmpty() ? QString() : note;
-    if ( spot.value().localNote == localNote )
+    if ( localNote.isEmpty() )
+        target = SpotNoteTarget::LOCAL_ONLY;
+    if ( spot.value().localNote == localNote && spot.value().localNoteTarget == target )
         return true;
 
     spot.value().localNote = localNote;
+    spot.value().localNoteTarget = target;
 
     // Reuse the main bandmap's notification path to refresh all views of the shared spots.
     if ( vfoWidget )
