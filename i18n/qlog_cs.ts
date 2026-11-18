@@ -340,9 +340,9 @@
 <context>
     <name>AdxFormat</name>
     <message>
-        <location filename="../logformat/AdxFormat.cpp" line="74"/>
+        <location filename="../logformat/AdxFormat.cpp" line="75"/>
         <source>The ADX import stopped because of invalid XML at line %1, column %2: %3. The remaining contacts were not imported.</source>
-        <translation type="unfinished">Import ADX byl zastaven kvůli neplatnému XML na řádku %1, ve sloupci %2: %3. Zbývající spojení nebyla importována.</translation>
+        <translation>Import ADX byl zastaven kvůli neplatnému XML na řádku %1, ve sloupci %2: %3. Zbývající spojení nebyla importována.</translation>
     </message>
 </context>
 <context>
@@ -403,38 +403,38 @@
     <message>
         <location filename="../ui/AlertRuleDetail.ui" line="142"/>
         <source>Request the operating system notification sound. The operating system controls the actual sound, volume, and Do Not Disturb.</source>
-        <translation type="unfinished">Vyžádat zvuk oznámení operačního systému. Konkrétní zvuk, hlasitost a režim Nerušit řídí operační systém.</translation>
+        <translation>Vyžádat zvuk oznámení operačního systému. Konkrétní zvuk, hlasitost a režim Nerušit řídí operační systém.</translation>
     </message>
     <message>
         <location filename="../ui/AlertRuleDetail.ui" line="145"/>
         <source>Sound</source>
-        <translation type="unfinished">Zvuk</translation>
+        <translation>Zvuk</translation>
     </message>
     <message>
         <location filename="../ui/AlertRuleDetail.ui" line="171"/>
         <source>Test</source>
-        <translation type="unfinished">Test</translation>
+        <translation>Test</translation>
     </message>
     <message>
         <location filename="../ui/AlertRuleDetail.ui" line="193"/>
         <source>Notification Popup</source>
-        <translation type="unfinished">Vyskakovací oznámení</translation>
+        <translation>Vyskakovací oznámení</translation>
     </message>
     <message>
         <location filename="../ui/AlertRuleDetail.ui" line="200"/>
         <location filename="../ui/AlertRuleDetail.ui" line="219"/>
         <source>Repeated spots for this callsign on the same band and mode are ignored for this time. A spot on another band or mode notifies immediately.</source>
-        <translation type="unfinished">Po tuto dobu se ignorují opakované spoty této značky na stejném pásmu a se stejným druhem provozu. Spot na jiném pásmu nebo s jiným druhem provozu vyvolá oznámení okamžitě.</translation>
+        <translation>Po tuto dobu se ignorují opakované spoty této značky na stejném pásmu a se stejným druhem provozu. Spot na jiném pásmu nebo s jiným druhem provozu vyvolá oznámení okamžitě.</translation>
     </message>
     <message>
         <location filename="../ui/AlertRuleDetail.ui" line="203"/>
         <source>Notification Dedup</source>
-        <translation type="unfinished">Potlačení duplicitních oznámení</translation>
+        <translation>Potlačení duplicitních oznámení</translation>
     </message>
     <message>
         <location filename="../ui/AlertRuleDetail.ui" line="222"/>
         <source> min</source>
-        <translation type="unfinished"> min</translation>
+        <translation> min</translation>
     </message>
     <message>
         <location filename="../ui/AlertRuleDetail.ui" line="249"/>
@@ -611,22 +611,22 @@
     <message>
         <location filename="../ui/AlertRuleDetail.cpp" line="376"/>
         <source>QLog Test Notification</source>
-        <translation type="unfinished">Testovací oznámení QLog</translation>
+        <translation>Testovací oznámení QLog</translation>
     </message>
     <message>
         <location filename="../ui/AlertRuleDetail.cpp" line="377"/>
         <source>This is a test notification from QLog.</source>
-        <translation type="unfinished">Toto je testovací oznámení z QLog.</translation>
+        <translation>Toto je testovací oznámení z QLog.</translation>
     </message>
     <message>
         <location filename="../ui/AlertRuleDetail.cpp" line="381"/>
         <source>QLog Info</source>
-        <translation type="unfinished">QLog Info</translation>
+        <translation>QLog Info</translation>
     </message>
     <message>
         <location filename="../ui/AlertRuleDetail.cpp" line="382"/>
         <source>The notification could not be sent. Check notification settings in your operating system.</source>
-        <translation type="unfinished">Oznámení se nepodařilo odeslat. Zkontrolujte nastavení oznámení v operačním systému.</translation>
+        <translation>Oznámení se nepodařilo odeslat. Zkontrolujte nastavení oznámení v operačním systému.</translation>
     </message>
     <message>
         <location filename="../ui/AlertRuleDetail.cpp" line="628"/>
@@ -1295,6 +1295,80 @@
     </message>
 </context>
 <context>
+    <name>BandmapSpotNoteDialog</name>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="14"/>
+        <source>Spot Note</source>
+        <translation>Poznámka ke spotu</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="125"/>
+        <source>Your note for this spot…</source>
+        <translation>Vaše poznámka k tomuto spotu…</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="132"/>
+        <source>The spot is no longer available. You can copy your note before closing.</source>
+        <translation type="unfinished">Spot již není dostupný. Před zavřením si můžete poznámku zkopírovat.</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="147"/>
+        <source>Remove the note from this spot and close the editor.</source>
+        <translation type="unfinished">Odstraní poznámku z tohoto spotu a zavře editor.</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="150"/>
+        <source>Remove Note</source>
+        <translation type="unfinished">Odstranit poznámku</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="167"/>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="199"/>
+        <source>Save locally</source>
+        <translation type="unfinished">Uložit místně</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="188"/>
+        <source>Save note</source>
+        <translation type="unfinished">Uložit poznámku</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="191"/>
+        <source>Ctrl+Return</source>
+        <translation type="unfinished">Ctrl+Return</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="202"/>
+        <source>Keep this note in Band Map only. Choose with the arrow; Save also remembers the choice for new notes.</source>
+        <translation type="unfinished">Ponechá poznámku pouze v mapě pásma. Volbu vyberte šipkou; tlačítko Uložit si ji zapamatuje i pro nové poznámky.</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="207"/>
+        <source>Save to My Notes</source>
+        <translation type="unfinished">Uložit do vlastních poznámek</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="210"/>
+        <source>Copy this note to My Notes in New Contact when selecting the spot. Choose with the arrow; Save also remembers the choice for new notes.</source>
+        <translation type="unfinished">Při výběru spotu zkopíruje poznámku do pole Vlastní poznámky v Novém QSO. Volbu vyberte šipkou; tlačítko Uložit si ji zapamatuje i pro nové poznámky.</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="215"/>
+        <source>Save to Comment</source>
+        <translation type="unfinished">Uložit do komentáře</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="218"/>
+        <source>Copy this note to Comment in New Contact when selecting the spot. Choose with the arrow; Save also remembers the choice for new notes.</source>
+        <translation type="unfinished">Při výběru spotu zkopíruje poznámku do pole Komentář v Novém QSO. Volbu vyberte šipkou; tlačítko Uložit si ji zapamatuje i pro nové poznámky.</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.cpp" line="34"/>
+        <source>Spot Note — %1</source>
+        <translation type="unfinished">Poznámka ke spotu — %1</translation>
+    </message>
+</context>
+<context>
     <name>BandmapWidget</name>
     <message>
         <location filename="../ui/BandmapWidget.ui" line="20"/>
@@ -1317,9 +1391,19 @@
         <translation>Vše vymazat</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.ui" line="216"/>
+        <location filename="../ui/BandmapWidget.ui" line="170"/>
         <source>Clear the current band</source>
         <translation>Vymazat aktuální pásmo</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.ui" line="261"/>
+        <source>Focus on Notes</source>
+        <translation type="unfinished">Zvýraznit spoty s poznámkami</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.ui" line="264"/>
+        <source>Dim spots without notes. All spots remain visible.</source>
+        <translation type="unfinished">Ztlumí spoty bez poznámek. Všechny spoty zůstanou viditelné.</translation>
     </message>
     <message>
         <location filename="../ui/BandmapWidget.ui" line="102"/>
@@ -1332,57 +1416,107 @@
         <translation> min</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="786"/>
+        <location filename="../ui/BandmapWidget.cpp" line="208"/>
+        <source>&lt;b&gt;%1&lt;/b&gt; de %2</source>
+        <translation type="unfinished">&lt;b&gt;%1&lt;/b&gt; de %2</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.cpp" line="226"/>
+        <source>My note (Band Map only)</source>
+        <translation type="unfinished">Moje poznámka (pouze v mapě pásma)</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.cpp" line="228"/>
+        <source>My note (copy to My Notes)</source>
+        <translation type="unfinished">Moje poznámka (kopírovat do vlastních poznámek)</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.cpp" line="230"/>
+        <source>My note (copy to Comment)</source>
+        <translation type="unfinished">Moje poznámka (kopírovat do komentáře)</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.cpp" line="237"/>
+        <source>Add a note</source>
+        <translation type="unfinished">Přidat poznámku</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.cpp" line="1182"/>
+        <source>Spot Note</source>
+        <translation type="unfinished">Poznámka ke spotu</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.cpp" line="1183"/>
+        <source>The note was saved, but the default for new notes could not be saved.</source>
+        <translation type="unfinished">Poznámka byla uložena, ale výchozí volbu pro nové poznámky se nepodařilo uložit.</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.cpp" line="1253"/>
         <source>Bandmap</source>
         <translation>Bandmap</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1132"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1603"/>
+        <source>Add note</source>
+        <translation type="unfinished">Přidat poznámku</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.cpp" line="1603"/>
+        <source>Edit note</source>
+        <translation type="unfinished">Upravit poznámku</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.cpp" line="1607"/>
+        <source>Remove note</source>
+        <translation type="unfinished">Odstranit poznámku</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.cpp" line="1621"/>
         <source>Show Band</source>
         <translation>Zobrazit pásmo</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1150"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1639"/>
         <source>Center RX</source>
         <translation>Centrovat RX</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1155"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1644"/>
         <source>Show Emergency Frequencies</source>
         <translation>Zobrazit nouzové frekvence</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1160"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1649"/>
         <source>Show IBP Frequencies</source>
         <translation>Zobrazit frekvence IBP</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1165"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1654"/>
         <source>Show Guide</source>
         <translation>Zobrazit průvodce</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1167"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1656"/>
         <source>Off</source>
         <translation>Vypnuto</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1184"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1673"/>
         <source>No Guide</source>
         <translation>Žádný průvodce</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1206"/>
-        <source>Edit Guide...</source>
-        <translation>Upravit průvodce...</translation>
+        <location filename="../ui/BandmapWidget.cpp" line="1695"/>
+        <source>Edit Guide</source>
+        <translation type="unfinished">Upravit průvodce</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1302"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1793"/>
         <source>SOS</source>
         <translation>SOS</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1326"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1817"/>
         <source>IBP</source>
         <translation>IBP</translation>
     </message>
@@ -1593,6 +1727,11 @@
         <source>Cannot stop Text Sending</source>
         <translation>Nelze zastavit odesílání textu</translation>
     </message>
+    <message>
+        <location filename="../cwkey/drivers/CWDaemonKey.cpp" line="140"/>
+        <source>Cannot apply CW PTT timing</source>
+        <translation type="unfinished">Nelze nastavit časování PTT pro CW</translation>
+    </message>
 </context>
 <context>
     <name>CWFldigiKey</name>
@@ -1662,45 +1801,55 @@
 <context>
     <name>CWKeyer</name>
     <message>
-        <location filename="../cwkey/CWKeyer.cpp" line="188"/>
-        <location filename="../cwkey/CWKeyer.cpp" line="280"/>
+        <location filename="../cwkey/CWKeyer.cpp" line="202"/>
+        <location filename="../cwkey/CWKeyer.cpp" line="293"/>
         <source>CW Keyer Output Error</source>
         <translation type="unfinished">Chyba výstupu elektronického CW klíče</translation>
     </message>
     <message>
-        <location filename="../cwkey/CWKeyer.cpp" line="189"/>
+        <location filename="../cwkey/CWKeyer.cpp" line="203"/>
         <source>Cannot switch CW keyer output</source>
         <translation type="unfinished">Nelze přepnout výstup elektronického CW klíče</translation>
     </message>
     <message>
-        <location filename="../cwkey/CWKeyer.cpp" line="213"/>
+        <location filename="../cwkey/CWKeyer.cpp" line="226"/>
         <source>No CW Keyer Profile selected</source>
         <translation>Není vybrán žádný profil klíče</translation>
     </message>
     <message>
-        <location filename="../cwkey/CWKeyer.cpp" line="269"/>
+        <location filename="../cwkey/CWKeyer.cpp" line="282"/>
         <source>Initialization Error</source>
         <translation>Chyba inicializace</translation>
     </message>
     <message>
-        <location filename="../cwkey/CWKeyer.cpp" line="270"/>
+        <location filename="../cwkey/CWKeyer.cpp" line="283"/>
         <source>Internal Error</source>
         <translation>Interní Chyba</translation>
     </message>
     <message>
-        <location filename="../cwkey/CWKeyer.cpp" line="281"/>
+        <location filename="../cwkey/CWKeyer.cpp" line="294"/>
         <source>Cannot set CW keyer output</source>
         <translation type="unfinished">Nelze nastavit výstup elektronického CW klíče</translation>
     </message>
     <message>
-        <location filename="../cwkey/CWKeyer.cpp" line="291"/>
+        <location filename="../cwkey/CWKeyer.cpp" line="304"/>
         <source>Connection Error</source>
         <translation>Chyba připojení</translation>
     </message>
     <message>
-        <location filename="../cwkey/CWKeyer.cpp" line="292"/>
+        <location filename="../cwkey/CWKeyer.cpp" line="305"/>
         <source>Cannot open the Keyer connection</source>
         <translation>Nelze přijipoji klíč</translation>
+    </message>
+    <message>
+        <location filename="../cwkey/CWKeyer.cpp" line="637"/>
+        <source>CW PTT Timing Error</source>
+        <translation type="unfinished">Chyba časování PTT pro CW</translation>
+    </message>
+    <message>
+        <location filename="../cwkey/CWKeyer.cpp" line="637"/>
+        <source>Cannot apply the rig profile&apos;s CW PTT timing</source>
+        <translation type="unfinished">Nelze nastavit časování PTT pro CW podle profilu transceiveru</translation>
     </message>
 </context>
 <context>
@@ -1802,6 +1951,11 @@
         <location filename="../cwkey/drivers/CWWinKey.cpp" line="877"/>
         <source>WinKeyer output selection requires WinKeyer 2 version 21 or later</source>
         <translation type="unfinished">Volba výstupu zařízení WinKeyer vyžaduje WinKeyer 2 verze 21 nebo novější</translation>
+    </message>
+    <message>
+        <location filename="../cwkey/drivers/CWWinKey.cpp" line="925"/>
+        <source>Cannot apply CW PTT timing</source>
+        <translation type="unfinished">Nelze nastavit časování PTT pro CW</translation>
     </message>
 </context>
 <context>
@@ -2660,12 +2814,12 @@
 <context>
     <name>CheckBoxDelegate</name>
     <message>
-        <location filename="../ui/component/StyleItemDelegate.h" line="390"/>
+        <location filename="../ui/component/StyleItemDelegate.h" line="424"/>
         <source>Enabled</source>
         <translation>Zapnuto</translation>
     </message>
     <message>
-        <location filename="../ui/component/StyleItemDelegate.h" line="391"/>
+        <location filename="../ui/component/StyleItemDelegate.h" line="425"/>
         <source>Disabled</source>
         <translation>Vypnuto</translation>
     </message>
@@ -2711,9 +2865,27 @@
 <context>
     <name>ClubLogUploader</name>
     <message>
-        <location filename="../service/clublog/ClubLog.cpp" line="301"/>
+        <location filename="../service/clublog/ClubLog.cpp" line="312"/>
+        <source>Club Log denied access for callsign %1. Automatic QSO uploads have been turned off.&lt;br&gt;&lt;br&gt;Open Settings and check your Club Log email, password and callsign. Use an application password generated on the Club Log website. After correcting the settings, turn on Immediately Upload again.&lt;br&gt;&lt;br&gt;Club Log response: %2</source>
+        <translation type="unfinished">Club Log odepřel přístup pro značku %1. Automatické nahrávání QSO bylo vypnuto.&lt;br&gt;&lt;br&gt;Otevřete Nastavení a zkontrolujte e-mail, heslo a značku pro Club Log. Použijte heslo aplikace vygenerované na webu Club Log. Po opravě nastavení znovu zapněte Okamžité nahrávání.&lt;br&gt;&lt;br&gt;Odpověď Club Log: %2</translation>
+    </message>
+    <message>
+        <location filename="../service/clublog/ClubLog.cpp" line="324"/>
         <source>Clublog Operation for Callsign %1 failed.&lt;br&gt;%2</source>
         <translation>Clublog operace pro značku %1 se nezdrařila.&lt;br&gt;%2</translation>
+    </message>
+    <message>
+        <location filename="../service/clublog/ClubLog.cpp" line="400"/>
+        <location filename="../service/clublog/ClubLog.cpp" line="407"/>
+        <location filename="../service/clublog/ClubLog.cpp" line="439"/>
+        <source>Cannot update Club Log upload status for QSO %1</source>
+        <translation type="unfinished">Nelze aktualizovat stav nahrání QSO %1 do Club Log</translation>
+    </message>
+    <message>
+        <location filename="../service/clublog/ClubLog.cpp" line="488"/>
+        <location filename="../service/clublog/ClubLog.cpp" line="496"/>
+        <source>Cannot read the original QSO for Club Log update</source>
+        <translation type="unfinished">Nelze načíst původní QSO pro aktualizaci v Club Log</translation>
     </message>
 </context>
 <context>
@@ -2950,159 +3122,159 @@
 %3</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="380"/>
+        <location filename="../core/Migration.cpp" line="381"/>
         <source>Cannot prepare logbook text conversion in %1:
 %2</source>
         <translation type="unfinished">Nelze připravit převod textu deníku v %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="386"/>
+        <location filename="../core/Migration.cpp" line="387"/>
         <source>Cannot read text fields for the database update in %1:
 %2</source>
         <translation type="unfinished">Nelze načíst textová pole pro aktualizaci databáze v %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="402"/>
+        <location filename="../core/Migration.cpp" line="403"/>
         <source>Cannot prepare converted logbook text for saving in %1:
 %2</source>
         <translation type="unfinished">Nelze připravit převedený text deníku k uložení v %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="422"/>
+        <location filename="../core/Migration.cpp" line="423"/>
         <source>Cannot save converted text for contact %1 in database %2:
 %3</source>
         <translation type="unfinished">Nelze uložit převedený text spojení %1 v databázi %2:
 %3</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="428"/>
+        <location filename="../core/Migration.cpp" line="429"/>
         <source>Cannot finish reading logbook text while updating %1:
 %2</source>
         <translation type="unfinished">Nelze dokončit čtení textu deníku při aktualizaci %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="439"/>
+        <location filename="../core/Migration.cpp" line="440"/>
         <source>Cannot save the logbook identifier in %1 while updating its format.</source>
         <translation type="unfinished">Nelze uložit identifikátor deníku v %1 při aktualizaci jeho formátu.</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="452"/>
+        <location filename="../core/Migration.cpp" line="453"/>
         <source>Cannot prepare reading station callsigns for updating %1:
 %2</source>
         <translation type="unfinished">Nelze připravit načítání značek stanic pro aktualizaci %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="458"/>
+        <location filename="../core/Migration.cpp" line="459"/>
         <source>Cannot read station callsigns while updating database %1:
 %2</source>
         <translation type="unfinished">Nelze načíst značky stanic při aktualizaci databáze %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="470"/>
+        <location filename="../core/Migration.cpp" line="471"/>
         <source>Cannot prepare converted station geography in %1:
 %2</source>
         <translation type="unfinished">Nelze připravit převedené geografické údaje stanic v %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="495"/>
+        <location filename="../core/Migration.cpp" line="496"/>
         <source>Cannot save converted station geography for %1 in %2:
 %3</source>
         <translation type="unfinished">Nelze uložit převedené geografické údaje stanice %1 v %2:
 %3</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="502"/>
+        <location filename="../core/Migration.cpp" line="503"/>
         <source>Cannot finish reading station callsigns while updating %1:
 %2</source>
         <translation type="unfinished">Nelze dokončit čtení značek stanic při aktualizaci %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="532"/>
+        <location filename="../core/Migration.cpp" line="533"/>
         <source>Cannot create the callsign update rule in database %1:
 %2</source>
         <translation type="unfinished">Nelze vytvořit pravidlo pro aktualizaci značky v databázi %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="550"/>
+        <location filename="../core/Migration.cpp" line="551"/>
         <source>Cannot create the rule for new contact callsigns in database %1:
 %2</source>
         <translation type="unfinished">Nelze vytvořit pravidlo pro značky u nových spojení v databázi %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="576"/>
+        <location filename="../core/Migration.cpp" line="577"/>
         <source>Cannot prepare QSL image conversion for database %1:
 %2</source>
         <translation type="unfinished">Nelze připravit převod obrázků QSL pro databázi %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="625"/>
+        <location filename="../core/Migration.cpp" line="626"/>
         <source>Cannot prepare reading station profiles while updating %1:
 %2</source>
         <translation type="unfinished">Nelze připravit načítání profilů stanic při aktualizaci %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="631"/>
+        <location filename="../core/Migration.cpp" line="632"/>
         <source>Cannot read station profiles while updating %1:
 %2</source>
         <translation type="unfinished">Nelze načíst profily stanic při aktualizaci %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="639"/>
+        <location filename="../core/Migration.cpp" line="640"/>
         <source>Cannot prepare converted station zone data in %1:
 %2</source>
         <translation type="unfinished">Nelze připravit převedené údaje o zónách stanic v %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="663"/>
+        <location filename="../core/Migration.cpp" line="664"/>
         <source>Cannot save converted station zone data in %1:
 %2</source>
         <translation type="unfinished">Nelze uložit převedené údaje o zónách stanic v %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="670"/>
+        <location filename="../core/Migration.cpp" line="671"/>
         <source>Cannot finish reading station profiles while updating %1:
 %2</source>
         <translation type="unfinished">Nelze dokončit čtení profilů stanic při aktualizaci %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="1139"/>
+        <location filename="../core/Migration.cpp" line="1140"/>
         <source>Cannot inspect contact fields for updated upload rules in %1:
 %2</source>
         <translation type="unfinished">Nelze zkontrolovat pole spojení pro aktualizovaná pravidla odesílání v %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="1153"/>
+        <location filename="../core/Migration.cpp" line="1154"/>
         <source>Cannot finish reading contact fields for database upload rules in %1:
 %2</source>
         <translation type="unfinished">Nelze dokončit čtení polí spojení pro databázová pravidla odesílání v %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="1159"/>
+        <location filename="../core/Migration.cpp" line="1160"/>
         <source>Cannot remove the previous logbook upload rules in %1:
 %2</source>
         <translation type="unfinished">Nelze odstranit předchozí pravidla pro odesílání deníku v %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="1192"/>
+        <location filename="../core/Migration.cpp" line="1195"/>
         <source>Cannot create the updated logbook upload rules in %1:
 %2</source>
         <translation type="unfinished">Nelze vytvořit aktualizovaná pravidla pro odesílání deníku v %1:
@@ -5127,222 +5299,300 @@
 <context>
     <name>Data</name>
     <message>
-        <location filename="../data/Data.cpp" line="908"/>
+        <location filename="../data/Data.cpp" line="912"/>
         <source>New Entity</source>
         <translation>Nová země</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="910"/>
+        <location filename="../data/Data.cpp" line="914"/>
         <source>New Band</source>
         <translation>Nové pásmo</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="912"/>
+        <location filename="../data/Data.cpp" line="916"/>
         <source>New Mode</source>
         <translation>Nový druh provozu</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="914"/>
+        <location filename="../data/Data.cpp" line="918"/>
         <source>New Band&amp;Mode</source>
         <translation>Nové pásmo&amp;druh</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="916"/>
+        <location filename="../data/Data.cpp" line="920"/>
         <source>New Slot</source>
         <translation>Nový slot</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="918"/>
+        <location filename="../data/Data.cpp" line="922"/>
         <source>Confirmed</source>
         <translation>Potvrzeno</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="920"/>
+        <location filename="../data/Data.cpp" line="924"/>
         <source>Worked</source>
         <translation>Pracováno</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="931"/>
+        <location filename="../data/Data.cpp" line="935"/>
         <source>New for Satellite DXCC</source>
         <translation>Nové pro satelitní DXCC</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="933"/>
+        <location filename="../data/Data.cpp" line="937"/>
         <source>Satellite DXCC: Worked</source>
         <translation>Satelitní DXCC: Navázáno</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="935"/>
+        <location filename="../data/Data.cpp" line="939"/>
         <source>Satellite DXCC: Confirmed</source>
         <translation>Satelitní DXCC: Potvrzeno</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="994"/>
+        <location filename="../data/Data.cpp" line="962"/>
         <source>Hz</source>
         <translation>Hz</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="1001"/>
+        <location filename="../data/Data.cpp" line="969"/>
         <source>kHz</source>
         <translation>kHz</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="1008"/>
+        <location filename="../data/Data.cpp" line="976"/>
         <source>GHz</source>
         <translation>GHz</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="1013"/>
+        <location filename="../data/Data.cpp" line="981"/>
         <source>MHz</source>
         <translation>MHz</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="38"/>
-        <location filename="../data/Data.h" line="51"/>
-        <location filename="../data/Data.h" line="57"/>
-        <location filename="../data/Data.h" line="70"/>
-        <location filename="../data/Data.h" line="75"/>
-        <location filename="../data/Data.h" line="92"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="128"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="136"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="141"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="147"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="150"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="181"/>
         <source>Yes</source>
         <translation>Ano</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="39"/>
-        <location filename="../data/Data.h" line="52"/>
-        <location filename="../data/Data.h" line="58"/>
-        <location filename="../data/Data.h" line="71"/>
-        <location filename="../data/Data.h" line="76"/>
-        <location filename="../data/Data.h" line="93"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="128"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="136"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="141"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="147"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="150"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="181"/>
         <source>No</source>
         <translation>Ne</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="40"/>
-        <location filename="../data/Data.h" line="53"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="128"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="136"/>
         <source>Requested</source>
         <translation>Vyžádáno</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="41"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="128"/>
         <source>Queued</source>
         <translation>Ve frontě</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="42"/>
-        <location filename="../data/Data.h" line="54"/>
-        <location filename="../data/Data.h" line="94"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="128"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="136"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="181"/>
         <source>Invalid</source>
         <translation>Chybné</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="45"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="131"/>
         <source>Bureau</source>
         <translation>Bureau</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="46"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="131"/>
         <source>Direct</source>
         <translation>Direct</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="47"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="131"/>
         <source>Electronic</source>
         <translation>Elektronicky</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="48"/>
-        <location filename="../data/Data.h" line="60"/>
-        <location filename="../data/Data.h" line="67"/>
-        <location filename="../data/Data.h" line="72"/>
-        <location filename="../data/Data.h" line="79"/>
-        <location filename="../data/Data.h" line="89"/>
-        <location filename="../data/Data.h" line="95"/>
-        <location filename="../data/Data.h" line="102"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="187"/>
+        <source>Africa</source>
+        <translation type="unfinished">Afrika</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="187"/>
+        <source>Antarctica</source>
+        <translation type="unfinished">Antarktida</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="187"/>
+        <source>Asia</source>
+        <translation type="unfinished">Asie</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="188"/>
+        <source>Europe</source>
+        <translation type="unfinished">Evropa</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="188"/>
+        <source>North America</source>
+        <translation type="unfinished">Severní Amerika</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="188"/>
+        <source>Oceania</source>
+        <translation type="unfinished">Oceánie</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="188"/>
+        <source>South America</source>
+        <translation type="unfinished">Jižní Amerika</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="191"/>
+        <source>Outside a WAE or CQ region</source>
+        <translation type="unfinished">Mimo oblasti WAE a CQ</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="191"/>
+        <source>ITU Vienna</source>
+        <translation type="unfinished">ITU Vídeň</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="192"/>
+        <source>African Italy</source>
+        <translation type="unfinished">Africká část Itálie</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="192"/>
+        <source>Sicily</source>
+        <translation type="unfinished">Sicílie</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="192"/>
+        <source>Bear Island</source>
+        <translation type="unfinished">Medvědí ostrov</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="193"/>
+        <source>Shetland Islands</source>
+        <translation type="unfinished">Shetlandy</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="193"/>
+        <source>Kosovo</source>
+        <translation type="unfinished">Kosovo</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="193"/>
+        <source>European Turkey</source>
+        <translation type="unfinished">Evropská část Turecka</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="199"/>
         <source>Blank</source>
         <translation>Nevyplněno</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="59"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="141"/>
         <source>Modified</source>
         <translation>Upraveno</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="63"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="133"/>
+        <source>Manager (historical)</source>
+        <translation type="unfinished">Manažer (historická hodnota)</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="138"/>
+        <source>Verified (historical)</source>
+        <translation type="unfinished">Ověřeno (historická hodnota)</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="144"/>
         <source>Grayline</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="64"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="144"/>
         <source>Other</source>
         <translation>Jiné</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="65"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="144"/>
         <source>Short Path</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="66"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="144"/>
         <source>Long Path</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="77"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="150"/>
         <source>Not Heard</source>
         <translation>Neslyšeno</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="78"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="150"/>
         <source>Uncertain</source>
         <translation>Nejistý</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="82"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="175"/>
         <source>Straight Key</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="83"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="175"/>
         <source>Sideswiper</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="84"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="176"/>
         <source>Mechanical semi-automatic keyer or Bug</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="85"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="177"/>
         <source>Mechanical fully-automatic keyer or Bug</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="86"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="178"/>
         <source>Single Paddle</source>
         <translation type="unfinished">Single Paddle</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="87"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="178"/>
         <source>Dual Paddle</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="88"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="178"/>
         <source>Computer Driven</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="99"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="184"/>
         <source>Confirmed (AG)</source>
         <translation>Potvrzeno (AG)</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="100"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="184"/>
         <source>Confirmed (no AG)</source>
         <translation>Potvrzeno (non-AG)</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="101"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="184"/>
         <source>Unknown</source>
         <translation>Neurčeno</translation>
     </message>
@@ -5663,7 +5913,7 @@ Kopie databáze i předchozí zálohy byly zachovány.</translation>
 <context>
     <name>DateFormatDelegate</name>
     <message>
-        <location filename="../ui/component/StyleItemDelegate.h" line="61"/>
+        <location filename="../ui/component/StyleItemDelegate.h" line="95"/>
         <source>Blank</source>
         <translation>Nevyplněno</translation>
     </message>
@@ -6793,57 +7043,57 @@ Příklad: %3</translation>
 <context>
     <name>DxTableModel</name>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="204"/>
+        <location filename="../ui/DxWidget.cpp" line="249"/>
         <source>Time</source>
         <translation>Čas</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="205"/>
+        <location filename="../ui/DxWidget.cpp" line="250"/>
         <source>Callsign</source>
         <translation>Značka</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="206"/>
+        <location filename="../ui/DxWidget.cpp" line="251"/>
         <source>Frequency</source>
         <translation>Frekvence</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="207"/>
+        <location filename="../ui/DxWidget.cpp" line="252"/>
         <source>Mode</source>
         <translation>Mode</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="208"/>
+        <location filename="../ui/DxWidget.cpp" line="253"/>
         <source>Spotter</source>
         <translation>Spotter</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="209"/>
+        <location filename="../ui/DxWidget.cpp" line="254"/>
         <source>Comment</source>
         <translation>Poznámka</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="210"/>
+        <location filename="../ui/DxWidget.cpp" line="255"/>
         <source>Continent</source>
         <translation>Kontinent</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="211"/>
+        <location filename="../ui/DxWidget.cpp" line="256"/>
         <source>Spotter Continent</source>
         <translation>Kontinent Spottera</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="212"/>
+        <location filename="../ui/DxWidget.cpp" line="257"/>
         <source>Band</source>
         <translation>Pásmo</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="213"/>
+        <location filename="../ui/DxWidget.cpp" line="258"/>
         <source>Member</source>
         <translation>Člen</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="214"/>
+        <location filename="../ui/DxWidget.cpp" line="259"/>
         <source>Country</source>
         <translation>Země</translation>
     </message>
@@ -6857,7 +7107,7 @@ Příklad: %3</translation>
     </message>
     <message>
         <location filename="../ui/DxWidget.ui" line="108"/>
-        <location filename="../ui/DxWidget.cpp" line="852"/>
+        <location filename="../ui/DxWidget.cpp" line="903"/>
         <source>Connect</source>
         <translation>Připojit</translation>
     </message>
@@ -6928,7 +7178,7 @@ Příklad: %3</translation>
     </message>
     <message>
         <location filename="../ui/DxWidget.ui" line="638"/>
-        <location filename="../ui/DxWidget.cpp" line="1651"/>
+        <location filename="../ui/DxWidget.cpp" line="1711"/>
         <source>Spot QSO</source>
         <translation type="unfinished">Odeslat QSO do clusteru</translation>
     </message>
@@ -6943,102 +7193,112 @@ Příklad: %3</translation>
         <translation type="unfinished">Šablona komentáře</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="655"/>
+        <location filename="../ui/DxWidget.ui" line="654"/>
+        <source>Comment Takeover</source>
+        <translation type="unfinished">Přebírat komentář</translation>
+    </message>
+    <message>
+        <location filename="../ui/DxWidget.ui" line="657"/>
+        <source>Copy the DX Cluster comment into the new QSO when tuning a spot.</source>
+        <translation type="unfinished">Při přeladění na spot zkopíruje komentář z DX clusteru do nového QSO.</translation>
+    </message>
+    <message>
+        <location filename="../ui/DxWidget.ui" line="666"/>
         <source>Command Warning</source>
         <translation type="unfinished">Upozornění k příkazu</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="660"/>
+        <location filename="../ui/DxWidget.ui" line="671"/>
         <source>Show HF Stats</source>
         <translation>Zobrazit KV Stats</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="665"/>
+        <location filename="../ui/DxWidget.ui" line="676"/>
         <source>Show VHF Stats</source>
         <translation>Zobrazit VKV Stats</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="670"/>
+        <location filename="../ui/DxWidget.ui" line="681"/>
         <source>Show WCY</source>
         <translation>Zobrazit WCY</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="675"/>
+        <location filename="../ui/DxWidget.ui" line="686"/>
         <source>Show WWV</source>
         <translation>Zobrazit WWV</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="680"/>
+        <location filename="../ui/DxWidget.ui" line="691"/>
         <source>Column Visibility...</source>
         <translation>Zobrazení sloupců...</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="691"/>
+        <location filename="../ui/DxWidget.ui" line="702"/>
         <source>Connect on startup</source>
         <translation>Připojit při spuštění</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="694"/>
+        <location filename="../ui/DxWidget.ui" line="705"/>
         <source>Automatic connection after start</source>
         <translation>Automatické připojení po startu aplikace</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="699"/>
+        <location filename="../ui/DxWidget.ui" line="710"/>
         <source>Delete Server</source>
         <translation>Vymazat server</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="702"/>
+        <location filename="../ui/DxWidget.ui" line="713"/>
         <source>DXC - Delete Server</source>
         <translation>DXC - Vymazat server</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="707"/>
+        <location filename="../ui/DxWidget.ui" line="718"/>
         <source>Clear Password</source>
         <translation>Vymazat heslo</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="715"/>
+        <location filename="../ui/DxWidget.ui" line="726"/>
         <source>Keep Spots</source>
         <translation>Zachovat Spoty</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="718"/>
+        <location filename="../ui/DxWidget.ui" line="729"/>
         <source>Spots are not cleared when connecting to a new DX Cluster.</source>
         <translation>Při přepojení serverů nejsou spoty smazány.</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="723"/>
+        <location filename="../ui/DxWidget.ui" line="734"/>
         <source>Clear</source>
         <translation>Vymazat</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="726"/>
+        <location filename="../ui/DxWidget.ui" line="737"/>
         <source>Clear all data</source>
         <translation>Vše vymazat</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="731"/>
+        <location filename="../ui/DxWidget.ui" line="742"/>
         <source>Search...</source>
         <translation>Hledat...</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="734"/>
+        <location filename="../ui/DxWidget.ui" line="745"/>
         <source>DXC - Search</source>
         <translation>DXC- Hledat</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="752"/>
+        <location filename="../ui/DxWidget.ui" line="763"/>
         <source>Server Password</source>
         <translation type="unfinished">Heslo serveru</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="755"/>
+        <location filename="../ui/DxWidget.ui" line="766"/>
         <source>A password was used for this connection.</source>
         <translation type="unfinished">Při tomto připojení bylo použito heslo.</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="683"/>
+        <location filename="../ui/DxWidget.ui" line="694"/>
         <source>Which columns should be displayed</source>
         <translation>Který sloupec by měl být zobrazen</translation>
     </message>
@@ -7048,103 +7308,103 @@ Příklad: %3</translation>
         <translation>Filtr DXC</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="695"/>
+        <location filename="../ui/DxWidget.cpp" line="745"/>
         <source>My Continent</source>
         <translation>Můj Kontinent</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="700"/>
+        <location filename="../ui/DxWidget.cpp" line="750"/>
         <source>Auto</source>
         <translation>Automaticky</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="800"/>
+        <location filename="../ui/DxWidget.cpp" line="851"/>
         <source>Connecting...</source>
         <translation>Připojování...</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="846"/>
+        <location filename="../ui/DxWidget.cpp" line="897"/>
         <source>DX Cluster is temporarily unavailable</source>
         <translation>DX Cluster je dočasně nedostupný</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1140"/>
+        <location filename="../ui/DxWidget.cpp" line="1191"/>
         <source>DXC Server Error</source>
         <translation>Chyba DXC Serveru</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1141"/>
+        <location filename="../ui/DxWidget.cpp" line="1192"/>
         <source>An invalid callsign</source>
         <translation>Nesprávná značka</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1152"/>
+        <location filename="../ui/DxWidget.cpp" line="1203"/>
         <source>DX Cluster Password</source>
         <translation>DX Cluster Heslo</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1153"/>
+        <location filename="../ui/DxWidget.cpp" line="1204"/>
         <source>Security Notice</source>
         <translation>Bezpečnostní upozornění</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1153"/>
+        <location filename="../ui/DxWidget.cpp" line="1204"/>
         <source>The password can be sent via an unsecured channel</source>
         <translation>Heslo může být posláno přes nezabezpečený kanál</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1155"/>
+        <location filename="../ui/DxWidget.cpp" line="1206"/>
         <source>Server</source>
         <translation>Server</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1157"/>
+        <location filename="../ui/DxWidget.cpp" line="1208"/>
         <source>Username</source>
         <translation>Uživatelské jméno</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1424"/>
+        <location filename="../ui/DxWidget.cpp" line="1475"/>
         <source>Disconnect</source>
         <translation>Odpojit</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1425"/>
+        <location filename="../ui/DxWidget.cpp" line="1476"/>
         <source>DX Cluster Command</source>
         <translation>Příkaz DX Clusteru</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1569"/>
+        <location filename="../ui/DxWidget.cpp" line="1620"/>
         <source>A callsign is required to spot a QSO.</source>
         <translation type="unfinished">Pro odeslání spotu k QSO je nutná značka.</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1589"/>
+        <location filename="../ui/DxWidget.cpp" line="1640"/>
         <source>Comment not added: missing %1.</source>
         <translation type="unfinished">Komentář nebyl přidán: chybí %1.</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1634"/>
-        <location filename="../ui/DxWidget.cpp" line="1887"/>
+        <location filename="../ui/DxWidget.cpp" line="1694"/>
+        <location filename="../ui/DxWidget.cpp" line="1954"/>
         <source>No last QSO is available. Log a QSO first.</source>
         <translation type="unfinished">Poslední QSO není k dispozici. Nejprve zapište QSO do deníku.</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1644"/>
+        <location filename="../ui/DxWidget.cpp" line="1704"/>
         <source>Prepare a spot for %1 at %2 kHz.</source>
         <translation type="unfinished">Připraví spot pro %1 na %2 kHz.</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1646"/>
+        <location filename="../ui/DxWidget.cpp" line="1706"/>
         <source>Prepare a spot for %1. An exact frequency is required.</source>
         <translation type="unfinished">Připraví spot pro %1. Je nutná přesná frekvence.</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1651"/>
+        <location filename="../ui/DxWidget.cpp" line="1711"/>
         <source>Last QSO</source>
         <translation type="unfinished">Poslední QSO</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1575"/>
+        <location filename="../ui/DxWidget.cpp" line="1626"/>
         <source>An exact frequency is required to spot a QSO</source>
         <translation>Pro odeslání QSO do clusteru je vyžadována přesná frekvence</translation>
     </message>
@@ -7286,47 +7546,47 @@ Příklad: %3</translation>
 <context>
     <name>EQSLQSLDownloader</name>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="417"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="492"/>
         <source>QSL download canceled</source>
         <translation type="unfinished">Stahování QSL zrušeno</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="440"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="515"/>
         <source>Incorrect Password or QTHProfile Id</source>
         <translation>Chybné heslo nebo QTHProfile Id</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="459"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="534"/>
         <source>ADIF file not found in eQSL response</source>
         <translation>ADIF nenalezen v odpovědi z eQSL</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="475"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="550"/>
         <source>Incorrect Username or password</source>
         <translation>Chybé uživatelské jméno nebo heslo</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="511"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="586"/>
         <source>Unknown Error</source>
         <translation>Neznámá chyba</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="531"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="606"/>
         <source>eQSL returned an invalid or incomplete ADIF response</source>
         <translation type="unfinished">eQSL vrátilo neplatnou nebo neúplnou odpověď ve formátu ADIF</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="545"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="620"/>
         <source>Cannot open temporary file: %1</source>
         <translation type="unfinished">Nelze otevřít dočasný soubor: %1</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="554"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="629"/>
         <source>Cannot save eQSL response to temporary file: %1</source>
         <translation type="unfinished">Nelze uložit odpověď eQSL do dočasného souboru: %1</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="606"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="681"/>
         <source>Cannot save the image to file</source>
         <translation>Nelze uložit obrázek do souboru</translation>
     </message>
@@ -7334,9 +7594,45 @@ Příklad: %3</translation>
 <context>
     <name>EQSLUploader</name>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="262"/>
-        <source>Unknown Reply from eQSL</source>
-        <translation>Neznámá odpověď z eQSL</translation>
+        <location filename="../service/eqsl/Eqsl.cpp" line="193"/>
+        <source>eQSL username or password is missing</source>
+        <translation type="unfinished">Chybí uživatelské jméno nebo heslo pro eQSL</translation>
+    </message>
+    <message>
+        <location filename="../service/eqsl/Eqsl.cpp" line="277"/>
+        <source>eQSL request failed (HTTP %1): %2</source>
+        <translation type="unfinished">Požadavek na eQSL selhal (HTTP %1): %2</translation>
+    </message>
+    <message>
+        <location filename="../service/eqsl/Eqsl.cpp" line="284"/>
+        <source>%1 (%2 UTC)</source>
+        <translation type="unfinished">%1 (%2 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../service/eqsl/Eqsl.cpp" line="289"/>
+        <source>Unknown reply from eQSL</source>
+        <translation type="unfinished">Neznámá odpověď od eQSL</translation>
+    </message>
+    <message>
+        <location filename="../service/eqsl/Eqsl.cpp" line="290"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="297"/>
+        <source>%1: %2</source>
+        <translation type="unfinished">%1: %2</translation>
+    </message>
+    <message>
+        <location filename="../service/eqsl/Eqsl.cpp" line="295"/>
+        <source>eQSL did not accept the QSO</source>
+        <translation type="unfinished">Služba eQSL nepřijala QSO</translation>
+    </message>
+    <message>
+        <location filename="../service/eqsl/Eqsl.cpp" line="329"/>
+        <source>Some QSOs were rejected by eQSL</source>
+        <translation type="unfinished">Některá QSO byla službou eQSL odmítnuta</translation>
+    </message>
+    <message>
+        <location filename="../service/eqsl/Eqsl.cpp" line="340"/>
+        <source>eQSL: %1 added, %2 already present, %3 rejected, %4 not processed.</source>
+        <translation type="unfinished">eQSL: přidáno %1, již existuje %2, odmítnuto %3, nezpracováno %4.</translation>
     </message>
 </context>
 <context>
@@ -7386,7 +7682,7 @@ Příklad: %3</translation>
     </message>
     <message>
         <location filename="../ui/ExportDialog.ui" line="83"/>
-        <location filename="../ui/ExportDialog.cpp" line="465"/>
+        <location filename="../ui/ExportDialog.cpp" line="466"/>
         <source>POTA</source>
         <translation>POTA</translation>
     </message>
@@ -7551,125 +7847,125 @@ Příklad: %3</translation>
         <translation>JSON</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="27"/>
+        <location filename="../ui/ExportDialog.cpp" line="28"/>
         <source>Export QSOs</source>
         <translation>Export QSO</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="57"/>
+        <location filename="../ui/ExportDialog.cpp" line="58"/>
         <source>&amp;Export</source>
         <translation>&amp;Export</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="188"/>
+        <location filename="../ui/ExportDialog.cpp" line="189"/>
         <source>Export only QSOs matching this station profile</source>
         <translation>Exportovat pouze QSO odpovídající tomuto profilu stanice</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="321"/>
+        <location filename="../ui/ExportDialog.cpp" line="322"/>
         <source>Exporting...</source>
         <translation>Exportuje se…</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="321"/>
+        <location filename="../ui/ExportDialog.cpp" line="322"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="322"/>
+        <location filename="../ui/ExportDialog.cpp" line="323"/>
         <source>Export Progress</source>
         <translation>Průběh exportu</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="360"/>
+        <location filename="../ui/ExportDialog.cpp" line="361"/>
         <source>QLog Error</source>
         <translation>Chyba QLog</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="360"/>
+        <location filename="../ui/ExportDialog.cpp" line="361"/>
         <source>Cannot mark exported QSOs as Sent</source>
         <translation>Nelze označit exportovaná QSO jako Odeslaná</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="418"/>
+        <location filename="../ui/ExportDialog.cpp" line="419"/>
         <source>Generic</source>
         <translation>Obecný</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="422"/>
+        <location filename="../ui/ExportDialog.cpp" line="423"/>
         <source>QSLs</source>
         <translation>QSL</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="466"/>
+        <location filename="../ui/ExportDialog.cpp" line="467"/>
         <source>QSL-specific</source>
         <translation>QSL specifické</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="593"/>
+        <location filename="../ui/ExportDialog.cpp" line="594"/>
         <source>%1 Files (%2);;All Files (*)</source>
         <translation>Soubory %1 (%2);;Všechny soubory (*)</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="463"/>
+        <location filename="../ui/ExportDialog.cpp" line="464"/>
         <source>All</source>
         <translation>Vše</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="88"/>
+        <location filename="../ui/ExportDialog.cpp" line="89"/>
         <source>Export POTA Files</source>
         <translation type="unfinished">Export souborů POTA</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="214"/>
+        <location filename="../ui/ExportDialog.cpp" line="215"/>
         <source>Choose a logbook export file before exporting.</source>
         <translation type="unfinished">Před exportem vyberte soubor pro export deníku.</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="227"/>
+        <location filename="../ui/ExportDialog.cpp" line="228"/>
         <source>The logbook export file %1 already exists. Overwrite it?</source>
         <translation type="unfinished">Soubor pro export deníku %1 již existuje. Přepsat jej?</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="244"/>
-        <location filename="../ui/ExportDialog.cpp" line="257"/>
-        <location filename="../ui/ExportDialog.cpp" line="352"/>
+        <location filename="../ui/ExportDialog.cpp" line="245"/>
+        <location filename="../ui/ExportDialog.cpp" line="258"/>
+        <location filename="../ui/ExportDialog.cpp" line="353"/>
         <source>Export Logbook</source>
         <translation type="unfinished">Export deníku</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="245"/>
+        <location filename="../ui/ExportDialog.cpp" line="246"/>
         <source>Cannot create the %1 logbook export file %2:
 %3</source>
         <translation type="unfinished">Nelze vytvořit soubor %2 pro export deníku ve formátu %1:
 %3</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="258"/>
+        <location filename="../ui/ExportDialog.cpp" line="259"/>
         <source>Cannot save the logbook export %1. The selected format %2 is unavailable.</source>
         <translation type="unfinished">Nelze uložit export deníku %1. Vybraný formát %2 není dostupný.</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="272"/>
+        <location filename="../ui/ExportDialog.cpp" line="273"/>
         <source>The file %1 already exists. Replace it?</source>
         <translation type="unfinished">Soubor %1 již existuje. Chcete ho nahradit?</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="344"/>
+        <location filename="../ui/ExportDialog.cpp" line="345"/>
         <source>Cannot finish writing the %1 logbook export %2:
 %3</source>
         <translation type="unfinished">Nelze dokončit zápis exportu deníku ve formátu %1 do souboru %2:
 %3</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="347"/>
+        <location filename="../ui/ExportDialog.cpp" line="348"/>
         <source>Cannot save the completed main POTA export as %1:
 %2</source>
         <translation type="unfinished">Nelze uložit dokončený hlavní export POTA do souboru %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="353"/>
+        <location filename="../ui/ExportDialog.cpp" line="354"/>
         <source>%1
 
 Some files may already have been saved.</source>
@@ -7678,22 +7974,22 @@ Some files may already have been saved.</source>
 Některé soubory již mohly být uloženy.</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="464"/>
+        <location filename="../ui/ExportDialog.cpp" line="465"/>
         <source>Minimal</source>
         <translation>Minimální</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="467"/>
+        <location filename="../ui/ExportDialog.cpp" line="468"/>
         <source>Custom 1</source>
         <translation>Uživatelské 1</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="468"/>
+        <location filename="../ui/ExportDialog.cpp" line="469"/>
         <source>Custom 2</source>
         <translation>Uživatelské 2</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="469"/>
+        <location filename="../ui/ExportDialog.cpp" line="470"/>
         <source>Custom 3</source>
         <translation>Uživatelské 3</translation>
     </message>
@@ -7878,18 +8174,18 @@ Toto heslo bude později potřeba pro jejich obnovení.</translation>
 <context>
     <name>FreqQSpinBox</name>
     <message>
-        <location filename="../ui/component/FreqQSpinBox.cpp" line="95"/>
-        <location filename="../ui/component/FreqQSpinBox.cpp" line="96"/>
+        <location filename="../ui/component/FreqQSpinBox.cpp" line="98"/>
+        <location filename="../ui/component/FreqQSpinBox.cpp" line="99"/>
         <source>Select Band or Frequency</source>
         <translation>Vyberte pásmo nebo frekvenci</translation>
     </message>
     <message>
-        <location filename="../ui/component/FreqQSpinBox.cpp" line="438"/>
+        <location filename="../ui/component/FreqQSpinBox.cpp" line="447"/>
         <source>MHz</source>
         <translation>MHz</translation>
     </message>
     <message>
-        <location filename="../ui/component/FreqQSpinBox.cpp" line="549"/>
+        <location filename="../ui/component/FreqQSpinBox.cpp" line="558"/>
         <source>Frequency is outside a known band</source>
         <translation>Frekvence je mimo známá pásma</translation>
     </message>
@@ -7980,6 +8276,8 @@ Toto heslo bude později potřeba pro jejich obnovení.</translation>
     </message>
     <message>
         <location filename="../rig/drivers/HamlibRigDrv.cpp" line="424"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="552"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="573"/>
         <source>Set Frequency Error</source>
         <translation>Chyba v nastavení frekvence</translation>
     </message>
@@ -7989,107 +8287,108 @@ Toto heslo bude později potřeba pro jejich obnovení.</translation>
         <translation>Chyba nastavení split</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="516"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="563"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="586"/>
         <source>Set Mode Error</source>
         <translation>Chyba nastavení režimu</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="531"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="601"/>
         <source>Set Split Mode Error</source>
         <translation>Chyba nastavení split režimu</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="555"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="625"/>
         <source>Set PTT Error</source>
         <translation>Chyba v získaní stavu PTT</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="622"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="692"/>
         <source>Cannot sent Morse</source>
         <translatorcomment>This cannot be displayed</translatorcomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="641"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="711"/>
         <source>Cannot stop Morse</source>
         <translatorcomment>This cannot be displayed</translatorcomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="793"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="863"/>
         <source>Get PTT Error</source>
         <translatorcomment>This cannot be displayed</translatorcomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="828"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="898"/>
         <source>Get Frequency Error</source>
         <translation>Chyba v získání frekvence</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="874"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="944"/>
         <source>Get Mode Error</source>
         <translation>Chyba v získání druhu provozu</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="923"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="993"/>
         <source>Get VFO Error</source>
         <translation>Chyba v získání VFO</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="961"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1031"/>
         <source>Get PWR Error</source>
         <translatorcomment>This cannot be displayed</translatorcomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="965"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1035"/>
         <source>Get PWR (power2mw) Error</source>
         <translatorcomment>This cannot be displayed</translatorcomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1004"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1074"/>
         <source>Get RIT Function Error</source>
         <translatorcomment>This cannot be displayed</translatorcomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1010"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1080"/>
         <source>Get RIT Error</source>
         <translatorcomment>This cannot be displayed</translatorcomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1062"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1132"/>
         <source>Get XIT Function Error</source>
         <translatorcomment>This cannot be displayed</translatorcomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1068"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1138"/>
         <source>Get XIT Error</source>
         <translatorcomment>This cannot be displayed</translatorcomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1122"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1192"/>
         <source>Get Split Error</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1153"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1223"/>
         <source>Get TX Frequency Error</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1190"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1260"/>
         <source>Get KeySpeed Error</source>
         <translatorcomment>This cannot be displayed</translatorcomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1242"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1312"/>
         <source>Set KeySpeed Error</source>
         <translatorcomment>This cannot be displayed</translatorcomment>
         <translation type="unfinished"></translation>
@@ -8132,7 +8431,7 @@ Toto heslo bude později potřeba pro jejich obnovení.</translation>
         <translation>Import</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="100"/>
+        <location filename="../ui/ImportDialog.ui" line="99"/>
         <source>Import all or only QSOs from the given period</source>
         <translation>Importovat vše nebo vybraná QSO z vybraného časového období</translation>
     </message>
@@ -8147,103 +8446,103 @@ Toto heslo bude později potřeba pro jejich obnovení.</translation>
         <translation>Procházet</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="187"/>
+        <location filename="../ui/ImportDialog.ui" line="186"/>
         <source>Defaults</source>
         <translation>Výchozí</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="199"/>
+        <location filename="../ui/ImportDialog.ui" line="198"/>
         <source>Values are used only for fields that are missing in the import file. Existing values are preserved.</source>
         <translation>Hodnoty se použijí pouze pro pole, která v importním souboru chybí. Existující hodnoty zůstanou zachovány.</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="215"/>
+        <location filename="../ui/ImportDialog.ui" line="214"/>
         <source>&lt;p&gt;⚠ Missing QSL Sent fields are set to &lt;b&gt;&quot;N&quot;&lt;/b&gt; (do not send) by default in ADIF.</source>
         <translation>&lt;p&gt;⚠ Chybějící pole QSL Sent jsou v ADIF ve výchozím stavu nastavena na &lt;b&gt;&quot;N&quot;&lt;/b&gt; (neodesílat).</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="280"/>
+        <location filename="../ui/ImportDialog.ui" line="279"/>
         <location filename="../ui/ImportDialog.cpp" line="159"/>
         <source>Comment</source>
         <translation>Komentář</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="309"/>
+        <location filename="../ui/ImportDialog.ui" line="308"/>
         <source>Used only for missing QSL_SENT, LOTW_QSL_SENT, EQSL_QSL_SENT, and DCL_QSL_SENT fields where default is &quot;N&quot;; otherwise, the value from the input is used.</source>
         <translation>Použije se pouze pro chybějící pole QSL_SENT, LOTW_QSL_SENT, EQSL_QSL_SENT a DCL_QSL_SENT, kde je výchozí hodnota „N“; jinak se použije hodnota ze vstupu.</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="312"/>
+        <location filename="../ui/ImportDialog.ui" line="311"/>
         <source>QSL Sent status</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="331"/>
+        <location filename="../ui/ImportDialog.ui" line="330"/>
         <source>Used only for missing QSL_SENT, LOTW_QSL_SENT, EQSL_QSL_SENT, and DCL_QSL_SENT fields where default is &quot;N&quot;; otherwise, the value from the input is used.&lt;p&gt;&lt;b&gt;Queued&lt;/b&gt; (ready), &lt;b&gt;No&lt;/b&gt; (do not send), &lt;b&gt;Ignore&lt;/b&gt; (do not track), &lt;b&gt;Requested&lt;/b&gt; (requested), &lt;b&gt;Yes&lt;/b&gt; (already sent).</source>
         <translation>Použije se pouze pro chybějící pole QSL_SENT, LOTW_QSL_SENT, EQSL_QSL_SENT a DCL_QSL_SENT, kde je výchozí hodnota „N“; jinak se použije hodnota ze vstupu.&lt;p&gt;&lt;b&gt;Ve frontě&lt;/b&gt; (připraveno), &lt;b&gt;Ne&lt;/b&gt; (neodesílat), &lt;b&gt;Ignorovat&lt;/b&gt; (nesledovat), &lt;b&gt;Vyžádáno&lt;/b&gt; (vyžádáno), &lt;b&gt;Ano&lt;/b&gt; (již odesláno).</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="338"/>
+        <location filename="../ui/ImportDialog.ui" line="337"/>
         <source>Used only when the imported ADIF record does not contain the selected field. Explicit ADIF values are kept.</source>
         <translation>Použije se pouze tehdy, když importovaný ADIF záznam neobsahuje vybrané pole. Explicitní hodnoty ADIF zůstanou zachovány.</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="359"/>
+        <location filename="../ui/ImportDialog.ui" line="358"/>
         <source>Default value for missing DCL_QSL_SENT. &lt;p&gt;&lt;b&gt;Queued&lt;/b&gt; (ready), &lt;b&gt;No&lt;/b&gt; (do not send), &lt;b&gt;Ignore&lt;/b&gt; (do not track), &lt;b&gt;Requested&lt;/b&gt; (requested), &lt;b&gt;Yes&lt;/b&gt; (already sent).</source>
         <translation>Výchozí hodnota pro chybějící DCL_QSL_SENT. &lt;p&gt;&lt;b&gt;Ve frontě&lt;/b&gt; (připraveno), &lt;b&gt;Ne&lt;/b&gt; (neodesílat), &lt;b&gt;Ignorovat&lt;/b&gt; (nesledovat), &lt;b&gt;Vyžádáno&lt;/b&gt; (vyžádáno), &lt;b&gt;Ano&lt;/b&gt; (již odesláno).</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="366"/>
+        <location filename="../ui/ImportDialog.ui" line="365"/>
         <source>Default value for missing EQSL_QSL_SENT. &lt;p&gt;&lt;b&gt;Queued&lt;/b&gt; (ready), &lt;b&gt;No&lt;/b&gt; (do not send), &lt;b&gt;Ignore&lt;/b&gt; (do not track), &lt;b&gt;Requested&lt;/b&gt; (requested), &lt;b&gt;Yes&lt;/b&gt; (already sent).</source>
         <translation>Výchozí hodnota pro chybějící EQSL_QSL_SENT. &lt;p&gt;&lt;b&gt;Ve frontě&lt;/b&gt; (připraveno), &lt;b&gt;Ne&lt;/b&gt; (neodesílat), &lt;b&gt;Ignorovat&lt;/b&gt; (nesledovat), &lt;b&gt;Vyžádáno&lt;/b&gt; (vyžádáno), &lt;b&gt;Ano&lt;/b&gt; (již odesláno).</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="373"/>
+        <location filename="../ui/ImportDialog.ui" line="372"/>
         <source>Default value for missing LOTW_QSL_SENT. &lt;p&gt;&lt;b&gt;Queued&lt;/b&gt; (ready), &lt;b&gt;No&lt;/b&gt; (do not send), &lt;b&gt;Ignore&lt;/b&gt; (do not track), &lt;b&gt;Requested&lt;/b&gt; (requested), &lt;b&gt;Yes&lt;/b&gt; (already sent).</source>
         <translation>Výchozí hodnota pro chybějící LOTW_QSL_SENT. &lt;p&gt;&lt;b&gt;Ve frontě&lt;/b&gt; (připraveno), &lt;b&gt;Ne&lt;/b&gt; (neodesílat), &lt;b&gt;Ignorovat&lt;/b&gt; (nesledovat), &lt;b&gt;Vyžádáno&lt;/b&gt; (vyžádáno), &lt;b&gt;Ano&lt;/b&gt; (již odesláno).</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="380"/>
+        <location filename="../ui/ImportDialog.ui" line="379"/>
         <source>LoTW</source>
         <translation>LoTW</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="387"/>
+        <location filename="../ui/ImportDialog.ui" line="386"/>
         <source>DCL</source>
         <translation>DCL</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="394"/>
+        <location filename="../ui/ImportDialog.ui" line="393"/>
         <source>Paper QSL</source>
         <translation>Papírové QSL</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="401"/>
+        <location filename="../ui/ImportDialog.ui" line="400"/>
         <source>eQSL</source>
         <translation>eQSL</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="408"/>
+        <location filename="../ui/ImportDialog.ui" line="407"/>
         <source>Default value for missing QSL_SENT.&lt;p&gt;&lt;b&gt;Queued&lt;/b&gt; (ready), &lt;b&gt;No&lt;/b&gt; (do not send), &lt;b&gt;Ignore&lt;/b&gt; (do not track), &lt;b&gt;Requested&lt;/b&gt; (requested), &lt;b&gt;Yes&lt;/b&gt; (already sent).</source>
         <translation>Výchozí hodnota pro chybějící QSL_SENT.&lt;p&gt;&lt;b&gt;Ve frontě&lt;/b&gt; (připraveno), &lt;b&gt;Ne&lt;/b&gt; (neodesílat), &lt;b&gt;Ignorovat&lt;/b&gt; (nesledovat), &lt;b&gt;Vyžádáno&lt;/b&gt; (vyžádáno), &lt;b&gt;Ano&lt;/b&gt; (již odesláno).</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="430"/>
+        <location filename="../ui/ImportDialog.ui" line="429"/>
         <source>If DXCC is missing in the imported record, it will be resolved from the callsign.</source>
         <translation>Pokud v importovaném záznamu chybí DXCC, bude doplněno podle volacího znaku.</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="440"/>
+        <location filename="../ui/ImportDialog.ui" line="439"/>
         <source>Fill missing DXCC Entity Information</source>
         <translation>Doplnit chybějící DXCC informace o entitě</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="228"/>
+        <location filename="../ui/ImportDialog.ui" line="227"/>
         <source>My Profile</source>
         <translation>Můj profil</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="251"/>
+        <location filename="../ui/ImportDialog.ui" line="250"/>
         <source>My Rig</source>
         <translation>Můj Rig</translation>
     </message>
@@ -8253,17 +8552,17 @@ Toto heslo bude později potřeba pro jejich obnovení.</translation>
         <translation>ADX</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="88"/>
+        <location filename="../ui/ImportDialog.ui" line="87"/>
         <source>Date Range</source>
         <translation>Časové období</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="103"/>
+        <location filename="../ui/ImportDialog.ui" line="102"/>
         <source>All</source>
         <translation>vše</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="424"/>
+        <location filename="../ui/ImportDialog.ui" line="423"/>
         <source>Options</source>
         <translation>Nastavení</translation>
     </message>
@@ -8278,7 +8577,7 @@ Toto heslo bude později potřeba pro jejich obnovení.</translation>
         <translation>Vybrat soubor</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="184"/>
+        <location filename="../ui/ImportDialog.ui" line="183"/>
         <location filename="../ui/ImportDialog.cpp" line="158"/>
         <source>The value is used when an input record does not contain the ADIF value</source>
         <translation>Hodnota je použita v případě, když importovaný záznam má příslušné ADIF pole prázdné</translation>
@@ -8547,7 +8846,7 @@ Toto heslo bude později potřeba pro jejich obnovení.</translation>
         <translation>Vymazat všechny zprávy v okně</translation>
     </message>
     <message>
-        <location filename="../ui/KSTChatWidget.cpp" line="187"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="188"/>
         <source>You</source>
         <translation>Vy</translation>
     </message>
@@ -8676,7 +8975,7 @@ Toto heslo bude později potřeba pro jejich obnovení.</translation>
 <context>
     <name>KeySequenceEdit</name>
     <message>
-        <location filename="../ui/component/StyleItemDelegate.h" line="456"/>
+        <location filename="../ui/component/StyleItemDelegate.h" line="490"/>
         <source>Clear</source>
         <translation>Vymazat</translation>
     </message>
@@ -8922,25 +9221,32 @@ Toto heslo bude později potřeba pro jejich obnovení.</translation>
     </message>
     <message>
         <location filename="../logformat/LogFormat.cpp" line="1262"/>
-        <location filename="../logformat/LogFormat.cpp" line="1712"/>
+        <location filename="../logformat/LogFormat.cpp" line="1754"/>
         <source>QSL import canceled</source>
         <translation type="unfinished">Import QSL zrušen</translation>
     </message>
     <message>
-        <location filename="../logformat/LogFormat.cpp" line="1391"/>
+        <location filename="../logformat/LogFormat.cpp" line="1341"/>
+        <location filename="../logformat/LogFormat.cpp" line="1363"/>
+        <location filename="../logformat/LogFormat.cpp" line="1425"/>
+        <source>Cannot match QSL in logbook: </source>
+        <translation type="unfinished">Nelze přiřadit QSL ke spojení v deníku: </translation>
+    </message>
+    <message>
+        <location filename="../logformat/LogFormat.cpp" line="1433"/>
         <source>Reason: multiple matches</source>
         <translation>Důvod: více shod</translation>
     </message>
     <message>
-        <location filename="../logformat/LogFormat.cpp" line="1392"/>
+        <location filename="../logformat/LogFormat.cpp" line="1434"/>
         <source>Reason: no match</source>
         <translation>Důvod: žádná shoda</translation>
     </message>
     <message>
-        <location filename="../logformat/LogFormat.cpp" line="1553"/>
-        <location filename="../logformat/LogFormat.cpp" line="1560"/>
-        <location filename="../logformat/LogFormat.cpp" line="1667"/>
-        <location filename="../logformat/LogFormat.cpp" line="1674"/>
+        <location filename="../logformat/LogFormat.cpp" line="1595"/>
+        <location filename="../logformat/LogFormat.cpp" line="1602"/>
+        <location filename="../logformat/LogFormat.cpp" line="1709"/>
+        <location filename="../logformat/LogFormat.cpp" line="1716"/>
         <source>Cannot update QSO in logbook: </source>
         <translation>Nelze aktualizovat QSO v logu: </translation>
     </message>
@@ -8950,17 +9256,17 @@ Toto heslo bude později potřeba pro jejich obnovení.</translation>
         <translation>Stav DXCC:</translation>
     </message>
     <message>
-        <location filename="../logformat/LogFormat.cpp" line="1718"/>
+        <location filename="../logformat/LogFormat.cpp" line="1760"/>
         <source>Cannot commit QSL updates: </source>
         <translation>Nelze potvrdit aktualizace QSL: </translation>
     </message>
     <message>
-        <location filename="../logformat/LogFormat.cpp" line="1835"/>
+        <location filename="../logformat/LogFormat.cpp" line="1877"/>
         <source>Error</source>
         <translation>Chyba</translation>
     </message>
     <message>
-        <location filename="../logformat/LogFormat.cpp" line="1838"/>
+        <location filename="../logformat/LogFormat.cpp" line="1880"/>
         <source>Warning</source>
         <translation>Upozornění</translation>
     </message>
@@ -8968,956 +9274,952 @@ Toto heslo bude později potřeba pro jejich obnovení.</translation>
 <context>
     <name>LogbookModel</name>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="751"/>
+        <location filename="../models/LogbookModel.cpp" line="738"/>
         <source>QSO ID</source>
         <translation>QSO ID</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="752"/>
+        <location filename="../models/LogbookModel.cpp" line="739"/>
         <source>Time on</source>
         <translation>Čas od</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="753"/>
+        <location filename="../models/LogbookModel.cpp" line="740"/>
         <source>Time off</source>
         <translation>Čas do</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="754"/>
+        <location filename="../models/LogbookModel.cpp" line="741"/>
         <source>Call</source>
         <translation>Značka</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="207"/>
+        <location filename="../models/LogbookModel.cpp" line="226"/>
         <source>RST Sent</source>
         <translation>RST Sent</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="211"/>
+        <location filename="../models/LogbookModel.cpp" line="229"/>
         <source>RST Rcvd</source>
         <translation>RST Rcvd</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="757"/>
+        <location filename="../models/LogbookModel.cpp" line="744"/>
         <source>Frequency</source>
         <translation>Frekvence</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="755"/>
+        <location filename="../models/LogbookModel.cpp" line="742"/>
         <source>RSTs</source>
         <translation>RSTs</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="756"/>
+        <location filename="../models/LogbookModel.cpp" line="743"/>
         <source>RSTr</source>
         <translation>RSTr</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="199"/>
-        <location filename="../models/LogbookModel.cpp" line="758"/>
+        <location filename="../models/LogbookModel.cpp" line="745"/>
         <source>Band</source>
         <translation>Pásmo</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="203"/>
-        <location filename="../models/LogbookModel.cpp" line="759"/>
+        <location filename="../models/LogbookModel.cpp" line="746"/>
         <source>Mode</source>
         <translation>Druh provozu</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="760"/>
+        <location filename="../models/LogbookModel.cpp" line="747"/>
         <source>Submode</source>
         <translation>Druh provozu</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="774"/>
+        <location filename="../models/LogbookModel.cpp" line="761"/>
         <source>QSLr</source>
         <translation>QSLr</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="775"/>
+        <location filename="../models/LogbookModel.cpp" line="762"/>
         <source>QSLr Date</source>
         <translation>Datum QSLr</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="776"/>
+        <location filename="../models/LogbookModel.cpp" line="763"/>
         <source>QSLs</source>
         <translation>QSLs</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="777"/>
+        <location filename="../models/LogbookModel.cpp" line="764"/>
         <source>QSLs Date</source>
         <translation>Datum QSLs</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="778"/>
+        <location filename="../models/LogbookModel.cpp" line="765"/>
         <source>LoTWr</source>
         <translation>LoTWr</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="779"/>
+        <location filename="../models/LogbookModel.cpp" line="766"/>
         <source>LoTWr Date</source>
         <translation>Datum LoTWr</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="780"/>
+        <location filename="../models/LogbookModel.cpp" line="767"/>
         <source>LoTWs</source>
         <translation>LoTWs</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="781"/>
+        <location filename="../models/LogbookModel.cpp" line="768"/>
         <source>LoTWs Date</source>
         <translation>Datum LoTWs</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="782"/>
+        <location filename="../models/LogbookModel.cpp" line="769"/>
         <source>TX PWR</source>
         <translation>TX Výkon</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="784"/>
+        <location filename="../models/LogbookModel.cpp" line="771"/>
         <source>Address (ASCII)</source>
         <translation>Adresa (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="787"/>
+        <location filename="../models/LogbookModel.cpp" line="774"/>
         <source>Altitude</source>
         <translation>Nadmořská výška</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="796"/>
+        <location filename="../models/LogbookModel.cpp" line="783"/>
         <source>Gridsquare Extended</source>
         <translation>Lokator rozšíření</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="808"/>
+        <location filename="../models/LogbookModel.cpp" line="795"/>
         <source>DOK</source>
         <translation>DOK</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="813"/>
+        <location filename="../models/LogbookModel.cpp" line="800"/>
         <source>Distance</source>
         <translation>Vzdálenost</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="817"/>
+        <location filename="../models/LogbookModel.cpp" line="804"/>
         <source>eQSLr Date</source>
         <translation>Datu eQSLr</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="818"/>
+        <location filename="../models/LogbookModel.cpp" line="805"/>
         <source>eQSLs Date</source>
         <translation>Datum eQSLs</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="819"/>
+        <location filename="../models/LogbookModel.cpp" line="806"/>
         <source>eQSLr</source>
         <translation>eQSLr</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="820"/>
+        <location filename="../models/LogbookModel.cpp" line="807"/>
         <source>eQSLs</source>
         <translation>eQSLs</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="826"/>
+        <location filename="../models/LogbookModel.cpp" line="813"/>
         <source>HamlogEU Upload Date</source>
         <translation>Datum Nahrání HamlogEU</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="827"/>
+        <location filename="../models/LogbookModel.cpp" line="814"/>
         <source>HamlogEU Upload Status</source>
         <translation>Stav nahrání HamlogEU</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="828"/>
+        <location filename="../models/LogbookModel.cpp" line="815"/>
         <source>HamQTH Upload Date</source>
         <translation>Datum Nahrání HamQTH</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="829"/>
+        <location filename="../models/LogbookModel.cpp" line="816"/>
         <source>HamQTH Upload Status</source>
         <translation>Stav nahrání HamQTH</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="837"/>
+        <location filename="../models/LogbookModel.cpp" line="824"/>
         <source>CW Key Info</source>
         <translation>CW Klíč</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="838"/>
+        <location filename="../models/LogbookModel.cpp" line="825"/>
         <source>CW Key Type</source>
         <translation>Typ CW Klíče</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="840"/>
+        <location filename="../models/LogbookModel.cpp" line="827"/>
         <source>My Altitude</source>
         <translation>Má nadmořská výška</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="843"/>
+        <location filename="../models/LogbookModel.cpp" line="830"/>
         <source>My City (ASCII)</source>
         <translation>Moje město (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="847"/>
+        <location filename="../models/LogbookModel.cpp" line="834"/>
         <source>My Country (ASCII)</source>
         <translation>Moje země (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="854"/>
+        <location filename="../models/LogbookModel.cpp" line="841"/>
         <source>My Gridsquare Extended</source>
         <translation>Muj lokator rozšíření</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="856"/>
+        <location filename="../models/LogbookModel.cpp" line="843"/>
         <source>My IOTA Island ID</source>
         <translation>Moje IOTA Island ID</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="860"/>
+        <location filename="../models/LogbookModel.cpp" line="847"/>
         <source>My CW Key Info</source>
         <translation>Můj CW klíč</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="861"/>
+        <location filename="../models/LogbookModel.cpp" line="848"/>
         <source>My CW Key Type</source>
         <translation>Můj typ CW klíče</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="862"/>
+        <location filename="../models/LogbookModel.cpp" line="849"/>
         <source>My Name (ASCII)</source>
         <translation>Mé jméno (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="864"/>
+        <location filename="../models/LogbookModel.cpp" line="851"/>
         <source>My Postal Code (ASCII)</source>
         <translation>Mé směrovací číslo (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="866"/>
+        <location filename="../models/LogbookModel.cpp" line="853"/>
         <source>My POTA Ref</source>
         <translation>Má POTA</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="867"/>
+        <location filename="../models/LogbookModel.cpp" line="854"/>
         <source>My Rig (ASCII)</source>
         <translation>Můj Rig (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="869"/>
+        <location filename="../models/LogbookModel.cpp" line="856"/>
         <source>My Special Interest Activity (ASCII)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="871"/>
+        <location filename="../models/LogbookModel.cpp" line="858"/>
         <source>My Spec. Interes Activity Info (ASCII)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="872"/>
+        <location filename="../models/LogbookModel.cpp" line="859"/>
         <source>My Spec. Interest Activity Info</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="879"/>
+        <location filename="../models/LogbookModel.cpp" line="866"/>
         <source>Name</source>
         <translation>Jméno</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="880"/>
+        <location filename="../models/LogbookModel.cpp" line="867"/>
         <source>Notes (ASCII)</source>
         <translation>Poznámky (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="884"/>
+        <location filename="../models/LogbookModel.cpp" line="871"/>
         <source>Operator Callsign</source>
         <translation>Značka Operátora</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="897"/>
+        <location filename="../models/LogbookModel.cpp" line="884"/>
         <source>QSLr Via</source>
         <translation>QSLr Via</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="898"/>
+        <location filename="../models/LogbookModel.cpp" line="885"/>
         <source>QSLs Via</source>
         <translation>QSLs Via</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="902"/>
+        <location filename="../models/LogbookModel.cpp" line="889"/>
         <source>QTH</source>
         <translation>QTH</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="215"/>
-        <location filename="../models/LogbookModel.cpp" line="763"/>
+        <location filename="../models/LogbookModel.cpp" line="750"/>
         <source>Gridsquare</source>
         <translation>Lokátor</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="764"/>
+        <location filename="../models/LogbookModel.cpp" line="751"/>
         <source>DXCC</source>
         <translation>DXCC</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="195"/>
-        <location filename="../models/LogbookModel.cpp" line="805"/>
+        <location filename="../models/LogbookModel.cpp" line="792"/>
         <source>Country</source>
         <translation>Země</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="766"/>
+        <location filename="../models/LogbookModel.cpp" line="753"/>
         <source>Continent</source>
         <translation>Kontinent</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="761"/>
+        <location filename="../models/LogbookModel.cpp" line="748"/>
         <source>Name (ASCII)</source>
         <translation>Jméno (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="762"/>
+        <location filename="../models/LogbookModel.cpp" line="749"/>
         <source>QTH (ASCII)</source>
         <translation>QTH (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="765"/>
+        <location filename="../models/LogbookModel.cpp" line="752"/>
         <source>Country (ASCII)</source>
         <translation>Země (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="767"/>
+        <location filename="../models/LogbookModel.cpp" line="754"/>
         <source>CQZ</source>
         <translation>CQZ</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="768"/>
+        <location filename="../models/LogbookModel.cpp" line="755"/>
         <source>ITU</source>
         <translation>ITU</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="769"/>
+        <location filename="../models/LogbookModel.cpp" line="756"/>
         <source>Prefix</source>
         <translation>Prefix</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="770"/>
+        <location filename="../models/LogbookModel.cpp" line="757"/>
         <source>State</source>
         <translation>Stát</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="771"/>
+        <location filename="../models/LogbookModel.cpp" line="758"/>
         <source>County</source>
         <translation>Okres</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="773"/>
+        <location filename="../models/LogbookModel.cpp" line="760"/>
         <source>IOTA</source>
         <translation>IOTA</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="890"/>
+        <location filename="../models/LogbookModel.cpp" line="877"/>
         <source>QRZ Download Date</source>
         <translation>Datum stažení z QRZ</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="891"/>
+        <location filename="../models/LogbookModel.cpp" line="878"/>
         <source>QRZ Download Status</source>
         <translation>Stav stahování QRZ</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="894"/>
+        <location filename="../models/LogbookModel.cpp" line="881"/>
         <source>QSLs Message (ASCII)</source>
         <translation>Odchozí QSL Zpráva (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="895"/>
+        <location filename="../models/LogbookModel.cpp" line="882"/>
         <source>QSLs Message</source>
         <translation>Odchozí QSL Zpráva</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="896"/>
+        <location filename="../models/LogbookModel.cpp" line="883"/>
         <source>QSLr Message</source>
         <translation>Příchozí QSL Zpráva</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="906"/>
+        <location filename="../models/LogbookModel.cpp" line="893"/>
         <source>RcvPWR</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="910"/>
+        <location filename="../models/LogbookModel.cpp" line="897"/>
         <source>SIG (ASCII)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="911"/>
+        <location filename="../models/LogbookModel.cpp" line="898"/>
         <source>SIG</source>
         <translation>SIG</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="912"/>
+        <location filename="../models/LogbookModel.cpp" line="899"/>
         <source>SIG Info (ASCII)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="913"/>
+        <location filename="../models/LogbookModel.cpp" line="900"/>
         <source>SIG Info</source>
         <translation>SIG Info</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="917"/>
+        <location filename="../models/LogbookModel.cpp" line="904"/>
         <source>RcvNr</source>
         <translation>RcvNr</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="918"/>
+        <location filename="../models/LogbookModel.cpp" line="905"/>
         <source>RcvExch</source>
         <translation>RcvExch</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="920"/>
+        <location filename="../models/LogbookModel.cpp" line="907"/>
         <source>SentNr</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="921"/>
+        <location filename="../models/LogbookModel.cpp" line="908"/>
         <source>SentExch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="927"/>
+        <location filename="../models/LogbookModel.cpp" line="914"/>
         <source>VUCC</source>
         <translation>VUCC</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="928"/>
+        <location filename="../models/LogbookModel.cpp" line="915"/>
         <source>Web</source>
         <translation>Web</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="243"/>
+        <location filename="../models/LogbookModel.cpp" line="236"/>
         <source>QSL Sent</source>
         <translation>QSL Sent</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="783"/>
+        <location filename="../models/LogbookModel.cpp" line="770"/>
         <source>Additional Fields</source>
         <translation>Nezařazená Pole</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="785"/>
+        <location filename="../models/LogbookModel.cpp" line="772"/>
         <source>Address</source>
         <translation>Adresa</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="786"/>
+        <location filename="../models/LogbookModel.cpp" line="773"/>
         <source>Age</source>
         <translation>Věk</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="788"/>
+        <location filename="../models/LogbookModel.cpp" line="775"/>
         <source>A-Index</source>
         <translation>A-Index</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="789"/>
+        <location filename="../models/LogbookModel.cpp" line="776"/>
         <source>Antenna Az</source>
         <translation>Azimut Antény</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="790"/>
+        <location filename="../models/LogbookModel.cpp" line="777"/>
         <source>Antenna El</source>
         <translation>Elevace Antény</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="791"/>
+        <location filename="../models/LogbookModel.cpp" line="778"/>
         <source>Signal Path</source>
         <translation>Cesta Signálu</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="792"/>
+        <location filename="../models/LogbookModel.cpp" line="779"/>
         <source>ARRL Section</source>
         <translation>ARRL Section</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="793"/>
+        <location filename="../models/LogbookModel.cpp" line="780"/>
         <source>Award Submitted</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="794"/>
+        <location filename="../models/LogbookModel.cpp" line="781"/>
         <source>Award Granted</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="795"/>
+        <location filename="../models/LogbookModel.cpp" line="782"/>
         <source>Band RX</source>
         <translation>RX Pásmo</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="797"/>
+        <location filename="../models/LogbookModel.cpp" line="784"/>
         <source>Contest Check</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="798"/>
+        <location filename="../models/LogbookModel.cpp" line="785"/>
         <source>Class</source>
         <translation>Třída</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="799"/>
+        <location filename="../models/LogbookModel.cpp" line="786"/>
         <source>ClubLog Upload Date</source>
         <translation>Datum Nahrání Clublog</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="800"/>
+        <location filename="../models/LogbookModel.cpp" line="787"/>
         <source>ClubLog Upload State</source>
         <translation>Stav nahrání Clublog</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="801"/>
+        <location filename="../models/LogbookModel.cpp" line="788"/>
         <source>Comment (ASCII)</source>
         <translation>Komentář (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="223"/>
-        <location filename="../models/LogbookModel.cpp" line="802"/>
+        <location filename="../models/LogbookModel.cpp" line="259"/>
+        <location filename="../models/LogbookModel.cpp" line="789"/>
         <source>Comment</source>
         <translation>Komentář</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="903"/>
+        <location filename="../models/LogbookModel.cpp" line="890"/>
         <source>Region</source>
         <translation>Region</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="904"/>
+        <location filename="../models/LogbookModel.cpp" line="891"/>
         <source>Rig (ASCII)</source>
         <translation>Rig (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="929"/>
+        <location filename="../models/LogbookModel.cpp" line="916"/>
         <source>My ARRL Section</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="930"/>
+        <location filename="../models/LogbookModel.cpp" line="917"/>
         <source>My WWFF</source>
         <translation>Můj WWFF</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="931"/>
+        <location filename="../models/LogbookModel.cpp" line="918"/>
         <source>WWFF</source>
         <translation>WWFF</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="234"/>
+        <location filename="../models/LogbookModel.cpp" line="232"/>
         <source>Paper</source>
         <translation>QSL</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="41"/>
+        <location filename="../models/LogbookModel.cpp" line="44"/>
         <source>Mode/Submode</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="84"/>
+        <location filename="../models/LogbookModel.cpp" line="87"/>
         <source>Mode: %1
 Submode: %2</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="234"/>
+        <location filename="../models/LogbookModel.cpp" line="233"/>
         <source>LoTW</source>
         <translation>LoTW</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="234"/>
+        <location filename="../models/LogbookModel.cpp" line="233"/>
         <source>eQSL</source>
         <translation>eQSL</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="237"/>
+        <location filename="../models/LogbookModel.cpp" line="234"/>
         <source>QSL Received</source>
         <translation>QSL přijato</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="772"/>
+        <location filename="../models/LogbookModel.cpp" line="759"/>
         <source>County Alt</source>
         <translation>Okres Alt</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="803"/>
+        <location filename="../models/LogbookModel.cpp" line="790"/>
         <source>Contacted Operator</source>
         <translation>Kontaktovaný Operátor</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="804"/>
+        <location filename="../models/LogbookModel.cpp" line="791"/>
         <source>Contest ID</source>
         <translation>ID Závodu</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="806"/>
+        <location filename="../models/LogbookModel.cpp" line="793"/>
         <source>Credit Submitted</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="807"/>
+        <location filename="../models/LogbookModel.cpp" line="794"/>
         <source>Credit Granted</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="809"/>
+        <location filename="../models/LogbookModel.cpp" line="796"/>
         <source>DCLr Date</source>
         <translation>Datum DCLr</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="810"/>
+        <location filename="../models/LogbookModel.cpp" line="797"/>
         <source>DCLs Date</source>
         <translation>Datum DCLs</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="811"/>
+        <location filename="../models/LogbookModel.cpp" line="798"/>
         <source>DCLr</source>
         <translation>DCLr</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="812"/>
+        <location filename="../models/LogbookModel.cpp" line="799"/>
         <source>DCLs</source>
         <translation>DCLs</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="814"/>
+        <location filename="../models/LogbookModel.cpp" line="801"/>
         <source>Email</source>
         <translation>Email</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="815"/>
-        <location filename="../models/LogbookModel.cpp" line="885"/>
+        <location filename="../models/LogbookModel.cpp" line="802"/>
+        <location filename="../models/LogbookModel.cpp" line="872"/>
         <source>Owner Callsign</source>
         <translation>Vlastní značka</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="816"/>
+        <location filename="../models/LogbookModel.cpp" line="803"/>
         <source>eQSL AG</source>
         <translation>eQSL AG</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="821"/>
+        <location filename="../models/LogbookModel.cpp" line="808"/>
         <source>FISTS Number</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="822"/>
+        <location filename="../models/LogbookModel.cpp" line="809"/>
         <source>FISTS CC</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="823"/>
+        <location filename="../models/LogbookModel.cpp" line="810"/>
         <source>EME Init</source>
         <translation>EME Init</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="824"/>
+        <location filename="../models/LogbookModel.cpp" line="811"/>
         <source>Frequency RX</source>
         <translation>RX Frekvence</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="825"/>
+        <location filename="../models/LogbookModel.cpp" line="812"/>
         <source>Guest Operator</source>
         <translation>Hostující Operátor</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="830"/>
+        <location filename="../models/LogbookModel.cpp" line="817"/>
         <source>HRDLog Upload Date</source>
         <translation>Datum Nahrání HRDLog</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="831"/>
+        <location filename="../models/LogbookModel.cpp" line="818"/>
         <source>HRDLog Upload Status</source>
         <translation>Stav nahrání HRDLog</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="832"/>
+        <location filename="../models/LogbookModel.cpp" line="819"/>
         <source>IOTA Island ID</source>
         <translation>IOTA Island ID</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="833"/>
+        <location filename="../models/LogbookModel.cpp" line="820"/>
         <source>K-Index</source>
         <translation>K-Index</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="834"/>
+        <location filename="../models/LogbookModel.cpp" line="821"/>
         <source>Latitude</source>
         <translation>Zeměpisná šířka</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="835"/>
+        <location filename="../models/LogbookModel.cpp" line="822"/>
         <source>Longitude</source>
         <translation>Zeměpisná délka</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="836"/>
+        <location filename="../models/LogbookModel.cpp" line="823"/>
         <source>Max Bursts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="839"/>
+        <location filename="../models/LogbookModel.cpp" line="826"/>
         <source>MS Shower Name</source>
         <translation>Jméno MS roje</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="841"/>
+        <location filename="../models/LogbookModel.cpp" line="828"/>
         <source>My Antenna (ASCII)</source>
         <translation>Moje anténa (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="842"/>
+        <location filename="../models/LogbookModel.cpp" line="829"/>
         <source>My Antenna</source>
         <translation>Moje anténa</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="844"/>
+        <location filename="../models/LogbookModel.cpp" line="831"/>
         <source>My City</source>
         <translation>Moje město</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="845"/>
+        <location filename="../models/LogbookModel.cpp" line="832"/>
         <source>My County</source>
         <translation>Můj okres</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="846"/>
+        <location filename="../models/LogbookModel.cpp" line="833"/>
         <source>My County Alt</source>
         <translation>Můj Okres Alt</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="848"/>
+        <location filename="../models/LogbookModel.cpp" line="835"/>
         <source>My Country</source>
         <translation>Moje země</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="849"/>
+        <location filename="../models/LogbookModel.cpp" line="836"/>
         <source>My CQZ</source>
         <translation>Moje CQZ</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="850"/>
+        <location filename="../models/LogbookModel.cpp" line="837"/>
         <source>My DARC DOK</source>
         <translation>Můj DARC DOK</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="851"/>
+        <location filename="../models/LogbookModel.cpp" line="838"/>
         <source>My DXCC</source>
         <translation>Moje DXCC</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="852"/>
+        <location filename="../models/LogbookModel.cpp" line="839"/>
         <source>My FISTS</source>
         <translation>Můj FISTS</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="853"/>
+        <location filename="../models/LogbookModel.cpp" line="840"/>
         <source>My Gridsquare</source>
         <translation>Můj lokátor</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="855"/>
+        <location filename="../models/LogbookModel.cpp" line="842"/>
         <source>My IOTA</source>
         <translation>Moje IOTA</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="857"/>
+        <location filename="../models/LogbookModel.cpp" line="844"/>
         <source>My ITU</source>
         <translation>Moje ITU</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="858"/>
+        <location filename="../models/LogbookModel.cpp" line="845"/>
         <source>My Latitude</source>
         <translation>Moje zeměpisná šířka</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="859"/>
+        <location filename="../models/LogbookModel.cpp" line="846"/>
         <source>My Longitude</source>
         <translation>Moje zeměpisná délka</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="863"/>
+        <location filename="../models/LogbookModel.cpp" line="850"/>
         <source>My Name</source>
         <translation>Mé jméno</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="865"/>
+        <location filename="../models/LogbookModel.cpp" line="852"/>
         <source>My Postal Code</source>
         <translation>Mé směrovací číslo</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="868"/>
+        <location filename="../models/LogbookModel.cpp" line="855"/>
         <source>My Rig</source>
         <translation>Můj Rig</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="870"/>
+        <location filename="../models/LogbookModel.cpp" line="857"/>
         <source>My Special Interest Activity</source>
         <translation>Má SIG</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="873"/>
+        <location filename="../models/LogbookModel.cpp" line="860"/>
         <source>My SOTA</source>
         <translation>Moje SOTA</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="874"/>
+        <location filename="../models/LogbookModel.cpp" line="861"/>
         <source>My State</source>
         <translation>Můj Stát</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="875"/>
-        <location filename="../models/LogbookModel.cpp" line="876"/>
+        <location filename="../models/LogbookModel.cpp" line="862"/>
+        <location filename="../models/LogbookModel.cpp" line="863"/>
         <source>My Street</source>
         <translation>Moje ulice</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="877"/>
+        <location filename="../models/LogbookModel.cpp" line="864"/>
         <source>My USA-CA Counties</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="878"/>
+        <location filename="../models/LogbookModel.cpp" line="865"/>
         <source>My VUCC Grids</source>
         <translation>Mé VUCC lokátory</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="227"/>
-        <location filename="../models/LogbookModel.cpp" line="881"/>
+        <location filename="../models/LogbookModel.cpp" line="260"/>
+        <location filename="../models/LogbookModel.cpp" line="868"/>
         <source>Notes</source>
         <translation>Poznámky</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="882"/>
+        <location filename="../models/LogbookModel.cpp" line="869"/>
         <source>#MS Bursts</source>
         <translation>#MS Burst</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="883"/>
+        <location filename="../models/LogbookModel.cpp" line="870"/>
         <source>#MS Pings</source>
         <translation>#MS Ping</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="886"/>
+        <location filename="../models/LogbookModel.cpp" line="873"/>
         <source>POTA</source>
         <translation>POTA</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="887"/>
+        <location filename="../models/LogbookModel.cpp" line="874"/>
         <source>Contest Precedence</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="888"/>
+        <location filename="../models/LogbookModel.cpp" line="875"/>
         <source>Propagation Mode</source>
         <translation>Podmínky šíření</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="889"/>
+        <location filename="../models/LogbookModel.cpp" line="876"/>
         <source>Public Encryption Key</source>
         <translation>Veřejný šifrovací klíč</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="892"/>
+        <location filename="../models/LogbookModel.cpp" line="879"/>
         <source>QRZ Upload Date</source>
         <translation>Datum Nahrání QRZ</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="893"/>
+        <location filename="../models/LogbookModel.cpp" line="880"/>
         <source>QRZ Upload Status</source>
         <translation>Stav nahrání QRZ</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="219"/>
+        <location filename="../models/LogbookModel.cpp" line="258"/>
         <source>QSL Message</source>
         <translation>QSL zpráva</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="899"/>
+        <location filename="../models/LogbookModel.cpp" line="886"/>
         <source>QSL Via</source>
         <translation>QSL Via</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="900"/>
+        <location filename="../models/LogbookModel.cpp" line="887"/>
         <source>QSO Completed</source>
         <translation>Úplné QSO</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="901"/>
+        <location filename="../models/LogbookModel.cpp" line="888"/>
         <source>QSO Random</source>
         <translation>Random QSO</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="905"/>
+        <location filename="../models/LogbookModel.cpp" line="892"/>
         <source>Rig</source>
         <translation>Rig</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="907"/>
+        <location filename="../models/LogbookModel.cpp" line="894"/>
         <source>SAT Mode</source>
         <translation>SAT Mode</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="908"/>
+        <location filename="../models/LogbookModel.cpp" line="895"/>
         <source>SAT Name</source>
         <translation>Jméno SAT</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="909"/>
+        <location filename="../models/LogbookModel.cpp" line="896"/>
         <source>Solar Flux</source>
         <translation>Solar Flux</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="914"/>
+        <location filename="../models/LogbookModel.cpp" line="901"/>
         <source>Silent Key</source>
         <translation>Silent Key</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="915"/>
+        <location filename="../models/LogbookModel.cpp" line="902"/>
         <source>SKCC Member</source>
         <translation>SKCC Member</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="916"/>
+        <location filename="../models/LogbookModel.cpp" line="903"/>
         <source>SOTA</source>
         <translation>SOTA</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="919"/>
+        <location filename="../models/LogbookModel.cpp" line="906"/>
         <source>Logging Station Callsign</source>
         <translation>Značka logující stanice</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="922"/>
+        <location filename="../models/LogbookModel.cpp" line="909"/>
         <source>SWL</source>
         <translation>SWL</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="923"/>
+        <location filename="../models/LogbookModel.cpp" line="910"/>
         <source>Ten-Ten Number</source>
         <translation>Ten-Ten Číslo</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="924"/>
+        <location filename="../models/LogbookModel.cpp" line="911"/>
         <source>UKSMG Member</source>
         <translation>UKSMG Člen</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="925"/>
+        <location filename="../models/LogbookModel.cpp" line="912"/>
         <source>USA-CA Counties</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="926"/>
+        <location filename="../models/LogbookModel.cpp" line="913"/>
         <source>VE Prov</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9926,173 +10228,173 @@ Submode: %2</source>
     <name>LogbookWidget</name>
     <message>
         <location filename="../ui/LogbookWidget.ui" line="194"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1508"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1554"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1511"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1557"/>
         <source>Filter parameters</source>
         <translation>Parametry filtru</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="277"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1014"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1034"/>
+        <location filename="../ui/LogbookWidget.ui" line="279"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1017"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1037"/>
         <source>Delete</source>
         <translation>Vymazat</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="280"/>
+        <location filename="../ui/LogbookWidget.ui" line="282"/>
         <source>Logbook - Delete QSO</source>
         <translation>Logbook - Vymazat QSO</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="295"/>
+        <location filename="../ui/LogbookWidget.ui" line="297"/>
         <source>Upload to Clublog</source>
         <translation>Nahrát do Clublog</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="304"/>
-        <location filename="../ui/LogbookWidget.ui" line="307"/>
+        <location filename="../ui/LogbookWidget.ui" line="306"/>
+        <location filename="../ui/LogbookWidget.ui" line="309"/>
         <source>Lookup on Web</source>
         <translation>Vyhledat na Webu</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="316"/>
+        <location filename="../ui/LogbookWidget.ui" line="318"/>
         <source>Update from Callbook</source>
         <translation>Aktualizovat z Callbooku</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="319"/>
+        <location filename="../ui/LogbookWidget.ui" line="321"/>
         <source>Add Missing Info</source>
         <translation>Doplnit chybějící informace</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="324"/>
+        <location filename="../ui/LogbookWidget.ui" line="326"/>
         <source>Mark QSL RCVD</source>
         <translation>Označit QSL přijato</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="329"/>
+        <location filename="../ui/LogbookWidget.ui" line="331"/>
         <source>Mark QSL Sent</source>
         <translation>Označit QSL odeslané</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="334"/>
+        <location filename="../ui/LogbookWidget.ui" line="336"/>
         <source>Mark QSL Requested</source>
         <translation>Označit QSL požadováno</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="343"/>
+        <location filename="../ui/LogbookWidget.ui" line="345"/>
         <source>Filter Callsign</source>
         <translation>Vyhledat značku</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="348"/>
+        <location filename="../ui/LogbookWidget.ui" line="350"/>
         <source>Edit Value</source>
         <translation>Upravit hodnotu</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="351"/>
+        <location filename="../ui/LogbookWidget.ui" line="353"/>
         <source>Logbook - Edit Value</source>
         <translation>Logbook - Upravit hodnotu</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="356"/>
+        <location filename="../ui/LogbookWidget.ui" line="358"/>
         <source>Column Visibility </source>
         <translation>Zobrazení sloupců </translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="359"/>
+        <location filename="../ui/LogbookWidget.ui" line="361"/>
         <source>Which columns should be displayed</source>
         <translation>Který sloupec by měl být zobrazen</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="368"/>
+        <location filename="../ui/LogbookWidget.ui" line="369"/>
         <source>Export Selected</source>
         <translation>Export vybraných</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="371"/>
+        <location filename="../ui/LogbookWidget.ui" line="372"/>
         <source>Export selected QSOs</source>
         <translation>Export vybraných QSO</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="376"/>
+        <location filename="../ui/LogbookWidget.ui" line="377"/>
         <source>Send DX Spot</source>
         <translation>Odeslat DX Spot</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="379"/>
+        <location filename="../ui/LogbookWidget.ui" line="380"/>
         <source>Logbook - Send DX Spot</source>
         <translation>Logbook - Odeslat DX Spot</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="387"/>
-        <location filename="../ui/LogbookWidget.cpp" line="678"/>
+        <location filename="../ui/LogbookWidget.ui" line="388"/>
+        <location filename="../ui/LogbookWidget.cpp" line="681"/>
         <source>Callsign</source>
         <translation>Značka</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="395"/>
-        <location filename="../ui/LogbookWidget.cpp" line="689"/>
+        <location filename="../ui/LogbookWidget.ui" line="396"/>
+        <location filename="../ui/LogbookWidget.cpp" line="692"/>
         <source>Gridsquare</source>
         <translation>Lokátor</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="403"/>
-        <location filename="../ui/LogbookWidget.cpp" line="697"/>
+        <location filename="../ui/LogbookWidget.ui" line="404"/>
+        <location filename="../ui/LogbookWidget.cpp" line="700"/>
         <source>POTA</source>
         <translation>POTA</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="411"/>
-        <location filename="../ui/LogbookWidget.cpp" line="705"/>
+        <location filename="../ui/LogbookWidget.ui" line="412"/>
+        <location filename="../ui/LogbookWidget.cpp" line="708"/>
         <source>SOTA</source>
         <translation>SOTA</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="419"/>
-        <location filename="../ui/LogbookWidget.cpp" line="713"/>
+        <location filename="../ui/LogbookWidget.ui" line="420"/>
+        <location filename="../ui/LogbookWidget.cpp" line="716"/>
         <source>WWFF</source>
         <translation>WWFF</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="427"/>
-        <location filename="../ui/LogbookWidget.cpp" line="721"/>
+        <location filename="../ui/LogbookWidget.ui" line="428"/>
+        <location filename="../ui/LogbookWidget.cpp" line="724"/>
         <source>SIG</source>
         <translation>SIG</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="435"/>
-        <location filename="../ui/LogbookWidget.cpp" line="729"/>
+        <location filename="../ui/LogbookWidget.ui" line="436"/>
+        <location filename="../ui/LogbookWidget.cpp" line="732"/>
         <source>IOTA</source>
         <translation>IOTA</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1014"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1017"/>
         <source>Delete the selected contacts?</source>
         <translation>Vymazat vybraný kontakt?</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1035"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1038"/>
         <source>Clublog&apos;s &lt;b&gt;Immediately Send&lt;/b&gt; supports only one-by-one deletion&lt;br&gt;&lt;br&gt;Do you want to continue despite the fact&lt;br&gt;that the DELETE operation will not be sent to Clublog?</source>
         <translation>Clublog &lt;b&gt;Okamžité odeslání&lt;/b&gt; podporuje pouze mazání po jednom záznamu&lt;br&gt;&lt;br&gt;Chcete pokračovat navzdory skutečnosti,&lt;br&gt;že operace DELETE nebude odeslána do Clublogu?</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1053"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1056"/>
         <source>Deleting QSOs</source>
         <translation>Mazání QSO</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1135"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1138"/>
         <source>Update</source>
         <translation>Aktualizace</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1136"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1139"/>
         <source>By updating, all selected rows will be affected.&lt;br&gt;The value currently edited in the column will be applied to all selected rows.&lt;br&gt;&lt;br&gt;Do you want to edit them?</source>
         <translation>Aktualizací budou ovlivněny všechny vybrané řádky&lt;br&gt;Aktuálněupravená hodnota ve sloupci se použije na všechny vybrané řádky.&lt;br&gt;Chcete je upravit?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/LogbookWidget.cpp" line="1186"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1189"/>
         <source>Count: %n</source>
         <translatorcomment>Anzahl: %n</translatorcomment>
         <translation>
@@ -10102,92 +10404,92 @@ Submode: %2</source>
         </translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1301"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1304"/>
         <source>Downloading eQSL Image</source>
         <translation>Stahování eQSL obrázku</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="412"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1054"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1301"/>
+        <location filename="../ui/LogbookWidget.cpp" line="415"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1057"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1304"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="300"/>
+        <location filename="../ui/LogbookWidget.cpp" line="303"/>
         <source>All Bands</source>
         <translation>Všechna pásma</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="308"/>
+        <location filename="../ui/LogbookWidget.cpp" line="311"/>
         <source>All Modes</source>
         <translation>Všechny módy</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="318"/>
+        <location filename="../ui/LogbookWidget.cpp" line="321"/>
         <source>All Countries</source>
         <translation>Všechny země</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="329"/>
+        <location filename="../ui/LogbookWidget.cpp" line="332"/>
         <source>No User Filter</source>
         <translation>Žádný uživatelský filtr</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="407"/>
+        <location filename="../ui/LogbookWidget.cpp" line="410"/>
         <source>QLog Warning</source>
         <translation>Upozornění QLog</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="407"/>
+        <location filename="../ui/LogbookWidget.cpp" line="410"/>
         <source>Each batch supports up to 100 QSOs.</source>
         <translation>Každá dávka podporuje až 100 QSO.</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="411"/>
-        <location filename="../ui/LogbookWidget.cpp" line="415"/>
+        <location filename="../ui/LogbookWidget.cpp" line="414"/>
+        <location filename="../ui/LogbookWidget.cpp" line="418"/>
         <source>QSOs Update Progress</source>
         <translation>Progres aktualizace</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="662"/>
-        <location filename="../ui/LogbookWidget.cpp" line="670"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1320"/>
+        <location filename="../ui/LogbookWidget.cpp" line="665"/>
+        <location filename="../ui/LogbookWidget.cpp" line="673"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1323"/>
         <source>QLog Error</source>
         <translation>Chyba QLog</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="662"/>
+        <location filename="../ui/LogbookWidget.cpp" line="665"/>
         <source>Callbook login failed</source>
         <translation>Selhalo přihlášení do Callbooku</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="670"/>
+        <location filename="../ui/LogbookWidget.cpp" line="673"/>
         <source>Callbook error: </source>
         <translation>Chyba Callbooku: </translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="917"/>
+        <location filename="../ui/LogbookWidget.cpp" line="920"/>
         <source>All Clubs</source>
         <translation>Všechny kluby</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1058"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1061"/>
         <source>Delete QSOs Progress</source>
         <translation>Průběh mazání QSO</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1302"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1305"/>
         <source>eQSL Image Download</source>
         <translation>Stažení obrázku eQSL</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1320"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1323"/>
         <source>eQSL Download Image failed: </source>
         <translation>Stažení eQSL obrázku selhalo: </translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1554"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1557"/>
         <source>Filter parameters (temporary values)</source>
         <translation>Parametry filtru (dočasné hodnoty)</translation>
     </message>
@@ -10379,93 +10681,103 @@ Submode: %2</source>
     </message>
     <message>
         <location filename="../core/MacroExpander.cpp" line="18"/>
+        <source>QSO Comment</source>
+        <translation type="unfinished">Komentář k QSO</translation>
+    </message>
+    <message>
+        <location filename="../core/MacroExpander.cpp" line="19"/>
+        <source>My Notes</source>
+        <translation type="unfinished">Mé poznámky</translation>
+    </message>
+    <message>
+        <location filename="../core/MacroExpander.cpp" line="20"/>
         <source>My Callsign</source>
         <translation type="unfinished">Moje značka</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="19"/>
+        <location filename="../core/MacroExpander.cpp" line="21"/>
         <source>My Name</source>
         <translation type="unfinished">Mé jméno</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="20"/>
+        <location filename="../core/MacroExpander.cpp" line="22"/>
         <source>My QTH</source>
         <translation type="unfinished">Mé QTH</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="21"/>
-        <location filename="../core/MacroExpander.cpp" line="22"/>
+        <location filename="../core/MacroExpander.cpp" line="23"/>
+        <location filename="../core/MacroExpander.cpp" line="24"/>
         <source>My Gridsquare</source>
         <translation type="unfinished">Můj lokátor</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="23"/>
+        <location filename="../core/MacroExpander.cpp" line="25"/>
         <source>My SIG</source>
         <translation type="unfinished">Můj SIG</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="24"/>
+        <location filename="../core/MacroExpander.cpp" line="26"/>
         <source>My SIG Information</source>
         <translation type="unfinished">Informace o mém SIG</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="25"/>
+        <location filename="../core/MacroExpander.cpp" line="27"/>
         <source>My IOTA</source>
         <translation type="unfinished">Moje IOTA</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="26"/>
+        <location filename="../core/MacroExpander.cpp" line="28"/>
         <source>My SOTA</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="27"/>
+        <location filename="../core/MacroExpander.cpp" line="29"/>
         <source>My WWFF</source>
         <translation type="unfinished">Můj WWFF</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="28"/>
+        <location filename="../core/MacroExpander.cpp" line="30"/>
         <source>My VUCC Gridsquares</source>
         <translation type="unfinished">Mé lokátory VUCC</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="29"/>
+        <location filename="../core/MacroExpander.cpp" line="31"/>
         <source>My Power in W</source>
         <translation type="unfinished">Můj výkon ve W</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="30"/>
+        <location filename="../core/MacroExpander.cpp" line="32"/>
         <source>Contest Exchange Message</source>
         <translation type="unfinished">Předávaný závodní kód</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="31"/>
+        <location filename="../core/MacroExpander.cpp" line="33"/>
         <source>Contest Exchange Serial Number</source>
         <translation type="unfinished">Předávané pořadové číslo v závodě</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="32"/>
+        <location filename="../core/MacroExpander.cpp" line="34"/>
         <source>Contest Exchange Serial Number (9 → N, 0 → T)</source>
         <translation type="unfinished">Předávané pořadové číslo v závodě (9 → N, 0 → T)</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="33"/>
-        <location filename="../core/MacroExpander.cpp" line="34"/>
+        <location filename="../core/MacroExpander.cpp" line="35"/>
+        <location filename="../core/MacroExpander.cpp" line="36"/>
         <source>DX Gridsquare</source>
         <translation type="unfinished">Lokátor DX stanice</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="35"/>
+        <location filename="../core/MacroExpander.cpp" line="37"/>
         <source>QSO Mode</source>
         <translation type="unfinished">Druh provozu QSO</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="36"/>
+        <location filename="../core/MacroExpander.cpp" line="38"/>
         <source>Propagation Mode (e.g. ES)</source>
         <translation type="unfinished">Druh šíření (např. ES)</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="37"/>
+        <location filename="../core/MacroExpander.cpp" line="39"/>
         <source>Propagation Mode for a Spot (e.g. &lt;ES&gt;)</source>
         <translation type="unfinished">Druh šíření pro spot (např. &lt;ES&gt;)</translation>
     </message>
@@ -10483,634 +10795,680 @@ Submode: %2</source>
         <translation>&amp;Logbook</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="88"/>
+        <location filename="../ui/MainWindow.ui" line="90"/>
         <source>&amp;Help</source>
         <translation>&amp;Nápověda</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="101"/>
+        <location filename="../ui/MainWindow.ui" line="103"/>
         <source>&amp;Window</source>
         <translation>Z&amp;obrazení</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="118"/>
+        <location filename="../ui/MainWindow.ui" line="120"/>
         <source>Se&amp;rvice</source>
         <translation>Sl&amp;užby</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="190"/>
+        <location filename="../ui/MainWindow.ui" line="268"/>
         <source>Backup failed</source>
         <translation type="unfinished">Zálohování se nezdařilo</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="193"/>
+        <location filename="../ui/MainWindow.ui" line="252"/>
         <source>Backup could not be completed. Check Settings → Backup.</source>
         <translation type="unfinished">Zálohování se nepodařilo dokončit. Zkontrolujte Nastavení → Zálohování.</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="202"/>
+        <location filename="../ui/MainWindow.ui" line="277"/>
         <source>Toolbar</source>
         <translation>Toolbar</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="230"/>
-        <location filename="../ui/MainWindow.ui" line="616"/>
+        <location filename="../ui/MainWindow.ui" line="305"/>
+        <location filename="../ui/MainWindow.ui" line="692"/>
         <source>Clock</source>
         <translation>Hodiny</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="239"/>
-        <location filename="../ui/MainWindow.ui" line="514"/>
+        <location filename="../ui/MainWindow.ui" line="314"/>
+        <location filename="../ui/MainWindow.ui" line="590"/>
         <source>Map</source>
         <translation>Mapa</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="252"/>
-        <location filename="../ui/MainWindow.ui" line="502"/>
+        <location filename="../ui/MainWindow.ui" line="327"/>
+        <location filename="../ui/MainWindow.ui" line="578"/>
         <source>DX Cluster</source>
         <translation>DX Cluster</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="261"/>
+        <location filename="../ui/MainWindow.ui" line="336"/>
         <source>WSJTX</source>
         <translation>WSJTX</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="270"/>
-        <location filename="../ui/MainWindow.ui" line="592"/>
+        <location filename="../ui/MainWindow.ui" line="345"/>
+        <location filename="../ui/MainWindow.ui" line="668"/>
         <source>Rotator</source>
         <translation>Rotátor</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="279"/>
-        <location filename="../ui/MainWindow.ui" line="600"/>
+        <location filename="../ui/MainWindow.ui" line="354"/>
+        <location filename="../ui/MainWindow.ui" line="676"/>
         <source>Bandmap</source>
         <translation>Bandmap</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="288"/>
-        <location filename="../ui/MainWindow.ui" line="608"/>
+        <location filename="../ui/MainWindow.ui" line="363"/>
+        <location filename="../ui/MainWindow.ui" line="684"/>
         <source>Rig</source>
         <translation>Rig</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="297"/>
-        <location filename="../ui/MainWindow.ui" line="636"/>
+        <location filename="../ui/MainWindow.ui" line="372"/>
+        <location filename="../ui/MainWindow.ui" line="712"/>
         <source>Online Map</source>
         <translation>Online Mapa</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="306"/>
-        <location filename="../ui/MainWindow.ui" line="702"/>
+        <location filename="../ui/MainWindow.ui" line="381"/>
+        <location filename="../ui/MainWindow.ui" line="776"/>
         <source>CW Console</source>
         <translation>CW Konzole</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="315"/>
-        <location filename="../ui/MainWindow.ui" line="760"/>
+        <location filename="../ui/MainWindow.ui" line="390"/>
+        <location filename="../ui/MainWindow.ui" line="833"/>
         <source>Chat</source>
         <translation>Chat</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="324"/>
-        <location filename="../ui/MainWindow.ui" line="790"/>
+        <location filename="../ui/MainWindow.ui" line="399"/>
+        <location filename="../ui/MainWindow.ui" line="863"/>
         <source>Profile Image</source>
         <translation>Profilová fotka</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="367"/>
+        <location filename="../ui/MainWindow.ui" line="440"/>
         <source>&amp;Settings</source>
         <translation>&amp;Nastavení</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="430"/>
+        <location filename="../ui/MainWindow.ui" line="509"/>
         <source>&amp;Import</source>
         <translation>&amp;Import</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="442"/>
+        <location filename="../ui/MainWindow.ui" line="520"/>
         <source>&amp;Export</source>
         <translation>&amp;Export</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="561"/>
+        <location filename="../ui/MainWindow.ui" line="637"/>
         <source>Print QS&amp;L</source>
         <translation>Tisk QS&amp;L</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="682"/>
-        <location filename="../ui/MainWindow.ui" line="685"/>
+        <location filename="../ui/MainWindow.ui" line="756"/>
+        <location filename="../ui/MainWindow.ui" line="759"/>
         <source>Notification Popups</source>
         <translation type="unfinished">Vyskakovací oznámení</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="755"/>
+        <location filename="../ui/MainWindow.ui" line="828"/>
         <source>Edit</source>
         <translation>Upravit</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="768"/>
-        <location filename="../ui/MainWindow.ui" line="771"/>
+        <location filename="../ui/MainWindow.ui" line="841"/>
+        <location filename="../ui/MainWindow.ui" line="844"/>
         <source>Save Arrangement</source>
         <translation>Uložit uspořádání</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="782"/>
+        <location filename="../ui/MainWindow.ui" line="855"/>
         <source>Keep Options</source>
         <translation>Zachovat nastavení</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="785"/>
+        <location filename="../ui/MainWindow.ui" line="858"/>
         <source>Restore connection options after application restart</source>
         <translation>Obnovit možnosti připojení po restartu aplikace</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="457"/>
+        <location filename="../ui/MainWindow.ui" line="535"/>
         <source>Connect R&amp;ig</source>
         <translation>Připojit R&amp;ig</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="333"/>
-        <location filename="../ui/MainWindow.ui" line="977"/>
+        <location filename="../ui/MainWindow.ui" line="221"/>
+        <source>Show the logbook check and its results</source>
+        <translation type="unfinished">Zobrazit kontrolu deníku a její výsledky</translation>
+    </message>
+    <message>
+        <location filename="../ui/MainWindow.ui" line="224"/>
+        <source>Logbook check progress</source>
+        <translation type="unfinished">Průběh kontroly deníku</translation>
+    </message>
+    <message>
+        <location filename="../ui/MainWindow.ui" line="230"/>
+        <location filename="../ui/MainWindow.cpp" line="231"/>
+        <location filename="../ui/MainWindow.cpp" line="2816"/>
+        <source>Check: %p%</source>
+        <translation type="unfinished">Kontrola: %p%</translation>
+    </message>
+    <message>
+        <location filename="../ui/MainWindow.ui" line="408"/>
+        <location filename="../ui/MainWindow.ui" line="1070"/>
         <source>Alerts</source>
         <translation>Upozornění</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="346"/>
+        <location filename="../ui/MainWindow.ui" line="420"/>
         <source>Quit</source>
         <translation>Ukončit</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="349"/>
+        <location filename="../ui/MainWindow.ui" line="423"/>
         <source>Application - Quit</source>
         <translation>Aplikace - Ukončit</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="375"/>
+        <location filename="../ui/MainWindow.ui" line="448"/>
         <source>Pack Data &amp;&amp; Settings</source>
         <translation>Zabalit data a nastavení</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="383"/>
+        <location filename="../ui/MainWindow.ui" line="456"/>
         <source>Unpack Data &amp;&amp; Settings</source>
         <translation>Rozbalit data a nastavení</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="395"/>
-        <location filename="../ui/MainWindow.ui" line="398"/>
+        <location filename="../ui/MainWindow.ui" line="467"/>
+        <location filename="../ui/MainWindow.ui" line="470"/>
         <source>New QSO - Clear</source>
         <translation>Nový kontakt - Vymazat</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="409"/>
-        <location filename="../ui/MainWindow.ui" line="412"/>
+        <location filename="../ui/MainWindow.ui" line="481"/>
+        <location filename="../ui/MainWindow.ui" line="484"/>
         <source>New QSO - Wipe</source>
         <translation type="unfinished">Nové QSO - Vyčistit</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="472"/>
+        <location filename="../ui/MainWindow.ui" line="501"/>
+        <source>Check Logbook</source>
+        <translation type="unfinished">Zkontrolovat deník</translation>
+    </message>
+    <message>
+        <location filename="../ui/MainWindow.ui" line="549"/>
         <source>&amp;About</source>
         <translation>&amp;O aplikaci</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="484"/>
-        <location filename="../ui/MainWindow.ui" line="487"/>
+        <location filename="../ui/MainWindow.ui" line="560"/>
+        <location filename="../ui/MainWindow.ui" line="563"/>
         <source>New QSO - Save</source>
         <translation>Nový kontakt - Uložit</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="526"/>
+        <location filename="../ui/MainWindow.ui" line="601"/>
         <source>S&amp;tatistics</source>
         <translation>S&amp;tatistiky</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="534"/>
+        <location filename="../ui/MainWindow.ui" line="612"/>
         <source>QSL &amp;Gallery</source>
         <translation>QSL &amp;Galerie</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="546"/>
+        <location filename="../ui/MainWindow.ui" line="623"/>
         <source>Developer Tools</source>
         <translation>Vývojářské nástroje</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="549"/>
+        <location filename="../ui/MainWindow.ui" line="626"/>
         <source>Run custom read-only SQL queries against the logbook database</source>
         <translation>Spouštět vlastní SQL dotazy pouze pro čtení nad databází logu</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="584"/>
+        <location filename="../ui/MainWindow.ui" line="660"/>
         <source>Connect R&amp;otator</source>
         <translation>Připojit R&amp;otátor</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="628"/>
+        <location filename="../ui/MainWindow.ui" line="704"/>
         <source>QSO &amp;Filters</source>
         <translation>&amp;Filtry QSO</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="648"/>
+        <location filename="../ui/MainWindow.ui" line="723"/>
         <source>&amp;Awards</source>
         <translation>&amp;Diplomy</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="660"/>
+        <location filename="../ui/MainWindow.ui" line="734"/>
         <source>DXCC &amp;Submission List</source>
         <translation>&amp;Seznam pro DXCC podání</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="663"/>
+        <location filename="../ui/MainWindow.ui" line="737"/>
         <source>Generate a list of contacts to submit for ARRL DXCC award credit</source>
         <translation>Vygenerovat seznam spojení pro předložení k uznání ARRL DXCC</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="697"/>
+        <location filename="../ui/MainWindow.ui" line="771"/>
         <source>Connect &amp;CW Keyer</source>
         <translation>Připojit &amp;CW Klíč</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="714"/>
+        <location filename="../ui/MainWindow.ui" line="787"/>
         <source>&amp;Wiki</source>
         <translation>&amp;Wiki</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="722"/>
+        <location filename="../ui/MainWindow.ui" line="795"/>
         <source>Report &amp;Bug...</source>
         <translation>Nahlásít &amp;Bug...</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="733"/>
+        <location filename="../ui/MainWindow.ui" line="806"/>
         <source>&amp;Manual Entry</source>
         <translation>&amp;Ruční zadání</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="736"/>
+        <location filename="../ui/MainWindow.ui" line="809"/>
         <source>Switch New Contact dialog to the manually entry mode&lt;br/&gt;(time, freq, profiles etc. are not taken from their common sources)</source>
         <translation>Přepnout QSO okno do režimu ručního zadávání&lt;br/&gt;(hodnoty času, frekvence, profilů atd. nejsou přebírány z jejich běžných zdrojů)</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="744"/>
+        <location filename="../ui/MainWindow.ui" line="817"/>
         <source>Discussion...</source>
         <translation>Diskuze...</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="747"/>
+        <location filename="../ui/MainWindow.ui" line="820"/>
         <source>Discussion</source>
         <translation>Diskuze</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="801"/>
+        <location filename="../ui/MainWindow.ui" line="874"/>
         <source>Logbook - Search Callsign</source>
         <translation>Logbook - Vyhledat značku</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="818"/>
-        <location filename="../ui/MainWindow.ui" line="821"/>
+        <location filename="../ui/MainWindow.ui" line="891"/>
+        <location filename="../ui/MainWindow.ui" line="894"/>
         <source>New QSO - Add text from Callsign field to Bandmap</source>
         <translation>Nový kontakt - Přenést text z pole Callsign do Bandmap</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="838"/>
+        <location filename="../ui/MainWindow.ui" line="911"/>
+        <location filename="../ui/MainWindow.ui" line="914"/>
+        <source>Bandmap - Add or Edit Note for Nearest Spot</source>
+        <translation type="unfinished">Mapa pásma - Přidat nebo upravit poznámku k nejbližšímu spotu</translation>
+    </message>
+    <message>
+        <location filename="../ui/MainWindow.ui" line="931"/>
         <source>Rig - Band Down</source>
         <translation>Rig - Pásmo dolů</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="855"/>
+        <location filename="../ui/MainWindow.ui" line="948"/>
         <source>Rig - Band Up</source>
         <translation>Rig - Pásmo nahoru</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="872"/>
+        <location filename="../ui/MainWindow.ui" line="965"/>
         <source>New QSO - Use Callsign from the Whisperer</source>
         <translation>Nový kontakt - Použít volací značku z Našeptávače</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="889"/>
+        <location filename="../ui/MainWindow.ui" line="982"/>
         <source>CW Console - Key Speed Up</source>
         <translation>CW Konzole - Rychlost klíče zvýšit</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="906"/>
+        <location filename="../ui/MainWindow.ui" line="999"/>
         <source>CW Console - Key Speed Down</source>
         <translation>CW Konzole - Rychlost klíče snížit</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="923"/>
+        <location filename="../ui/MainWindow.ui" line="1016"/>
         <source>CW Console - Profile Up</source>
         <translation>CW Konzole - O profil výš</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="940"/>
+        <location filename="../ui/MainWindow.ui" line="1033"/>
         <source>CW Console - Profile Down</source>
         <translation>CW Konzole - O profil níž</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="957"/>
+        <location filename="../ui/MainWindow.ui" line="1050"/>
         <source>Rig - PTT On/Off</source>
         <translation>Rig - PTT On/Off</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="985"/>
+        <location filename="../ui/MainWindow.ui" line="1078"/>
         <source>Clear All</source>
         <translation>Vše vymazat</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1004"/>
+        <location filename="../ui/MainWindow.ui" line="1097"/>
         <source>All Bands</source>
         <translation>Všechna pásma</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1015"/>
+        <location filename="../ui/MainWindow.ui" line="1108"/>
         <source>Each Band</source>
         <translation>Každé pásmo</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1026"/>
+        <location filename="../ui/MainWindow.ui" line="1119"/>
         <source>Each Band &amp;&amp; Mode</source>
         <translation>Každé pásmo a mod</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1037"/>
+        <location filename="../ui/MainWindow.ui" line="1130"/>
         <source>No Check</source>
         <translation>Bez kontroly</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1048"/>
+        <location filename="../ui/MainWindow.ui" line="1141"/>
         <source>Single</source>
         <translation>Jedna pro vše</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1059"/>
+        <location filename="../ui/MainWindow.ui" line="1152"/>
         <source>Per Band</source>
         <translation>Pro pásmo</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1070"/>
+        <location filename="../ui/MainWindow.ui" line="1163"/>
         <source>Stop</source>
         <translation>Zastavit</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1078"/>
+        <location filename="../ui/MainWindow.ui" line="1171"/>
         <source>Reset</source>
         <translation>Vymazat</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1089"/>
+        <location filename="../ui/MainWindow.ui" line="1182"/>
         <source>None</source>
         <translation>Žádné</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1101"/>
+        <location filename="../ui/MainWindow.ui" line="1193"/>
         <source>Upload</source>
         <translation>Nahrát</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1104"/>
+        <location filename="../ui/MainWindow.ui" line="1196"/>
         <source>Service - Upload QSOs</source>
         <translation>Služba – Nahrávání QSO</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1118"/>
+        <location filename="../ui/MainWindow.ui" line="1210"/>
         <source>Download QSLs</source>
         <translation>Stáhnout QSL</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1121"/>
+        <location filename="../ui/MainWindow.ui" line="1213"/>
         <source>Service - Download QSLs</source>
         <translation>Služba - Stáhnout QSL</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1135"/>
+        <location filename="../ui/MainWindow.ui" line="1227"/>
         <source>Download LoTW DXCC Credits</source>
         <translation>Stáhnout LoTW DXCC kredity</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1138"/>
+        <location filename="../ui/MainWindow.ui" line="1230"/>
         <source>Service - Download LoTW DXCC Credits</source>
         <translation>Služba - Stáhnout LoTW DXCC kredity</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1149"/>
+        <location filename="../ui/MainWindow.ui" line="1241"/>
         <source>Theme: Native</source>
         <translation>Téma: Native</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1160"/>
+        <location filename="../ui/MainWindow.ui" line="1252"/>
         <source>Theme: QLog Light</source>
         <translation>Téma: QLog Light</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1171"/>
+        <location filename="../ui/MainWindow.ui" line="1263"/>
         <source>Theme: QLog Dark</source>
         <translation>Téma: QLog Dark</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1179"/>
+        <location filename="../ui/MainWindow.ui" line="1271"/>
         <source>What&apos;s New</source>
         <translation>Novinky</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1187"/>
+        <location filename="../ui/MainWindow.ui" line="1279"/>
         <source>Export Cabrillo</source>
         <translation>Export Cabrillo</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="671"/>
+        <location filename="../ui/MainWindow.ui" line="745"/>
         <source>Edit Rules</source>
         <translation>Upravit pravidla</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="127"/>
-        <location filename="../ui/MainWindow.cpp" line="2088"/>
+        <location filename="../ui/MainWindow.ui" line="129"/>
+        <location filename="../ui/MainWindow.cpp" line="2170"/>
         <source>Contest</source>
         <translation>Contest</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="131"/>
+        <location filename="../ui/MainWindow.ui" line="133"/>
         <source>Dupe Check</source>
         <translation>Kontrola Duplicit</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="140"/>
+        <location filename="../ui/MainWindow.ui" line="142"/>
         <source>Sequence</source>
         <translation>Sekvence</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="149"/>
+        <location filename="../ui/MainWindow.ui" line="151"/>
         <source>Linking Exchange With</source>
         <translation>Spojit Exchange s</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="993"/>
+        <location filename="../ui/MainWindow.ui" line="1086"/>
         <source>Show Alerts</source>
         <translation>Zobrazit upozornění</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2554"/>
+        <location filename="../ui/MainWindow.cpp" line="2634"/>
         <source>About</source>
         <translation>O aplikaci</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="569"/>
+        <location filename="../ui/MainWindow.ui" line="645"/>
         <source>Wsjtx</source>
         <translation>Wsjtx</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="104"/>
+        <location filename="../ui/MainWindow.cpp" line="112"/>
         <source>Color Theme</source>
         <translation>Barevné téma</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="127"/>
+        <location filename="../ui/MainWindow.cpp" line="135"/>
         <source>Not enabled for non-Fusion style</source>
         <translation>Není povoleno pro jiný styl než Fusion</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="202"/>
+        <location filename="../ui/MainWindow.cpp" line="213"/>
         <source>Press to tune the alert</source>
         <translation>Stiskni pro naladění alertu</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="345"/>
+        <location filename="../ui/MainWindow.cpp" line="231"/>
+        <location filename="../ui/MainWindow.cpp" line="2823"/>
+        <source>Check finished</source>
+        <translation type="unfinished">Kontrola dokončena</translation>
+    </message>
+    <message>
+        <location filename="../ui/MainWindow.cpp" line="231"/>
+        <location filename="../ui/MainWindow.cpp" line="2822"/>
+        <source>Check failed</source>
+        <translation type="unfinished">Kontrola selhala</translation>
+    </message>
+    <message>
+        <location filename="../ui/MainWindow.cpp" line="231"/>
+        <location filename="../ui/MainWindow.cpp" line="2823"/>
+        <source>Check stopped</source>
+        <translation type="unfinished">Kontrola zastavena</translation>
+    </message>
+    <message>
+        <location filename="../ui/MainWindow.cpp" line="424"/>
         <source>FLDigi</source>
         <translation>FLDigi</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="346"/>
+        <location filename="../ui/MainWindow.cpp" line="425"/>
         <source>FLDigi test message received.</source>
         <translation>Testovací zpráva FLDigi přijata.</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="354"/>
+        <location filename="../ui/MainWindow.cpp" line="433"/>
         <source>Startup ADI</source>
         <translation>Startup ADI</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="545"/>
+        <location filename="../ui/MainWindow.cpp" line="624"/>
         <source>Clublog Immediately Upload Error</source>
         <translation>Chyba Okamžitého nahrávání do Clublog</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="788"/>
-        <location filename="../ui/MainWindow.cpp" line="801"/>
-        <location filename="../ui/MainWindow.cpp" line="811"/>
+        <location filename="../ui/MainWindow.cpp" line="866"/>
+        <location filename="../ui/MainWindow.cpp" line="879"/>
+        <location filename="../ui/MainWindow.cpp" line="889"/>
         <source>&lt;b&gt;Error Detail:&lt;/b&gt; </source>
         <translation>&lt;b&gt;Detail chyby:&lt;/b&gt; </translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="835"/>
+        <location filename="../ui/MainWindow.cpp" line="913"/>
         <source>op: </source>
         <translation>op: </translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1018"/>
+        <location filename="../ui/MainWindow.cpp" line="1096"/>
         <source>A New Version</source>
         <translation>Nová verze</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1019"/>
+        <location filename="../ui/MainWindow.cpp" line="1097"/>
         <source>A new version %1 is available.</source>
         <translation>Je k dispozici nová verze %1.</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1023"/>
+        <location filename="../ui/MainWindow.cpp" line="1101"/>
         <source>Remind Me Later</source>
         <translation>Připomenout později</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1024"/>
+        <location filename="../ui/MainWindow.cpp" line="1102"/>
         <source>Download</source>
         <translation>Stáhnout</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1282"/>
-        <location filename="../ui/MainWindow.cpp" line="1330"/>
+        <location filename="../ui/MainWindow.cpp" line="1364"/>
+        <location filename="../ui/MainWindow.cpp" line="1412"/>
         <source>QLog Warning</source>
         <translation>Upozornění QLog</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1283"/>
+        <location filename="../ui/MainWindow.cpp" line="1365"/>
         <source>LoTW is not configured properly.&lt;p&gt;Please, use &lt;b&gt;Settings&lt;/b&gt; dialog to configure it.&lt;/p&gt;</source>
         <translation>LoTW není správně nakonfigurováno.&lt;p&gt;Pro konfiguraci použijte dialog &lt;b&gt;Nastavení&lt;/b&gt;.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1304"/>
-        <location filename="../ui/MainWindow.cpp" line="1382"/>
+        <location filename="../ui/MainWindow.cpp" line="1386"/>
+        <location filename="../ui/MainWindow.cpp" line="1464"/>
         <source>QLog Error</source>
         <translation>Chyba QLog</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1305"/>
+        <location filename="../ui/MainWindow.cpp" line="1387"/>
         <source>Cannot load local DXCC entities from the logbook: </source>
         <translation>Nelze načíst lokální DXCC entity z deníku: </translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1319"/>
+        <location filename="../ui/MainWindow.cpp" line="1401"/>
         <source>Unknown DXCC Entity</source>
         <translation>Neznámá DXCC entita</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1331"/>
+        <location filename="../ui/MainWindow.cpp" line="1413"/>
         <source>Cannot determine a local DXCC entity from logbook contacts.</source>
         <translation>Nelze určit lokální DXCC entitu z kontaktů v deníku.</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1337"/>
+        <location filename="../ui/MainWindow.cpp" line="1419"/>
         <source>LoTW DXCC Credits</source>
         <translation>LoTW DXCC kredity</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1338"/>
+        <location filename="../ui/MainWindow.cpp" line="1420"/>
         <source>Select the local DXCC entity for which LoTW DXCC credits will be downloaded:</source>
         <translation>Vyberte lokální DXCC entitu, pro kterou budou staženy LoTW DXCC kredity:</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1349"/>
+        <location filename="../ui/MainWindow.cpp" line="1431"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1350"/>
+        <location filename="../ui/MainWindow.cpp" line="1432"/>
         <source>LoTW DXCC Credit Download</source>
         <translation>Stažení DXCC kreditů z LoTW</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1354"/>
+        <location filename="../ui/MainWindow.cpp" line="1436"/>
         <source>Downloading LoTW DXCC credits</source>
         <translation>Stahování LoTW DXCC kreditů</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1362"/>
+        <location filename="../ui/MainWindow.cpp" line="1444"/>
         <source>Processing LoTW DXCC credits</source>
         <translation>Zpracování LoTW DXCC kreditů</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1374"/>
+        <location filename="../ui/MainWindow.cpp" line="1456"/>
         <source>LoTW DXCC Credit Import Summary</source>
         <translation>Souhrn importu LoTW DXCC kreditů</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1382"/>
+        <location filename="../ui/MainWindow.cpp" line="1464"/>
         <source>LoTW DXCC credit import failed: </source>
         <translation>Import LoTW DXCC kreditů selhal: </translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1426"/>
-        <location filename="../ui/MainWindow.cpp" line="1441"/>
-        <location filename="../ui/MainWindow.cpp" line="1449"/>
-        <location filename="../ui/MainWindow.cpp" line="1454"/>
-        <location filename="../ui/MainWindow.cpp" line="1471"/>
-        <location filename="../ui/MainWindow.cpp" line="1486"/>
-        <location filename="../ui/MainWindow.cpp" line="1497"/>
-        <location filename="../ui/MainWindow.cpp" line="1515"/>
-        <location filename="../ui/MainWindow.cpp" line="1527"/>
-        <location filename="../ui/MainWindow.cpp" line="1533"/>
-        <location filename="../ui/MainWindow.cpp" line="1538"/>
+        <location filename="../ui/MainWindow.cpp" line="1508"/>
+        <location filename="../ui/MainWindow.cpp" line="1523"/>
+        <location filename="../ui/MainWindow.cpp" line="1531"/>
+        <location filename="../ui/MainWindow.cpp" line="1536"/>
+        <location filename="../ui/MainWindow.cpp" line="1553"/>
+        <location filename="../ui/MainWindow.cpp" line="1568"/>
+        <location filename="../ui/MainWindow.cpp" line="1579"/>
+        <location filename="../ui/MainWindow.cpp" line="1597"/>
+        <location filename="../ui/MainWindow.cpp" line="1609"/>
+        <location filename="../ui/MainWindow.cpp" line="1615"/>
+        <location filename="../ui/MainWindow.cpp" line="1620"/>
         <source>Pack Data &amp; Settings</source>
         <translation type="unfinished">Zabalit data a nastavení</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1427"/>
+        <location filename="../ui/MainWindow.cpp" line="1509"/>
         <source>Data and settings cannot be packed because an import is unfinished.
 
 Restart QLog and complete password recovery or choose &quot;Stop Password Recovery&quot;.</source>
@@ -11119,40 +11477,40 @@ Restart QLog and complete password recovery or choose &quot;Stop Password Recove
 Restartujte QLog a dokončete obnovu hesel nebo zvolte &quot;Zastavit obnovu hesel&quot;.</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1442"/>
+        <location filename="../ui/MainWindow.cpp" line="1524"/>
         <source>Failed to encrypt credentials.</source>
         <translation>Nepodařilo se zašifrovat přihlašovací údaje.</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1451"/>
-        <location filename="../ui/MainWindow.cpp" line="1456"/>
+        <location filename="../ui/MainWindow.cpp" line="1533"/>
+        <location filename="../ui/MainWindow.cpp" line="1538"/>
         <source>Database files (*.dbe);;All files (*)</source>
         <translation>Soubory databáze (*.dbe);;Všechny soubory (*)</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1472"/>
+        <location filename="../ui/MainWindow.cpp" line="1554"/>
         <source>The file %1 already exists. Replace it?</source>
         <translation type="unfinished">Soubor %1 již existuje. Chcete ho nahradit?</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1487"/>
+        <location filename="../ui/MainWindow.cpp" line="1569"/>
         <source>Cannot pack into %1 because it is the open logbook database. Choose another file.</source>
         <translation type="unfinished">Nelze zabalit data do souboru %1, protože jde o otevřenou databázi deníku. Vyberte jiný soubor.</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1498"/>
+        <location filename="../ui/MainWindow.cpp" line="1580"/>
         <source>Cannot create a temporary database file for packing in %1:
 %2</source>
         <translation type="unfinished">Nelze vytvořit dočasný databázový soubor pro zabalení v %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1520"/>
+        <location filename="../ui/MainWindow.cpp" line="1602"/>
         <source>Compressing database...</source>
         <translation>Komprimuje se databáze…</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1528"/>
+        <location filename="../ui/MainWindow.cpp" line="1610"/>
         <source>Database successfully dumped to
 %1
 Some credentials could not be removed.</source>
@@ -11161,21 +11519,21 @@ Some credentials could not be removed.</source>
 Některé přihlašovací údaje se nepodařilo odstranit.</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1534"/>
+        <location filename="../ui/MainWindow.cpp" line="1616"/>
         <source>Database successfully dumped to
 %1</source>
         <translation>Databáze byla úspěšně exportována do
 %1</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1548"/>
-        <location filename="../ui/MainWindow.cpp" line="1598"/>
-        <location filename="../ui/MainWindow.cpp" line="1626"/>
+        <location filename="../ui/MainWindow.cpp" line="1630"/>
+        <location filename="../ui/MainWindow.cpp" line="1680"/>
+        <location filename="../ui/MainWindow.cpp" line="1708"/>
         <source>Unpack Data &amp; Settings</source>
         <translation type="unfinished">Rozbalit data a nastavení</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1549"/>
+        <location filename="../ui/MainWindow.cpp" line="1631"/>
         <source>Data and settings cannot be unpacked because an import is unfinished.
 
 Restart QLog and complete password recovery or choose &quot;Stop Password Recovery&quot;.</source>
@@ -11184,49 +11542,49 @@ Restart QLog and complete password recovery or choose &quot;Stop Password Recove
 Restartujte QLog a dokončete obnovu hesel nebo zvolte &quot;Zastavit obnovu hesel&quot;.</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1627"/>
+        <location filename="../ui/MainWindow.cpp" line="1709"/>
         <source>QLog could not be restarted. The prepared import was cancelled.</source>
         <translation type="unfinished">QLog se nepodařilo restartovat. Připravený import byl zrušen.</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1628"/>
+        <location filename="../ui/MainWindow.cpp" line="1710"/>
         <source>QLog could not be restarted.
 %1</source>
         <translation type="unfinished">QLog se nepodařilo restartovat.
 %1</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1776"/>
+        <location filename="../ui/MainWindow.cpp" line="1858"/>
         <source>Classic</source>
         <translation>Klasické</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2013"/>
+        <location filename="../ui/MainWindow.cpp" line="2095"/>
         <source>Accept any received exchange. %1 is updated only when the received exchange is valid for this field.</source>
         <translation>Přijmout libovolný přijatý exchange. %1 se aktualizuje pouze tehdy, pokud je přijatý exchange pro toto pole platný.</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2035"/>
+        <location filename="../ui/MainWindow.cpp" line="2117"/>
         <source>Standard Linking</source>
         <translation>Standardní propojení</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2051"/>
+        <location filename="../ui/MainWindow.cpp" line="2133"/>
         <source>Flexible Linking</source>
         <translation>Flexibilní propojení</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2089"/>
+        <location filename="../ui/MainWindow.cpp" line="2171"/>
         <source>Do you want to remove the Contest filter %1?</source>
         <translation>Prejete si odstranit Contest filtr %1?</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2120"/>
+        <location filename="../ui/MainWindow.cpp" line="2202"/>
         <source>Contest: </source>
         <translation>Contest: </translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2401"/>
+        <location filename="../ui/MainWindow.cpp" line="2481"/>
         <source>Backup could not be completed. Check Settings → Backup.
 
 %1</source>
@@ -11235,12 +11593,12 @@ Restartujte QLog a dokončete obnovu hesel nebo zvolte &quot;Zastavit obnovu hes
 %1</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2523"/>
+        <location filename="../ui/MainWindow.cpp" line="2603"/>
         <source>&lt;h1&gt;QLog %1&lt;/h1&gt;&lt;p&gt;&amp;copy; 2019 Thomas Gatzweiler DL2IC&lt;br/&gt;&amp;copy; 2021-2026 Ladislav Foldyna OK1MLG&lt;br/&gt;&amp;copy; 2025-2026 Michael Morgan AA5SH&lt;br/&gt;&amp;copy; 2025-2026 Kyle Boyle VE9KZ&lt;/p&gt;&lt;p&gt;Based on Qt %2&lt;br/&gt;%3&lt;br/&gt;%4&lt;br/&gt;%5&lt;/p&gt;&lt;p&gt;Icon by &lt;a href=&apos;http://www.iconshock.com&apos;&gt;Icon Shock&lt;/a&gt;&lt;br /&gt;Satellite images by &lt;a href=&apos;http://www.nasa.gov&apos;&gt;NASA&lt;/a&gt;&lt;br /&gt;ZoneDetect by &lt;a href=&apos;https://github.com/BertoldVdb/ZoneDetect&apos;&gt;Bertold Van den Bergh&lt;/a&gt;&lt;br /&gt;TimeZone Database by &lt;a href=&apos;https://github.com/evansiroky/timezone-boundary-builder&apos;&gt;Evan Siroky&lt;/a&gt;</source>
         <translation>&lt;h1&gt;QLog %1&lt;/h1&gt;&lt;p&gt;&amp;copy; 2019 Thomas Gatzweiler DL2IC&lt;br/&gt;&amp;copy; 2021-2026 Ladislav Foldyna OK1MLG&lt;br/&gt;&amp;copy; 2025-2026Michael Morgan AA5SH&lt;br/&gt;&amp;copy; 2025-2026 Kyle Boyle VE9KZ&lt;/p&gt;&lt;p&gt;Záloženo na Qt %2&lt;br/&gt;%3&lt;br/&gt;%4&lt;br/&gt;%5&lt;/p&gt;&lt;p&gt;Ikony &lt;a href=&apos;http://www.iconshock.com&apos;&gt;Icon Shock&lt;/a&gt;&lt;br /&gt;Satelitní snímky &lt;a href=&apos;http://www.nasa.gov&apos;&gt;NASA&lt;/a&gt;&lt;br /&gt;ZoneDetect &lt;a href=&apos;https://github.com/BertoldVdb/ZoneDetect&apos;&gt;Bertold Van den Bergh&lt;/a&gt;&lt;br /&gt;TimeZone &lt;a href=&apos;https://github.com/evansiroky/timezone-boundary-builder&apos;&gt;Evan Siroky&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2605"/>
+        <location filename="../ui/MainWindow.cpp" line="2685"/>
         <source>N/A</source>
         <translation>-</translation>
     </message>
@@ -11316,6 +11674,25 @@ Restartujte QLog a dokončete obnovu hesel nebo zvolte &quot;Zastavit obnovu hes
         <location filename="../ui/MapPageController.cpp" line="651"/>
         <source>Stop Antenna</source>
         <translation>Zastavit anténu</translation>
+    </message>
+</context>
+<context>
+    <name>ModeSubmodeEditor</name>
+    <message>
+        <location filename="../ui/component/ModeSubmodeDelegate.cpp" line="43"/>
+        <location filename="../ui/component/ModeSubmodeDelegate.cpp" line="45"/>
+        <source>Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/component/ModeSubmodeDelegate.cpp" line="44"/>
+        <source>Submode</source>
+        <translation type="unfinished">Druh provozu</translation>
+    </message>
+    <message>
+        <location filename="../ui/component/ModeSubmodeDelegate.cpp" line="46"/>
+        <source>Submode (optional)</source>
+        <translation type="unfinished">Poddruh provozu (nepovinný)</translation>
     </message>
 </context>
 <context>
@@ -11434,7 +11811,7 @@ Restartujte QLog a dokončete obnovu hesel nebo zvolte &quot;Zastavit obnovu hes
         <translation>Člen:</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4802"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4857"/>
         <source>World Wide Flora &amp; Fauna</source>
         <translation>World Wide Flora &amp; Fauna</translation>
     </message>
@@ -11472,7 +11849,7 @@ Restartujte QLog a dokončete obnovu hesel nebo zvolte &quot;Zastavit obnovu hes
         <translation>QSL odeslat přes</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4850"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4905"/>
         <source>Blank</source>
         <translation>Nevyplněno</translation>
     </message>
@@ -11497,7 +11874,7 @@ Restartujte QLog a dokončete obnovu hesel nebo zvolte &quot;Zastavit obnovu hes
         <translation>Stanice</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4782"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4837"/>
         <source>the contacted station&apos;s DARC DOK (District Location Code) (ex. A01)</source>
         <translation>DARC DOK (kód uzemí) (např A01)</translation>
     </message>
@@ -11522,7 +11899,7 @@ Restartujte QLog a dokončete obnovu hesel nebo zvolte &quot;Zastavit obnovu hes
         <translation>Rig</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4851"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4906"/>
         <source> W</source>
         <translation> W</translation>
     </message>
@@ -11537,230 +11914,230 @@ Restartujte QLog a dokončete obnovu hesel nebo zvolte &quot;Zastavit obnovu hes
         <translation> MHz</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="106"/>
-        <location filename="../ui/NewContactWidget.cpp" line="119"/>
-        <location filename="../ui/NewContactWidget.cpp" line="132"/>
-        <source>No</source>
-        <translation>Neodesílat</translation>
-    </message>
-    <message>
         <location filename="../ui/NewContactWidget.cpp" line="107"/>
         <location filename="../ui/NewContactWidget.cpp" line="120"/>
         <location filename="../ui/NewContactWidget.cpp" line="133"/>
-        <source>Yes</source>
-        <translation>Odesláno</translation>
+        <source>No</source>
+        <translation>Neodesílat</translation>
     </message>
     <message>
         <location filename="../ui/NewContactWidget.cpp" line="108"/>
         <location filename="../ui/NewContactWidget.cpp" line="121"/>
         <location filename="../ui/NewContactWidget.cpp" line="134"/>
-        <source>Requested</source>
-        <translation>Vyžádáno</translation>
+        <source>Yes</source>
+        <translation>Odesláno</translation>
     </message>
     <message>
         <location filename="../ui/NewContactWidget.cpp" line="109"/>
         <location filename="../ui/NewContactWidget.cpp" line="122"/>
         <location filename="../ui/NewContactWidget.cpp" line="135"/>
-        <source>Queued</source>
-        <translation>Ve frontě</translation>
+        <source>Requested</source>
+        <translation>Vyžádáno</translation>
     </message>
     <message>
         <location filename="../ui/NewContactWidget.cpp" line="110"/>
         <location filename="../ui/NewContactWidget.cpp" line="123"/>
         <location filename="../ui/NewContactWidget.cpp" line="136"/>
+        <source>Queued</source>
+        <translation>Ve frontě</translation>
+    </message>
+    <message>
+        <location filename="../ui/NewContactWidget.cpp" line="111"/>
+        <location filename="../ui/NewContactWidget.cpp" line="124"/>
+        <location filename="../ui/NewContactWidget.cpp" line="137"/>
         <source>Ignored</source>
         <translation>Ignorovat</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="146"/>
+        <location filename="../ui/NewContactWidget.cpp" line="147"/>
         <source>Bureau</source>
         <translation>Bureau</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="147"/>
+        <location filename="../ui/NewContactWidget.cpp" line="148"/>
         <source>Direct</source>
         <translation>Direct</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="148"/>
+        <location filename="../ui/NewContactWidget.cpp" line="149"/>
         <source>Electronic</source>
         <translation>Elektronicky</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="238"/>
-        <location filename="../ui/NewContactWidget.cpp" line="2036"/>
-        <location filename="../ui/NewContactWidget.cpp" line="2043"/>
+        <location filename="../ui/NewContactWidget.cpp" line="239"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2037"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2044"/>
         <source>QLog Error</source>
         <translation>Chyba QLog</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="238"/>
+        <location filename="../ui/NewContactWidget.cpp" line="239"/>
         <source>Callbook login failed</source>
         <translation>Selhalo přihlášení do Callbooku</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="884"/>
-        <source>Member</source>
-        <translation>Člen</translation>
-    </message>
-    <message>
-        <location filename="../ui/NewContactWidget.cpp" line="956"/>
-        <location filename="../ui/NewContactWidget.cpp" line="984"/>
+        <location filename="../ui/NewContactWidget.cpp" line="957"/>
+        <location filename="../ui/NewContactWidget.cpp" line="985"/>
         <source>QLog Information</source>
         <translation>Informace QLog</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="1015"/>
+        <location filename="../ui/NewContactWidget.cpp" line="1016"/>
         <source>not provided</source>
         <translation>neuvedeno</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2724"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2725"/>
         <source>LP</source>
         <translation>LP</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2787"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2788"/>
         <source>New Entity!</source>
         <translation>Nová země!</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2790"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2791"/>
         <source>New Band!</source>
         <translation>Nové pásmo!</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2793"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2794"/>
         <source>New Mode!</source>
         <translation>Nový druh provozu!</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2796"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2797"/>
         <source>New Band &amp; Mode!</source>
         <translation>Nové pásmo &amp; druh!</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2799"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2800"/>
         <source>New Slot!</source>
         <translation>Nový slot!</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2802"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2803"/>
         <source>Worked</source>
         <translation>Pracováno</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2805"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2806"/>
         <source>Confirmed</source>
         <translation>Potvrzeno</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="3780"/>
+        <location filename="../ui/NewContactWidget.cpp" line="3832"/>
         <source>GE</source>
         <translation>GE</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="3790"/>
+        <location filename="../ui/NewContactWidget.cpp" line="3842"/>
         <source>GM</source>
         <translation>GM</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="3796"/>
+        <location filename="../ui/NewContactWidget.cpp" line="3848"/>
         <source>GA</source>
         <translation>GA</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4124"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4176"/>
         <source> m</source>
         <translation> m</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4577"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4632"/>
         <source>Callbook search is active</source>
         <translation>Hledání v Callbooku je aktivní</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4655"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4710"/>
         <source>Contest ID must be filled in to activate</source>
         <translation>Pro aktivaci je nutné vyplnit Contest ID</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4838"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4893"/>
         <source>It is not the name of the contest but it is an assigned&lt;br&gt;Contest ID (ex. CQ-WW-CW for CQ WW DX Contest (CW)) </source>
         <translation>Není to jméno Contestu ale jeho přiřazené Contest ID (např. CQ-WW-CW pro CQ WW DX Contest (CW)) </translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4853"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4908"/>
         <source>Description of the contacted station&apos;s equipment</source>
         <translation>Popis vybavení kontaktované stanice</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4572"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4627"/>
         <source>Callbook search is inactive</source>
         <translation>Hledání v Callbooku není aktivní</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="77"/>
+        <location filename="../ui/NewContactWidget.cpp" line="78"/>
         <source>Expand/Collapse</source>
         <translation>Rozbalit/sbalit</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="973"/>
+        <location filename="../ui/NewContactWidget.cpp" line="885"/>
+        <source>Memberships</source>
+        <translation type="unfinished">Členství</translation>
+    </message>
+    <message>
+        <location filename="../ui/NewContactWidget.cpp" line="974"/>
         <source>QSO was saved using matching Station Profile &quot;%1&quot;. No Station Profile is active.</source>
         <translation>QSO bylo uloženo s použitím odpovídajícího profilu stanice &quot;%1&quot;. Žádný profil stanice není aktivní.</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="978"/>
+        <location filename="../ui/NewContactWidget.cpp" line="979"/>
         <source>QSO was saved using matching Station Profile &quot;%1&quot;. Active profile is &quot;%2&quot;.</source>
         <translation>QSO bylo uloženo s použitím odpovídajícího profilu stanice &quot;%1&quot;. Aktivní profil je &quot;%2&quot;.</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="1000"/>
+        <location filename="../ui/NewContactWidget.cpp" line="1001"/>
         <source>The external QSO was saved without Station Profile data: received station %1 / %2 matches multiple Station Profiles (%3).</source>
         <translation>Externí QSO bylo uloženo bez údajů z profilu stanice: přijatá stanice %1 / %2 odpovídá více profilům stanice (%3).</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="1009"/>
+        <location filename="../ui/NewContactWidget.cpp" line="1010"/>
         <source>The external QSO was saved without Station Profile data because no matching Station Profile was found.</source>
         <translation>Externí QSO bylo uloženo bez údajů z profilu stanice, protože nebyl nalezen žádný odpovídající profil stanice.</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="1018"/>
+        <location filename="../ui/NewContactWidget.cpp" line="1019"/>
         <source>The external QSO was saved without Station Profile data: received station %1 / %2 does not match active Station Profile &quot;%3&quot; (%4 / %5).</source>
         <translation>Externí QSO bylo uloženo bez údajů z profilu stanice: přijatá stanice %1 / %2 neodpovídá aktivnímu profilu stanice &quot;%3&quot; (%4 / %5).</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2037"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2038"/>
         <source>TX Frequency or Band must be filled</source>
         <translation>TX Frekvence nebo Pásmo musí být vyplněno</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2044"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2045"/>
         <source>RX Frequency or Band must be filled</source>
         <translation>Musí být vyplněna RX frekvence nebo pásmo</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2645"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2646"/>
         <source>QLog Warning</source>
         <translation>Upozornění QLog</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2646"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2647"/>
         <source>An exact RX frequency is required to add a Bandmap mark</source>
         <translation>Pro přidání značky do Bandmapy je vyžadována přesná RX frekvence</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4779"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4834"/>
         <source>two or four adjacent Maidenhead grid locators, each four characters long, (ex. EN98,FM08,EM97,FM07)</source>
         <translation>dva nebo čtyři sousední lokátory, každý o délce čtyř znaků (např. EN98,FM08,EM97,FM07)</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4806"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4861"/>
         <source>Special Activity Group</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4810"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4865"/>
         <source>Special Activity Group Information</source>
         <translation></translation>
     </message>
@@ -12018,7 +12395,7 @@ Pole můžete nechat prázdná a nastavit je později v Nastavení.</translation
 <context>
     <name>QCoreApplication</name>
     <message>
-        <location filename="../core/main.cpp" line="513"/>
+        <location filename="../core/main.cpp" line="514"/>
         <source>QLog Help</source>
         <translation>QLog Help</translation>
     </message>
@@ -12038,30 +12415,30 @@ Pole můžete nechat prázdná a nastavit je později v Nastavení.</translation
         <location filename="../core/MembershipQE.cpp" line="212"/>
         <location filename="../core/MembershipQE.cpp" line="339"/>
         <location filename="../core/MembershipQE.cpp" line="346"/>
-        <location filename="../ui/ExportDialog.cpp" line="213"/>
+        <location filename="../ui/ExportDialog.cpp" line="214"/>
         <location filename="../ui/ImportDialog.cpp" line="344"/>
-        <location filename="../ui/MainWindow.cpp" line="786"/>
-        <location filename="../ui/MainWindow.cpp" line="799"/>
-        <location filename="../ui/MainWindow.cpp" line="809"/>
-        <location filename="../ui/NewContactWidget.cpp" line="1739"/>
-        <location filename="../ui/SettingsDialog.cpp" line="823"/>
-        <location filename="../ui/SettingsDialog.cpp" line="848"/>
-        <location filename="../ui/SettingsDialog.cpp" line="857"/>
-        <location filename="../ui/SettingsDialog.cpp" line="868"/>
-        <location filename="../ui/SettingsDialog.cpp" line="986"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1005"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1365"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1727"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1800"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1845"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2030"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2038"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2045"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2054"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2062"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2069"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2076"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2551"/>
+        <location filename="../ui/MainWindow.cpp" line="864"/>
+        <location filename="../ui/MainWindow.cpp" line="877"/>
+        <location filename="../ui/MainWindow.cpp" line="887"/>
+        <location filename="../ui/NewContactWidget.cpp" line="1740"/>
+        <location filename="../ui/SettingsDialog.cpp" line="813"/>
+        <location filename="../ui/SettingsDialog.cpp" line="838"/>
+        <location filename="../ui/SettingsDialog.cpp" line="847"/>
+        <location filename="../ui/SettingsDialog.cpp" line="858"/>
+        <location filename="../ui/SettingsDialog.cpp" line="976"/>
+        <location filename="../ui/SettingsDialog.cpp" line="995"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1373"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1735"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1808"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1868"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2053"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2061"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2068"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2077"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2085"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2092"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2099"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2574"/>
         <source>QLog Warning</source>
         <translation>Upozornění QLog</translation>
     </message>
@@ -12108,53 +12485,53 @@ Pole můžete nechat prázdná a nastavit je později v Nastavení.</translation
         <translation>Síťová chyba. Nepovedlo se stáhnout Club List pro</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="605"/>
+        <location filename="../core/main.cpp" line="606"/>
         <location filename="../ui/AlertRuleDetail.cpp" line="327"/>
-        <location filename="../ui/KSTChatWidget.cpp" line="311"/>
-        <location filename="../ui/NewContactWidget.cpp" line="2022"/>
-        <location filename="../ui/QSOFilterDetail.cpp" line="488"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1013"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1022"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="312"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2023"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="497"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1003"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1012"/>
         <source>QLog Error</source>
         <translation>Chyba QLog</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="606"/>
+        <location filename="../core/main.cpp" line="607"/>
         <source>QLog is already running</source>
         <translation>QLog již běží</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="750"/>
+        <location filename="../ui/DxWidget.cpp" line="801"/>
         <source>DXC Server Name Error</source>
         <translation>Chyba jména DXC Serveru</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="751"/>
+        <location filename="../ui/DxWidget.cpp" line="802"/>
         <source>DXC Server address must be in format&lt;p&gt;&lt;b&gt;[username@]hostname:port&lt;/b&gt; (ex. hamqth.com:7300)&lt;/p&gt;</source>
         <translation>Adresa DXC Serveru musí být ve formátu &lt;p&gt;&lt;b&gt;[uživatel@]hostname:port&lt;/b&gt; (např. hamqth.com:7300)&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1185"/>
+        <location filename="../ui/DxWidget.cpp" line="1236"/>
         <source>DX Cluster Password</source>
         <translation>DX Cluster heslo</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1186"/>
+        <location filename="../ui/DxWidget.cpp" line="1237"/>
         <source>Invalid Password</source>
         <translation>Nesprávné heslo</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1356"/>
+        <location filename="../ui/DxWidget.cpp" line="1407"/>
         <source>DXC Server Connection Error</source>
         <translation>Chyba připojení k DXC serveru</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="1740"/>
+        <location filename="../ui/NewContactWidget.cpp" line="1741"/>
         <source>The fields &lt;b&gt;%0&lt;/b&gt; will not be saved because the &lt;b&gt;%1&lt;/b&gt; is not filled.</source>
         <translation>Pole &lt;b&gt;%0&lt;/b&gt; nebudou uložena, protože &lt;b&gt;%1&lt;/b&gt; není vyplněno.</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2023"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2024"/>
         <source>Your callsign is empty. Please, set your Station Profile</source>
         <translation>Vaše značka není vyplněna. Prosím, nastavte Profil Stanice</translation>
     </message>
@@ -12164,7 +12541,7 @@ Pole můžete nechat prázdná a nastavit je později v Nastavení.</translation
         <location filename="../ui/AlertRuleDetail.cpp" line="126"/>
         <location filename="../ui/AlertRuleDetail.cpp" line="133"/>
         <location filename="../ui/KSTHighlightRuleDetail.cpp" line="143"/>
-        <location filename="../ui/QSOFilterDetail.cpp" line="481"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="490"/>
         <source>QLog Info</source>
         <translation>QLog Info</translation>
     </message>
@@ -12195,98 +12572,98 @@ Pole můžete nechat prázdná a nastavit je později v Nastavení.</translation
     </message>
     <message>
         <location filename="../ui/KSTHighlightRuleDetail.cpp" line="144"/>
-        <location filename="../ui/QSOFilterDetail.cpp" line="482"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="491"/>
         <source>Filter name is already exists.</source>
         <translation>Filtr s tímto jménem již existuje.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="824"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2552"/>
+        <location filename="../ui/SettingsDialog.cpp" line="814"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2575"/>
         <source>Please, define at least one Station Locations Profile</source>
         <translation>Prosím, definujte alespoň jeden Profil Stanice</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="858"/>
+        <location filename="../ui/SettingsDialog.cpp" line="848"/>
         <source>WSJTX Multicast is enabled but the Address is not a multicast address.</source>
         <translation>WSJTX Multicast je aktivní ale adresa není multicast IP adresa.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="869"/>
+        <location filename="../ui/SettingsDialog.cpp" line="859"/>
         <source>Loop detected. Raw UDP forward uses the same port as the WSJT-X receiving port.</source>
         <translation>Zjištěna smyčka. Raw UDP přesměrování používá stejný port jako příjem WSJT-X.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="987"/>
+        <location filename="../ui/SettingsDialog.cpp" line="977"/>
         <source>Rig port must be a valid COM port.&lt;br&gt;For Windows use COMxx, for unix-like OS use a path to device</source>
         <translation>Port musí být platný COM port.&lt;br&gt;Použijte COMxx pro Windows, pro ostatní cestu k souboru zařízení</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="1006"/>
+        <location filename="../ui/SettingsDialog.cpp" line="996"/>
         <source>Rig PTT port must be a valid COM port.&lt;br&gt;For Windows use COMxx, for unix-like OS use a path to device</source>
         <translation>PTT Port musí být platný COM port.&lt;br&gt;Použijte COMxx pro Windows, pro ostatní cestu k souboru zařízení</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="1014"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1004"/>
         <source>&lt;b&gt;TX Range&lt;/b&gt;: Max Frequency must not be 0.</source>
         <translation>&lt;b&gt;Rozsah TX&lt;/b&gt;: Koncová frekvence nesmí být 0.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="1023"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1013"/>
         <source>&lt;b&gt;TX Range&lt;/b&gt;: Max Frequency must not be under Min Frequency.</source>
         <translation>&lt;b&gt;Rozsah TX&lt;/b&gt;: Koncová frekvence nesmí být menší než počáteční.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="1366"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1374"/>
         <source>Rotator port must be a valid COM port.&lt;br&gt;For Windows use COMxx, for unix-like OS use a path to device</source>
         <translation>Port musí být platný COM port.&lt;br&gt;Použijte COMxx pro Windows, pro ostatní cestu k souboru zařízení</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="1728"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1736"/>
         <source>CW Keyer port must be a valid COM port.&lt;br&gt;For Windows use COMxx, for unix-like OS use a path to device</source>
         <translation>Port musí být platný COM port.&lt;br&gt;Použijte COMxx pro Windows, pro ostatní cestu k souboru zařízení</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="1801"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1809"/>
         <source>Cannot change the CW Keyer Model to &lt;b&gt;Morse over CAT&lt;/b&gt;&lt;br&gt;No Morse over CAT support for Rig(s) &lt;b&gt;%1&lt;/b&gt;</source>
         <translation>Nelze změnit Model klíče na &lt;b&gt;Morse over CAT&lt;/b&gt;&lt;br&gt;Nasledující zařízení nepodporuji Morse over CAT support &lt;b&gt;%1&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="1846"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1869"/>
         <source>Cannot delete the CW Keyer Profile&lt;br&gt;The CW Key Profile is used by Rig(s): &lt;b&gt;%1&lt;/b&gt;</source>
         <translation>Nelze vymazat Profil Klíče&lt;br&gt;Profil je pouzívám temito zařízeními:&lt;b&gt;%1&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2039"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2062"/>
         <source>Operator Callsign has an invalid format</source>
         <translation>Značka operátora ma chybý format</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2046"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2069"/>
         <source>Gridsquare has an invalid format</source>
         <translation>Lokátor má chybný formát</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2055"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2078"/>
         <source>VUCC Grids have an invalid format (must be 2 or 4 Gridsquares separated by &apos;,&apos;)</source>
         <translation>VUCC lokátor má neplatný formát (musí být 2 nebo 4 lokátory oddělené &apos;,&apos;)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2063"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2086"/>
         <source>Country must not be empty</source>
         <translation>Zěme nesmí být prázdná</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2070"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2093"/>
         <source>CQZ must not be empty</source>
         <translation>CQZ nesmí být prázdné</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2077"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2100"/>
         <source>ITU must not be empty</source>
         <translation>ITU nesmí být prázdné</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2031"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2054"/>
         <source>Callsign has an invalid format</source>
         <translation>Značka má chybný formát</translation>
     </message>
@@ -12296,18 +12673,18 @@ Pole můžete nechat prázdná a nastavit je později v Nastavení.</translation
         <translation>Jméno souboru je zprázdné</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="366"/>
-        <location filename="../ui/ExportDialog.cpp" line="369"/>
+        <location filename="../ui/ExportDialog.cpp" line="367"/>
+        <location filename="../ui/ExportDialog.cpp" line="370"/>
         <source>QLog Information</source>
         <translation>Informace QLog</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="367"/>
+        <location filename="../ui/ExportDialog.cpp" line="368"/>
         <source>Exported.</source>
         <translation>Exportováno.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/ExportDialog.cpp" line="370"/>
+        <location filename="../ui/ExportDialog.cpp" line="371"/>
         <source>Exported %n contact(s).</source>
         <translation>
             <numerusform>Exportován %n kontakt.</numerusform>
@@ -12316,27 +12693,27 @@ Pole můžete nechat prázdná a nastavit je později v Nastavení.</translation
         </translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="787"/>
+        <location filename="../ui/MainWindow.cpp" line="865"/>
         <source>&lt;b&gt;Rig Error:&lt;/b&gt; </source>
         <translation>&lt;b&gt;Chyba Rig:&lt;/b&gt; </translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="800"/>
+        <location filename="../ui/MainWindow.cpp" line="878"/>
         <source>&lt;b&gt;Rotator Error:&lt;/b&gt; </source>
         <translation>&lt;b&gt;Chyba Rotátoru:&lt;/b&gt; </translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="810"/>
+        <location filename="../ui/MainWindow.cpp" line="888"/>
         <source>&lt;b&gt;CW Keyer Error:&lt;/b&gt; </source>
         <translation>&lt;b&gt;Chyba CW Klíče:&lt;/b&gt; </translation>
     </message>
     <message>
-        <location filename="../ui/KSTChatWidget.cpp" line="312"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="313"/>
         <source>Chat Error: </source>
         <translation>Chyba v Chatu: </translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.cpp" line="489"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="498"/>
         <source>Cannot update QSO Filter Conditions</source>
         <translation>Nelze aktualizovat QSO Filter</translation>
     </message>
@@ -12344,172 +12721,172 @@ Pole můžete nechat prázdná a nastavit je později v Nastavení.</translation
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1319"/>
+        <location filename="../ui/DxWidget.cpp" line="1370"/>
         <source>Cannot connect to DXC Server &lt;p&gt;Reason &lt;b&gt;: </source>
         <translation>Nelse se připojit k DXC serveru &lt;p&gt;Důvod &lt;b&gt;: </translation>
     </message>
     <message>
         <location filename="../rig/drivers/TCIRigDrv.cpp" line="412"/>
         <location filename="../service/kstchat/KSTChat.cpp" line="569"/>
-        <location filename="../ui/DxWidget.cpp" line="1326"/>
+        <location filename="../ui/DxWidget.cpp" line="1377"/>
         <source>Connection Refused</source>
         <translation>Spojení odmítnuto</translation>
     </message>
     <message>
         <location filename="../rig/drivers/TCIRigDrv.cpp" line="416"/>
         <location filename="../service/kstchat/KSTChat.cpp" line="572"/>
-        <location filename="../ui/DxWidget.cpp" line="1329"/>
+        <location filename="../ui/DxWidget.cpp" line="1380"/>
         <source>Host closed the connection</source>
         <translation>Server uzavřel spojení</translation>
     </message>
     <message>
         <location filename="../rig/drivers/TCIRigDrv.cpp" line="421"/>
         <location filename="../service/kstchat/KSTChat.cpp" line="577"/>
-        <location filename="../ui/DxWidget.cpp" line="1334"/>
+        <location filename="../ui/DxWidget.cpp" line="1385"/>
         <source>Host not found</source>
         <translation>Server nenalezen</translation>
     </message>
     <message>
         <location filename="../rig/drivers/TCIRigDrv.cpp" line="424"/>
         <location filename="../service/kstchat/KSTChat.cpp" line="580"/>
-        <location filename="../ui/DxWidget.cpp" line="1337"/>
+        <location filename="../ui/DxWidget.cpp" line="1388"/>
         <source>Timeout</source>
         <translation>Timeout</translation>
     </message>
     <message>
         <location filename="../rig/drivers/TCIRigDrv.cpp" line="428"/>
         <location filename="../service/kstchat/KSTChat.cpp" line="585"/>
-        <location filename="../ui/DxWidget.cpp" line="1341"/>
+        <location filename="../ui/DxWidget.cpp" line="1392"/>
         <source>Network Error</source>
         <translation>Chyba sítě</translation>
     </message>
     <message>
         <location filename="../rig/drivers/TCIRigDrv.cpp" line="431"/>
         <location filename="../service/kstchat/KSTChat.cpp" line="589"/>
-        <location filename="../ui/DxWidget.cpp" line="1344"/>
+        <location filename="../ui/DxWidget.cpp" line="1395"/>
         <source>Internal Error</source>
         <translation>Interní Chyba</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="376"/>
+        <location filename="../core/main.cpp" line="377"/>
         <source>DXCC Entities</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="377"/>
+        <location filename="../core/main.cpp" line="378"/>
         <source>ClubLog DXCC</source>
         <translation type="unfinished">ClubLog DXCC</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="378"/>
+        <location filename="../core/main.cpp" line="379"/>
         <source>Sats Info</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="379"/>
+        <location filename="../core/main.cpp" line="380"/>
         <source>SOTA Summits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="380"/>
+        <location filename="../core/main.cpp" line="381"/>
         <source>WWFF Records</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="381"/>
+        <location filename="../core/main.cpp" line="382"/>
         <source>IOTA Records</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="382"/>
+        <location filename="../core/main.cpp" line="383"/>
         <source>POTA Records</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="383"/>
+        <location filename="../core/main.cpp" line="384"/>
         <source>Membership Directory Records</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="384"/>
+        <location filename="../core/main.cpp" line="385"/>
         <source>List of Values</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="406"/>
+        <location filename="../core/main.cpp" line="407"/>
         <source>Updating %1</source>
         <translation type="unfinished">Aktualizace %1</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="431"/>
+        <location filename="../core/main.cpp" line="432"/>
         <source>Updating External Resources</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="432"/>
+        <location filename="../core/main.cpp" line="433"/>
         <source>Updating %1…</source>
         <translation type="unfinished">Aktualizace %1…</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="469"/>
+        <location filename="../core/main.cpp" line="470"/>
         <source>QLog Warning</source>
         <translation type="unfinished">Upozornění QLog</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="470"/>
+        <location filename="../core/main.cpp" line="471"/>
         <source>Could not update these reference lists: %1. Existing data have been kept.</source>
         <translation type="unfinished">Nepodařilo se aktualizovat tyto číselníky: %1. Stávající data byla zachována.</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="619"/>
+        <location filename="../core/main.cpp" line="624"/>
         <source>Importing Database</source>
         <translation>Importuji databázi</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="620"/>
+        <location filename="../core/main.cpp" line="625"/>
         <source>Opening Database</source>
         <translation>Načítání Databáze</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="630"/>
+        <location filename="../core/main.cpp" line="635"/>
         <source>Open Logbook</source>
         <translation type="unfinished">Otevřít deník</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="634"/>
-        <location filename="../core/main.cpp" line="656"/>
+        <location filename="../core/main.cpp" line="639"/>
+        <location filename="../core/main.cpp" line="661"/>
         <source>Unpack Data &amp; Settings</source>
         <translation type="unfinished">Rozbalit data a nastavení</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="637"/>
+        <location filename="../core/main.cpp" line="642"/>
         <source>The import has not been completed. You can retry it, or cancel it and start QLog without importing the prepared database.</source>
         <translation type="unfinished">Import nebyl dokončen. Můžete jej zkusit znovu nebo jej zrušit a spustit QLog bez importu připravené databáze.</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="638"/>
-        <location filename="../core/main.cpp" line="663"/>
+        <location filename="../core/main.cpp" line="643"/>
+        <location filename="../core/main.cpp" line="668"/>
         <source>Retry</source>
         <translation type="unfinished">Zkusit znovu</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="639"/>
+        <location filename="../core/main.cpp" line="644"/>
         <source>Cancel Import and Start QLog</source>
         <translation type="unfinished">Zrušit import a spustit QLog</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="640"/>
-        <location filename="../core/main.cpp" line="666"/>
+        <location filename="../core/main.cpp" line="645"/>
+        <location filename="../core/main.cpp" line="671"/>
         <source>Exit QLog</source>
         <translation type="unfinished">Ukončit QLog</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="648"/>
+        <location filename="../core/main.cpp" line="653"/>
         <source>Cancel Unpacking</source>
         <translation type="unfinished">Zrušit rozbalování</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="659"/>
+        <location filename="../core/main.cpp" line="664"/>
         <source>You can continue logging and decide again at the next startup. Packing or unpacking data and settings remains unavailable until recovery is finished or stopped.
 
 Retrying recovery may overwrite passwords changed manually. Stopping recovery keeps the current passwords; missing passwords must be entered manually, and old passwords may remain stored.</source>
@@ -12518,122 +12895,122 @@ Retrying recovery may overwrite passwords changed manually. Stopping recovery ke
 Opakování obnovy může přepsat ručně změněná hesla. Zastavení obnovy zachová aktuální hesla; chybějící hesla je nutné zadat ručně a stará hesla mohou zůstat uložená.</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="664"/>
+        <location filename="../core/main.cpp" line="669"/>
         <source>Continue Logging</source>
         <translation type="unfinished">Pokračovat ve vedení deníku</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="665"/>
+        <location filename="../core/main.cpp" line="670"/>
         <source>Stop Password Recovery</source>
         <translation type="unfinished">Zastavit obnovu hesel</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="682"/>
+        <location filename="../core/main.cpp" line="687"/>
         <source>QLog Error</source>
         <translation type="unfinished">Chyba QLog</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="682"/>
+        <location filename="../core/main.cpp" line="687"/>
         <source>Could not complete reference-list initialization.</source>
         <translation type="unfinished">Nepodařilo se dokončit inicializaci číselníků.</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="687"/>
+        <location filename="../core/main.cpp" line="692"/>
         <source>Starting Application</source>
         <translation>Start aplikace</translation>
     </message>
     <message>
-        <location filename="../data/RigProfile.cpp" line="299"/>
+        <location filename="../data/RigProfile.cpp" line="309"/>
         <source>My Rig</source>
         <translation>Můj Rig</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="240"/>
+        <location filename="../data/StationProfile.cpp" line="222"/>
         <source>Logging Station Callsign</source>
         <translation>Značka logující stanice</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="241"/>
+        <location filename="../data/StationProfile.cpp" line="223"/>
         <source>My Gridsquare</source>
         <translation>Můj lokátor</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="242"/>
+        <location filename="../data/StationProfile.cpp" line="224"/>
         <source>Operator Name</source>
         <translation>Jméno operátora</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="243"/>
+        <location filename="../data/StationProfile.cpp" line="225"/>
         <source>Operator Callsign</source>
         <translation>Značka operátora</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="244"/>
+        <location filename="../data/StationProfile.cpp" line="226"/>
         <source>My City</source>
         <translation>Mé město</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="245"/>
+        <location filename="../data/StationProfile.cpp" line="227"/>
         <source>My Country</source>
         <translation>Moje země</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="246"/>
+        <location filename="../data/StationProfile.cpp" line="228"/>
         <source>My County</source>
         <translation>Můj okres</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="247"/>
+        <location filename="../data/StationProfile.cpp" line="229"/>
         <source>My IOTA</source>
         <translation>Moje IOTA</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="248"/>
+        <location filename="../data/StationProfile.cpp" line="230"/>
         <source>My SOTA</source>
         <translation>Má SOTA</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="249"/>
+        <location filename="../data/StationProfile.cpp" line="231"/>
         <source>My Special Interest Activity</source>
         <translation>Má SIG</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="250"/>
+        <location filename="../data/StationProfile.cpp" line="232"/>
         <source>My Spec. Interes Activity Info</source>
         <translation>Mé SIG Info</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="251"/>
+        <location filename="../data/StationProfile.cpp" line="233"/>
         <source>My VUCC Grids</source>
         <translation>Mé VUCC lokátory</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="252"/>
+        <location filename="../data/StationProfile.cpp" line="234"/>
         <source>My WWFF</source>
         <translation>Můj WWFF</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="253"/>
+        <location filename="../data/StationProfile.cpp" line="235"/>
         <source>My POTA Ref</source>
         <translation>Má POTA</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="254"/>
+        <location filename="../data/StationProfile.cpp" line="236"/>
         <source>My DARC DOK</source>
         <translation>Můj DARC DOK</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="255"/>
+        <location filename="../data/StationProfile.cpp" line="237"/>
         <source>My ITU</source>
         <translation>Moje ITU</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="256"/>
+        <location filename="../data/StationProfile.cpp" line="238"/>
         <source>My CQZ</source>
         <translation>Moje CQZ</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="257"/>
+        <location filename="../data/StationProfile.cpp" line="239"/>
         <source>My DXCC</source>
         <translation>Moje DXCC</translation>
     </message>
@@ -13405,6 +13782,41 @@ Import je dokončen. Pro opakování čištění restartujte aplikaci.</translat
         <source>Cannot release the QLog instance semaphore: %1</source>
         <translation type="unfinished">Nelze uvolnit semafor instance QLog: %1</translation>
     </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationContext.cpp" line="69"/>
+        <source>Cannot read the frequency bands.</source>
+        <translation type="unfinished">Nelze načíst kmitočtová pásma.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationContext.cpp" line="110"/>
+        <source>Cannot read the values used to check QSO fields.</source>
+        <translation type="unfinished">Nelze načíst hodnoty pro kontrolu polí QSO.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationContext.cpp" line="122"/>
+        <source>Cannot finish reading the values used to check QSO fields.</source>
+        <translation type="unfinished">Nelze dokončit načítání hodnot pro kontrolu polí QSO.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationContext.cpp" line="137"/>
+        <source>Cannot read the propagation modes.</source>
+        <translation type="unfinished">Nelze načíst způsoby šíření.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationContext.cpp" line="138"/>
+        <source>The values used to check QSO fields are missing.</source>
+        <translation type="unfinished">Chybí hodnoty pro kontrolu polí QSO.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationContext.cpp" line="141"/>
+        <source>%1 references were not checked: the local catalog is empty.</source>
+        <translation type="unfinished">Reference %1 nebyly zkontrolovány: místní katalog je prázdný.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationContext.cpp" line="196"/>
+        <source>Cannot read the modes and submodes.</source>
+        <translation type="unfinished">Nelze načíst druhy a poddruhy provozu.</translation>
+    </message>
 </context>
 <context>
     <name>QRZCallbook</name>
@@ -13731,7 +14143,7 @@ Import je dokončen. Pro opakování čištění restartujte aplikaci.</translat
     </message>
     <message>
         <location filename="../ui/QSLPrintLabelDialog.ui" line="335"/>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="61"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="62"/>
         <source>QSL Card</source>
         <translation>QSL lístek</translation>
     </message>
@@ -13963,193 +14375,193 @@ Import je dokončen. Pro opakování čištění restartujte aplikaci.</translat
         <translation>(název sloupce DB)</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.ui" line="1420"/>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1141"/>
+        <location filename="../ui/QSLPrintLabelDialog.ui" line="1423"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1150"/>
         <source>No matching QSOs found</source>
         <translation>Nebyla nalezena žádná odpovídající QSO</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.ui" line="1520"/>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1180"/>
+        <location filename="../ui/QSLPrintLabelDialog.ui" line="1523"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1189"/>
         <source>Page 0 of 0</source>
         <translation>Stránka 0 z 0</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.ui" line="1573"/>
+        <location filename="../ui/QSLPrintLabelDialog.ui" line="1576"/>
         <source>Labels: 0 (0 pages)</source>
         <translation>Štítky: 0 (0 stránek)</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.ui" line="1596"/>
+        <location filename="../ui/QSLPrintLabelDialog.ui" line="1599"/>
         <source>Print</source>
         <translation>Tisk</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.ui" line="1626"/>
+        <location filename="../ui/QSLPrintLabelDialog.ui" line="1629"/>
         <source>Export as PDF</source>
         <translation>Exportovat jako PDF</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.ui" line="1656"/>
+        <location filename="../ui/QSLPrintLabelDialog.ui" line="1659"/>
         <source>Export as Images</source>
         <translation>Export obrázků</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="60"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="61"/>
         <source>Label Sheet</source>
         <translation>List štítků</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="68"/>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="74"/>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="343"/>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="402"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="69"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="75"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="352"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="411"/>
         <source>Custom</source>
         <translation>Vlastní</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="634"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="643"/>
         <source>Empty</source>
         <translation>Prázdné</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="617"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="626"/>
         <source>QSOs matching this station profile</source>
         <translation>QSO odpovídající tomuto profilu stanice</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="63"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="64"/>
         <source>Callsign</source>
         <translation type="unfinished">Značka</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="64"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="65"/>
         <source>QSL Route</source>
         <translation type="unfinished">Směrování QSL</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="761"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="770"/>
         <source>Select Label Text Color</source>
         <translation>Vybrat barvu textu štítku</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="777"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="786"/>
         <source>Select Label Background Color</source>
         <translation>Vybrat barvu pozadí štítku</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="792"/>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="802"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="801"/>
         <location filename="../ui/QSLPrintLabelDialog.cpp" line="811"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="820"/>
         <source>Select QSL Card Background</source>
         <translation>Vybrat pozadí QSL lístku</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="794"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="803"/>
         <source>Images (*.png *.jpg *.jpeg *.bmp)</source>
         <translation>Obrázky (*.png *.jpg *.jpeg *.bmp)</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="803"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="812"/>
         <source>Cannot read selected image file.</source>
         <translation>Nelze přečíst vybraný soubor obrázku.</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="812"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="821"/>
         <source>Selected file is not a valid image.</source>
         <translation>Vybraný soubor není platný obrázek.</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1055"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1064"/>
         <source>Loading QSOs...</source>
         <translation type="unfinished">Načítání QSO...</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1057"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1066"/>
         <source>Updating labels...</source>
         <translation type="unfinished">Aktualizace štítků...</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1117"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1126"/>
         <source>Cards: %1 (%2 pages)</source>
         <translation>Lístky: %1 (%2 stran)</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1121"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1130"/>
         <source>Labels: %1 (%2 pages)</source>
         <translation>Štítky: %1 (%2 stránek)</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1139"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1148"/>
         <source>The QSL card does not fit on the selected page size</source>
         <translation>QSL lístek se nevejde na vybranou velikost stránky</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1178"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1187"/>
         <source>Page %1 of %2</source>
         <translation>Stránka %1 z %2</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1218"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1227"/>
         <source>Print Failed</source>
         <translation type="unfinished">Tisk se nezdařil</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1218"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1227"/>
         <source>Cannot print QSLs. QSOs were not marked as sent.</source>
         <translation type="unfinished">Nelze vytisknout QSL. U QSO nebylo označeno odeslání QSL.</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1233"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1242"/>
         <source>Export PDF</source>
         <translation>Export PDF</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1235"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1244"/>
         <source>PDF Files (*.pdf)</source>
         <translation>Soubory PDF (*.pdf)</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1248"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1257"/>
         <source>Cannot create the QSL PDF export %1:
 %2</source>
         <translation type="unfinished">Nelze vytvořit export QSL do PDF %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1250"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1259"/>
         <source>Cannot render the QSL PDF export %1:
 %2</source>
         <translation type="unfinished">Nelze vykreslit export QSL do PDF %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1251"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1260"/>
         <source>The QSL pages could not be rendered.</source>
         <translation type="unfinished">Stránky QSL se nepodařilo vykreslit.</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1253"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1262"/>
         <source>Cannot finish writing the QSL PDF export %1:
 %2</source>
         <translation type="unfinished">Nelze dokončit zápis exportu QSL do PDF %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1255"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1264"/>
         <source>Cannot save the completed QSL PDF export as %1:
 %2</source>
         <translation type="unfinished">Nelze uložit dokončený export QSL do PDF jako %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1259"/>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1270"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1268"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1279"/>
         <source>Export QSL PDF</source>
         <translation type="unfinished">Export QSL do PDF</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1260"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1269"/>
         <source>%1
 
 QSOs were not marked as sent.</source>
@@ -14158,50 +14570,50 @@ QSOs were not marked as sent.</source>
 QSO nebyla označena jako odeslaná.</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1271"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1280"/>
         <source>Cannot complete the QSL PDF output %1. QSOs were not marked as sent.</source>
         <translation type="unfinished">Nelze dokončit výstup QSL do souboru PDF %1. QSO nebyla označena jako odeslaná.</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1287"/>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1314"/>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1363"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1296"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1323"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1372"/>
         <source>Export QSL Card Images</source>
         <translation>Export obrázků QSL lístků</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1315"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1324"/>
         <source>Some image files already exist. Overwrite them?</source>
         <translation>Některé soubory obrázků již existují. Přepsat je?</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1334"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1343"/>
         <source>Cannot render the QSL card image %1.</source>
         <translation type="unfinished">Nelze vykreslit obrázek QSL lístku %1.</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1341"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1350"/>
         <source>Cannot create the rendered QSL card image file %1:
 %2</source>
         <translation type="unfinished">Nelze vytvořit soubor %1 s vykresleným obrázkem QSL lístku:
 %2</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1350"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1359"/>
         <source>Cannot write the rendered QSL card image as JPEG %1:
 %2</source>
         <translation type="unfinished">Nelze zapsat vykreslený obrázek QSL lístku ve formátu JPEG do %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1356"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1365"/>
         <source>Cannot finish writing the rendered QSL card image %1:
 %2</source>
         <translation type="unfinished">Nelze dokončit zápis vykresleného obrázku QSL lístku %1:
 %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1369"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1378"/>
         <source>Exported %n QSL card image(s).</source>
         <translation>
             <numerusform>Exportováno %n obrázků QSL lístků.</numerusform>
@@ -14210,7 +14622,7 @@ QSO nebyla označena jako odeslaná.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1375"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1384"/>
         <source>Exported %1 of %2 QSL card images.
 
 %3
@@ -14223,12 +14635,12 @@ QSOs were not marked as sent.</source>
 QSO nebyla označena jako odeslaná.</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1386"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1395"/>
         <source>Mark as Sent</source>
         <translation>Označit jako odeslané</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1387"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1396"/>
         <source>Mark printed/exported QSOs as sent?</source>
         <translation>Označit vytištěná/exportovaná QSO jako odeslaná?</translation>
     </message>
@@ -14258,797 +14670,836 @@ QSO nebyla označena jako odeslaná.</translation>
 <context>
     <name>QSODetailDialog</name>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="507"/>
+        <location filename="../ui/QSODetailDialog.ui" line="511"/>
         <source>Frequency</source>
         <translation>Frekvence</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="57"/>
-        <location filename="../ui/QSODetailDialog.ui" line="76"/>
+        <location filename="../ui/QSODetailDialog.ui" line="61"/>
+        <location filename="../ui/QSODetailDialog.ui" line="80"/>
         <source>dd/MM/yyyy HH:mm:ss</source>
         <translation>dd/MM/yyyy HH:mm:ss</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="211"/>
+        <location filename="../ui/QSODetailDialog.ui" line="215"/>
         <source>Time On</source>
         <translation>Čas od</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="224"/>
+        <location filename="../ui/QSODetailDialog.ui" line="228"/>
         <source>Time Off</source>
         <translation>Čas do</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="394"/>
+        <location filename="../ui/QSODetailDialog.ui" line="398"/>
         <source>TX: </source>
         <translation>TX: </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="419"/>
+        <location filename="../ui/QSODetailDialog.ui" line="423"/>
         <source> MHz</source>
         <translation> MHz</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="451"/>
+        <location filename="../ui/QSODetailDialog.ui" line="455"/>
         <source>RX: </source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="413"/>
-        <location filename="../ui/QSODetailDialog.ui" line="467"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1671"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1738"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1871"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1909"/>
-        <location filename="../ui/QSODetailDialog.ui" line="2075"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="275"/>
+        <location filename="../ui/QSODetailDialog.ui" line="417"/>
+        <location filename="../ui/QSODetailDialog.ui" line="471"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1675"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1742"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1879"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1917"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2087"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="270"/>
         <source>Blank</source>
         <translation>Nevyplněno</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="377"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1391"/>
+        <location filename="../ui/QSODetailDialog.ui" line="381"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1395"/>
         <source>Callsign</source>
         <translation>Značka</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="193"/>
+        <location filename="../ui/QSODetailDialog.ui" line="197"/>
         <source>Mode</source>
         <translation>Druh provozu</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="177"/>
+        <location filename="../ui/QSODetailDialog.ui" line="181"/>
         <source>RSTs</source>
         <translation>RSTs</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="184"/>
+        <location filename="../ui/QSODetailDialog.ui" line="188"/>
         <source>RSTr</source>
         <translation>RSTr</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="530"/>
+        <location filename="../ui/QSODetailDialog.ui" line="534"/>
         <source>Band</source>
         <translation>Pásmo</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="559"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1491"/>
+        <location filename="../ui/QSODetailDialog.ui" line="563"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1495"/>
         <source>QTH</source>
         <translation>QTH</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="566"/>
+        <location filename="../ui/QSODetailDialog.ui" line="570"/>
         <source>Name</source>
         <translation>Jméno</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="602"/>
+        <location filename="../ui/QSODetailDialog.ui" line="606"/>
         <source>Comment</source>
         <translation>Komentář</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="645"/>
+        <location filename="../ui/QSODetailDialog.ui" line="649"/>
         <source>My Notes</source>
         <translation>Mé poznámky</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="704"/>
+        <location filename="../ui/QSODetailDialog.ui" line="708"/>
         <source>about:blank</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="729"/>
+        <location filename="../ui/QSODetailDialog.ui" line="733"/>
         <source>&amp;Details</source>
         <translation>&amp;Detaily</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="740"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1411"/>
+        <location filename="../ui/QSODetailDialog.ui" line="744"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1415"/>
         <source>Country</source>
         <translation>Země</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="747"/>
+        <location filename="../ui/QSODetailDialog.ui" line="751"/>
         <source>Cont</source>
         <translation>Kontinent</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="754"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1420"/>
+        <location filename="../ui/QSODetailDialog.ui" line="758"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1424"/>
         <source>ITU</source>
         <translation>ITU</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="783"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1443"/>
+        <location filename="../ui/QSODetailDialog.ui" line="787"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1447"/>
         <source>CQ</source>
         <translation>CQ</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="812"/>
+        <location filename="../ui/QSODetailDialog.ui" line="816"/>
         <source>State</source>
         <translation>Stát</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="838"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1501"/>
+        <location filename="../ui/QSODetailDialog.ui" line="842"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1505"/>
         <source>County</source>
         <translation>Okres</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="864"/>
+        <location filename="../ui/QSODetailDialog.ui" line="868"/>
         <source>Age</source>
         <translation>Věk</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="911"/>
+        <location filename="../ui/QSODetailDialog.ui" line="915"/>
         <source>AF</source>
         <translation>AF</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="916"/>
+        <location filename="../ui/QSODetailDialog.ui" line="920"/>
         <source>AN</source>
         <translation>AN</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="921"/>
+        <location filename="../ui/QSODetailDialog.ui" line="925"/>
         <source>AS</source>
         <translation>AS</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="926"/>
+        <location filename="../ui/QSODetailDialog.ui" line="930"/>
         <source>EU</source>
         <translation>EU</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="931"/>
+        <location filename="../ui/QSODetailDialog.ui" line="935"/>
         <source>NA</source>
         <translation>NA</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="936"/>
+        <location filename="../ui/QSODetailDialog.ui" line="940"/>
         <source>OC</source>
         <translation>OC</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="941"/>
+        <location filename="../ui/QSODetailDialog.ui" line="945"/>
         <source>SA</source>
         <translation>SA</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="986"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1548"/>
+        <location filename="../ui/QSODetailDialog.ui" line="990"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1552"/>
         <source>IOTA</source>
         <translation>IOTA</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1006"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1558"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1010"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1562"/>
         <source>POTA</source>
         <translation>POTA</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1016"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1568"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1020"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1572"/>
         <source>SOTA</source>
         <translation>SOTA</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1046"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1588"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1050"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1592"/>
         <source>SIG</source>
         <translation>SIG</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1084"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1088"/>
         <source>FISTS</source>
         <translation>FISTS</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1094"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1098"/>
         <source>SKCC</source>
         <translation>SKCC</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1101"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1105"/>
         <source>Ten-Ten</source>
         <translation>Ten-Ten</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1108"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1112"/>
         <source>UKSMG</source>
         <translation>UKSMG</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1141"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1145"/>
         <source>FISTS CC</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1279"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1283"/>
         <source>D&amp;X Stats</source>
         <translation>D&amp;X Stats</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1291"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1295"/>
         <source>&lt;b&gt;DXCC Statistics&lt;/b&gt;</source>
         <translation>&lt;b&gt;DXCC Statistiky&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1338"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1342"/>
         <source>&lt;b&gt;Station Statistics&lt;/b&gt;</source>
         <translation>&lt;b&gt;Statistiky stanice&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1511"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1515"/>
         <source>Operator Callsign</source>
         <translation>Značka operátora</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2105"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2117"/>
         <source>QSLr Message</source>
         <translation>Příchozí QSL Zpráva</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2130"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2142"/>
         <source>QSLs Message</source>
         <translation>Odchozí QSL Zpráva</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2166"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2178"/>
         <source>Contest ID</source>
         <translation>ID Závodu</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2270"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2282"/>
         <source>Member:</source>
         <translation>Člen:</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1060"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1064"/>
         <source>SIG Info</source>
         <translation>SIG Info</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1124"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1618"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1128"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1622"/>
         <source>DOK</source>
         <translation>DOK</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1134"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1138"/>
         <source>the contacted station&apos;s DARC DOK (District Location Code) (ex. A01)</source>
         <translation>DARC DOK (kód uzemí) (např A01)</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="949"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1611"/>
+        <location filename="../ui/QSODetailDialog.ui" line="953"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1615"/>
         <source>VUCC</source>
         <translation>VUCC</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="573"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1481"/>
+        <location filename="../ui/QSODetailDialog.ui" line="577"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1485"/>
         <source>Gridsquare</source>
         <translation>Lokátor</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="959"/>
+        <location filename="../ui/QSODetailDialog.ui" line="963"/>
         <source>two or four adjacent Gridsquares, each four characters long, (ex. EN98,FM08,EM97,FM07)</source>
         <translation>dva nebo čtyři sousední lokátory, každý o délce čtyř znaků (např. EN98,FM08,EM97,FM07)</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1036"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1578"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1040"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1582"/>
         <source>WWFF</source>
         <translation>WWFF</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1158"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1162"/>
         <source>E-Mail</source>
         <translation>E-Mail</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1178"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1182"/>
         <source>URL</source>
         <translation>URL</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1198"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1202"/>
         <source>Propagation Mode</source>
         <translation>Podmínky šíření</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1224"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1228"/>
         <source>Satellite Name</source>
         <translation>Jméno Satelitu</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1247"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1251"/>
         <source>Satellite Mode</source>
         <translation>Satelitní Mode</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1380"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1384"/>
         <source>M&amp;y Station</source>
         <translation>Mo&amp;je Stanice</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1401"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1405"/>
         <source>Operator Name</source>
         <translation>Jméno operátora</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1635"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1639"/>
         <source>Rig</source>
         <translation>Rig</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1645"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1649"/>
         <source>Antenna</source>
         <translation>Anténa</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1655"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1659"/>
         <source>Power</source>
         <translation>Výkon</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1674"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1678"/>
         <source> W</source>
         <translation> W</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1598"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1602"/>
         <source>Sig Info</source>
         <translation>Sig Info</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1693"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1697"/>
         <source>&amp;QSL</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1792"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1799"/>
-        <location filename="../ui/QSODetailDialog.ui" line="2000"/>
-        <location filename="../ui/QSODetailDialog.ui" line="2007"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1796"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1807"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2008"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2019"/>
         <source>-</source>
         <translation>-</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1991"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1999"/>
         <source>Manage QSL Card</source>
         <translation>Správa QSL</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1892"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1948"/>
-        <location filename="../ui/QSODetailDialog.ui" line="2096"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1900"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1956"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2108"/>
         <source>&lt;b&gt;Yes&lt;/b&gt; - an outgoing QSL card has been sent; the QSO has been uploaded to, and accepted by, the online service&lt;br/&gt;&lt;b&gt;No&lt;/b&gt; - do not send an outgoing QSL card; do not upload the QSO to the online service&lt;br/&gt;&lt;b&gt;Requested&lt;/b&gt; - the contacted station has requested a QSL card; the contacted station has requested the QSO be uploaded to the online service&lt;br/&gt;&lt;b&gt;Queued&lt;/b&gt; - an outgoing QSL card has been selected to be sent; a QSO has been selected to be uploaded to the online service&lt;br/&gt;</source>
         <translation>&lt;b&gt;Odesláno&lt;/b&gt; -QSL byl odeslán; QSO bylo nahráno a akceptováno online službou&lt;br/&gt;&lt;b&gt;Neodesílat&lt;/b&gt; -QSL nemá být odesláno; neodesílat do online služby&lt;br/&gt;&lt;b&gt;Vyžádano&lt;/b&gt; -protistanice vyžádala QSL; protistanice vyžádala opětovné nahrání do online služby&lt;br/&gt;&lt;b&gt;Ve frontě&lt;/b&gt; -QSL bylo zařazeno do fronty k vyřízení; QSO je ve frontě k nahrání do online služby&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1827"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1835"/>
         <source>QSL Sent via</source>
         <translation>QSL odesláno via</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1963"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1971"/>
         <source>Received</source>
         <translation>Přijato</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2034"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2046"/>
         <source>Paper</source>
         <translation>QSL</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2123"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2135"/>
         <source>LoTW</source>
         <translation>LoTW</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1981"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1989"/>
         <source>eQSL</source>
         <translation>eQSL</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1853"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1861"/>
         <source>QSL via</source>
         <translation>QSL Via</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2060"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2072"/>
         <source>Sent</source>
         <translation>Odesláno</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1723"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1727"/>
         <source>Show QSL Card</source>
         <translation>Zobrazit QSL</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1774"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1778"/>
         <source>&lt;b&gt;Yes&lt;/b&gt; - an incoming QSL card has been received; the QSO has been confirmed by the online service&lt;br/&gt;&lt;b&gt;No&lt;/b&gt; - an incoming QSL card has not been received; the QSO has not been confirmed by the online service&lt;br/&gt;&lt;b&gt;Requested&lt;/b&gt; - the logging station has requested a QSL card; the logging station has requested the QSO be uploaded to the online service&lt;br/&gt;</source>
         <translation>&lt;b&gt;Ano&lt;/b&gt; - QSL byl přijat; QSO bylo potvrzeno online službou&lt;br/&gt;&lt;b&gt;Ne&lt;/b&gt; - QSL nebylo přijato; nebylo potvrzeno online službou&lt;br/&gt;&lt;b&gt;Vyžádano&lt;/b&gt; - QSL vyžádáno; vyžádáno opětovné nahrání do online služby&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2156"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2168"/>
         <source>&amp;Contest</source>
         <translation>&amp;Závod</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2176"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2188"/>
         <source>RcvNr</source>
         <translation>RcvNr</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2190"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2202"/>
         <source>RcvExch</source>
         <translation>RcvExch</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2204"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2216"/>
         <source>SendNr</source>
         <translation>SendNr</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2218"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2230"/>
         <source>SendExch</source>
         <translation>SendExch</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="62"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2326"/>
         <source>&amp;Reset</source>
         <translation>&amp;Reset</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="67"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2334"/>
         <source>&amp;Lookup</source>
         <translation>&amp;Vyhledat</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="196"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="207"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="218"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="191"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="202"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="213"/>
         <source>No</source>
         <translation>Neodesílat</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="197"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="208"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="219"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="192"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="203"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="214"/>
         <source>Yes</source>
         <translation>Odesláno</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="198"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="209"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="220"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="193"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="204"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="215"/>
         <source>Requested</source>
         <translation>Vyžádáno</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="199"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="210"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="221"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="194"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="205"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="216"/>
         <source>Queued</source>
         <translation>Ve frontě</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="200"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="211"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="222"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="195"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="206"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="217"/>
         <source>Ignored</source>
         <translation>Ignorovat</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="237"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="232"/>
         <source>Bureau</source>
         <translation>Bureau</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="238"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="233"/>
         <source>Direct</source>
         <translation>Direct</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="239"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="234"/>
         <source>Electronic</source>
         <translation>Elektronicky</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="431"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="427"/>
         <source>Submit changes</source>
         <translation>Uložit změny</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="431"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="427"/>
         <source>Really submit all changes?</source>
         <translation>Opravdu uložit všechny změny?</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="440"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="486"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="677"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="1218"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="436"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="482"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="658"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1168"/>
         <source>QLog Error</source>
         <translation>Chyba QLog</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="440"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="436"/>
         <source>Cannot save all changes - internal error</source>
         <translation>Nepovedlo se uložit všechny změny - interní chyba</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="486"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="482"/>
         <source>Cannot save all changes - try to reset all changes</source>
         <translation>Nepovedlo se uložit všechny změny - zkuste reset všech změn</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="632"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="613"/>
         <source>QSO Detail</source>
         <translation>QSO Detail</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="632"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="613"/>
         <source>Edit QSO</source>
         <translation>Úprava QSO</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="658"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="639"/>
         <source>Downloading eQSL Image</source>
         <translation>Stahování eQSL obrázku</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="658"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="639"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="659"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="640"/>
         <source>eQSL Image Download</source>
         <translation>Stažení obrázku eQSL</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="677"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="658"/>
         <source>eQSL Download Image failed: </source>
         <translation>Stažení eQSL obrázku selhalo: </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="865"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="846"/>
         <source>DX Callsign must not be empty</source>
         <translation>Značka nesmí být prazdná</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="869"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="850"/>
         <source>DX callsign has an incorrect format</source>
         <translation>Značka má chybný formát</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="873"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="884"/>
-        <source>TX Frequency or Band must be filled</source>
-        <translation>TX Frekvence nebo Pásmo musí být vyplněno</translation>
+        <location filename="../ui/QSODetailDialog.cpp" line="1275"/>
+        <source>Memberships</source>
+        <translation type="unfinished">Členství</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="895"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="941"/>
-        <source>DX Grid has an incorrect format</source>
-        <translation>Lokátor má chybný formát</translation>
+        <location filename="../ui/QSODetailDialog.cpp" line="1537"/>
+        <source>Some fields need your attention.&lt;p&gt;Save the changes anyway?&lt;/p&gt;</source>
+        <translation type="unfinished">Některá pole vyžadují vaši pozornost.&lt;p&gt;Přesto uložit změny?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="901"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="856"/>
         <source>Based on callsign, DXCC Country is different from the entered value - expecting </source>
         <translation>Na základě značky DXCC Zěme nemá správné ID - očekáváno </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="905"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="860"/>
         <source>Based on callsign, DXCC Continent is different from the entered value - expecting </source>
         <translation>Na základě značky DXCC Kontinent nemá správné ID - očekáváno </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="909"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="864"/>
         <source>Based on callsign, DXCC ITU is different from the entered value - expecting </source>
         <translation>Na základě značky ITU nemá správné ID - očekáváno </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="913"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="868"/>
         <source>Based on callsign, DXCC CQZ is different from the entered value - expecting </source>
         <translation>Na základě značky CQZ nemá správné ID - očekáváno </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="923"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="880"/>
         <source>Based on Frequencies, Sat Mode should be </source>
         <translation>Satelitní Mode se na základě frekvencí liší od zadané hodnoty - očekáváno </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="923"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="880"/>
         <source>blank</source>
         <translation>Nevyplněno</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="927"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="884"/>
         <source>Sat name must not be empty</source>
         <translation>Jméno Satelitu nesmí být prázdné</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="945"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="894"/>
         <source>Own VUCC Grids have an incorrect format</source>
         <translation>Vlastní VUCC má špatný formát</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="949"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="898"/>
         <source>Based on own callsign, own DXCC ITU is different from the entered value - expecting </source>
         <translation>Vlastní DXCC ITU se na základě vlastní volací značky liší od zadané hodnoty - očekáváno </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="953"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="902"/>
         <source>Based on own callsign, own DXCC CQZ is different from the entered value - expecting </source>
         <translation>Vlastní DXCC CQZ se na základě vlastní volací značky liší od zadané hodnoty - očekáváno </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="957"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="906"/>
         <source>Based on own callsign, own DXCC Country is different from the entered value - expecting </source>
         <translation>Vlastní DXCC Země se na základě vlastní volací značky liší od zadané hodnoty - očekáváno </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1048"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="997"/>
         <source>LoTW Sent Status to &lt;b&gt;No&lt;/b&gt; does not make any sense if QSL Sent Date is set. Set Date to 1.1.1900 to leave the date field blank</source>
         <translation>Pole LoTW Odesláno nastavené na &lt;b&gt;Neodesílat&lt;/b&gt; nedává smysl pokud je nastaveno datum odeslání QSL. Nastavte datum na 1.1.1900, aby pole datum zůstalo prázdné</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1056"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1005"/>
         <source>Date should be present for LoTW Sent Status &lt;b&gt;Yes&lt;/b&gt;</source>
         <translation>Datum by měl být nastavenen v případě LoTW Sent Status &lt;b&gt;Odesláno&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1061"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1010"/>
         <source>eQSL Sent Status to &lt;b&gt;No&lt;/b&gt; does not make any sense if QSL Sent Date is set. Set Date to 1.1.1900 to leave the date field blank</source>
         <translation>Pole eQSL Odesláno nastavené na &lt;b&gt;Neodesílat&lt;/b&gt; nedává smysl pokud je nastaveno datum odeslání QSL. Nastavte datum na 1.1.1900, aby pole datum zůstalo prázdné</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1069"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1018"/>
         <source>Date should be present for eQSL Sent Status &lt;b&gt;Yes&lt;/b&gt;</source>
         <translation>Datum by měl být nastavenen v případě eQSL Sent Status &lt;b&gt;Odesláno&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1074"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1023"/>
         <source>Paper Sent Status to &lt;b&gt;No&lt;/b&gt; does not make any sense if QSL Sent Date is set. Set Date to 1.1.1900 to leave the date field blank</source>
         <translation>Pole Odesláno nastavené na &lt;b&gt;Neodesílat&lt;/b&gt; nedává smysl pokud je nastaveno datum odeslání QSL. Nastavte datum na 1.1.1900, aby pole datum zůstalo prázdné</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1082"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1031"/>
         <source>Date should be present for Paper Sent Status &lt;b&gt;Yes&lt;/b&gt;</source>
         <translation>Datum by měl být nastavenen v případě Sent Status &lt;b&gt;Odesláno&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="917"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="872"/>
         <source>VUCC has an incorrect format</source>
         <translation>VUCC má chybný formát</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="880"/>
-        <source>TX Band should be </source>
-        <translation>TX Pásmo by mělo být </translation>
-    </message>
-    <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="891"/>
-        <source>RX Band should be </source>
-        <translation>RX Pásmo by mělo být </translation>
-    </message>
-    <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="933"/>
-        <source>Own Callsign must not be empty</source>
-        <translation>Vlastní značka nesmí být prázdná</translation>
-    </message>
-    <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="937"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="890"/>
         <source>Own callsign has an incorrect format</source>
         <translation>Vlastní značka má špatný formát</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="976"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="925"/>
         <source>Based on SOTA Summit, QTH does not match SOTA Summit Name - expecting </source>
         <translation>Na základě SOTA Summit, QTH neodpovídat SOTA definici - očekáváno </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="985"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="934"/>
         <source>Based on SOTA Summit, Grid does not match SOTA Grid - expecting </source>
         <translation>Na základě SOTA Summit, Lokátor neodpovídat SOTA definici - očekáváno </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="991"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="940"/>
         <source>Based on POTA record, QTH does not match POTA Name - expecting </source>
         <translation>Na základě POTA Summit, QTH neodpovídat POTA definici - očekáváno </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1000"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="949"/>
         <source>Based on POTA record, Grid does not match POTA Grid - expecting </source>
         <translation>Na základě POTA Summit, Lokátor neodpovídat POTA definici - očekáváno </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1019"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="968"/>
         <source>Based on SOTA Summit, my QTH does not match SOTA Summit Name - expecting </source>
         <translation>Na základě SOTA Summit, Mé QTH neodpovídat SOTA definici - očekáváno </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1028"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="977"/>
         <source>Based on SOTA Summit, my Grid does not match SOTA Grid - expecting </source>
         <translation>Na základě SOTA Summit, Můj Lokátor neodpovídat SOTA definici - očekáváno </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1034"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="983"/>
         <source>Based on POTA record, my QTH does not match POTA Name - expecting </source>
         <translation>Na základě POTA Summit, Mé QTH neodpovídat POTA definici - očekáváno </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1043"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="992"/>
         <source>Based on POTA record, my Grid does not match POTA Grid - expecting </source>
         <translation>Na základě POTA Summit, Můj Lokátor neodpovídat POTA definici - očekáváno </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1218"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1168"/>
         <source>Callbook error: </source>
         <translation>Chyba Callbooku: </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1325"/>
-        <source>Member</source>
-        <translation>Člen</translation>
-    </message>
-    <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1366"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="1371"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1316"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1321"/>
         <source>&lt;b&gt;Warning: &lt;/b&gt;</source>
         <translation>&lt;b&gt;Upozornění: &lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1579"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1537"/>
         <source>Validation</source>
         <translation>Kontrola</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1579"/>
-        <source>Yellow marked fields are invalid.&lt;p&gt;Nevertheless, save the changes?&lt;/p&gt;</source>
-        <translation>Žlutě vyznačená pole obsahují neplatné hodnoty&lt;p&gt;I přes to uložit změny?&lt;/p&gt;</translation>
-    </message>
-    <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1631"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1589"/>
         <source>DXCC Statistics</source>
         <translation>Statistiky DXCC</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1653"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1611"/>
         <source>&amp;Save</source>
         <translation>&amp;Uložit</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1654"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2321"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1612"/>
         <source>&amp;Edit</source>
         <translation>U&amp;pravit</translation>
+    </message>
+</context>
+<context>
+    <name>QSODuplicateRule</name>
+    <message>
+        <location filename="../validationEngine/rules/QSODuplicateRule.cpp" line="16"/>
+        <source>Possible duplicates</source>
+        <translation type="unfinished">Možné duplicity</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSODuplicateRule.cpp" line="17"/>
+        <source>Find matching callsigns, start times to the second, bands, modes, submodes and satellites. Repeated contacts at different times are allowed.</source>
+        <translation type="unfinished">Vyhledá shodné značky, časy začátku s přesností na sekundu, pásma, druhy a poddruhy provozu a družice. Opakovaná spojení v jiných časech jsou povolena.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSODuplicateRule.cpp" line="91"/>
+        <location filename="../validationEngine/rules/QSODuplicateRule.cpp" line="103"/>
+        <location filename="../validationEngine/rules/QSODuplicateRule.cpp" line="115"/>
+        <source>Cannot check for duplicate QSOs.</source>
+        <translation type="unfinished">Nelze zkontrolovat duplicitní QSO.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSODuplicateRule.cpp" line="127"/>
+        <source>Another QSO has the same callsign, start time, band, mode, submode and satellite.</source>
+        <translation type="unfinished">Jiné QSO má stejnou značku, čas začátku, pásmo, druh a poddruh provozu i družici.</translation>
+    </message>
+</context>
+<context>
+    <name>QSOEnumValuesRule</name>
+    <message>
+        <location filename="../validationEngine/rules/QSOEnumValuesRule.cpp" line="12"/>
+        <source>Unknown references</source>
+        <translation type="unfinished">Neznámé reference</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOEnumValuesRule.cpp" line="12"/>
+        <source>Invalid field values</source>
+        <translation type="unfinished">Neplatné hodnoty polí</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOEnumValuesRule.cpp" line="13"/>
+        <source>Check POTA, SOTA, WWFF and IOTA references against the local catalogs. Historical references may be missing.</source>
+        <translation type="unfinished">Zkontroluje reference POTA, SOTA, WWFF a IOTA podle místních katalogů. Historické reference mohou chybět.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOEnumValuesRule.cpp" line="14"/>
+        <source>Check that QSO field values belong to their supported lists, including historical values.</source>
+        <translation type="unfinished">Zkontroluje, zda hodnoty polí QSO patří do seznamů podporovaných hodnot včetně historických.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOEnumValuesRule.cpp" line="98"/>
+        <source>%1: %2</source>
+        <translation type="unfinished">%1: %2</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOEnumValuesRule.cpp" line="114"/>
+        <source>These references were not found in the local catalogs. A historical reference may still be correct. Review the values before changing them.
+%1</source>
+        <translation type="unfinished">Tyto reference nebyly nalezeny v místních katalozích. Historická reference přesto může být správná. Před změnou hodnoty ověřte.
+%1</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOEnumValuesRule.cpp" line="115"/>
+        <source>The marked fields contain unsupported values. Choose the correct values from the lists. Review any related dates or satellite details before saving.</source>
+        <translation type="unfinished">Označená pole obsahují nepodporované hodnoty. Vyberte ze seznamů správné hodnoty. Před uložením ověřte také související data a údaje o družici.</translation>
     </message>
 </context>
 <context>
@@ -15196,63 +15647,68 @@ Tento týden a Tento měsíc zahrnují období až do dneška.</translation>
         <translation>Detail Filtru QSO</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.ui" line="28"/>
+        <location filename="../ui/QSOFilterDetail.ui" line="41"/>
+        <source>Filter Parameters</source>
+        <translation type="unfinished">Parametry filtru</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOFilterDetail.ui" line="53"/>
         <source>Filter Name:</source>
         <translation>Jméno filtru:</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.ui" line="35"/>
+        <location filename="../ui/QSOFilterDetail.ui" line="60"/>
         <source>Find QSO which match</source>
         <translation>Najít QSO, která odpovídají</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.ui" line="56"/>
+        <location filename="../ui/QSOFilterDetail.ui" line="81"/>
         <source>All the following conditions</source>
         <translation>všem následující podmínkám</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.ui" line="61"/>
+        <location filename="../ui/QSOFilterDetail.ui" line="86"/>
         <source>Any of the following conditions</source>
         <translation>jakékoliv z následujících podmínek</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.ui" line="119"/>
+        <location filename="../ui/QSOFilterDetail.ui" line="144"/>
         <source>Add Condition</source>
         <translation>Přidat podmínku</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.ui" line="140"/>
+        <location filename="../ui/QSOFilterDetail.ui" line="165"/>
         <source>The end of the period must not be before its start.</source>
         <translation>Konec období nesmí být před jeho začátkem.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.cpp" line="56"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="58"/>
         <source>Enter a new name</source>
         <translation>Zadejte nový název</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.cpp" line="67"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="71"/>
         <source>Filter Parameters: %1</source>
         <translation>Parametry filtru: %1</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.cpp" line="311"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="320"/>
         <source>All conditions must match</source>
         <translation>Všechny podmínky musí být splněny</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.cpp" line="312"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="321"/>
         <source>Any condition must match</source>
         <translation>Musí být splněna alespoň jedna podmínka</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.cpp" line="417"/>
-        <location filename="../ui/QSOFilterDetail.cpp" line="443"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="426"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="452"/>
         <source>Blank</source>
         <translation>Nevyplněno</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.cpp" line="475"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="484"/>
         <source>Must not be empty</source>
         <translation>Nesmí být prázdné</translation>
     </message>
@@ -15359,6 +15815,1321 @@ Tento týden a Tento měsíc zahrnují období až do dneška.</translation>
     </message>
 </context>
 <context>
+    <name>QSOFrequencyRule</name>
+    <message>
+        <location filename="../validationEngine/rules/QSOFrequencyRule.cpp" line="14"/>
+        <source>Frequency and band</source>
+        <translation type="unfinished">Kmitočet a pásmo</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOFrequencyRule.cpp" line="15"/>
+        <source>Check transmit and receive frequencies against their recorded bands. A band without a frequency is allowed.</source>
+        <translation type="unfinished">Zkontroluje, zda vysílací a přijímací kmitočty odpovídají zaznamenaným pásmům. Pásmo lze uvést i bez kmitočtu.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOFrequencyRule.cpp" line="40"/>
+        <source>RX frequency</source>
+        <translation type="unfinished">Přijímací kmitočet</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOFrequencyRule.cpp" line="40"/>
+        <source>TX frequency</source>
+        <translation type="unfinished">Vysílací kmitočet</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOFrequencyRule.cpp" line="49"/>
+        <source>Enter a TX frequency or band.</source>
+        <translation type="unfinished">Zadejte vysílací kmitočet nebo pásmo.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOFrequencyRule.cpp" line="56"/>
+        <source>The %1 is invalid.</source>
+        <translation type="unfinished">%1 je neplatný.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOFrequencyRule.cpp" line="78"/>
+        <source>The %1 %2 MHz is outside the listed bands.</source>
+        <translation type="unfinished">%1 %2 MHz je mimo uvedená pásma.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOFrequencyRule.cpp" line="82"/>
+        <source>The %1 %2 MHz belongs to %3; the recorded band is %4.</source>
+        <translation type="unfinished">%1 %2 MHz patří do pásma %3; zaznamenané pásmo je %4.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOFrequencyRule.cpp" line="83"/>
+        <source>empty</source>
+        <translation type="unfinished">prázdné</translation>
+    </message>
+</context>
+<context>
+    <name>QSOGridsquareRule</name>
+    <message>
+        <location filename="../validationEngine/rules/QSOGridsquareRule.cpp" line="13"/>
+        <source>Gridsquares</source>
+        <translation type="unfinished">Lokátory</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOGridsquareRule.cpp" line="14"/>
+        <source>Check Grids (2, 4, 6 or 8 characters) and VUCC lists (two or four grids, each with 4 or 6 characters). Empty values are allowed.</source>
+        <translation type="unfinished">Zkontroluje lokátory (2, 4, 6 nebo 8 znaků) a seznamy VUCC (dva nebo čtyři lokátory, každý o 4 nebo 6 znacích). Prázdné hodnoty jsou povoleny.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOGridsquareRule.cpp" line="71"/>
+        <source>Enter a valid grid with 2, 4, 6 or 8 characters, or leave the value empty. For longer grids, the additional characters belong in the separate extended locator field.</source>
+        <translation type="unfinished">Zadejte platný lokátor o 2, 4, 6 nebo 8 znacích, nebo ponechte hodnotu prázdnou. U delších lokátorů patří další znaky do samostatného pole pro rozšířený lokátor.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOGridsquareRule.cpp" line="74"/>
+        <source>Enter two or four comma-separated VUCC grids, each with 4 or 6 characters, or leave the value empty.</source>
+        <translation type="unfinished">Zadejte dva nebo čtyři lokátory VUCC oddělené čárkami, každý o 4 nebo 6 znacích, nebo ponechte hodnotu prázdnou.</translation>
+    </message>
+</context>
+<context>
+    <name>QSOInvalidCharactersRule</name>
+    <message>
+        <location filename="../validationEngine/rules/QSOInvalidCharactersRule.cpp" line="14"/>
+        <source>Invalid characters</source>
+        <translation type="unfinished">Neplatné znaky</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOInvalidCharactersRule.cpp" line="15"/>
+        <source>Find invalid characters in QSO text fields. Checking never changes the logbook.</source>
+        <translation type="unfinished">Vyhledá neplatné znaky v textových polích QSO. Kontrola nikdy nemění deník.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOInvalidCharactersRule.cpp" line="76"/>
+        <source>Invalid characters: %1. Affected fields: %2.
+Replace the marked characters with spaces, then review or edit the new values before saving. All other text is preserved.</source>
+        <translation type="unfinished">Neplatné znaky: %1. Dotčená pole: %2.
+Nahraďte označené znaky mezerami a před uložením nové hodnoty zkontrolujte nebo upravte. Veškerý ostatní text zůstane zachován.</translation>
+    </message>
+</context>
+<context>
+    <name>QSOModeSubmodeRule</name>
+    <message>
+        <location filename="../validationEngine/rules/QSOModeSubmodeRule.cpp" line="13"/>
+        <source>Mode and submode</source>
+        <translation type="unfinished">Druh a poddruh provozu</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOModeSubmodeRule.cpp" line="14"/>
+        <source>Check that the mode and optional submode form a valid pair according to ADIF. Historical import-only mode names need conversion to their mode/submode pair.</source>
+        <translation type="unfinished">Zkontroluje, zda druh provozu a nepovinný poddruh tvoří platnou dvojici podle ADIF. Historické názvy druhů provozu určené pouze pro import je nutné převést na odpovídající dvojici druhu a poddruhu provozu.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOModeSubmodeRule.cpp" line="45"/>
+        <source>%1 is a submode of %2. Choose the mode and submode separately.</source>
+        <translation type="unfinished">%1 je poddruh provozu %2. Vyberte druh a poddruh provozu samostatně.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOModeSubmodeRule.cpp" line="47"/>
+        <source>Choose a mode.</source>
+        <translation type="unfinished">Vyberte druh provozu.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOModeSubmodeRule.cpp" line="47"/>
+        <source>The mode %1 is not recognized.</source>
+        <translation type="unfinished">Druh provozu %1 nebyl rozpoznán.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOModeSubmodeRule.cpp" line="54"/>
+        <source>The submode %1 is not recognized.</source>
+        <translation type="unfinished">Poddruh provozu %1 nebyl rozpoznán.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOModeSubmodeRule.cpp" line="56"/>
+        <source>The submode %1 belongs to %2, not %3.</source>
+        <translation type="unfinished">Poddruh provozu %1 patří k %2, nikoli k %3.</translation>
+    </message>
+</context>
+<context>
+    <name>QSOSatelliteRule</name>
+    <message>
+        <location filename="../validationEngine/rules/QSOSatelliteRule.cpp" line="12"/>
+        <source>Satellite data</source>
+        <translation type="unfinished">Údaje o družici</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOSatelliteRule.cpp" line="13"/>
+        <source>Check that recorded satellite details use satellite propagation. Missing satellite details are allowed.</source>
+        <translation type="unfinished">Zkontroluje, zda je u záznamů s údaji o družici nastaveno šíření přes družici. Údaje o družici mohou chybět.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOSatelliteRule.cpp" line="41"/>
+        <source>Satellite details are recorded without satellite propagation. Review the propagation mode, satellite name and satellite mode.</source>
+        <translation type="unfinished">Jsou vyplněny údaje o družici, ale není nastaveno šíření přes družici. Zkontrolujte způsob šíření, název družice a režim družice.</translation>
+    </message>
+</context>
+<context>
+    <name>QSOStationCallsignRule</name>
+    <message>
+        <location filename="../validationEngine/rules/QSOStationCallsignRule.cpp" line="13"/>
+        <source>Station identification</source>
+        <translation type="unfinished">Identifikace stanice</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOStationCallsignRule.cpp" line="14"/>
+        <source>Check that the station callsign or the operator&apos;s callsign is recorded and that all supplied callsigns have a valid format.</source>
+        <translation type="unfinished">Kontroluje, zda je uvedena značka stanice nebo operátora a zda mají všechny zadané značky platný formát.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOStationCallsignRule.cpp" line="57"/>
+        <source>Enter the station callsign or the operator&apos;s callsign. When the station callsign is missing, ADIF uses the operator&apos;s callsign for the station.</source>
+        <translation type="unfinished">Zadejte značku stanice nebo operátora. Pokud značka stanice chybí, ADIF místo ní použije značku operátora.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOStationCallsignRule.cpp" line="60"/>
+        <source>The affected fields do not contain valid callsigns.</source>
+        <translation type="unfinished">Dotčená pole neobsahují platné značky.</translation>
+    </message>
+</context>
+<context>
+    <name>QSOTimeRule</name>
+    <message>
+        <location filename="../validationEngine/rules/QSOTimeRule.cpp" line="13"/>
+        <source>Time order</source>
+        <translation type="unfinished">Časová posloupnost</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOTimeRule.cpp" line="14"/>
+        <source>Check that the QSO has a valid start and does not end before it starts. An empty end time is allowed.</source>
+        <translation type="unfinished">Kontroluje, zda má QSO platný čas začátku a nekončí před svým začátkem. Čas konce může zůstat prázdný.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOTimeRule.cpp" line="38"/>
+        <source>The start time is missing or invalid.</source>
+        <translation type="unfinished">Čas začátku chybí nebo je neplatný.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOTimeRule.cpp" line="41"/>
+        <source>The end time is invalid.</source>
+        <translation type="unfinished">Čas konce je neplatný.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOTimeRule.cpp" line="43"/>
+        <source>The QSO ends before it starts.</source>
+        <translation type="unfinished">QSO končí před svým začátkem.</translation>
+    </message>
+</context>
+<context>
+    <name>QSOValidationCardDelegate</name>
+    <message>
+        <location filename="../ui/component/QSOValidationQueueView.cpp" line="101"/>
+        <source>%1 · %2</source>
+        <translation type="unfinished">%1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../ui/component/QSOValidationQueueView.cpp" line="109"/>
+        <source>Review findings</source>
+        <translation type="unfinished">Zkontrolovat zjištění</translation>
+    </message>
+    <message>
+        <location filename="../ui/component/QSOValidationQueueView.cpp" line="110"/>
+        <source>Unsaved changes</source>
+        <translation type="unfinished">Neuložené změny</translation>
+    </message>
+    <message>
+        <location filename="../ui/component/QSOValidationQueueView.cpp" line="111"/>
+        <source>%1 + %2 more</source>
+        <translation type="unfinished">%1 + %2 dalších</translation>
+    </message>
+</context>
+<context>
+    <name>QSOValidationChangesDialog</name>
+    <message>
+        <location filename="../ui/QSOValidationChangesDialog.ui" line="14"/>
+        <source>Review shared changes</source>
+        <translation type="unfinished">Zkontrolovat společné změny</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationChangesDialog.ui" line="23"/>
+        <source>Review changes before saving.</source>
+        <translation type="unfinished">Před uložením zkontrolujte změny.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationChangesDialog.ui" line="67"/>
+        <source>Changes are saved in short batches. If saving is stopped or fails, completed batches remain saved and the remaining edits are kept.</source>
+        <translation type="unfinished">Změny se ukládají po malých dávkách. Pokud se ukládání zastaví nebo selže, dokončené dávky zůstanou uložené a zbývající úpravy se zachovají.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationChangesDialog.cpp" line="17"/>
+        <source>%1 QSO(s) will be changed. Review the current and new values before saving.</source>
+        <translation type="unfinished">Počet QSO ke změně: %1. Před uložením zkontrolujte aktuální a nové hodnoty.</translation>
+    </message>
+</context>
+<context>
+    <name>QSOValidationChangesModel</name>
+    <message>
+        <location filename="../models/QSOValidationChangesModel.cpp" line="44"/>
+        <source>#%1 · %2 · %3 · %4 · %5</source>
+        <translation type="unfinished">#%1 · %2 · %3 · %4 · %5</translation>
+    </message>
+    <message>
+        <location filename="../models/QSOValidationChangesModel.cpp" line="64"/>
+        <source>QSO</source>
+        <translation type="unfinished">QSO</translation>
+    </message>
+    <message>
+        <location filename="../models/QSOValidationChangesModel.cpp" line="65"/>
+        <source>Field</source>
+        <translation type="unfinished">Pole</translation>
+    </message>
+    <message>
+        <location filename="../models/QSOValidationChangesModel.cpp" line="66"/>
+        <source>Current value</source>
+        <translation type="unfinished">Aktuální hodnota</translation>
+    </message>
+    <message>
+        <location filename="../models/QSOValidationChangesModel.cpp" line="67"/>
+        <source>New value</source>
+        <translation type="unfinished">Nová hodnota</translation>
+    </message>
+</context>
+<context>
+    <name>QSOValidationDialog</name>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="20"/>
+        <source>Check Logbook</source>
+        <translation type="unfinished">Zkontrolovat deník</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="23"/>
+        <source>QWidget#fieldsPage, QWidget#duplicatePage, QWidget#editorHost, QWidget#comparisonContainer { background: transparent; }
+QPlainTextEdit#originalValue { border: 0; background: transparent; }
+QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparent; }</source>
+        <translation type="unfinished">QWidget#fieldsPage, QWidget#duplicatePage, QWidget#editorHost, QWidget#comparisonContainer { background: transparent; }
+QPlainTextEdit#originalValue { border: 0; background: transparent; }
+QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparent; }</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="54"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="860"/>
+        <source>Start a check to find records that need your attention.</source>
+        <translation type="unfinished">Spusťte kontrolu a vyhledejte záznamy, které vyžadují vaši pozornost.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="80"/>
+        <source>Choose which rules are checked</source>
+        <translation type="unfinished">Vyberte pravidla pro kontrolu</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="83"/>
+        <source>Rules</source>
+        <translation type="unfinished">Pravidla</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="153"/>
+        <location filename="../ui/QSOValidationDialog.ui" line="183"/>
+        <location filename="../ui/QSOValidationDialog.ui" line="219"/>
+        <source>0</source>
+        <translation type="unfinished">0</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="163"/>
+        <source>Checked QSOs</source>
+        <translation type="unfinished">Zkontrolovaná QSO</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="196"/>
+        <source>QSOs to review</source>
+        <translation type="unfinished">QSO k prověření</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="232"/>
+        <source>Issues</source>
+        <translation type="unfinished">Problémy</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="277"/>
+        <source>Search callsign…</source>
+        <translation type="unfinished">Hledat značku…</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="287"/>
+        <source>Severity filter</source>
+        <translation type="unfinished">Filtr závažnosti</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="297"/>
+        <source>All severities</source>
+        <translation type="unfinished">Všechny úrovně závažnosti</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="302"/>
+        <source>Errors</source>
+        <translation type="unfinished">Chyby</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="307"/>
+        <source>Warnings</source>
+        <translation type="unfinished">Varování</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="312"/>
+        <source>Information</source>
+        <translation type="unfinished">Informace</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="324"/>
+        <source>No check has been run.</source>
+        <translation type="unfinished">Kontrola dosud nebyla spuštěna.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="334"/>
+        <source>Sort by:</source>
+        <translation type="unfinished">Seřadit podle:</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="344"/>
+        <location filename="../ui/QSOValidationDialog.ui" line="347"/>
+        <source>Sort QSOs</source>
+        <translation type="unfinished">Seřadit QSO</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="357"/>
+        <source>Severity</source>
+        <translation type="unfinished">Závažnost</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="362"/>
+        <source>Newest first</source>
+        <translation type="unfinished">Od nejnovějších</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="367"/>
+        <source>Callsign</source>
+        <translation type="unfinished">Značka</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="383"/>
+        <source>Select a QSO to review its findings. Use Ctrl or Shift to select several QSOs for shared changes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="386"/>
+        <source>QSOs requiring review</source>
+        <translation type="unfinished">QSO vyžadující prověření</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="389"/>
+        <source>QListView { background: transparent; outline: 0; }</source>
+        <translation type="unfinished">QListView { background: transparent; outline: 0; }</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="470"/>
+        <source>Discard</source>
+        <translation type="unfinished">Zahodit</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="499"/>
+        <source>Save</source>
+        <translation type="unfinished">Uložit</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="549"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="869"/>
+        <source>Start Check</source>
+        <translation type="unfinished">Spustit kontrolu</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="578"/>
+        <source>Stop</source>
+        <translation type="unfinished">Zastavit</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="608"/>
+        <source>Close</source>
+        <translation type="unfinished">Zavřít</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="34"/>
+        <source>Wavelog Upload Status</source>
+        <translation type="unfinished">Stav nahrání do služby Wavelog</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="35"/>
+        <source>Wavelog Upload Date</source>
+        <translation type="unfinished">Datum nahrání do služby Wavelog</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="290"/>
+        <source>Select a QSO to review its findings.</source>
+        <translation type="unfinished">Vyberte QSO a prohlédněte si výsledky jeho kontroly.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="401"/>
+        <source>Start a check, then select a QSO to review its findings.</source>
+        <translation type="unfinished">Spusťte kontrolu, poté vyberte QSO a prohlédněte si výsledky jeho kontroly.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="403"/>
+        <source>The check could not finish. Run the check again to review the logbook.</source>
+        <translation type="unfinished">Kontrolu se nepodařilo dokončit. Pro prověření deníku ji spusťte znovu.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="405"/>
+        <source>The check was stopped. Run it again to review the whole logbook.</source>
+        <translation type="unfinished">Kontrola byla zastavena. Pro prověření celého deníku ji spusťte znovu.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="407"/>
+        <source>No issues found with the enabled rules.</source>
+        <translation type="unfinished">Podle zapnutých pravidel nebyly nalezeny žádné problémy.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="409"/>
+        <source>No QSOs to review with this filter.</source>
+        <translation type="unfinished">Tomuto filtru neodpovídají žádná QSO k prověření.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="411"/>
+        <source>Select a QSO to review.</source>
+        <translation type="unfinished">Vyberte QSO k prověření.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="415"/>
+        <source>This QSO has no remaining findings. Review or discard its unsaved edits before continuing.</source>
+        <translation type="unfinished">U tohoto QSO už nezbývají žádná zjištění. Před pokračováním zkontrolujte nebo zahoďte jeho neuložené úpravy.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="502"/>
+        <source>Save or discard edits to these QSOs before marking a duplicate for deletion.</source>
+        <translation type="unfinished">Než označíte duplikát ke smazání, uložte nebo zahoďte úpravy těchto QSO.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="511"/>
+        <source>Wait for the full comparison before marking a QSO for deletion.</source>
+        <translation type="unfinished">Než označíte QSO ke smazání, počkejte na dokončení celého porovnání.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="660"/>
+        <source>Save changes</source>
+        <translation type="unfinished">Uložit změny</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="661"/>
+        <source>Permanently delete %1 selected QSO(s)? At least one QSO in each duplicate group will be kept.</source>
+        <translation type="unfinished">Trvale smazat vybraná QSO (počet: %1)? V každé skupině duplikátů zůstane zachováno alespoň jedno QSO.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="699"/>
+        <source>The values already match the logbook; no changes were needed.</source>
+        <translation type="unfinished">Hodnoty již odpovídají deníku; žádné změny nebyly potřeba.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="849"/>
+        <source>%1 of %2 QSOs checked. You can close this window; the check will continue.</source>
+        <translation type="unfinished">Zkontrolováno %1 z %2 QSO. Toto okno můžete zavřít; kontrola bude pokračovat.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="850"/>
+        <source>Preparing, saving or checking your changes…</source>
+        <translation type="unfinished">Probíhá příprava, ukládání nebo kontrola vašich změn…</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="856"/>
+        <source>Check stopped · %1 QSOs checked. Results are incomplete.</source>
+        <translation type="unfinished">Kontrola zastavena · Zkontrolováno %1 QSO. Výsledky nejsou úplné.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="863"/>
+        <source>Logbook changed</source>
+        <translation type="unfinished">Deník se změnil</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="863"/>
+        <source>%1 · Logbook changed</source>
+        <translation type="unfinished">%1 · Deník se změnil</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="869"/>
+        <source>Check Again</source>
+        <translation type="unfinished">Zkontrolovat znovu</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="871"/>
+        <source>Save or discard all edits before starting another check.</source>
+        <translation type="unfinished">Před spuštěním další kontroly uložte nebo zahoďte všechny úpravy.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="877"/>
+        <source>%1 of %2 QSOs</source>
+        <translation type="unfinished">%1 z %2 QSO</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="878"/>
+        <source>%1 of %2 QSOs · %3 unsaved</source>
+        <translation type="unfinished">%1 z %2 QSO · %3 neuloženo</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="936"/>
+        <source>Save &amp;&amp; Validate selected edits</source>
+        <translation type="unfinished">Uložit &amp;&amp; zkontrolovat vybrané úpravy</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="937"/>
+        <source>Discard selected edits</source>
+        <translation type="unfinished">Zahodit vybrané úpravy</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="940"/>
+        <source>Use these edits for selected QSOs</source>
+        <translation type="unfinished">Použít tyto úpravy pro vybraná QSO</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="979"/>
+        <source>Save or discard other selected QSO edits before applying a shared value.</source>
+        <translation type="unfinished">Před použitím společné hodnoty uložte nebo zahoďte ostatní úpravy vybraných QSO.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="997"/>
+        <source>The selected QSOs do not all have the same affected fields.</source>
+        <translation type="unfinished">Vybraná QSO nemají všechna stejná dotčená pole.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="1017"/>
+        <source>Review station details individually when the selected QSOs use different resulting station callsigns.</source>
+        <translation type="unfinished">Pokud mají vybraná QSO různé výsledné značky stanice, zkontrolujte údaje o stanici u každého zvlášť.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="1025"/>
+        <source>Review this station&apos;s country and zones individually; they could not be determined automatically.</source>
+        <translation type="unfinished">Údaje o zemi a zónách této stanice zkontrolujte samostatně; nepodařilo se je určit automaticky.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="1056"/>
+        <source>Unsaved changes</source>
+        <translation type="unfinished">Neuložené změny</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="1057"/>
+        <source>Discard unsaved edits and deletion marks for %1 QSO(s) and close?</source>
+        <translation type="unfinished">Zahodit neuložené úpravy a označení ke smazání u %1 QSO a zavřít?</translation>
+    </message>
+</context>
+<context>
+    <name>QSOValidationEngine</name>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="194"/>
+        <source>Enable at least one rule before starting the check.</source>
+        <translation type="unfinished">Před spuštěním kontroly zapněte alespoň jedno pravidlo.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="265"/>
+        <source>Cannot verify the current QSO values.</source>
+        <translation type="unfinished">Nelze ověřit aktuální hodnoty QSO.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="267"/>
+        <source>A QSO has changed or was removed. This batch was not saved. Discard the affected edits and run another check to reload current values.</source>
+        <translation type="unfinished">Některé QSO se změnilo nebo bylo odstraněno. Tato dávka nebyla uložena. Zahoďte dotčené úpravy a spusťte novou kontrolu pro načtení aktuálních hodnot.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="274"/>
+        <source>Cannot verify the QSO to keep.</source>
+        <translation type="unfinished">Nelze ověřit QSO, které má zůstat zachováno.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="277"/>
+        <source>The QSO to keep changed or was removed. The current batch was not saved.</source>
+        <translation type="unfinished">QSO, které má zůstat zachováno, se změnilo nebo bylo odstraněno. Aktuální dávka nebyla uložena.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="281"/>
+        <source>Cannot prepare the duplicate deletion.</source>
+        <translation type="unfinished">Nelze připravit smazání duplikátu.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="284"/>
+        <source>Cannot delete the duplicate QSO.</source>
+        <translation type="unfinished">Nelze smazat duplicitní QSO.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="311"/>
+        <source>Cannot save the current batch of changes.</source>
+        <translation type="unfinished">Nelze uložit aktuální dávku změn.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="316"/>
+        <source>Cannot prepare the Wavelog status update.</source>
+        <translation type="unfinished">Nelze připravit aktualizaci stavu pro Wavelog.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="321"/>
+        <source>Cannot save the Wavelog status. This batch was not saved.</source>
+        <translation type="unfinished">Nelze uložit stav pro Wavelog. Tato dávka nebyla uložena.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="324"/>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="339"/>
+        <source>Cannot read the updated QSO.</source>
+        <translation type="unfinished">Nelze načíst aktualizované QSO.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="337"/>
+        <source>Cannot save the selected upload statuses.</source>
+        <translation type="unfinished">Nelze uložit vybrané stavy nahrání.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="356"/>
+        <source>The remaining changes were cancelled.</source>
+        <translation type="unfinished">Zbývající změny byly zrušeny.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="369"/>
+        <source>The logbook is busy. Try applying the remaining changes again.</source>
+        <translation type="unfinished">Deník je zaneprázdněn. Zkuste zbývající změny použít znovu.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="389"/>
+        <source>Cannot commit the current batch of changes.</source>
+        <translation type="unfinished">Nelze potvrdit aktuální dávku změn.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="432"/>
+        <source>%1 QSO(s) updated; %2 deleted.</source>
+        <translation type="unfinished">Aktualizováno %1 QSO; smazáno %2.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="433"/>
+        <source>%1 QSO(s) updated; %2 deleted; %3 remain unsaved. %4</source>
+        <translation type="unfinished">Aktualizováno %1 QSO; smazáno %2; neuloženo zůstává %3. %4</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="562"/>
+        <source>Error</source>
+        <translation type="unfinished">Chyba</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="563"/>
+        <source>Warning</source>
+        <translation type="unfinished">Upozornění</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="564"/>
+        <source>Information</source>
+        <translation type="unfinished">Informace</translation>
+    </message>
+</context>
+<context>
+    <name>QSOValidationFrequencyEditor</name>
+    <message>
+        <location filename="../ui/QSOValidationFrequencyEditor.ui" line="12"/>
+        <source> MHz</source>
+        <translation type="unfinished"> MHz</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationFrequencyEditor.ui" line="15"/>
+        <source>Empty</source>
+        <translation type="unfinished">Prázdné</translation>
+    </message>
+</context>
+<context>
+    <name>QSOValidationInspector</name>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="71"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="93"/>
+        <source>Select a QSO to review its findings.</source>
+        <translation type="unfinished">Vyberte QSO a prohlédněte si výsledky jeho kontroly.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="191"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="194"/>
+        <source>Previous issue</source>
+        <translation type="unfinished">Předchozí problém</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="210"/>
+        <source>Issue</source>
+        <translation type="unfinished">Problém</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="220"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="223"/>
+        <source>Next issue</source>
+        <translation type="unfinished">Další problém</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="312"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="190"/>
+        <source>Finding</source>
+        <translation type="unfinished">Zjištění</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="338"/>
+        <source>Warning</source>
+        <translation type="unfinished">Upozornění</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="350"/>
+        <source>Review the affected values below.</source>
+        <translation type="unfinished">Zkontrolujte níže uvedené dotčené hodnoty.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="366"/>
+        <source>Replace invalid characters</source>
+        <translation type="unfinished">Nahradit neplatné znaky</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="369"/>
+        <source>Replace each invalid character with a space, keeping all other text unchanged. Review the new values, then use Save &amp; Validate.</source>
+        <translation type="unfinished">Nahraďte každý neplatný znak mezerou a ostatní text ponechte beze změny. Zkontrolujte nové hodnoty a poté použijte Uložit &amp; zkontrolovat.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="416"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="476"/>
+        <source>Original value</source>
+        <translation type="unfinished">Původní hodnota</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="429"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="488"/>
+        <source>New value</source>
+        <translation type="unfinished">Nová hodnota</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="506"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="530"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="554"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="602"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="647"/>
+        <source>—</source>
+        <translation type="unfinished">—</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="579"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="624"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="669"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="377"/>
+        <source>Manually edited</source>
+        <translation type="unfinished">Ručně upraveno</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="617"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="662"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="450"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="451"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="588"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="638"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="671"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="695"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="839"/>
+        <source>Empty</source>
+        <translation type="unfinished">Prázdné</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="693"/>
+        <source>Review the station details before saving.</source>
+        <translation type="unfinished">Před uložením zkontrolujte údaje o stanici.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="742"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="827"/>
+        <source>Compared QSO</source>
+        <translation type="unfinished">Porovnávané QSO</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="755"/>
+        <source>Review the compared QSO in the queue</source>
+        <translation type="unfinished">Zkontrolovat porovnávané QSO ve frontě</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="758"/>
+        <source>Go to QSO</source>
+        <translation type="unfinished">Přejít na QSO</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="773"/>
+        <source>Differences</source>
+        <translation type="unfinished">Rozdíly</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="780"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="913"/>
+        <source>Loading QSO details…</source>
+        <translation type="unfinished">Načítání podrobností o QSO…</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="814"/>
+        <source>This QSO</source>
+        <translation type="unfinished">Toto QSO</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="834"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="844"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="984"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="985"/>
+        <source>Mark for deletion</source>
+        <translation type="unfinished">Označit ke smazání</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="857"/>
+        <source>Nothing is deleted until you save and confirm. At least one QSO is kept.</source>
+        <translation type="unfinished">Nic se nesmaže, dokud změny neuložíte a nepotvrdíte. Alespoň jedno QSO zůstane zachováno.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="111"/>
+        <source>#%1 · %2 · %3 · %4</source>
+        <translation type="unfinished">#%1 · %2 · %3 · %4</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="227"/>
+        <source>QSO #%1</source>
+        <translation type="unfinished">QSO #%1</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="228"/>
+        <source>%1 · %2</source>
+        <translation type="unfinished">%1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="241"/>
+        <source>Review the station details before saving. You can adjust the suggested values.</source>
+        <translation type="unfinished">Před uložením zkontrolujte údaje o stanici. Navržené hodnoty můžete upravit.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="287"/>
+        <source>Updated when the SOTA reference changes.</source>
+        <translation type="unfinished">Aktualizuje se při změně reference SOTA.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="288"/>
+        <source>Related value · unchanged</source>
+        <translation type="unfinished">Související hodnota · beze změny</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="317"/>
+        <source>The country list could not be loaded.</source>
+        <translation type="unfinished">Seznam zemí se nepodařilo načíst.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="329"/>
+        <source>Unknown DXCC (%1)</source>
+        <translation type="unfinished">Neznámá země DXCC (%1)</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="377"/>
+        <source>Suggested</source>
+        <translation type="unfinished">Navrženo</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="426"/>
+        <source>Suggested from %1. Review the country and zones before saving.</source>
+        <translation type="unfinished">Navrženo podle %1. Před uložením zkontrolujte zemi a zóny.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="427"/>
+        <source>The station details could not be determined. Review the country and zones manually.</source>
+        <translation type="unfinished">Údaje o stanici se nepodařilo určit. Zemi a zóny zkontrolujte ručně.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="430"/>
+        <source>The station callsign is unchanged. Existing station details are kept.</source>
+        <translation type="unfinished">Značka stanice se nezměnila. Stávající údaje o stanici zůstávají zachovány.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="447"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="450"/>
+        <source>%1 / %2</source>
+        <translation type="unfinished">%1 / %2</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="480"/>
+        <source>%1 (%2)</source>
+        <translation type="unfinished">%1 (%2)</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="510"/>
+        <source>This field is managed by QLog and cannot be changed here.</source>
+        <translation type="unfinished">Toto pole spravuje QLog a zde ho nelze změnit.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="544"/>
+        <source>Issue %1 of %2</source>
+        <translation type="unfinished">Problém %1 z %2</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="595"/>
+        <source>Choose the correct value from the list.</source>
+        <translation type="unfinished">Vyberte správnou hodnotu ze seznamu.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="836"/>
+        <source>Not set</source>
+        <translation type="unfinished">Nenastaveno</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="848"/>
+        <source>%1 UTC</source>
+        <translation type="unfinished">%1 UTC</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="856"/>
+        <source>%1 MHz</source>
+        <translation type="unfinished">%1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="912"/>
+        <source>QSO details could not be loaded. Run the check again to retry.</source>
+        <translation type="unfinished">Podrobnosti QSO se nepodařilo načíst. Zkuste kontrolu spustit znovu.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="929"/>
+        <source>No differences</source>
+        <translation type="unfinished">Bez rozdílů</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="930"/>
+        <source>Differences: %1</source>
+        <translation type="unfinished">Rozdíly: %1</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="931"/>
+        <source>All compared QSO fields match.</source>
+        <translation type="unfinished">Všechna porovnávaná pole QSO se shodují.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="932"/>
+        <source>Only differing fields are listed. All other compared QSO fields match.</source>
+        <translation type="unfinished">Zobrazena jsou pouze odlišná pole. Všechna ostatní porovnávaná pole QSO se shodují.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="958"/>
+        <source>These values differ.&lt;br&gt;Stored value: %1</source>
+        <translation type="unfinished">Tyto hodnoty se liší.&lt;br&gt;Uložená hodnota: %1</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="959"/>
+        <source>These values differ.</source>
+        <translation type="unfinished">Tyto hodnoty se liší.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="984"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="985"/>
+        <source>Undo deletion</source>
+        <translation type="unfinished">Zrušit smazání</translation>
+    </message>
+</context>
+<context>
+    <name>QSOValidationModel</name>
+    <message>
+        <location filename="../models/QSOValidationModel.cpp" line="26"/>
+        <source>Empty</source>
+        <translation type="unfinished">Prázdné</translation>
+    </message>
+    <message>
+        <location filename="../models/QSOValidationModel.cpp" line="36"/>
+        <source>%1 MHz</source>
+        <translation type="unfinished">%1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../models/QSOValidationModel.cpp" line="124"/>
+        <source>Unsaved changes</source>
+        <translation type="unfinished">Neuložené změny</translation>
+    </message>
+    <message>
+        <location filename="../models/QSOValidationModel.cpp" line="141"/>
+        <source>%1 · %2</source>
+        <translation type="unfinished">%1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../models/QSOValidationModel.cpp" line="145"/>
+        <source>Unsaved</source>
+        <translation type="unfinished">Neuloženo</translation>
+    </message>
+</context>
+<context>
+    <name>QSOValidationRuleRow</name>
+    <message>
+        <location filename="../ui/QSOValidationRuleRow.ui" line="14"/>
+        <source>Rule name</source>
+        <translation type="unfinished">Název pravidla</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationRuleRow.ui" line="19"/>
+        <source>Rule description</source>
+        <translation type="unfinished">Popis pravidla</translation>
+    </message>
+</context>
+<context>
+    <name>QSOValidationRulesDialog</name>
+    <message>
+        <location filename="../ui/QSOValidationRulesDialog.ui" line="14"/>
+        <source>Check Logbook — Rule Settings</source>
+        <translation type="unfinished">Kontrola deníku — nastavení pravidel</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationRulesDialog.ui" line="23"/>
+        <source>Choose which checks to run. Saving starts a new logbook check.</source>
+        <translation type="unfinished">Vyberte kontroly, které se mají provést. Uložením spustíte novou kontrolu deníku.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationRulesDialog.ui" line="33"/>
+        <source>Finish the current operation and save or discard your edits before changing rules.</source>
+        <translation type="unfinished">Před změnou pravidel dokončete aktuální operaci a uložte nebo zahoďte úpravy.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationRulesDialog.ui" line="61"/>
+        <source>Unselect All</source>
+        <translation type="unfinished">Odznačit vše</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationRulesDialog.ui" line="81"/>
+        <source>Select All</source>
+        <translation type="unfinished">Vybrat vše</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationRulesDialog.ui" line="141"/>
+        <source>Cannot save the rule preference.</source>
+        <translation type="unfinished">Nastavení pravidla nelze uložit.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationRulesDialog.ui" line="153"/>
+        <source>Save &amp;&amp; Check</source>
+        <translation type="unfinished">Uložit &amp;&amp; zkontrolovat</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationRulesDialog.cpp" line="47"/>
+        <source>Close</source>
+        <translation type="unfinished">Zavřít</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationRulesDialog.cpp" line="84"/>
+        <source>Enable at least one rule before starting the check.</source>
+        <translation type="unfinished">Před spuštěním kontroly zapněte alespoň jedno pravidlo.</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationRulesDialog.cpp" line="95"/>
+        <source>Cannot save the rule preferences. Saved preferences are shown below.</source>
+        <translation type="unfinished">Nastavení pravidel nelze uložit. Níže je zobrazeno uložené nastavení.</translation>
+    </message>
+</context>
+<context>
+    <name>QSOValidationTask</name>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="34"/>
+        <source>Cannot open the logbook for checking.</source>
+        <translation type="unfinished">Deník nelze otevřít pro kontrolu.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="67"/>
+        <source>Cannot start the logbook check.</source>
+        <translation type="unfinished">Kontrolu deníku nelze spustit.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="88"/>
+        <source>Cannot count the QSOs.</source>
+        <translation type="unfinished">QSO nelze spočítat.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="99"/>
+        <source>Cannot read the logbook.</source>
+        <translation type="unfinished">Deník nelze načíst.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="123"/>
+        <source>Cannot finish reading the logbook.</source>
+        <translation type="unfinished">Čtení deníku nelze dokončit.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="131"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="401"/>
+        <source>Cannot close the logbook snapshot.</source>
+        <translation type="unfinished">Snímek deníku nelze uzavřít.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="176"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="295"/>
+        <source>This value must not be empty.</source>
+        <translation type="unfinished">Tato hodnota nesmí být prázdná.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="188"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="319"/>
+        <source>Choose a value from the list.</source>
+        <translation type="unfinished">Vyberte hodnotu ze seznamu.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="200"/>
+        <source>Enter a valid date, or leave the value empty.</source>
+        <translation type="unfinished">Zadejte platné datum nebo ponechte hodnotu prázdnou.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="221"/>
+        <source>Enter a valid DXCC entity or zone, or leave the value empty.</source>
+        <translation type="unfinished">Zadejte platnou zemi DXCC nebo zónu, nebo ponechte hodnotu prázdnou.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="235"/>
+        <source>Enter a valid UTC date and time.</source>
+        <translation type="unfinished">Zadejte platné datum a čas v UTC.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="242"/>
+        <source>The start time must not be empty.</source>
+        <translation type="unfinished">Čas začátku nesmí být prázdný.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="254"/>
+        <source>Enter a valid frequency in MHz.</source>
+        <translation type="unfinished">Zadejte platný kmitočet v MHz.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="272"/>
+        <source>Enter a valid Maidenhead locator with 2, 4, 6 or 8 characters, or leave the value empty.</source>
+        <translation type="unfinished">Zadejte platný lokátor Maidenhead o délce 2, 4, 6 nebo 8 znaků, nebo ponechte hodnotu prázdnou.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="279"/>
+        <source>Enter two or four comma-separated VUCC locators, each with 4 or 6 characters, or leave the value empty.</source>
+        <translation type="unfinished">Zadejte dva nebo čtyři lokátory VUCC oddělené čárkami, každý o délce 4 nebo 6 znaků, nebo ponechte hodnotu prázdnou.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="288"/>
+        <source>Enter a valid callsign.</source>
+        <translation type="unfinished">Zadejte platnou značku.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="304"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="311"/>
+        <source>Cannot validate the selected value.</source>
+        <translation type="unfinished">Vybranou hodnotu nelze ověřit.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="355"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="366"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="376"/>
+        <source>Cannot read the available bands and modes.</source>
+        <translation type="unfinished">Dostupná pásma a druhy provozu nelze načíst.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="382"/>
+        <source>Loading the available values was cancelled.</source>
+        <translation type="unfinished">Načítání dostupných hodnot bylo zrušeno.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="391"/>
+        <source>Cannot start reading the selected QSOs.</source>
+        <translation type="unfinished">Načítání vybraných QSO nelze spustit.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="407"/>
+        <source>Loading the selected QSOs was cancelled.</source>
+        <translation type="unfinished">Načítání vybraných QSO bylo zrušeno.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="409"/>
+        <source>A selected QSO was removed. Refresh the check before comparing these QSOs.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="467"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="485"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="503"/>
+        <source>Cannot check for related duplicate QSOs.</source>
+        <translation type="unfinished">Související duplicitní QSO nelze vyhledat.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="516"/>
+        <source>Cannot start checking the updated QSOs.</source>
+        <translation type="unfinished">Kontrolu aktualizovaných QSO nelze spustit.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="547"/>
+        <source>Cannot close the updated QSO snapshot.</source>
+        <translation type="unfinished">Snímek aktualizovaných QSO nelze uzavřít.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="552"/>
+        <source>Checking the updated QSOs was cancelled.</source>
+        <translation type="unfinished">Kontrola aktualizovaných QSO byla zrušena.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="581"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="591"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="601"/>
+        <source>Cannot read the selected QSOs.</source>
+        <translation type="unfinished">Vybraná QSO nelze načíst.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="621"/>
+        <source>The selected QSOs could not be identified.</source>
+        <translation type="unfinished">Vybraná QSO se nepodařilo identifikovat.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="635"/>
+        <source>Keep at least one unchanged QSO in this duplicate group.</source>
+        <translation type="unfinished">V této skupině duplicit ponechte alespoň jedno QSO beze změny.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="644"/>
+        <source>Cannot prepare the changes.</source>
+        <translation type="unfinished">Změny nelze připravit.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="655"/>
+        <source>Cannot close the preview snapshot.</source>
+        <translation type="unfinished">Snímek náhledu nelze uzavřít.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="659"/>
+        <source>Preparing the changes was cancelled.</source>
+        <translation type="unfinished">Příprava změn byla zrušena.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="672"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="679"/>
+        <source>Cannot read the DXCC country.</source>
+        <translation type="unfinished">Zemi DXCC nelze načíst.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="680"/>
+        <source>Choose a DXCC country from the list, or leave it empty.</source>
+        <translation type="unfinished">Vyberte zemi DXCC ze seznamu nebo ponechte pole prázdné.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="726"/>
+        <source>Cannot read the SOTA summit.</source>
+        <translation type="unfinished">Vrchol SOTA nelze načíst.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="773"/>
+        <source>A selected QSO has changed or was removed. Your edits were kept; review the current values before saving.</source>
+        <translation type="unfinished">Jedno z vybraných QSO bylo změněno nebo odstraněno. Vaše úpravy zůstaly zachovány; před uložením zkontrolujte aktuální hodnoty.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="788"/>
+        <source>The duplicate comparison has changed. Review both QSOs before deleting one.</source>
+        <translation type="unfinished">Porovnání duplicit se změnilo. Před smazáním jednoho QSO zkontrolujte obě QSO.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="804"/>
+        <source>This field cannot be changed here.</source>
+        <translation type="unfinished">Toto pole zde nelze změnit.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="813"/>
+        <source>This field has no invalid characters to correct.</source>
+        <translation type="unfinished">Toto pole neobsahuje žádné neplatné znaky k opravě.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="818"/>
+        <source>Correct invalid characters before saving this text.</source>
+        <translation type="unfinished">Před uložením tohoto textu opravte neplatné znaky.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="877"/>
+        <source>%1 does not permit a confirmation date with this status. Review or clear %2 before saving.</source>
+        <translation type="unfinished">%1 s tímto stavem nepovoluje datum potvrzení. Před uložením zkontrolujte nebo vymažte %2.</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="895"/>
+        <source>Choose a valid mode and a matching submode, or leave the submode empty.</source>
+        <translation type="unfinished">Vyberte platný druh provozu a odpovídající poddruh provozu, nebo ponechte poddruh prázdný.</translation>
+    </message>
+</context>
+<context>
     <name>Rig</name>
     <message>
         <location filename="../rig/Rig.cpp" line="257"/>
@@ -15381,9 +17152,137 @@ Tento týden a Tento měsíc zahrnují období až do dneška.</translation>
         <translation>Interní Chyba</translation>
     </message>
     <message>
-        <location filename="../rig/Rig.cpp" line="460"/>
+        <location filename="../rig/Rig.cpp" line="465"/>
         <source>Cannot open Rig</source>
         <translation>Rig nelze připojit</translation>
+    </message>
+</context>
+<context>
+    <name>RigCWSettingsDialog</name>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="5"/>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="113"/>
+        <source>CW Settings</source>
+        <translation type="unfinished">Nastavení CW</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="9"/>
+        <source>Keyer</source>
+        <translation type="unfinished">Elektronický CW klíč</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="11"/>
+        <source>Output</source>
+        <translation type="unfinished">Výstup</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="13"/>
+        <source>Unchanged does not send an output-selection command. Select A or B in every rig profile that shares the WinKeyer.</source>
+        <translation type="unfinished">Volba Beze změny neodesílá příkaz pro výběr výstupu. V každém profilu transceiveru, který sdílí WinKeyer, vyberte A nebo B.</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="14"/>
+        <source>Unchanged</source>
+        <translation type="unfinished">Beze změny</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="15"/>
+        <source>A</source>
+        <translation type="unfinished">A</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="16"/>
+        <source>B</source>
+        <translation type="unfinished">B</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="19"/>
+        <source>Set PTT timing for this rig</source>
+        <translation type="unfinished">Nastavit časování PTT pro tento transceiver</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="21"/>
+        <source>PTT lead-in</source>
+        <translation type="unfinished">Předstih PTT</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="22"/>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="24"/>
+        <source> ms</source>
+        <translation type="unfinished"> ms</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="23"/>
+        <source>PTT tail</source>
+        <translation type="unfinished">Doběh PTT</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="26"/>
+        <source>Adjust the PTT timing to match the selected keyer.</source>
+        <translation type="unfinished">Upravte časování PTT podle vybraného elektronického CW klíče.</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="27"/>
+        <source>Keep the keyer&apos;s current PTT timing. Values previously set by another rig or application may remain active.</source>
+        <translation type="unfinished">Ponechat aktuální časování PTT elektronického CW klíče. Hodnoty dříve nastavené jiným transceiverem nebo aplikací mohou zůstat aktivní.</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="24"/>
+        <source>CW Settings — %1</source>
+        <translation type="unfinished">Nastavení CW — %1</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="24"/>
+        <source>New Rig</source>
+        <translation type="unfinished">Nový transceiver</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="30"/>
+        <source>The current PTT timing is not supported by this keyer. Enter values from 0 to %1 ms in steps of %2 ms (for example: 0, %2, %3 ms), or turn off PTT timing.</source>
+        <translation type="unfinished">Tento elektronický CW klíč nepodporuje aktuální časování PTT. Zadejte hodnoty od 0 do %1 ms v krocích po %2 ms (například: 0, %2, %3 ms), nebo časování PTT vypněte.</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="42"/>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="53"/>
+        <source>Enter 0–%1 ms in steps of %2 ms.</source>
+        <translation type="unfinished">Zadejte 0–%1 ms v krocích po %2 ms.</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="51"/>
+        <source>WinKey adds three dot lengths at the current CW speed to this value. This setting applies to CW messages, not paddle hang time.
+</source>
+        <translation type="unfinished">WinKey k této hodnotě přičítá délku tří teček při aktuální rychlosti CW. Toto nastavení platí pro CW zprávy, nikoli pro dobu držení PTT při vysílání pastičkou.
+</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="57"/>
+        <source>CWDaemon accepts 0–50 ms. Zero disables automatic PTT.</source>
+        <translation type="unfinished">CWDaemon přijímá hodnoty 0–50 ms. Nula vypíná automatické PTT.</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="58"/>
+        <source>Not supported by CWDaemon</source>
+        <translation type="unfinished">CWDaemon nepodporuje</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="62"/>
+        <source>Configure PTT timing in FLDigi</source>
+        <translation type="unfinished">Nastavte časování PTT ve FLDigi</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="64"/>
+        <source>PTT timing is controlled by the transceiver</source>
+        <translation type="unfinished">Časování PTT řídí transceiver</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="66"/>
+        <source>PTT tail is not supported by CWDaemon</source>
+        <translation type="unfinished">CWDaemon nepodporuje doběh PTT</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="68"/>
+        <source>PTT timing is not supported by this keyer</source>
+        <translation type="unfinished">Tento elektronický CW klíč nepodporuje časování PTT</translation>
     </message>
 </context>
 <context>
@@ -15755,8 +17654,8 @@ Nainstalujte prosím Hamlib nebo zadejte cestu ručně.</translation>
         <location filename="../ui/SettingsDialog.ui" line="693"/>
         <location filename="../ui/SettingsDialog.ui" line="1031"/>
         <location filename="../ui/SettingsDialog.ui" line="1631"/>
-        <location filename="../ui/SettingsDialog.ui" line="2689"/>
-        <location filename="../ui/SettingsDialog.ui" line="3065"/>
+        <location filename="../ui/SettingsDialog.ui" line="2679"/>
+        <location filename="../ui/SettingsDialog.ui" line="3055"/>
         <source>Profile Name</source>
         <translation>Jméno profilu</translation>
     </message>
@@ -15766,9 +17665,9 @@ Nainstalujte prosím Hamlib nebo zadejte cestu ručně.</translation>
         <location filename="../ui/SettingsDialog.ui" line="986"/>
         <location filename="../ui/SettingsDialog.ui" line="1002"/>
         <location filename="../ui/SettingsDialog.ui" line="1578"/>
-        <location filename="../ui/SettingsDialog.ui" line="2651"/>
-        <location filename="../ui/SettingsDialog.ui" line="3043"/>
-        <location filename="../ui/SettingsDialog.ui" line="4073"/>
+        <location filename="../ui/SettingsDialog.ui" line="2641"/>
+        <location filename="../ui/SettingsDialog.ui" line="3033"/>
+        <location filename="../ui/SettingsDialog.ui" line="4063"/>
         <source>Delete</source>
         <translation>Vymazat</translation>
     </message>
@@ -15783,30 +17682,30 @@ Nainstalujte prosím Hamlib nebo zadejte cestu ručně.</translation>
         <location filename="../ui/SettingsDialog.ui" line="963"/>
         <location filename="../ui/SettingsDialog.ui" line="1009"/>
         <location filename="../ui/SettingsDialog.ui" line="1585"/>
-        <location filename="../ui/SettingsDialog.ui" line="2644"/>
-        <location filename="../ui/SettingsDialog.ui" line="3036"/>
-        <location filename="../ui/SettingsDialog.ui" line="4050"/>
-        <location filename="../ui/SettingsDialog.ui" line="4193"/>
+        <location filename="../ui/SettingsDialog.ui" line="2634"/>
+        <location filename="../ui/SettingsDialog.ui" line="3026"/>
+        <location filename="../ui/SettingsDialog.ui" line="4040"/>
+        <location filename="../ui/SettingsDialog.ui" line="4183"/>
         <location filename="../ui/SettingsDialog.cpp" line="1029"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1229"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1371"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1487"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1556"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1627"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1641"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1710"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1807"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1905"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1919"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1989"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2083"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2200"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1237"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1379"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1495"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1564"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1635"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1649"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1718"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1830"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1928"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1942"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2012"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2106"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2223"/>
         <source>Add</source>
         <translation>Přidat</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3787"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3841"/>
+        <location filename="../ui/SettingsDialog.ui" line="3777"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3873"/>
         <source>Callsign</source>
         <translation>Značka</translation>
     </message>
@@ -15891,8 +17790,8 @@ Nainstalujte prosím Hamlib nebo zadejte cestu ručně.</translation>
         <translation>VUCC lokátor (nepovinný perametr). Příklad EN98,FM08,EM97,FM07</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2618"/>
-        <location filename="../ui/SettingsDialog.ui" line="2664"/>
+        <location filename="../ui/SettingsDialog.ui" line="2608"/>
+        <location filename="../ui/SettingsDialog.ui" line="2654"/>
         <source>List of all available Rigs</source>
         <translation>Seznam všech dostupných Rig</translation>
     </message>
@@ -15909,69 +17808,69 @@ Nainstalujte prosím Hamlib nebo zadejte cestu ručně.</translation>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="842"/>
         <location filename="../ui/SettingsDialog.ui" line="933"/>
-        <location filename="../ui/SettingsDialog.ui" line="2579"/>
-        <location filename="../ui/SettingsDialog.ui" line="2785"/>
-        <location filename="../ui/SettingsDialog.ui" line="2976"/>
+        <location filename="../ui/SettingsDialog.ui" line="2569"/>
+        <location filename="../ui/SettingsDialog.ui" line="2775"/>
+        <location filename="../ui/SettingsDialog.ui" line="2966"/>
         <source>Port</source>
         <translation>Port</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="856"/>
-        <location filename="../ui/SettingsDialog.ui" line="2215"/>
-        <location filename="../ui/SettingsDialog.ui" line="2799"/>
+        <location filename="../ui/SettingsDialog.ui" line="2205"/>
+        <location filename="../ui/SettingsDialog.ui" line="2789"/>
         <source>Baudrate</source>
         <translation>Baudrate</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="899"/>
-        <location filename="../ui/SettingsDialog.ui" line="2842"/>
+        <location filename="../ui/SettingsDialog.ui" line="2832"/>
         <source>1200</source>
         <translation>1200</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="894"/>
-        <location filename="../ui/SettingsDialog.ui" line="2264"/>
-        <location filename="../ui/SettingsDialog.ui" line="2837"/>
+        <location filename="../ui/SettingsDialog.ui" line="2254"/>
+        <location filename="../ui/SettingsDialog.ui" line="2827"/>
         <source>2400</source>
         <translation>2400</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="889"/>
-        <location filename="../ui/SettingsDialog.ui" line="2259"/>
-        <location filename="../ui/SettingsDialog.ui" line="2832"/>
+        <location filename="../ui/SettingsDialog.ui" line="2249"/>
+        <location filename="../ui/SettingsDialog.ui" line="2822"/>
         <source>4800</source>
         <translation>4800</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="884"/>
-        <location filename="../ui/SettingsDialog.ui" line="2254"/>
-        <location filename="../ui/SettingsDialog.ui" line="2827"/>
+        <location filename="../ui/SettingsDialog.ui" line="2244"/>
+        <location filename="../ui/SettingsDialog.ui" line="2817"/>
         <source>9600</source>
         <translation>9600</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="879"/>
-        <location filename="../ui/SettingsDialog.ui" line="2249"/>
-        <location filename="../ui/SettingsDialog.ui" line="2822"/>
+        <location filename="../ui/SettingsDialog.ui" line="2239"/>
+        <location filename="../ui/SettingsDialog.ui" line="2812"/>
         <source>19200</source>
         <translation>19200</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="874"/>
-        <location filename="../ui/SettingsDialog.ui" line="2244"/>
-        <location filename="../ui/SettingsDialog.ui" line="2817"/>
+        <location filename="../ui/SettingsDialog.ui" line="2234"/>
+        <location filename="../ui/SettingsDialog.ui" line="2807"/>
         <source>38400</source>
         <translation>38400</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="869"/>
-        <location filename="../ui/SettingsDialog.ui" line="2239"/>
-        <location filename="../ui/SettingsDialog.ui" line="2812"/>
+        <location filename="../ui/SettingsDialog.ui" line="2229"/>
+        <location filename="../ui/SettingsDialog.ui" line="2802"/>
         <source>57600</source>
         <translation>57600</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1986"/>
+        <location filename="../ui/SettingsDialog.ui" line="1976"/>
         <source>RX Offset (RIT)</source>
         <translation>RX Offset (RIT)</translation>
     </message>
@@ -15984,24 +17883,24 @@ Nainstalujte prosím Hamlib nebo zadejte cestu ručně.</translation>
         <translation> MHz</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1979"/>
+        <location filename="../ui/SettingsDialog.ui" line="1969"/>
         <source>TX Offset (XIT)</source>
         <translation>TX Offset (XIT)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2632"/>
+        <location filename="../ui/SettingsDialog.ui" line="2622"/>
         <source>Rotators</source>
         <translation>Rotátory</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="864"/>
-        <location filename="../ui/SettingsDialog.ui" line="2807"/>
+        <location filename="../ui/SettingsDialog.ui" line="2797"/>
         <source>115200</source>
         <translation>115200</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2465"/>
-        <location filename="../ui/SettingsDialog.ui" line="2850"/>
+        <location filename="../ui/SettingsDialog.ui" line="2455"/>
+        <location filename="../ui/SettingsDialog.ui" line="2840"/>
         <source>Data Bits</source>
         <translation>Data Bits</translation>
     </message>
@@ -16033,13 +17932,13 @@ Nainstalujte prosím Hamlib nebo zadejte cestu ručně.</translation>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="454"/>
         <location filename="../ui/SettingsDialog.ui" line="1557"/>
-        <location filename="../ui/SettingsDialog.ui" line="2638"/>
+        <location filename="../ui/SettingsDialog.ui" line="2628"/>
         <source>Profiles</source>
         <translation>Profily</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="486"/>
-        <location filename="../ui/SettingsDialog.cpp" line="206"/>
+        <location filename="../ui/SettingsDialog.cpp" line="203"/>
         <source>Description</source>
         <translation>Popis</translation>
     </message>
@@ -16091,10 +17990,10 @@ Nainstalujte prosím Hamlib nebo zadejte cestu ručně.</translation>
         <location filename="../ui/SettingsDialog.ui" line="1435"/>
         <location filename="../ui/SettingsDialog.ui" line="1468"/>
         <location filename="../ui/SettingsDialog.ui" line="1501"/>
-        <location filename="../ui/SettingsDialog.ui" line="3115"/>
-        <location filename="../ui/SettingsDialog.ui" line="3163"/>
-        <location filename="../ui/SettingsDialog.ui" line="3199"/>
-        <location filename="../ui/SettingsDialog.ui" line="3235"/>
+        <location filename="../ui/SettingsDialog.ui" line="3105"/>
+        <location filename="../ui/SettingsDialog.ui" line="3153"/>
+        <location filename="../ui/SettingsDialog.ui" line="3189"/>
+        <location filename="../ui/SettingsDialog.ui" line="3225"/>
         <source>Short Desciption of the Button (up to 7 chars)</source>
         <translation>Kratký popisek tlačítka (max 7 znaků)</translation>
     </message>
@@ -16157,131 +18056,136 @@ Nainstalujte prosím Hamlib nebo zadejte cestu ručně.</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="1824"/>
-        <location filename="../ui/SettingsDialog.ui" line="3253"/>
-        <location filename="../ui/SettingsDialog.ui" line="3278"/>
-        <location filename="../ui/SettingsDialog.ui" line="3303"/>
-        <location filename="../ui/SettingsDialog.ui" line="3328"/>
+        <location filename="../ui/SettingsDialog.ui" line="3243"/>
+        <location filename="../ui/SettingsDialog.ui" line="3268"/>
+        <location filename="../ui/SettingsDialog.ui" line="3293"/>
+        <location filename="../ui/SettingsDialog.ui" line="3318"/>
         <source>Blank</source>
         <translation>Nevyplněno</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2014"/>
+        <location filename="../ui/SettingsDialog.ui" line="1873"/>
+        <source>Output Setup</source>
+        <translation type="unfinished">Nastavení výstupu</translation>
+    </message>
+    <message>
+        <location filename="../ui/SettingsDialog.ui" line="2004"/>
         <source>CW Speed Sync</source>
         <translation>Sync CW Rychlosti</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2499"/>
-        <location filename="../ui/SettingsDialog.ui" line="2885"/>
+        <location filename="../ui/SettingsDialog.ui" line="2489"/>
+        <location filename="../ui/SettingsDialog.ui" line="2875"/>
         <source>5</source>
         <translation>5</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2494"/>
-        <location filename="../ui/SettingsDialog.ui" line="2880"/>
+        <location filename="../ui/SettingsDialog.ui" line="2484"/>
+        <location filename="../ui/SettingsDialog.ui" line="2870"/>
         <source>6</source>
         <translation>6</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2489"/>
-        <location filename="../ui/SettingsDialog.ui" line="2875"/>
+        <location filename="../ui/SettingsDialog.ui" line="2479"/>
+        <location filename="../ui/SettingsDialog.ui" line="2865"/>
         <source>7</source>
         <translation>7</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2484"/>
-        <location filename="../ui/SettingsDialog.ui" line="2870"/>
+        <location filename="../ui/SettingsDialog.ui" line="2474"/>
+        <location filename="../ui/SettingsDialog.ui" line="2860"/>
         <source>8</source>
         <translation>8</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2507"/>
-        <location filename="../ui/SettingsDialog.ui" line="2893"/>
+        <location filename="../ui/SettingsDialog.ui" line="2497"/>
+        <location filename="../ui/SettingsDialog.ui" line="2883"/>
         <source>Stop Bits</source>
         <translation>Stop Bits</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2527"/>
-        <location filename="../ui/SettingsDialog.ui" line="2904"/>
+        <location filename="../ui/SettingsDialog.ui" line="2517"/>
+        <location filename="../ui/SettingsDialog.ui" line="2894"/>
         <source>1</source>
         <translation>1</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2532"/>
-        <location filename="../ui/SettingsDialog.ui" line="2909"/>
+        <location filename="../ui/SettingsDialog.ui" line="2522"/>
+        <location filename="../ui/SettingsDialog.ui" line="2899"/>
         <source>2</source>
         <translation>2</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2329"/>
-        <location filename="../ui/SettingsDialog.ui" line="2857"/>
+        <location filename="../ui/SettingsDialog.ui" line="2319"/>
+        <location filename="../ui/SettingsDialog.ui" line="2847"/>
         <source>Flow Control</source>
         <translation>Flow Control</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="117"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1434"/>
+        <location filename="../ui/SettingsDialog.cpp" line="118"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1442"/>
         <source>None</source>
         <translation>Žádné</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="118"/>
+        <location filename="../ui/SettingsDialog.cpp" line="119"/>
         <source>Hardware</source>
         <translation>Hardware</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="119"/>
+        <location filename="../ui/SettingsDialog.cpp" line="120"/>
         <source>Software</source>
         <translation>Software</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2354"/>
-        <location filename="../ui/SettingsDialog.ui" line="2927"/>
+        <location filename="../ui/SettingsDialog.ui" line="2344"/>
+        <location filename="../ui/SettingsDialog.ui" line="2917"/>
         <source>Parity</source>
         <translation>Parity</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="124"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3362"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3619"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3663"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3679"/>
+        <location filename="../ui/SettingsDialog.cpp" line="125"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3394"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3651"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3695"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3711"/>
         <source>No</source>
         <translation>No</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="125"/>
+        <location filename="../ui/SettingsDialog.cpp" line="126"/>
         <source>Even</source>
         <translation>Even</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="126"/>
+        <location filename="../ui/SettingsDialog.cpp" line="127"/>
         <source>Odd</source>
         <translation>Odd</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="128"/>
+        <location filename="../ui/SettingsDialog.cpp" line="129"/>
         <source>Space</source>
         <translation>Space</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="127"/>
+        <location filename="../ui/SettingsDialog.cpp" line="128"/>
         <source>Mark</source>
         <translation>Mark</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2118"/>
+        <location filename="../ui/SettingsDialog.ui" line="2108"/>
         <source>Poll Interval</source>
         <translation>Poll Interval</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2131"/>
+        <location filename="../ui/SettingsDialog.ui" line="2121"/>
         <source> ms</source>
         <translation> ms</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="923"/>
-        <location filename="../ui/SettingsDialog.ui" line="2564"/>
-        <location filename="../ui/SettingsDialog.ui" line="2961"/>
+        <location filename="../ui/SettingsDialog.ui" line="2554"/>
+        <location filename="../ui/SettingsDialog.ui" line="2951"/>
         <source>Host Name</source>
         <translation>Název serveru</translation>
     </message>
@@ -16306,17 +18210,17 @@ Nainstalujte prosím Hamlib nebo zadejte cestu ručně.</translation>
         <translation> W</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1907"/>
+        <location filename="../ui/SettingsDialog.ui" line="1897"/>
         <source>Mode</source>
         <translation>Druh provozu</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1927"/>
+        <location filename="../ui/SettingsDialog.ui" line="1917"/>
         <source>Freq</source>
         <translation>Frekvence</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1961"/>
+        <location filename="../ui/SettingsDialog.ui" line="1951"/>
         <source>PTT State</source>
         <translation>Stav PTT</translation>
     </message>
@@ -16371,54 +18275,54 @@ Nainstalujte prosím Hamlib nebo zadejte cestu ručně.</translation>
         <translation>Přiřazený klíč</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2007"/>
+        <location filename="../ui/SettingsDialog.ui" line="1997"/>
         <source>CW Keyer Speed</source>
         <translation>Rychlost CW Klíče</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2087"/>
-        <location filename="../ui/SettingsDialog.ui" line="2733"/>
+        <location filename="../ui/SettingsDialog.ui" line="2077"/>
+        <location filename="../ui/SettingsDialog.ui" line="2723"/>
         <source>Port Type</source>
         <translation>Typ Portu</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2741"/>
-        <location filename="../ui/SettingsDialog.cpp" line="462"/>
+        <location filename="../ui/SettingsDialog.ui" line="2731"/>
+        <location filename="../ui/SettingsDialog.cpp" line="459"/>
         <source>Serial</source>
         <translation>Serial</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3014"/>
+        <location filename="../ui/SettingsDialog.ui" line="3004"/>
         <source>User Buttons Profiles</source>
         <translation>Uživatelská tlačítka</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3090"/>
+        <location filename="../ui/SettingsDialog.ui" line="3080"/>
         <source>Button 1</source>
         <translation>Tlačítko 1</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3144"/>
+        <location filename="../ui/SettingsDialog.ui" line="3134"/>
         <source>Button 2</source>
         <translation>Tlačítko 2</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3186"/>
+        <location filename="../ui/SettingsDialog.ui" line="3176"/>
         <source>Button 3</source>
         <translation>Tlačítko 3</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3222"/>
+        <location filename="../ui/SettingsDialog.ui" line="3212"/>
         <source>Button 4</source>
         <translation>Tlačítko 4</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="526"/>
         <location filename="../ui/SettingsDialog.ui" line="545"/>
-        <location filename="../ui/SettingsDialog.ui" line="3256"/>
-        <location filename="../ui/SettingsDialog.ui" line="3281"/>
-        <location filename="../ui/SettingsDialog.ui" line="3306"/>
-        <location filename="../ui/SettingsDialog.ui" line="3331"/>
+        <location filename="../ui/SettingsDialog.ui" line="3246"/>
+        <location filename="../ui/SettingsDialog.ui" line="3271"/>
+        <location filename="../ui/SettingsDialog.ui" line="3296"/>
+        <location filename="../ui/SettingsDialog.ui" line="3321"/>
         <source>°</source>
         <translation>°</translation>
     </message>
@@ -16474,7 +18378,7 @@ Nainstalujte prosím Hamlib nebo zadejte cestu ručně.</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="1648"/>
-        <location filename="../ui/SettingsDialog.ui" line="2706"/>
+        <location filename="../ui/SettingsDialog.ui" line="2696"/>
         <source>Interface</source>
         <translation>Interface</translation>
     </message>
@@ -16484,17 +18388,17 @@ Nainstalujte prosím Hamlib nebo zadejte cestu ručně.</translation>
         <translation>Offset</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2379"/>
+        <location filename="../ui/SettingsDialog.ui" line="2369"/>
         <source>PTT Type</source>
         <translation>Typ PTT</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2394"/>
+        <location filename="../ui/SettingsDialog.ui" line="2384"/>
         <source>PTT Port</source>
         <translation>PTT Port</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2028"/>
+        <location filename="../ui/SettingsDialog.ui" line="2018"/>
         <source>DX Spots to Rig</source>
         <translation>DX Spoty do Rigu</translation>
     </message>
@@ -16610,1017 +18514,1012 @@ Nainstalujte prosím Hamlib nebo zadejte cestu ručně.</translation>
         <translation>TX: </translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1867"/>
-        <source>Output</source>
-        <translation type="unfinished">Výstup</translation>
-    </message>
-    <message>
-        <location filename="../ui/SettingsDialog.ui" line="1993"/>
+        <location filename="../ui/SettingsDialog.ui" line="1983"/>
         <source>Split</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2042"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2892"/>
+        <location filename="../ui/SettingsDialog.ui" line="2032"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2915"/>
         <source>Start rigctld daemon to share rig with other applications (e.g. WSJT-X)</source>
         <translation>Spustit démon rigctld pro sdílení transceiveru s jinými aplikacemi (např. WSJT-X)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2045"/>
+        <location filename="../ui/SettingsDialog.ui" line="2035"/>
         <source>Share Rig via port</source>
         <translation>Sdílet transceiver přes port</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2065"/>
+        <location filename="../ui/SettingsDialog.ui" line="2055"/>
         <source>Advanced...</source>
         <translation>Pokročilé…</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2186"/>
+        <location filename="../ui/SettingsDialog.ui" line="2176"/>
         <source>Rig Port</source>
         <translation>Port Rig</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2277"/>
+        <location filename="../ui/SettingsDialog.ui" line="2267"/>
         <source>CIV Addr</source>
         <translation>CIV Addr</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2296"/>
+        <location filename="../ui/SettingsDialog.ui" line="2286"/>
         <source>Auto</source>
         <translation>Automaticky</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2424"/>
+        <location filename="../ui/SettingsDialog.ui" line="2414"/>
         <source>RTS</source>
         <translation>RTS</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2455"/>
+        <location filename="../ui/SettingsDialog.ui" line="2445"/>
         <source>DTR</source>
         <translation>DTR</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3510"/>
+        <location filename="../ui/SettingsDialog.ui" line="3500"/>
         <source>QSL Manager</source>
         <translation>QSL Manager</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3516"/>
+        <location filename="../ui/SettingsDialog.ui" line="3506"/>
         <source>Source</source>
         <translation>Zdroj</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3526"/>
+        <location filename="../ui/SettingsDialog.ui" line="3516"/>
         <source>Automatically finds a QSL manager for an empty QSL Via field. Existing values are never replaced.</source>
         <translation>Automaticky vyhledá QSL manažera, pokud je pole QSL Via prázdné. Existující hodnota se nikdy nepřepíše.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3539"/>
+        <location filename="../ui/SettingsDialog.ui" line="3529"/>
         <source>Web Lookup Button</source>
         <translation>Hledání na Webu</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3545"/>
+        <location filename="../ui/SettingsDialog.ui" line="3535"/>
         <source>URL</source>
         <translation>URL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3554"/>
+        <location filename="../ui/SettingsDialog.ui" line="3544"/>
         <source>Specify the URL to use for quick search. The &lt;DXCALL&gt; macro will be replaced by the current callsign</source>
         <translation>Zadejte URL, kterou chcete použít pro rychlé vyhledávání. Makro &lt;DXCALL&gt; bude nahrazeno aktuální volací značkou</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3561"/>
+        <location filename="../ui/SettingsDialog.ui" line="3551"/>
         <source>Test URL with your Callsign</source>
         <translation>Test URL s vlastní značkou</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3564"/>
+        <location filename="../ui/SettingsDialog.ui" line="3554"/>
         <source>Test</source>
         <translation>Test</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3590"/>
+        <location filename="../ui/SettingsDialog.ui" line="3580"/>
         <source>Clubs</source>
         <translation>Kluby</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3596"/>
+        <location filename="../ui/SettingsDialog.ui" line="3586"/>
         <source>Active Lists</source>
         <translation>Seznam aktivních</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3697"/>
+        <location filename="../ui/SettingsDialog.ui" line="3687"/>
         <source>Immediately Upload</source>
         <translation>Okamžítý Upload</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3765"/>
+        <location filename="../ui/SettingsDialog.ui" line="3755"/>
         <source>HRDLog</source>
         <translation>HRDLog</translation>
     </message>
     <message>
+        <location filename="../ui/SettingsDialog.ui" line="3787"/>
         <location filename="../ui/SettingsDialog.ui" line="3797"/>
-        <location filename="../ui/SettingsDialog.ui" line="3807"/>
         <source>It is not a password. It is the upload code received via email after the registration to HRDLOG..net</source>
         <translation>Toto není heslo. Toto je kód pro nahrávání, který jste obdrželi e-mailem po registraci na HRDLOG.net</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3800"/>
+        <location filename="../ui/SettingsDialog.ui" line="3790"/>
         <source>Upload Code</source>
         <translation>Upload Code</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3817"/>
-        <location filename="../ui/SettingsDialog.ui" line="3830"/>
+        <location filename="../ui/SettingsDialog.ui" line="3807"/>
+        <location filename="../ui/SettingsDialog.ui" line="3820"/>
         <source>If it is enabled and Rig is connected then QLog periodically sends On-Air messages to HRDLog</source>
         <translation>Pokud je povoleno a Rig je připojen, pak QLog pravidelně odesílá zprávy On-Air do HRDLog</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3820"/>
+        <location filename="../ui/SettingsDialog.ui" line="3810"/>
         <source>Send On-Air</source>
         <translation>Odesílat On-Air</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3896"/>
+        <location filename="../ui/SettingsDialog.ui" line="3886"/>
         <source>Leave empty for auto-detection</source>
         <translation>Nechte prázdné pro automatickou detekci</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3916"/>
+        <location filename="../ui/SettingsDialog.ui" line="3906"/>
         <source>Auto-detect TQSL path</source>
         <translation>Automaticky zjistit cestu k TQSL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3919"/>
+        <location filename="../ui/SettingsDialog.ui" line="3909"/>
         <source>Auto-Detect</source>
         <translation>Automatická detekce</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3928"/>
+        <location filename="../ui/SettingsDialog.ui" line="3918"/>
         <source>TQSL Version</source>
         <translation>Verze TQSL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3984"/>
+        <location filename="../ui/SettingsDialog.ui" line="3974"/>
         <source>Default API Key</source>
         <translation>Výchozí klíč API</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4014"/>
+        <location filename="../ui/SettingsDialog.ui" line="4004"/>
         <source>Callsign-specific API Keys</source>
         <translation>API klíče specifické pro volací značku</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4086"/>
+        <location filename="../ui/SettingsDialog.ui" line="4076"/>
         <source>Wavelog</source>
         <translation>Wavelog</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4122"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3841"/>
+        <location filename="../ui/SettingsDialog.ui" line="4112"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3873"/>
         <source>API Key</source>
         <translation>Klíč API</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4137"/>
+        <location filename="../ui/SettingsDialog.ui" line="4127"/>
         <source>Startup ADI</source>
         <translation>Startup ADI</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4143"/>
+        <location filename="../ui/SettingsDialog.ui" line="4133"/>
         <source>Configured ADI/ADIF files are checked only at startup. A newly added file starts at its current end, so only later appended QSOs are loaded. This is not a live watcher; if many new QSOs are found, loading stops and the standard Import should be used.</source>
         <translation>Nastavené soubory ADI/ADIF se kontrolují pouze při spuštění. Nově přidaný soubor začne na svém aktuálním konci, takže se načtou jen později přidaná QSO. Nejde o živé sledování; pokud je nalezeno mnoho nových QSO, načítání se zastaví a je třeba použít standardní import.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4200"/>
+        <location filename="../ui/SettingsDialog.ui" line="4190"/>
         <source>Removing a file also forgets its recovery position.</source>
         <translation>Odebráním souboru se zapomene i jeho pozice obnovy.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4203"/>
+        <location filename="../ui/SettingsDialog.ui" line="4193"/>
         <source>Remove</source>
         <translation>Vymazat</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4225"/>
+        <location filename="../ui/SettingsDialog.ui" line="4215"/>
         <source>Used when a file row has Missing QSL Sent set to Custom. Explicit ADIF values are kept.</source>
         <translation>Použije se, když má řádek souboru Chybějící QSL Sent nastaveno na Vlastní. Explicitní hodnoty ADIF zůstanou zachovány.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4228"/>
+        <location filename="../ui/SettingsDialog.ui" line="4218"/>
         <source>Custom QSL Sent Defaults</source>
         <translation>Vlastní výchozí hodnoty QSL Sent</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4234"/>
+        <location filename="../ui/SettingsDialog.ui" line="4224"/>
         <source>Paper QSL</source>
         <translation>Papírové QSL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4255"/>
+        <location filename="../ui/SettingsDialog.ui" line="4245"/>
         <source>DCL</source>
         <translation>DCL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4479"/>
+        <location filename="../ui/SettingsDialog.ui" line="4469"/>
         <source>Select the &lt;b&gt;Bandmap Guide&lt;/b&gt; profile shown as visual frequency hints. It does not affect mode identification.</source>
         <translation>Vyberte profil &lt;b&gt;Průvodce bandmapou&lt;/b&gt; zobrazovaný jako vizuální frekvenční nápověda. Nemá vliv na rozpoznání módu.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4524"/>
+        <location filename="../ui/SettingsDialog.ui" line="4514"/>
         <source>Manage</source>
         <translation>Spravovat</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4552"/>
+        <location filename="../ui/SettingsDialog.ui" line="4542"/>
         <source>Double-click cells to edit start/end frequency, enabled state, or SAT mode. Band names are fixed; new bands cannot be added here.</source>
         <translation>Dvojklikem na buňky upravíte počáteční/koncovou frekvenci, stav povolení nebo SAT mód. Názvy pásem jsou pevné; nová pásma zde nelze přidat.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4796"/>
+        <location filename="../ui/SettingsDialog.ui" line="4786"/>
         <source>ADIF UDP Port</source>
         <translation>ADIF UDP Port</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4809"/>
+        <location filename="../ui/SettingsDialog.ui" line="4799"/>
         <source>Port where QLog listens for incoming ADIF records from FLDigi</source>
         <translation>Port, na kterém QLog přijímá příchozí ADIF záznamy z FLDigi</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5158"/>
+        <location filename="../ui/SettingsDialog.ui" line="5148"/>
         <source>DXCC Entity Flags</source>
         <translation>Vlajky DXCC entit</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5165"/>
+        <location filename="../ui/SettingsDialog.ui" line="5155"/>
         <source>Show DXCC entity flags</source>
         <translation>Zobrazit vlajky DXCC entit</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5168"/>
+        <location filename="../ui/SettingsDialog.ui" line="5158"/>
         <source>Show</source>
         <translation>Zobrazit</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5186"/>
+        <location filename="../ui/SettingsDialog.ui" line="5176"/>
         <source>QSO DXCC Status Colors</source>
         <translation>Barvy stavu DXCC QSO</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5198"/>
+        <location filename="../ui/SettingsDialog.ui" line="5188"/>
         <source>Used for DX spots, Bandmap, WSJT-X and QSO status hints. Confirmed has no highlight by default. Click a color cell to choose a color or set No color.</source>
         <translation>Používá se pro DX spoty, bandmapu, WSJT-X a nápovědy stavu QSO. Potvrzené nemá ve výchozím stavu žádné zvýraznění. Kliknutím na barevnou buňku vyberete barvu nebo nastavíte Bez barvy.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5248"/>
+        <location filename="../ui/SettingsDialog.ui" line="5238"/>
         <source>Restore Defaults</source>
         <translation>Obnovit výchozí</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5271"/>
+        <location filename="../ui/SettingsDialog.ui" line="5261"/>
         <source>Shortcuts</source>
         <translation>Zkratky</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5313"/>
+        <location filename="../ui/SettingsDialog.ui" line="5303"/>
         <source>Backup</source>
         <translation type="unfinished">Zálohování</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5319"/>
+        <location filename="../ui/SettingsDialog.ui" line="5309"/>
         <source>QLog automatically backs up your QSOs in ADX format every seven days at startup, and before an upgrade. ADX preserves accented characters. These backups contain QSOs, not all QLog settings.</source>
         <translation type="unfinished">QLog automaticky zálohuje vaše QSO ve formátu ADX při spuštění jednou za sedm dní a před aktualizací. ADX zachovává diakritiku. Tyto zálohy obsahují QSO, nikoli všechna nastavení aplikace QLog.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5329"/>
+        <location filename="../ui/SettingsDialog.ui" line="5319"/>
         <source>Changes take effect at the next startup.</source>
         <translation type="unfinished">Změny se projeví při příštím spuštění.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5332"/>
+        <location filename="../ui/SettingsDialog.ui" line="5322"/>
         <source>Keep an additional copy in another folder</source>
         <translation type="unfinished">Ukládat další kopii do jiné složky</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5342"/>
+        <location filename="../ui/SettingsDialog.ui" line="5334"/>
         <source>Folder</source>
         <translation type="unfinished">Složka</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5373"/>
+        <location filename="../ui/SettingsDialog.ui" line="5374"/>
         <source>Copies to keep</source>
         <translation type="unfinished">Počet uchovávaných kopií</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5405"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3162"/>
+        <location filename="../ui/SettingsDialog.ui" line="5408"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3184"/>
         <source>No successful backup yet.</source>
         <translation type="unfinished">Zatím nebyla úspěšně vytvořena žádná záloha.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5428"/>
+        <location filename="../ui/SettingsDialog.ui" line="5431"/>
         <source>Backup could not be completed.</source>
         <translation type="unfinished">Zálohování se nepodařilo dokončit.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5446"/>
+        <location filename="../ui/SettingsDialog.ui" line="5449"/>
         <source>Open Copy Folder</source>
         <translation type="unfinished">Otevřít složku s kopiemi</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5456"/>
+        <location filename="../ui/SettingsDialog.ui" line="5459"/>
         <source>Open Internal Backup Folder</source>
         <translation type="unfinished">Otevřít složku s interními zálohami</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5482"/>
+        <location filename="../ui/SettingsDialog.ui" line="5485"/>
         <source>Danger Zone</source>
         <translation>Nebezpečná zóna</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5501"/>
+        <location filename="../ui/SettingsDialog.ui" line="5504"/>
         <source>&lt;b&gt;⚠ This is a danger zone. Proceed with caution, as actions performed here cannot be undone and may have a significant impact on your log.&lt;/b&gt;</source>
         <translation>&lt;b&gt;⚠ Toto je nebezpečná zóna. Pokračujte opatrně, protože provedené akce nelze vrátit zpět a mohou mít zásadní dopad na váš log.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5536"/>
+        <location filename="../ui/SettingsDialog.ui" line="5539"/>
         <source>Delete All QSOs</source>
         <translation>Smazat všechny QSO</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5565"/>
+        <location filename="../ui/SettingsDialog.ui" line="5568"/>
         <source>Delete All Passwords from the Secure Store</source>
         <translation>Smazat všechna hesla z bezpečného úložiště</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4108"/>
+        <location filename="../ui/SettingsDialog.ui" line="4098"/>
         <source>Endpoint</source>
         <translation>Koncový bod</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4278"/>
+        <location filename="../ui/SettingsDialog.ui" line="4268"/>
         <source>Others</source>
         <translation>Jiné</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4296"/>
+        <location filename="../ui/SettingsDialog.ui" line="4286"/>
         <source>Status Confirmed By</source>
         <translation>Potvrzeno</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4318"/>
+        <location filename="../ui/SettingsDialog.ui" line="4308"/>
         <source>Paper</source>
         <translation>QSL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4368"/>
+        <location filename="../ui/SettingsDialog.ui" line="4358"/>
         <source>Chat</source>
         <translation>Chat</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4440"/>
+        <location filename="../ui/SettingsDialog.ui" line="4430"/>
         <source>&lt;b&gt;Security Notice:&lt;/b&gt; QLog stores all passwords in the Secure Storage. Unfortunately, ON4KST uses a protocol where this password is sent over an unsecured channel as plaintext.&lt;/p&gt;&lt;p&gt;Please exercise caution when choosing your password for this service, as your password is sent over an unsecured channel in plaintext form.&lt;/p&gt;</source>
         <translation>&lt;b&gt;Oznámení o zabezpečení:&lt;/b&gt; QLog ukládá všechna hesla do zabezpečeného úložiště. ON4KST bohužel používá protokol, kde je toto heslo odesíláno přes nezabezpečený kanál jako prostý text.&lt;/p&gt;&lt;p&gt;Při výběru hesla pro tuto službu buďte opatrní, protože vaše heslo je odesíláno přes nezabezpečený kanál v podobě prostého textu.&lt; /p&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4591"/>
+        <location filename="../ui/SettingsDialog.ui" line="4581"/>
         <source>The &apos;&gt;&apos; character is interpreted as a marker for the initial cursor position in the Report column. &lt;br/&gt;Ex.: &apos;5&gt;9&apos; means the cursor will be positioned on the second character</source>
         <translation>Znak „&gt;“ je interpretován jako značka pro počáteční pozici kurzoru ve sloupci Report.&lt;br&gt;Př.: „5&gt;9“ znamená, že kurzor bude umístěn na druhém znaku</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4636"/>
+        <location filename="../ui/SettingsDialog.ui" line="4626"/>
         <source>Raw UDP Forward</source>
         <translation>UDP Forward</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4643"/>
+        <location filename="../ui/SettingsDialog.ui" line="4633"/>
         <source>&lt;p&gt;List of IP addresses to which QLog forwards raw UDP WSJT-X packets.&lt;/p&gt;The IP addresses are separated by a space and have the form IP:PORT</source>
         <translation>&lt;p&gt;Seznam IP adres, na které QLog přeposílá nezměněné UDP WSJTX pakety. &lt;/p&gt;Adresy jsou odděleny mezerou a mají formát IP:PORT</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4682"/>
+        <location filename="../ui/SettingsDialog.ui" line="4672"/>
         <source>Join Multicast</source>
         <translation>Použít Multicast</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4748"/>
+        <location filename="../ui/SettingsDialog.ui" line="4738"/>
         <source>Enable/Disable Multicast option for WSJTX</source>
         <translation>Povolit/zakázat možnost Multicast pro WSJTX</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4735"/>
+        <location filename="../ui/SettingsDialog.ui" line="4725"/>
         <source>Multicast Address</source>
         <translation>Multicast Adresa</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4697"/>
+        <location filename="../ui/SettingsDialog.ui" line="4687"/>
         <source>Specify Multicast Address. &lt;br&gt;On some Linux systems it may be necessary to enable multicast on the loop-back network interface.</source>
         <translation>Zadejte Multicast adresu. &lt;br&gt;Na některých Linux systémech může být nutné povolit Multicast pro Loopback interface.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4704"/>
+        <location filename="../ui/SettingsDialog.ui" line="4694"/>
         <source>TTL</source>
         <translation>TTL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4717"/>
+        <location filename="../ui/SettingsDialog.ui" line="4707"/>
         <source>Time-To-Live determines the range&lt;br&gt; over which a multicast packet is propagated in your intranet. </source>
         <translation>Time-To-Live určuje vzdálenost&lt;br&gt;, do které se paket Multicastu v síti šíří. </translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4764"/>
+        <location filename="../ui/SettingsDialog.ui" line="4754"/>
         <source>Color CQ Spots</source>
         <translation>Obarvit CQ spoty</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4777"/>
+        <location filename="../ui/SettingsDialog.ui" line="4767"/>
         <source>Enable/Disable sending color-coded status indicators back to WSJT-X for each callsign calling CQ</source>
         <translation>Povolit / zakázat odesílání barevně kódovaných stavových indikátorů zpět do WSJT-X pro každou</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4828"/>
+        <location filename="../ui/SettingsDialog.ui" line="4818"/>
         <source>Notifications</source>
         <translation>Notifikace</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4857"/>
+        <location filename="../ui/SettingsDialog.ui" line="4847"/>
         <source>DX Spots</source>
         <translation>DX Spoty</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4864"/>
+        <location filename="../ui/SettingsDialog.ui" line="4854"/>
         <source>&lt;p&gt; List of IP addresses to which QLog sends  UDP notification packets with DX Cluster Spots.&lt;/p&gt;The IP addresses are separated by a space and have the form IP:PORT</source>
         <translation>&lt;p&gt;Seznam IP adres, na které QLog přeposílá UDP notificate z DX Clusteru. &lt;/p&gt;Adresy jsou odděleny mezerou a mají formát IP:PORT</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4891"/>
+        <location filename="../ui/SettingsDialog.ui" line="4881"/>
         <source>QSO Changes </source>
         <translation>Změny QSO </translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4898"/>
+        <location filename="../ui/SettingsDialog.ui" line="4888"/>
         <source>&lt;p&gt; List of IP addresses to which QLog sends  UDP notification packets about a new/updated/deleted QSO in the log.&lt;/p&gt;The IP addresses are separated by a space and have the form IP:PORT</source>
         <translation>&lt;p&gt;Seznam IP adres, na které QLog přeposílá UDP notificate o novém/aktualizovaném/vymazaném QSO. &lt;/p&gt;Adresy jsou odděleny mezerou a mají formát IP:PORT</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4908"/>
+        <location filename="../ui/SettingsDialog.ui" line="4898"/>
         <source>Wsjtx CQ Spots</source>
         <translation>Wsjtx CQ Spoty</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4915"/>
+        <location filename="../ui/SettingsDialog.ui" line="4905"/>
         <source>&lt;p&gt; List of IP addresses to which QLog sends  UDP notification packets with WSJTX CQ Spots.&lt;/p&gt;The IP addresses are separated by a space and have the form IP:PORT</source>
         <translation>&lt;p&gt;Seznam IP adres, na které QLog přeposílá UDP notificate s WSJTX CQ Spoty. &lt;/p&gt;Adresy jsou odděleny mezerou a mají formát IP:PORT</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4925"/>
+        <location filename="../ui/SettingsDialog.ui" line="4915"/>
         <source>Rig Status</source>
         <translation>Stav Rig</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4932"/>
+        <location filename="../ui/SettingsDialog.ui" line="4922"/>
         <source>&lt;p&gt; List of IP addresses to which QLog sends UDP notification packets when Rig State changes.&lt;/p&gt;The IP addresses are separated by a space and have the form IP:PORT</source>
         <translation>&lt;p&gt;Seznam IP adres, na které QLog přeposílá UDP notifikace Stavu Rigu. &lt;/p&gt;Adresy jsou odděleny mezerou a mají formát IP:PORT</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4959"/>
+        <location filename="../ui/SettingsDialog.ui" line="4949"/>
         <source>GUI</source>
         <translation>GUI</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5070"/>
+        <location filename="../ui/SettingsDialog.ui" line="5060"/>
         <source>Time Format</source>
         <translation>Formát času</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5079"/>
+        <location filename="../ui/SettingsDialog.ui" line="5069"/>
         <source>24-hour</source>
         <translation>24hodinový</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5089"/>
+        <location filename="../ui/SettingsDialog.ui" line="5079"/>
         <source>AM/PM</source>
         <translation>AM/PM</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5114"/>
+        <location filename="../ui/SettingsDialog.ui" line="5104"/>
         <source>Unit System</source>
         <translation>Jednotkový systém</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5123"/>
+        <location filename="../ui/SettingsDialog.ui" line="5113"/>
         <source>Metric</source>
         <translation>Metrický</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5133"/>
+        <location filename="../ui/SettingsDialog.ui" line="5123"/>
         <source>Imperial</source>
         <translation>Imperiální</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4967"/>
+        <location filename="../ui/SettingsDialog.ui" line="4957"/>
         <source>Date Format</source>
         <translation>Formát data</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4976"/>
+        <location filename="../ui/SettingsDialog.ui" line="4966"/>
         <source>System</source>
         <translation>Systémový</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4986"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3364"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3667"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3683"/>
+        <location filename="../ui/SettingsDialog.ui" line="4976"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3396"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3699"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3715"/>
         <source>Custom</source>
         <translation>Vlastní</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5045"/>
+        <location filename="../ui/SettingsDialog.ui" line="5035"/>
         <source>&lt;a href=&quot;https://doc.qt.io/qt-6/qdate.html#fromString&quot;&gt;Time Format Documentation&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;https://doc.qt.io/qt-6/qdate.html#fromString&quot;&gt;Dokumentace formátu času&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4874"/>
+        <location filename="../ui/SettingsDialog.ui" line="4864"/>
         <source>Spot Alerts</source>
         <translation>Upozornění na Spoty</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4881"/>
+        <location filename="../ui/SettingsDialog.ui" line="4871"/>
         <source>&lt;p&gt; List of IP addresses to which QLog sends  UDP notification packets about user Spot Alerts.&lt;/p&gt;The IP addresses are separated by a space and have the form IP:PORT</source>
         <translation>&lt;p&gt;Seznam IP adres, na které QLog přeposílá UDP notifikace Upozornění na Spoty. &lt;/p&gt;Adresy jsou odděleny mezerou a mají formát IP:PORT</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4834"/>
+        <location filename="../ui/SettingsDialog.ui" line="4824"/>
         <source>LogID</source>
         <translation>LogID</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4844"/>
+        <location filename="../ui/SettingsDialog.ui" line="4834"/>
         <source>&lt;p&gt;Assigned LogID to the current log.&lt;/p&gt;The LogID is sent in the Network Nofitication messages as a unique instance identified.&lt;p&gt; The ID is generated automatically and cannot be changed&lt;/&gt;</source>
         <translation>&lt;p&gt;LogID pro aktuální log&lt;/p&gt;LogID se posílá ve všech UDP notifikacích jako unikátní identifikátor.&lt;p&gt; ID je generováno automaticky a nemůže být změněno.&lt;/&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3374"/>
+        <location filename="../ui/SettingsDialog.ui" line="3364"/>
         <source>Callbook</source>
         <translation>Callbook</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3380"/>
+        <location filename="../ui/SettingsDialog.ui" line="3370"/>
         <source>Query Order</source>
         <translation>Pořadí dotazů</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3386"/>
+        <location filename="../ui/SettingsDialog.ui" line="3376"/>
         <source>Primary</source>
         <translation>Primární</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3398"/>
+        <location filename="../ui/SettingsDialog.ui" line="3388"/>
         <source>Secondary</source>
         <translation>Sekundární</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3413"/>
-        <location filename="../ui/SettingsDialog.cpp" line="661"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2702"/>
+        <location filename="../ui/SettingsDialog.ui" line="3403"/>
+        <location filename="../ui/SettingsDialog.cpp" line="651"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2725"/>
         <source>HamQTH</source>
         <translation>HamQTH</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3419"/>
-        <location filename="../ui/SettingsDialog.ui" line="3459"/>
-        <location filename="../ui/SettingsDialog.ui" line="3740"/>
-        <location filename="../ui/SettingsDialog.ui" line="3863"/>
-        <location filename="../ui/SettingsDialog.ui" line="4403"/>
+        <location filename="../ui/SettingsDialog.ui" line="3409"/>
+        <location filename="../ui/SettingsDialog.ui" line="3449"/>
+        <location filename="../ui/SettingsDialog.ui" line="3730"/>
+        <location filename="../ui/SettingsDialog.ui" line="3853"/>
+        <location filename="../ui/SettingsDialog.ui" line="4393"/>
         <source>Username</source>
         <translation>Uživatelské jméno</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3433"/>
-        <location filename="../ui/SettingsDialog.ui" line="3473"/>
-        <location filename="../ui/SettingsDialog.ui" line="3683"/>
-        <location filename="../ui/SettingsDialog.ui" line="3750"/>
-        <location filename="../ui/SettingsDialog.ui" line="3873"/>
-        <location filename="../ui/SettingsDialog.ui" line="4413"/>
+        <location filename="../ui/SettingsDialog.ui" line="3423"/>
+        <location filename="../ui/SettingsDialog.ui" line="3463"/>
+        <location filename="../ui/SettingsDialog.ui" line="3673"/>
+        <location filename="../ui/SettingsDialog.ui" line="3740"/>
+        <location filename="../ui/SettingsDialog.ui" line="3863"/>
+        <location filename="../ui/SettingsDialog.ui" line="4403"/>
         <source>Password</source>
         <translation>Heslo</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3453"/>
-        <location filename="../ui/SettingsDialog.ui" line="3962"/>
-        <location filename="../ui/SettingsDialog.cpp" line="662"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2695"/>
+        <location filename="../ui/SettingsDialog.ui" line="3443"/>
+        <location filename="../ui/SettingsDialog.ui" line="3952"/>
+        <location filename="../ui/SettingsDialog.cpp" line="652"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2718"/>
         <source>QRZ.com</source>
         <translation>QRZ.com</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4666"/>
+        <location filename="../ui/SettingsDialog.ui" line="4656"/>
         <source>Port where QLog listens an incoming traffic from WSJT-X</source>
         <translation>Port, kde QLog poslouchá příchozí zprávy z WSJT-X</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4646"/>
-        <location filename="../ui/SettingsDialog.ui" line="4867"/>
-        <location filename="../ui/SettingsDialog.ui" line="4884"/>
-        <location filename="../ui/SettingsDialog.ui" line="4901"/>
-        <location filename="../ui/SettingsDialog.ui" line="4918"/>
-        <location filename="../ui/SettingsDialog.ui" line="4935"/>
+        <location filename="../ui/SettingsDialog.ui" line="4636"/>
+        <location filename="../ui/SettingsDialog.ui" line="4857"/>
+        <location filename="../ui/SettingsDialog.ui" line="4874"/>
+        <location filename="../ui/SettingsDialog.ui" line="4891"/>
+        <location filename="../ui/SettingsDialog.ui" line="4908"/>
+        <location filename="../ui/SettingsDialog.ui" line="4925"/>
         <source>ex. 192.168.1.1:1234 192.168.2.1:1234</source>
         <translation>např. 192.168.1.1:1234 192.168.2.1:1234</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3718"/>
-        <location filename="../ui/SettingsDialog.ui" line="4241"/>
-        <location filename="../ui/SettingsDialog.ui" line="4325"/>
+        <location filename="../ui/SettingsDialog.ui" line="3708"/>
+        <location filename="../ui/SettingsDialog.ui" line="4231"/>
+        <location filename="../ui/SettingsDialog.ui" line="4315"/>
         <source>eQSL</source>
         <translation>eQSL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3906"/>
-        <location filename="../ui/SettingsDialog.ui" line="5361"/>
+        <location filename="../ui/SettingsDialog.ui" line="3896"/>
+        <location filename="../ui/SettingsDialog.ui" line="5359"/>
         <source>Browse</source>
         <translation>Procházet</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3841"/>
-        <location filename="../ui/SettingsDialog.ui" line="4248"/>
-        <location filename="../ui/SettingsDialog.ui" line="4311"/>
+        <location filename="../ui/SettingsDialog.ui" line="3831"/>
+        <location filename="../ui/SettingsDialog.ui" line="4238"/>
+        <location filename="../ui/SettingsDialog.ui" line="4301"/>
         <source>LoTW</source>
         <translation>LoTW</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3887"/>
+        <location filename="../ui/SettingsDialog.ui" line="3877"/>
         <source>TQSL Path</source>
         <translation>Cesta k TQSL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2746"/>
-        <location filename="../ui/SettingsDialog.ui" line="4624"/>
-        <location filename="../ui/SettingsDialog.cpp" line="463"/>
+        <location filename="../ui/SettingsDialog.ui" line="2736"/>
+        <location filename="../ui/SettingsDialog.ui" line="4614"/>
+        <location filename="../ui/SettingsDialog.cpp" line="460"/>
         <source>Network</source>
         <translation>Síť</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4630"/>
+        <location filename="../ui/SettingsDialog.ui" line="4620"/>
         <source>Wsjtx</source>
         <translation>Wsjtx</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4653"/>
+        <location filename="../ui/SettingsDialog.ui" line="4643"/>
         <source>Port </source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3651"/>
+        <location filename="../ui/SettingsDialog.ui" line="3641"/>
         <source>ClubLog</source>
         <translation>ClubLog</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3673"/>
+        <location filename="../ui/SettingsDialog.ui" line="3663"/>
         <source>E-Mail</source>
         <translation>E-Mail</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1951"/>
+        <location filename="../ui/SettingsDialog.ui" line="1941"/>
         <source>Power</source>
         <translation>Výkon</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1917"/>
+        <location filename="../ui/SettingsDialog.ui" line="1907"/>
         <source>VFO</source>
         <translation>VFO</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="849"/>
-        <location filename="../ui/SettingsDialog.ui" line="2199"/>
-        <location filename="../ui/SettingsDialog.ui" line="2792"/>
+        <location filename="../ui/SettingsDialog.ui" line="2189"/>
+        <location filename="../ui/SettingsDialog.ui" line="2782"/>
         <source>Use COMxx for Window or path to COM port under Unix-like OS</source>
         <translation>Použijte COMxx pro Windows or cestu ke COM portu pro Unix-like OS</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="1522"/>
-        <location filename="../ui/SettingsDialog.ui" line="3026"/>
+        <location filename="../ui/SettingsDialog.ui" line="3016"/>
         <source>List of all available CW Shortcuts Profiles</source>
         <translation>Seznam všech dostupných CW Shortcut Profilů</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1892"/>
+        <location filename="../ui/SettingsDialog.ui" line="1882"/>
         <source>Rig Features</source>
         <translation>Vlastnosti</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1944"/>
+        <location filename="../ui/SettingsDialog.ui" line="1934"/>
         <source>QSY Wiping</source>
         <translation>QSY Výmaz</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3490"/>
+        <location filename="../ui/SettingsDialog.ui" line="3480"/>
         <source>&lt;b&gt;Notice:&lt;/b&gt; At least a QRZ XML Subscription is recommended to access detailed information. Without a subscription, you will obtain limited data from QRZ, such as missing grid and other fields.</source>
         <translation>&lt;b&gt;Oznámení:&lt;/b&gt; Pro přístup k podrobným informacím se doporučuje alespoň předplatné QRZ XML. Bez předplatného získáte od QRZ jen omezené údaje, například chybějící grid a další pole.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3622"/>
+        <location filename="../ui/SettingsDialog.ui" line="3612"/>
         <source>Sync &amp;&amp; QSL</source>
         <translation>Sync &amp;&amp; QSL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3707"/>
+        <location filename="../ui/SettingsDialog.ui" line="3697"/>
         <source>QSOs are uploaded immediately</source>
         <translation>QSO jsou okamžítě nahrána</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3954"/>
+        <location filename="../ui/SettingsDialog.ui" line="3944"/>
         <source>Using an internal TQSL instance</source>
         <translation>Používám interní TQSL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4468"/>
+        <location filename="../ui/SettingsDialog.ui" line="4458"/>
         <source>Bands</source>
         <translation>Pásma</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4585"/>
+        <location filename="../ui/SettingsDialog.ui" line="4575"/>
         <source>Modes</source>
         <translation>Druhy provozu</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4290"/>
-        <location filename="../ui/SettingsDialog.cpp" line="558"/>
+        <location filename="../ui/SettingsDialog.ui" line="4280"/>
+        <location filename="../ui/SettingsDialog.cpp" line="548"/>
         <source>DXCC</source>
         <translation>DXCC</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="556"/>
-        <location filename="../ui/SettingsDialog.cpp" line="574"/>
+        <location filename="../ui/SettingsDialog.cpp" line="546"/>
+        <location filename="../ui/SettingsDialog.cpp" line="564"/>
         <source>Name</source>
         <translation>Jméno</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="557"/>
+        <location filename="../ui/SettingsDialog.cpp" line="547"/>
         <source>Report</source>
         <translation>Report</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="559"/>
-        <location filename="../ui/SettingsDialog.cpp" line="577"/>
+        <location filename="../ui/SettingsDialog.cpp" line="549"/>
+        <location filename="../ui/SettingsDialog.cpp" line="567"/>
         <source>State</source>
         <translation>Stav</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="660"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2694"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2701"/>
+        <location filename="../ui/SettingsDialog.cpp" line="650"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2717"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2724"/>
         <source>Disabled</source>
         <translation>Vypnuto</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="672"/>
+        <location filename="../ui/SettingsDialog.cpp" line="662"/>
         <source>WinKey</source>
         <translation>WinKey</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="828"/>
+        <location filename="../ui/SettingsDialog.cpp" line="818"/>
         <source>Press &lt;b&gt;Modify&lt;/b&gt; to confirm the profile changes or &lt;b&gt;Cancel&lt;/b&gt;.</source>
         <translation>Stiskněte &lt;b&gt;Upravit&lt;/b&gt; pro potvrzení změny profilu nebo &lt;b&gt;Zrušit&lt;/b&gt;.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="888"/>
+        <location filename="../ui/SettingsDialog.cpp" line="878"/>
         <source>Choose a folder for the additional backup.</source>
         <translation type="unfinished">Vyberte složku pro další zálohu.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="889"/>
+        <location filename="../ui/SettingsDialog.cpp" line="879"/>
         <source>Cannot write to backup folder %1:
 %2</source>
         <translation type="unfinished">Nelze zapisovat do složky pro zálohy %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="972"/>
-        <location filename="../ui/SettingsDialog.cpp" line="979"/>
-        <location filename="../ui/SettingsDialog.cpp" line="998"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1358"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1550"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1636"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1720"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1914"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2012"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2018"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2024"/>
+        <location filename="../ui/SettingsDialog.cpp" line="962"/>
+        <location filename="../ui/SettingsDialog.cpp" line="969"/>
+        <location filename="../ui/SettingsDialog.cpp" line="988"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1366"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1558"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1644"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1728"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1937"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2035"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2041"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2047"/>
         <source>Must not be empty</source>
         <translation>Nesmí být prázdné</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="843"/>
+        <location filename="../ui/SettingsDialog.cpp" line="833"/>
         <location filename="../ui/SettingsDialog.cpp" line="1028"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1187"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1370"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1466"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1554"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1609"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1640"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1693"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1805"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1885"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1918"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1971"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2081"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2171"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1192"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1378"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1474"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1562"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1617"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1648"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1701"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1828"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1908"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1941"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1994"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2104"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2194"/>
         <source>Modify</source>
         <translation>Upravit</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="464"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1317"/>
+        <location filename="../ui/SettingsDialog.cpp" line="461"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1325"/>
         <source>Special - Omnirig</source>
         <translation>Special - Omnirig</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="469"/>
+        <location filename="../ui/SettingsDialog.cpp" line="466"/>
         <source>Cannot be changed</source>
         <translation>Nelze změnit</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="575"/>
+        <location filename="../ui/SettingsDialog.cpp" line="565"/>
         <source>Start (MHz)</source>
         <translation>Pořátek (MHz)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="576"/>
+        <location filename="../ui/SettingsDialog.cpp" line="566"/>
         <source>End (MHz)</source>
         <translation>Konec (MHz)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="578"/>
+        <location filename="../ui/SettingsDialog.cpp" line="568"/>
         <source>SAT Mode</source>
         <translation>SAT Mode</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="670"/>
+        <location filename="../ui/SettingsDialog.cpp" line="660"/>
         <source>Dummy</source>
         <translation>Dummy</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="671"/>
+        <location filename="../ui/SettingsDialog.cpp" line="661"/>
         <source>Morse Over CAT</source>
         <translation>Morse Over CAT</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="673"/>
+        <location filename="../ui/SettingsDialog.cpp" line="663"/>
         <source>CWDaemon</source>
         <translation>CWDaemon</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4790"/>
-        <location filename="../ui/SettingsDialog.cpp" line="674"/>
+        <location filename="../ui/SettingsDialog.ui" line="4780"/>
+        <location filename="../ui/SettingsDialog.cpp" line="664"/>
         <source>FLDigi</source>
         <translation>FLDigi</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="677"/>
+        <location filename="../ui/SettingsDialog.cpp" line="667"/>
         <source>Single Paddle</source>
         <translation>Single Paddle</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="678"/>
+        <location filename="../ui/SettingsDialog.cpp" line="668"/>
         <source>IAMBIC A</source>
         <translation>IAMBIC A</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="679"/>
+        <location filename="../ui/SettingsDialog.cpp" line="669"/>
         <source>IAMBIC B</source>
         <translation>IAMBIC B</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="680"/>
+        <location filename="../ui/SettingsDialog.cpp" line="670"/>
         <source>Ultimate</source>
         <translation>Ultimate</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="134"/>
+        <location filename="../ui/SettingsDialog.cpp" line="135"/>
         <source>High</source>
         <translation>High</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="133"/>
+        <location filename="../ui/SettingsDialog.cpp" line="134"/>
         <source>Unset</source>
         <translation>Nenastaveno</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="135"/>
+        <location filename="../ui/SettingsDialog.cpp" line="136"/>
         <source>Low</source>
         <translation>Low</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="191"/>
+        <location filename="../ui/SettingsDialog.cpp" line="188"/>
         <source>Duplicate</source>
         <translation>Duplicitní</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="191"/>
+        <location filename="../ui/SettingsDialog.cpp" line="188"/>
         <source>Already worked QSO</source>
         <translation>Již navázané QSO</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="192"/>
+        <location filename="../ui/SettingsDialog.cpp" line="189"/>
         <source>New Entity</source>
         <translation>Nová země</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="192"/>
+        <location filename="../ui/SettingsDialog.cpp" line="189"/>
         <source>DXCC entity not worked yet</source>
         <translation>DXCC entita dosud nespojena</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="193"/>
+        <location filename="../ui/SettingsDialog.cpp" line="190"/>
         <source>New Band / Mode</source>
         <translation>Nové pásmo / mod</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="193"/>
+        <location filename="../ui/SettingsDialog.cpp" line="190"/>
         <source>New band, mode, or band and mode</source>
         <translation>Nové pásmo, modu nebo pásmo a modu</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="194"/>
+        <location filename="../ui/SettingsDialog.cpp" line="191"/>
         <source>New Slot</source>
         <translation>Nový slot</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="194"/>
+        <location filename="../ui/SettingsDialog.cpp" line="191"/>
         <source>New band and mode combination</source>
         <translation>Nová kombinace pásma a módu</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="195"/>
+        <location filename="../ui/SettingsDialog.cpp" line="192"/>
         <source>Worked</source>
         <translation>Pracováno</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="195"/>
+        <location filename="../ui/SettingsDialog.cpp" line="192"/>
         <source>Worked but not confirmed</source>
         <translation>Spojeno, ale nepotvrzeno</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="196"/>
+        <location filename="../ui/SettingsDialog.cpp" line="193"/>
         <source>Confirmed</source>
         <translation>Potvrzeno</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="196"/>
+        <location filename="../ui/SettingsDialog.cpp" line="193"/>
         <source>Confirmed QSO; no highlight by default</source>
         <translation>Potvrzené QSO; bez výchozího zvýraznění</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="205"/>
+        <location filename="../ui/SettingsDialog.cpp" line="202"/>
         <source>Status</source>
         <translation>Stav</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="207"/>
+        <location filename="../ui/SettingsDialog.cpp" line="204"/>
         <source>Color</source>
         <translation>Barva</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="291"/>
+        <location filename="../ui/SettingsDialog.cpp" line="288"/>
         <source>Choose Color...</source>
         <translation>Vybrat barvu...</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="292"/>
+        <location filename="../ui/SettingsDialog.cpp" line="289"/>
         <source>Default</source>
         <translation>Výchozí</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="293"/>
+        <location filename="../ui/SettingsDialog.cpp" line="290"/>
         <source>No Color</source>
         <translation>Bez barvy</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="325"/>
+        <location filename="../ui/SettingsDialog.cpp" line="322"/>
         <source>Status Color</source>
         <translation>Barva stavu</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="344"/>
+        <location filename="../ui/SettingsDialog.cpp" line="341"/>
         <source>No color</source>
         <translation>Bez barvy</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="345"/>
+        <location filename="../ui/SettingsDialog.cpp" line="342"/>
         <source>No highlight. Click to choose a color or set no color.</source>
         <translation>Bez zvýraznění. Kliknutím vyberete barvu nebo nastavíte bez barvy.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="354"/>
+        <location filename="../ui/SettingsDialog.cpp" line="351"/>
         <source>Click to change color or set no color.</source>
         <translation>Kliknutím změníte barvu nebo nastavíte bez barvy.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="444"/>
+        <location filename="../ui/SettingsDialog.cpp" line="441"/>
         <source>
 &lt;+&gt; = Speed +5 WPM (&lt;++&gt; = +10 WPM, etc.)
 &lt;-&gt; = Speed -5 WPM (&lt;--&gt; = -10 WPM, etc.)</source>
@@ -17629,230 +19528,226 @@ Nainstalujte prosím Hamlib nebo zadejte cestu ručně.</translation>
 &lt;-&gt; = Rychlost -5 WPM (&lt;--&gt; = -10 WPM, atd.)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="501"/>
-        <source>Unchanged</source>
-        <translation type="unfinished">Beze změny</translation>
-    </message>
-    <message>
-        <location filename="../ui/SettingsDialog.cpp" line="502"/>
-        <source>A</source>
-        <translation type="unfinished">A</translation>
-    </message>
-    <message>
-        <location filename="../ui/SettingsDialog.cpp" line="503"/>
-        <source>B</source>
-        <translation type="unfinished">B</translation>
-    </message>
-    <message>
-        <location filename="../ui/SettingsDialog.cpp" line="504"/>
-        <source>Unchanged does not send an output-selection command. Select A or B in every rig profile that shares the WinKeyer.</source>
-        <translation type="unfinished">Volba Beze změny neodesílá příkaz pro výběr výstupu. V každém profilu transceiveru, který sdílí WinKeyer, vyberte A nebo B.</translation>
-    </message>
-    <message>
-        <location filename="../ui/SettingsDialog.cpp" line="664"/>
+        <location filename="../ui/SettingsDialog.cpp" line="654"/>
         <source>From Callbook</source>
         <translation>Z Callbooku</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="665"/>
+        <location filename="../ui/SettingsDialog.cpp" line="655"/>
         <source>QSLInfo.de</source>
         <translation>QSLInfo.de</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="703"/>
+        <location filename="../ui/SettingsDialog.cpp" line="693"/>
         <source>Automatically select this antenna profile when this is the current TX band and no Activity Antenna Override is active</source>
         <translation>Automaticky vybrat tento anténní profil, pokud je toto aktuální TX pásmo a není aktivní přepsání antény v Aktivitě</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="793"/>
+        <location filename="../ui/SettingsDialog.cpp" line="783"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="802"/>
+        <location filename="../ui/SettingsDialog.cpp" line="792"/>
         <source>&lt;b&gt;Warning:&lt;/b&gt; These bands are also assigned to other antenna profiles: %1.&lt;br&gt;If multiple profiles match, QLog keeps the current matching profile; otherwise it selects the first profile by name.</source>
         <translation>&lt;b&gt;Upozornění:&lt;/b&gt; Tato pásma jsou přiřazena také k jiným anténním profilům: %1.&lt;br&gt;Pokud odpovídá více profilů, QLog ponechá aktuální profil, pokud také odpovídá; jinak vybere první profil podle názvu.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="897"/>
+        <location filename="../ui/SettingsDialog.cpp" line="887"/>
         <source>Could not save the backup settings.</source>
         <translation type="unfinished">Nepodařilo se uložit nastavení zálohování.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2396"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1022"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1821"/>
+        <source>CW Settings</source>
+        <translation type="unfinished">Nastavení CW</translation>
+    </message>
+    <message>
+        <location filename="../ui/SettingsDialog.cpp" line="1023"/>
+        <source>The stored PTT timing is not supported by the assigned keyer. Adjust it in CW Settings before saving the rig profile.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/SettingsDialog.cpp" line="1822"/>
+        <source>The PTT timing of rig profile %1 is not supported by this keyer. Adjust or disable its timing before changing the CW keyer profile.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/SettingsDialog.cpp" line="2419"/>
         <source>Select File</source>
         <translation>Vybrat soubor</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2432"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2455"/>
         <source>Auto Detect</source>
         <translation>Automatická detekce</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2433"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2456"/>
         <source>TQSL was not found on this system.
 Please install TQSL or specify the path manually.</source>
         <translation>TQSL nebyl na tomto systému nalezen.
 Nainstalujte prosím TQSL nebo zadejte cestu ručně.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2449"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2472"/>
         <source>Not found</source>
         <translation>Nenalezeno</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2791"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2814"/>
         <source>RTS is controlled by hardware flow control</source>
         <translation>RTS je řízeno hardwarovým řízením toku</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2887"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2910"/>
         <source>Rig sharing is only available for Hamlib driver</source>
         <translation>Sdílení transceiveru je k dispozici pouze pro ovladač Hamlib</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2889"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2912"/>
         <source>Rig sharing is not available for network connection</source>
         <translation>Sdílení transceiveru není k dispozici pro síťové připojení</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2907"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2930"/>
         <source>Off</source>
         <translation>Vypnuto</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2962"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2985"/>
         <source>Delete Passwords</source>
         <translation>Smazat hesla</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2962"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2985"/>
         <source>All passwords have been deleted</source>
         <translation>Všechna hesla byla smazána</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2973"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2996"/>
         <source>Deleting all QSOs...</source>
         <translation>Mažu všechna QSO...</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2974"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2997"/>
         <source>Delete QSOs Progress</source>
         <translation>Průběh mazání QSO</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2991"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3014"/>
         <source>Error</source>
         <translation>Chyba</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2991"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3014"/>
         <source>Failed to delete all QSOs.</source>
         <translation>Nepodařilo se smazat všechna QSO.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3149"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3171"/>
         <source>Select Backup Folder</source>
         <translation type="unfinished">Vyberte složku pro zálohy</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3161"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3183"/>
         <source>Last successful internal backup: %1</source>
         <translation type="unfinished">Poslední úspěšná interní záloha: %1</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3323"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3355"/>
         <source>Enabled</source>
         <translation>Zapnuto</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3324"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3356"/>
         <source>Path</source>
         <translation>Cesta</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3325"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3357"/>
         <source>Station Profile</source>
         <translation>Profil stanice</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3325"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3357"/>
         <source>Missing QSL Sent</source>
         <translation>Chybějící QSL Sent</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3326"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3358"/>
         <source>Last Recovery</source>
         <translation>Poslední obnova</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3359"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3616"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3684"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3391"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3648"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3716"/>
         <source>Queued</source>
         <translation>Ve frontě</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3360"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3618"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3659"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3675"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3392"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3650"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3691"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3707"/>
         <source>Ignored</source>
         <translation>Ignorovat</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3361"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3617"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3661"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3677"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3393"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3649"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3693"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3709"/>
         <source>Requested</source>
         <translation>Vyžádáno</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3363"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3620"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3665"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3681"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3395"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3652"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3697"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3713"/>
         <source>Yes</source>
         <translation>Ano</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3403"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3435"/>
         <source>Station Profile does not exist. Select another profile and enable this row again.</source>
         <translation>Profil stanice neexistuje. Vyberte jiný profil a tento řádek znovu povolte.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3419"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3451"/>
         <source>File exists</source>
         <translation>Soubor existuje</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3419"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3451"/>
         <source>File does not exist</source>
         <translation>Soubor neexistuje</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3548"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3580"/>
         <source>Startup ADI initialized</source>
         <translation>Startup ADI inicializován</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3562"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3594"/>
         <source>Select ADIF File</source>
         <translation>Vybrat soubor ADIF</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3564"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3596"/>
         <source>ADIF Files (*.adi *.adif);;All Files (*)</source>
         <translation>Soubory ADIF (*.adi *.adif);;Všechny soubory (*)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3826"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3858"/>
         <source>members</source>
         <translation>členů</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3833"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3865"/>
         <source>Required internet connection during application start</source>
         <translation>Je vyžadováno připojení do internetu během startu aplikace</translation>
     </message>
@@ -18279,7 +20174,7 @@ Nainstalujte prosím TQSL nebo zadejte cestu ručně.</translation>
 <context>
     <name>TimestampFormatDelegate</name>
     <message>
-        <location filename="../ui/component/StyleItemDelegate.h" line="119"/>
+        <location filename="../ui/component/StyleItemDelegate.h" line="153"/>
         <source>Blank</source>
         <translation>Nevyplněno</translation>
     </message>
@@ -18287,17 +20182,17 @@ Nainstalujte prosím TQSL nebo zadejte cestu ručně.</translation>
 <context>
     <name>ToAllTableModel</name>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="570"/>
+        <location filename="../ui/DxWidget.cpp" line="615"/>
         <source>Time</source>
         <translation>Čas</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="571"/>
+        <location filename="../ui/DxWidget.cpp" line="616"/>
         <source>Spotter</source>
         <translation>Spotter</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="572"/>
+        <location filename="../ui/DxWidget.cpp" line="617"/>
         <source>Message</source>
         <translation>Zpráva</translation>
     </message>
@@ -18312,39 +20207,39 @@ Nainstalujte prosím TQSL nebo zadejte cestu ručně.</translation>
     <message>
         <location filename="../ui/UploadQSODialog.ui" line="44"/>
         <location filename="../ui/UploadQSODialog.ui" line="319"/>
-        <location filename="../ui/UploadQSODialog.cpp" line="39"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="64"/>
         <source>eQSL</source>
         <translation>eQSL</translation>
     </message>
     <message>
         <location filename="../ui/UploadQSODialog.ui" line="68"/>
-        <location filename="../ui/UploadQSODialog.cpp" line="30"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="55"/>
         <source>LoTW</source>
         <translation>LoTW</translation>
     </message>
     <message>
         <location filename="../ui/UploadQSODialog.ui" line="102"/>
-        <location filename="../ui/UploadQSODialog.cpp" line="66"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="91"/>
         <source>QRZ.com</source>
         <translation>QRZ.com</translation>
     </message>
     <message>
         <location filename="../ui/UploadQSODialog.ui" line="126"/>
         <location filename="../ui/UploadQSODialog.ui" line="410"/>
-        <location filename="../ui/UploadQSODialog.cpp" line="48"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="73"/>
         <source>Clublog</source>
         <translation>Clublog</translation>
     </message>
     <message>
         <location filename="../ui/UploadQSODialog.ui" line="160"/>
-        <location filename="../ui/UploadQSODialog.cpp" line="57"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="82"/>
         <source>HRDLog</source>
         <translation>HRDLog</translation>
     </message>
     <message>
         <location filename="../ui/UploadQSODialog.ui" line="187"/>
         <location filename="../ui/UploadQSODialog.ui" line="507"/>
-        <location filename="../ui/UploadQSODialog.cpp" line="75"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="100"/>
         <source>Wavelog</source>
         <translation>Wavelog</translation>
     </message>
@@ -18420,8 +20315,28 @@ Nainstalujte prosím TQSL nebo zadejte cestu ručně.</translation>
     </message>
     <message>
         <location filename="../ui/UploadQSODialog.ui" line="443"/>
-        <source>This option deletes all QSOs in the Clublog&lt;br&gt;and based on filter, it uploads all QSOs regardless of their status.</source>
-        <translation>Tato volba smaže všechna QSO v Clublog&lt;br&gt;a na základě filtru nahraje všechna QSO bez ohledu na jejich stav.</translation>
+        <source>Deletes all QSOs from the Club Log logbook for the selected callsign, then reuploads only QSOs matching the current filters and status options, including previously uploaded QSOs. QSOs outside this selection are not restored.</source>
+        <translation type="unfinished">Smaže všechna QSO z deníku Club Log pro vybranou značku a poté znovu nahraje pouze QSO odpovídající aktuálním filtrům a volbám stavu, včetně dříve nahraných QSO. QSO mimo tento výběr nebudou obnovena.</translation>
+    </message>
+    <message>
+        <location filename="../ui/UploadQSODialog.ui" line="673"/>
+        <source>Monitoring</source>
+        <translation type="unfinished">Sledování</translation>
+    </message>
+    <message>
+        <location filename="../ui/UploadQSODialog.ui" line="711"/>
+        <source>Watch QSOs matching the selected filter</source>
+        <translation type="unfinished">Sledovat QSO odpovídající vybranému filtru</translation>
+    </message>
+    <message>
+        <location filename="../ui/UploadQSODialog.ui" line="716"/>
+        <source>Watch all QSOs without filter</source>
+        <translation type="unfinished">Sledovat všechna QSO bez filtru</translation>
+    </message>
+    <message>
+        <location filename="../ui/UploadQSODialog.ui" line="721"/>
+        <source>Stop watching</source>
+        <translation type="unfinished">Ukončit sledování</translation>
     </message>
     <message>
         <location filename="../ui/UploadQSODialog.ui" line="453"/>
@@ -18450,137 +20365,277 @@ Nainstalujte prosím TQSL nebo zadejte cestu ručně.</translation>
     </message>
     <message>
         <location filename="../ui/UploadQSODialog.ui" line="647"/>
-        <location filename="../ui/UploadQSODialog.cpp" line="182"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="286"/>
         <source>Show QSOs...</source>
         <translation>Zobrazit QSO...</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="83"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="108"/>
         <source>&amp;Upload</source>
         <translation>&amp;Nahrát</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="103"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="128"/>
         <source>Unspecified</source>
         <translation>Nespecifikováno</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="182"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="178"/>
+        <source>Monitoring is off</source>
+        <translation type="unfinished">Sledování je vypnuté</translation>
+    </message>
+    <message>
+        <location filename="../ui/UploadQSODialog.cpp" line="232"/>
+        <source>Monitoring could not be saved. The previous selection is still active.</source>
+        <translation type="unfinished">Nastavení sledování se nepodařilo uložit. Předchozí výběr zůstává aktivní.</translation>
+    </message>
+    <message>
+        <location filename="../ui/UploadQSODialog.cpp" line="286"/>
         <source>Hide QSOs...</source>
         <translation>Skrýt QSO...</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="266"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="364"/>
+        <source>%1: uploader is unavailable</source>
+        <translation type="unfinished">%1: modul pro nahrávání není dostupný</translation>
+    </message>
+    <message>
+        <location filename="../ui/UploadQSODialog.cpp" line="371"/>
         <source>Uploading to %1</source>
         <translation>Nahrávám na %1</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="267"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="372"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="268"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="373"/>
         <source>QSO Upload Progress</source>
         <translation>Průběh nahrávání QSO</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="312"/>
-        <location filename="../ui/UploadQSODialog.cpp" line="373"/>
-        <source>QLog Warning - %1</source>
-        <translation>Upozornění QLog - %1</translation>
+        <location filename="../ui/UploadQSODialog.cpp" line="421"/>
+        <source>Cannot update %1 status for QSO %2</source>
+        <translation type="unfinished">Nelze aktualizovat stav nahrávání do %1 u QSO %2</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="312"/>
-        <source>Cannot update QSO Status</source>
-        <translation>Nelze aktualizovat stav QSO</translation>
+        <location filename="../ui/UploadQSODialog.cpp" line="468"/>
+        <source>Cannot update %1 upload status</source>
+        <translation type="unfinished">Nelze aktualizovat stav nahrávání do %1</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="374"/>
-        <source>Cannot upload the QSO(s): </source>
-        <translation>Není možné nahrát QSO: </translation>
+        <location filename="../ui/UploadQSODialog.cpp" line="480"/>
+        <source>%1: %2</source>
+        <translation type="unfinished">%1: %2</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="437"/>
-        <location filename="../ui/UploadQSODialog.cpp" line="448"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="638"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="660"/>
         <source>QLog Information</source>
         <translation>Informace QLog</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="437"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="638"/>
         <source>No QSO found to upload.</source>
         <translation>Nebyl nalezen žádný QSO k nahrání.</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="448"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="649"/>
         <source>QSO(s) were uploaded to the selected services</source>
         <translation>QSO byly nahrány do vybraných služeb</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="490"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="650"/>
+        <source>QSO upload completed with errors. Some QSOs may not have been uploaded.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/UploadQSODialog.cpp" line="660"/>
+        <source>QLog Warning</source>
+        <translation type="unfinished">Upozornění QLog</translation>
+    </message>
+    <message>
+        <location filename="../ui/UploadQSODialog.cpp" line="707"/>
         <source>Time</source>
         <translation>Čas</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="490"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="707"/>
         <source>Callsign</source>
         <translation>Značka</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="490"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="707"/>
         <source>Mode</source>
         <translation>Druh provozu</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="490"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="707"/>
         <source>Upload to</source>
         <translation>Nahrát do</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="546"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="738"/>
         <source>The values below will be used when an input record does not contain the ADIF values</source>
         <translation>Hodnoty jsou použity v případě, když importovaný záznam má příslušné ADIF pole prázdné</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="676"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="857"/>
         <source>Any</source>
         <translation>Jakýkoliv</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="735"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="916"/>
         <source>Location callsign (%1) and grid (%2) do not match selected filters</source>
         <translation>Volací značka (%1) a čtverec (%2) neodpovídají vybraným filtrům</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="741"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="922"/>
         <source>Location callsign (%1) does not match selected callsign (%2)</source>
         <translation>Volací značka lokace (%1) neodpovídá vybrané volací značce (%2)</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="747"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="928"/>
         <source>Location grid (%1) does not match selected grid (%2)</source>
         <translation>Čtverec lokace (%1) neodpovídá vybranému čtverci (%2)</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="765"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="946"/>
         <source>Unknown</source>
         <translation>Neurčeno</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.h" line="76"/>
+        <location filename="../ui/UploadQSODialog.h" line="70"/>
         <source>Service is not configured properly.&lt;p&gt; Please, use &lt;b&gt;Settings&lt;/b&gt; dialog to configure it.&lt;/p&gt;</source>
         <translation>Služba není správně nastavena.&lt;p&gt; Prosím, použijte dialog &lt;b&gt;Nastavení&lt;/b&gt; pro konfiguraci služby.&lt;/p&gt;</translation>
     </message>
 </context>
 <context>
+    <name>UploadSelection</name>
+    <message>
+        <location filename="../service/UploadSelection.cpp" line="44"/>
+        <source>LoTW</source>
+        <translation type="unfinished">LoTW</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadSelection.cpp" line="45"/>
+        <source>eQSL</source>
+        <translation type="unfinished">eQSL</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadSelection.cpp" line="46"/>
+        <source>Club Log</source>
+        <translation type="unfinished">Club Log</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadSelection.cpp" line="47"/>
+        <source>HRDLog</source>
+        <translation type="unfinished">HRDLog</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadSelection.cpp" line="48"/>
+        <source>QRZ.com</source>
+        <translation type="unfinished">QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadSelection.cpp" line="49"/>
+        <source>Wavelog</source>
+        <translation type="unfinished">Wavelog</translation>
+    </message>
+</context>
+<context>
+    <name>UploadStatusMonitor</name>
+    <message>
+        <location filename="../service/UploadStatusMonitor.cpp" line="159"/>
+        <source>All QSOs without filter</source>
+        <translation type="unfinished">Všechna QSO bez filtru</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadStatusMonitor.cpp" line="165"/>
+        <source>Filter: %1 · %2</source>
+        <translation type="unfinished">Filtr: %1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadStatusMonitor.cpp" line="166"/>
+        <source>All gridsquares</source>
+        <translation type="unfinished">Všechny lokátory</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadStatusMonitor.cpp" line="178"/>
+        <location filename="../service/UploadStatusMonitor.cpp" line="213"/>
+        <source>Filter: %1</source>
+        <translation type="unfinished">Filtr: %1</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadStatusMonitor.cpp" line="178"/>
+        <source>Profile %1 (missing or unavailable)</source>
+        <translation type="unfinished">Profil %1 (chybí nebo není dostupný)</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadStatusMonitor.cpp" line="223"/>
+        <source>Disabled</source>
+        <translation type="unfinished">Vypnuto</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadStatusMonitor.cpp" line="350"/>
+        <location filename="../service/UploadStatusMonitor.cpp" line="383"/>
+        <location filename="../service/UploadStatusMonitor.cpp" line="402"/>
+        <location filename="../service/UploadStatusMonitor.cpp" line="411"/>
+        <location filename="../service/UploadStatusMonitor.cpp" line="433"/>
+        <location filename="../service/UploadStatusMonitor.cpp" line="445"/>
+        <location filename="../service/UploadStatusMonitor.cpp" line="467"/>
+        <source>Upload counts are unavailable.</source>
+        <translation type="unfinished">Statistiky odesílání nejsou k dispozici.</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadStatusMonitor.cpp" line="373"/>
+        <source>The monitored station filter is unavailable.</source>
+        <translation type="unfinished">Filtr sledované stanice není k dispozici.</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadStatusMonitor.cpp" line="484"/>
+        <source>Some QSOs have no upload status record.</source>
+        <translation type="unfinished">U některých QSO chybí záznam o stavu odeslání.</translation>
+    </message>
+</context>
+<context>
+    <name>UploadStatusWidget</name>
+    <message>
+        <location filename="../ui/component/UploadStatusWidget.cpp" line="25"/>
+        <source>Uploads</source>
+        <translation type="unfinished">Odesílání</translation>
+    </message>
+    <message>
+        <location filename="../ui/component/UploadStatusWidget.cpp" line="67"/>
+        <source>QSO to upload</source>
+        <translation type="unfinished">QSO k odeslání</translation>
+    </message>
+    <message>
+        <location filename="../ui/component/UploadStatusWidget.cpp" line="80"/>
+        <source>Updating</source>
+        <translation type="unfinished">Aktualizuje se</translation>
+    </message>
+    <message>
+        <location filename="../ui/component/UploadStatusWidget.cpp" line="81"/>
+        <source>Unavailable</source>
+        <translation type="unfinished">Nedostupné</translation>
+    </message>
+    <message>
+        <location filename="../ui/component/UploadStatusWidget.cpp" line="100"/>
+        <source>; %1: %2</source>
+        <translation type="unfinished">; %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>UpperCaseUniqueDelegate</name>
     <message>
-        <location filename="../ui/component/StyleItemDelegate.h" line="607"/>
+        <location filename="../ui/component/StyleItemDelegate.h" line="641"/>
         <source>Duplicate value</source>
         <translation type="unfinished">Duplicitní hodnota</translation>
     </message>
     <message>
-        <location filename="../ui/component/StyleItemDelegate.h" line="607"/>
+        <location filename="../ui/component/StyleItemDelegate.h" line="641"/>
         <source>The value must be unique.</source>
         <translation type="unfinished">Hodnota musí být jedinečná.</translation>
     </message>
@@ -18588,27 +20643,27 @@ Nainstalujte prosím TQSL nebo zadejte cestu ručně.</translation>
 <context>
     <name>UserListModel</name>
     <message>
-        <location filename="../ui/KSTChatWidget.cpp" line="745"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="746"/>
         <source>Callsign</source>
         <translation>Značka</translation>
     </message>
     <message>
-        <location filename="../ui/KSTChatWidget.cpp" line="746"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="747"/>
         <source>Gridsquare</source>
         <translation>Lokátor</translation>
     </message>
     <message>
-        <location filename="../ui/KSTChatWidget.cpp" line="747"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="748"/>
         <source>Distance</source>
         <translation>Vzdálenost</translation>
     </message>
     <message>
-        <location filename="../ui/KSTChatWidget.cpp" line="748"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="749"/>
         <source>Azimuth</source>
         <translation>Azimut</translation>
     </message>
     <message>
-        <location filename="../ui/KSTChatWidget.cpp" line="749"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="750"/>
         <source>Comment</source>
         <translation>Poznámka</translation>
     </message>
@@ -18616,47 +20671,47 @@ Nainstalujte prosím TQSL nebo zadejte cestu ručně.</translation>
 <context>
     <name>WCYTableModel</name>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="439"/>
+        <location filename="../ui/DxWidget.cpp" line="484"/>
         <source>Time</source>
         <translation>Čas</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="440"/>
+        <location filename="../ui/DxWidget.cpp" line="485"/>
         <source>K</source>
         <translation>K</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="441"/>
+        <location filename="../ui/DxWidget.cpp" line="486"/>
         <source>expK</source>
         <translation>expK</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="442"/>
+        <location filename="../ui/DxWidget.cpp" line="487"/>
         <source>A</source>
         <translation>A</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="443"/>
+        <location filename="../ui/DxWidget.cpp" line="488"/>
         <source>R</source>
         <translation>R</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="444"/>
+        <location filename="../ui/DxWidget.cpp" line="489"/>
         <source>SFI</source>
         <translation>SFI</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="445"/>
+        <location filename="../ui/DxWidget.cpp" line="490"/>
         <source>SA</source>
         <translation>SA</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="446"/>
+        <location filename="../ui/DxWidget.cpp" line="491"/>
         <source>GMF</source>
         <translation>GMF</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="447"/>
+        <location filename="../ui/DxWidget.cpp" line="492"/>
         <source>Au</source>
         <translation>Au</translation>
     </message>
@@ -18664,27 +20719,27 @@ Nainstalujte prosím TQSL nebo zadejte cestu ručně.</translation>
 <context>
     <name>WWVTableModel</name>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="509"/>
+        <location filename="../ui/DxWidget.cpp" line="554"/>
         <source>Time</source>
         <translation>Čas</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="510"/>
+        <location filename="../ui/DxWidget.cpp" line="555"/>
         <source>SFI</source>
         <translation>SFI</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="511"/>
+        <location filename="../ui/DxWidget.cpp" line="556"/>
         <source>A</source>
         <translation>A</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="512"/>
+        <location filename="../ui/DxWidget.cpp" line="557"/>
         <source>K</source>
         <translation>K</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="513"/>
+        <location filename="../ui/DxWidget.cpp" line="558"/>
         <source>Info</source>
         <translation>Info</translation>
     </message>
@@ -18785,47 +20840,53 @@ Nainstalujte prosím TQSL nebo zadejte cestu ručně.</translation>
 <context>
     <name>WsjtxTableModel</name>
     <message>
-        <location filename="../models/WsjtxTableModel.cpp" line="69"/>
-        <source>%1 UTC: %2 dB</source>
-        <translation type="unfinished">%1 UTC: %2 dB</translation>
-    </message>
-    <message>
-        <location filename="../models/WsjtxTableModel.cpp" line="111"/>
+        <location filename="../models/WsjtxTableModel.cpp" line="121"/>
         <source>Callsign</source>
         <translation>Značka</translation>
     </message>
     <message>
-        <location filename="../models/WsjtxTableModel.cpp" line="112"/>
+        <location filename="../models/WsjtxTableModel.cpp" line="122"/>
         <source>Gridsquare</source>
         <translation>Lokátor</translation>
     </message>
     <message>
-        <location filename="../models/WsjtxTableModel.cpp" line="113"/>
+        <location filename="../models/WsjtxTableModel.cpp" line="123"/>
         <source>Distance</source>
         <translation>Vzdálenost</translation>
     </message>
     <message>
-        <location filename="../models/WsjtxTableModel.cpp" line="114"/>
+        <location filename="../models/WsjtxTableModel.cpp" line="84"/>
+        <location filename="../models/WsjtxTableModel.cpp" line="124"/>
         <source>SNR</source>
         <translation>SNR</translation>
     </message>
     <message>
-        <location filename="../models/WsjtxTableModel.cpp" line="115"/>
+        <location filename="../models/WsjtxTableModel.cpp" line="73"/>
+        <source>%1 dB</source>
+        <translation type="unfinished">%1 dB</translation>
+    </message>
+    <message>
+        <location filename="../models/WsjtxTableModel.cpp" line="84"/>
+        <source>UTC</source>
+        <translation type="unfinished">UTC</translation>
+    </message>
+    <message>
+        <location filename="../models/WsjtxTableModel.cpp" line="125"/>
         <source>Activity</source>
         <translation type="unfinished">Aktivita</translation>
     </message>
     <message>
-        <location filename="../models/WsjtxTableModel.cpp" line="118"/>
+        <location filename="../models/WsjtxTableModel.cpp" line="128"/>
         <source>Frequency</source>
         <translation type="unfinished">Frekvence</translation>
     </message>
     <message>
-        <location filename="../models/WsjtxTableModel.cpp" line="116"/>
+        <location filename="../models/WsjtxTableModel.cpp" line="126"/>
         <source>Last Message</source>
         <translation>Zpráva</translation>
     </message>
     <message>
-        <location filename="../models/WsjtxTableModel.cpp" line="117"/>
+        <location filename="../models/WsjtxTableModel.cpp" line="127"/>
         <source>Member</source>
         <translation>Člen</translation>
     </message>
@@ -18866,47 +20927,47 @@ Nainstalujte prosím TQSL nebo zadejte cestu ručně.</translation>
 <context>
     <name>main</name>
     <message>
-        <location filename="../core/main.cpp" line="532"/>
+        <location filename="../core/main.cpp" line="533"/>
         <source>Run with the specific namespace.</source>
         <translation>Spustit ve specifickém jmeném prostoru.</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="533"/>
+        <location filename="../core/main.cpp" line="534"/>
         <source>namespace</source>
         <translation>namespace</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="535"/>
+        <location filename="../core/main.cpp" line="536"/>
         <source>Translation file - absolute or relative path and QM file name.</source>
         <translation>Soubor s překladem - absolutní nebo relativní cesta a jméno QM souboru.</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="536"/>
+        <location filename="../core/main.cpp" line="537"/>
         <source>path/QM-filename</source>
         <translation>path/QM-filename</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="538"/>
+        <location filename="../core/main.cpp" line="539"/>
         <source>Set language. &lt;code&gt; example: &apos;en&apos; or &apos;en_US&apos;. Ignore environment setting.</source>
         <translation>Nastavit jazyk. Příklad &lt;code&gt;: &apos;en&apos; nebo &apos;en_US&apos;. Ignoruje OS nastavení.</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="539"/>
+        <location filename="../core/main.cpp" line="540"/>
         <source>code</source>
         <translation>kód</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="541"/>
+        <location filename="../core/main.cpp" line="542"/>
         <source>Writes debug messages to the debug file</source>
         <translation>Zapsat ladící zprávy do souboru</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="543"/>
+        <location filename="../core/main.cpp" line="544"/>
         <source>Process pending database import (internal use)</source>
         <translation>Zpracovat čekající import databáze (pro interní použití)</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="545"/>
+        <location filename="../core/main.cpp" line="546"/>
         <source>Force update of all value lists (DXCC, SATs, etc.)</source>
         <translation>Vynutit aktualizaci všech seznamů hodnot (DXCC, SATy atd.)</translation>
     </message>

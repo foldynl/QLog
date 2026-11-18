@@ -336,7 +336,7 @@
 <context>
     <name>AdxFormat</name>
     <message>
-        <location filename="../logformat/AdxFormat.cpp" line="74"/>
+        <location filename="../logformat/AdxFormat.cpp" line="75"/>
         <source>The ADX import stopped because of invalid XML at line %1, column %2: %3. The remaining contacts were not imported.</source>
         <translation type="unfinished">ADX 导入因第 %1 行、第 %2 列的 XML 格式错误而停止：%3。其余通联记录未导入。</translation>
     </message>
@@ -1291,6 +1291,80 @@
     </message>
 </context>
 <context>
+    <name>BandmapSpotNoteDialog</name>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="14"/>
+        <source>Spot Note</source>
+        <translation type="unfinished">报点笔记</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="125"/>
+        <source>Your note for this spot…</source>
+        <translation type="unfinished">为此报点添加笔记…</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="132"/>
+        <source>The spot is no longer available. You can copy your note before closing.</source>
+        <translation type="unfinished">此报点已失效。关闭前可先复制笔记。</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="147"/>
+        <source>Remove the note from this spot and close the editor.</source>
+        <translation type="unfinished">移除此报点的笔记并关闭编辑器。</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="150"/>
+        <source>Remove Note</source>
+        <translation type="unfinished">移除笔记</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="167"/>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="199"/>
+        <source>Save locally</source>
+        <translation type="unfinished">保存在本地</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="188"/>
+        <source>Save note</source>
+        <translation type="unfinished">保存笔记</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="191"/>
+        <source>Ctrl+Return</source>
+        <translation type="unfinished">Ctrl+Return</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="202"/>
+        <source>Keep this note in Band Map only. Choose with the arrow; Save also remembers the choice for new notes.</source>
+        <translation type="unfinished">仅在波段图中保留此笔记。使用箭头选择；保存时也会将此选择记为新笔记的默认设置。</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="207"/>
+        <source>Save to My Notes</source>
+        <translation type="unfinished">保存到我的笔记</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="210"/>
+        <source>Copy this note to My Notes in New Contact when selecting the spot. Choose with the arrow; Save also remembers the choice for new notes.</source>
+        <translation type="unfinished">选择此报点时，将此笔记复制到新建通联的“我的笔记”中。使用箭头选择；保存时也会将此选择记为新笔记的默认设置。</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="215"/>
+        <source>Save to Comment</source>
+        <translation type="unfinished">保存到备注</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.ui" line="218"/>
+        <source>Copy this note to Comment in New Contact when selecting the spot. Choose with the arrow; Save also remembers the choice for new notes.</source>
+        <translation type="unfinished">选择此报点时，将此笔记复制到新建通联的“备注”中。使用箭头选择；保存时也会将此选择记为新笔记的默认设置。</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapSpotNoteDialog.cpp" line="34"/>
+        <source>Spot Note — %1</source>
+        <translation type="unfinished">报点笔记 — %1</translation>
+    </message>
+</context>
+<context>
     <name>BandmapWidget</name>
     <message>
         <location filename="../ui/BandmapWidget.ui" line="20"/>
@@ -1313,9 +1387,19 @@
         <translation>清除全部</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.ui" line="216"/>
+        <location filename="../ui/BandmapWidget.ui" line="170"/>
         <source>Clear the current band</source>
         <translation>清除当前波段</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.ui" line="261"/>
+        <source>Focus on Notes</source>
+        <translation type="unfinished">突出带笔记的报点</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.ui" line="264"/>
+        <source>Dim spots without notes. All spots remain visible.</source>
+        <translation type="unfinished">淡化没有笔记的报点。所有报点仍会显示。</translation>
     </message>
     <message>
         <location filename="../ui/BandmapWidget.ui" line="102"/>
@@ -1328,57 +1412,107 @@
         <translation> 分钟</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="786"/>
+        <location filename="../ui/BandmapWidget.cpp" line="208"/>
+        <source>&lt;b&gt;%1&lt;/b&gt; de %2</source>
+        <translation type="unfinished">&lt;b&gt;%1&lt;/b&gt; de %2</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.cpp" line="226"/>
+        <source>My note (Band Map only)</source>
+        <translation type="unfinished">我的笔记 (仅限波段图)</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.cpp" line="228"/>
+        <source>My note (copy to My Notes)</source>
+        <translation type="unfinished">我的笔记 (复制到我的笔记)</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.cpp" line="230"/>
+        <source>My note (copy to Comment)</source>
+        <translation type="unfinished">我的笔记 (复制到备注)</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.cpp" line="237"/>
+        <source>Add a note</source>
+        <translation type="unfinished">添加笔记</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.cpp" line="1182"/>
+        <source>Spot Note</source>
+        <translation type="unfinished">报点笔记</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.cpp" line="1183"/>
+        <source>The note was saved, but the default for new notes could not be saved.</source>
+        <translation type="unfinished">笔记已保存，但无法保存新笔记的默认设置。</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.cpp" line="1253"/>
         <source>Bandmap</source>
         <translation>波段地图</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1132"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1603"/>
+        <source>Add note</source>
+        <translation type="unfinished">添加笔记</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.cpp" line="1603"/>
+        <source>Edit note</source>
+        <translation type="unfinished">编辑笔记</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.cpp" line="1607"/>
+        <source>Remove note</source>
+        <translation type="unfinished">移除笔记</translation>
+    </message>
+    <message>
+        <location filename="../ui/BandmapWidget.cpp" line="1621"/>
         <source>Show Band</source>
         <translation>显示波段</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1150"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1639"/>
         <source>Center RX</source>
         <translation>居中 RX</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1155"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1644"/>
         <source>Show Emergency Frequencies</source>
         <translation>显示紧急频率</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1160"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1649"/>
         <source>Show IBP Frequencies</source>
         <translation>显示 IBP 频率</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1165"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1654"/>
         <source>Show Guide</source>
         <translation>显示指南</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1167"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1656"/>
         <source>Off</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1184"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1673"/>
         <source>No Guide</source>
         <translation>无指南</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1206"/>
-        <source>Edit Guide...</source>
-        <translation>编辑指南...</translation>
+        <location filename="../ui/BandmapWidget.cpp" line="1695"/>
+        <source>Edit Guide</source>
+        <translation type="unfinished">编辑指南</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1302"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1793"/>
         <source>SOS</source>
         <translation>SOS</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1326"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1817"/>
         <source>IBP</source>
         <translation>IBP</translation>
     </message>
@@ -1589,6 +1723,11 @@
         <source>Cannot stop Text Sending</source>
         <translation>无法停止文字发送</translation>
     </message>
+    <message>
+        <location filename="../cwkey/drivers/CWDaemonKey.cpp" line="140"/>
+        <source>Cannot apply CW PTT timing</source>
+        <translation type="unfinished">无法应用 CW PTT 时序设置</translation>
+    </message>
 </context>
 <context>
     <name>CWFldigiKey</name>
@@ -1658,45 +1797,55 @@
 <context>
     <name>CWKeyer</name>
     <message>
-        <location filename="../cwkey/CWKeyer.cpp" line="188"/>
-        <location filename="../cwkey/CWKeyer.cpp" line="280"/>
+        <location filename="../cwkey/CWKeyer.cpp" line="202"/>
+        <location filename="../cwkey/CWKeyer.cpp" line="293"/>
         <source>CW Keyer Output Error</source>
         <translation type="unfinished">CW 电键输出错误</translation>
     </message>
     <message>
-        <location filename="../cwkey/CWKeyer.cpp" line="189"/>
+        <location filename="../cwkey/CWKeyer.cpp" line="203"/>
         <source>Cannot switch CW keyer output</source>
         <translation type="unfinished">无法切换 CW 电键输出</translation>
     </message>
     <message>
-        <location filename="../cwkey/CWKeyer.cpp" line="213"/>
+        <location filename="../cwkey/CWKeyer.cpp" line="226"/>
         <source>No CW Keyer Profile selected</source>
         <translation>未选择 CW 电键配置文件</translation>
     </message>
     <message>
-        <location filename="../cwkey/CWKeyer.cpp" line="269"/>
+        <location filename="../cwkey/CWKeyer.cpp" line="282"/>
         <source>Initialization Error</source>
         <translation>初始化出错</translation>
     </message>
     <message>
-        <location filename="../cwkey/CWKeyer.cpp" line="270"/>
+        <location filename="../cwkey/CWKeyer.cpp" line="283"/>
         <source>Internal Error</source>
         <translation>内部错误</translation>
     </message>
     <message>
-        <location filename="../cwkey/CWKeyer.cpp" line="281"/>
+        <location filename="../cwkey/CWKeyer.cpp" line="294"/>
         <source>Cannot set CW keyer output</source>
         <translation type="unfinished">无法设置 CW 电键输出</translation>
     </message>
     <message>
-        <location filename="../cwkey/CWKeyer.cpp" line="291"/>
+        <location filename="../cwkey/CWKeyer.cpp" line="304"/>
         <source>Connection Error</source>
         <translation>连接出错</translation>
     </message>
     <message>
-        <location filename="../cwkey/CWKeyer.cpp" line="292"/>
+        <location filename="../cwkey/CWKeyer.cpp" line="305"/>
         <source>Cannot open the Keyer connection</source>
         <translation>无法打开电键连接</translation>
+    </message>
+    <message>
+        <location filename="../cwkey/CWKeyer.cpp" line="637"/>
+        <source>CW PTT Timing Error</source>
+        <translation type="unfinished">CW PTT 时序错误</translation>
+    </message>
+    <message>
+        <location filename="../cwkey/CWKeyer.cpp" line="637"/>
+        <source>Cannot apply the rig profile&apos;s CW PTT timing</source>
+        <translation type="unfinished">无法应用收发信机配置中的 CW PTT 时序设置</translation>
     </message>
 </context>
 <context>
@@ -1798,6 +1947,11 @@
         <location filename="../cwkey/drivers/CWWinKey.cpp" line="877"/>
         <source>WinKeyer output selection requires WinKeyer 2 version 21 or later</source>
         <translation type="unfinished">WinKeyer 输出选择功能需要 WinKeyer 2 版本 21 或更高版本</translation>
+    </message>
+    <message>
+        <location filename="../cwkey/drivers/CWWinKey.cpp" line="925"/>
+        <source>Cannot apply CW PTT timing</source>
+        <translation type="unfinished">无法应用 CW PTT 时序设置</translation>
     </message>
 </context>
 <context>
@@ -2654,12 +2808,12 @@
 <context>
     <name>CheckBoxDelegate</name>
     <message>
-        <location filename="../ui/component/StyleItemDelegate.h" line="390"/>
+        <location filename="../ui/component/StyleItemDelegate.h" line="424"/>
         <source>Enabled</source>
         <translation>启用</translation>
     </message>
     <message>
-        <location filename="../ui/component/StyleItemDelegate.h" line="391"/>
+        <location filename="../ui/component/StyleItemDelegate.h" line="425"/>
         <source>Disabled</source>
         <translation>禁用</translation>
     </message>
@@ -2705,9 +2859,27 @@
 <context>
     <name>ClubLogUploader</name>
     <message>
-        <location filename="../service/clublog/ClubLog.cpp" line="301"/>
+        <location filename="../service/clublog/ClubLog.cpp" line="312"/>
+        <source>Club Log denied access for callsign %1. Automatic QSO uploads have been turned off.&lt;br&gt;&lt;br&gt;Open Settings and check your Club Log email, password and callsign. Use an application password generated on the Club Log website. After correcting the settings, turn on Immediately Upload again.&lt;br&gt;&lt;br&gt;Club Log response: %2</source>
+        <translation type="unfinished">Club Log 拒绝了呼号 %1 的访问请求。已关闭自动上传 QSO。&lt;br&gt;&lt;br&gt;请打开设置，检查 Club Log 邮箱、密码和呼号。请使用在 Club Log 网站生成的应用密码。修正设置后，请重新启用“立即上传”。&lt;br&gt;&lt;br&gt;Club Log 响应：%2</translation>
+    </message>
+    <message>
+        <location filename="../service/clublog/ClubLog.cpp" line="324"/>
         <source>Clublog Operation for Callsign %1 failed.&lt;br&gt;%2</source>
         <translation>呼号 %1 的 Clublog 操作失败。&lt;br&gt;%2</translation>
+    </message>
+    <message>
+        <location filename="../service/clublog/ClubLog.cpp" line="400"/>
+        <location filename="../service/clublog/ClubLog.cpp" line="407"/>
+        <location filename="../service/clublog/ClubLog.cpp" line="439"/>
+        <source>Cannot update Club Log upload status for QSO %1</source>
+        <translation type="unfinished">无法更新 QSO %1 的 Club Log 上传状态</translation>
+    </message>
+    <message>
+        <location filename="../service/clublog/ClubLog.cpp" line="488"/>
+        <location filename="../service/clublog/ClubLog.cpp" line="496"/>
+        <source>Cannot read the original QSO for Club Log update</source>
+        <translation type="unfinished">无法读取用于更新 Club Log 的原始 QSO</translation>
     </message>
 </context>
 <context>
@@ -2944,159 +3116,159 @@
 %3</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="380"/>
+        <location filename="../core/Migration.cpp" line="381"/>
         <source>Cannot prepare logbook text conversion in %1:
 %2</source>
         <translation type="unfinished">无法准备转换 %1 中的通联日志文本：
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="386"/>
+        <location filename="../core/Migration.cpp" line="387"/>
         <source>Cannot read text fields for the database update in %1:
 %2</source>
         <translation type="unfinished">无法读取 %1 中用于数据库更新的文本字段：
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="402"/>
+        <location filename="../core/Migration.cpp" line="403"/>
         <source>Cannot prepare converted logbook text for saving in %1:
 %2</source>
         <translation type="unfinished">无法准备将转换后的通联日志文本保存到 %1：
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="422"/>
+        <location filename="../core/Migration.cpp" line="423"/>
         <source>Cannot save converted text for contact %1 in database %2:
 %3</source>
         <translation type="unfinished">无法在数据库 %2 中保存通联记录 %1 转换后的文本：
 %3</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="428"/>
+        <location filename="../core/Migration.cpp" line="429"/>
         <source>Cannot finish reading logbook text while updating %1:
 %2</source>
         <translation type="unfinished">更新 %1 时，无法完成通联日志文本的读取：
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="439"/>
+        <location filename="../core/Migration.cpp" line="440"/>
         <source>Cannot save the logbook identifier in %1 while updating its format.</source>
         <translation type="unfinished">更新 %1 的格式时，无法保存其中的通联日志标识符。</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="452"/>
+        <location filename="../core/Migration.cpp" line="453"/>
         <source>Cannot prepare reading station callsigns for updating %1:
 %2</source>
         <translation type="unfinished">无法准备读取更新 %1 所需的电台呼号：
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="458"/>
+        <location filename="../core/Migration.cpp" line="459"/>
         <source>Cannot read station callsigns while updating database %1:
 %2</source>
         <translation type="unfinished">更新数据库 %1 时，无法读取电台呼号：
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="470"/>
+        <location filename="../core/Migration.cpp" line="471"/>
         <source>Cannot prepare converted station geography in %1:
 %2</source>
         <translation type="unfinished">无法准备 %1 中转换后的电台地理信息：
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="495"/>
+        <location filename="../core/Migration.cpp" line="496"/>
         <source>Cannot save converted station geography for %1 in %2:
 %3</source>
         <translation type="unfinished">无法在 %2 中保存 %1 转换后的电台地理信息：
 %3</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="502"/>
+        <location filename="../core/Migration.cpp" line="503"/>
         <source>Cannot finish reading station callsigns while updating %1:
 %2</source>
         <translation type="unfinished">更新 %1 时，无法完成电台呼号的读取：
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="532"/>
+        <location filename="../core/Migration.cpp" line="533"/>
         <source>Cannot create the callsign update rule in database %1:
 %2</source>
         <translation type="unfinished">无法在数据库 %1 中创建呼号更新规则：
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="550"/>
+        <location filename="../core/Migration.cpp" line="551"/>
         <source>Cannot create the rule for new contact callsigns in database %1:
 %2</source>
         <translation type="unfinished">无法在数据库 %1 中创建新通联记录的呼号规则：
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="576"/>
+        <location filename="../core/Migration.cpp" line="577"/>
         <source>Cannot prepare QSL image conversion for database %1:
 %2</source>
         <translation type="unfinished">无法准备转换数据库 %1 中的 QSL 图像：
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="625"/>
+        <location filename="../core/Migration.cpp" line="626"/>
         <source>Cannot prepare reading station profiles while updating %1:
 %2</source>
         <translation type="unfinished">更新 %1 时，无法准备读取电台配置：
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="631"/>
+        <location filename="../core/Migration.cpp" line="632"/>
         <source>Cannot read station profiles while updating %1:
 %2</source>
         <translation type="unfinished">更新 %1 时，无法读取电台配置：
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="639"/>
+        <location filename="../core/Migration.cpp" line="640"/>
         <source>Cannot prepare converted station zone data in %1:
 %2</source>
         <translation type="unfinished">无法准备 %1 中转换后的电台分区数据：
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="663"/>
+        <location filename="../core/Migration.cpp" line="664"/>
         <source>Cannot save converted station zone data in %1:
 %2</source>
         <translation type="unfinished">无法在 %1 中保存转换后的电台分区数据：
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="670"/>
+        <location filename="../core/Migration.cpp" line="671"/>
         <source>Cannot finish reading station profiles while updating %1:
 %2</source>
         <translation type="unfinished">更新 %1 时，无法完成电台配置的读取：
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="1139"/>
+        <location filename="../core/Migration.cpp" line="1140"/>
         <source>Cannot inspect contact fields for updated upload rules in %1:
 %2</source>
         <translation type="unfinished">无法检查 %1 中用于更新上传规则的通联记录字段：
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="1153"/>
+        <location filename="../core/Migration.cpp" line="1154"/>
         <source>Cannot finish reading contact fields for database upload rules in %1:
 %2</source>
         <translation type="unfinished">无法完成 %1 中用于数据库上传规则的通联记录字段读取：
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="1159"/>
+        <location filename="../core/Migration.cpp" line="1160"/>
         <source>Cannot remove the previous logbook upload rules in %1:
 %2</source>
         <translation type="unfinished">无法移除 %1 中原有的通联日志上传规则：
 %2</translation>
     </message>
     <message>
-        <location filename="../core/Migration.cpp" line="1192"/>
+        <location filename="../core/Migration.cpp" line="1195"/>
         <source>Cannot create the updated logbook upload rules in %1:
 %2</source>
         <translation type="unfinished">无法在 %1 中创建更新后的通联日志上传规则：
@@ -5121,222 +5293,300 @@
 <context>
     <name>Data</name>
     <message>
-        <location filename="../data/Data.cpp" line="908"/>
+        <location filename="../data/Data.cpp" line="912"/>
         <source>New Entity</source>
         <translation>新实体</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="910"/>
+        <location filename="../data/Data.cpp" line="914"/>
         <source>New Band</source>
         <translation>新波段</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="912"/>
+        <location filename="../data/Data.cpp" line="916"/>
         <source>New Mode</source>
         <translation>新模式</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="914"/>
+        <location filename="../data/Data.cpp" line="918"/>
         <source>New Band&amp;Mode</source>
         <translation>新波段模式(&amp;M)</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="916"/>
+        <location filename="../data/Data.cpp" line="920"/>
         <source>New Slot</source>
         <translation>新组合</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="918"/>
+        <location filename="../data/Data.cpp" line="922"/>
         <source>Confirmed</source>
         <translation>已确认</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="920"/>
+        <location filename="../data/Data.cpp" line="924"/>
         <source>Worked</source>
         <translation>已通联</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="931"/>
+        <location filename="../data/Data.cpp" line="935"/>
         <source>New for Satellite DXCC</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="933"/>
+        <location filename="../data/Data.cpp" line="937"/>
         <source>Satellite DXCC: Worked</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="935"/>
+        <location filename="../data/Data.cpp" line="939"/>
         <source>Satellite DXCC: Confirmed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="994"/>
+        <location filename="../data/Data.cpp" line="962"/>
         <source>Hz</source>
         <translation>Hz</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="1001"/>
+        <location filename="../data/Data.cpp" line="969"/>
         <source>kHz</source>
         <translation>kHz</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="1008"/>
+        <location filename="../data/Data.cpp" line="976"/>
         <source>GHz</source>
         <translation>GHz</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="1013"/>
+        <location filename="../data/Data.cpp" line="981"/>
         <source>MHz</source>
         <translation>MHz</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="38"/>
-        <location filename="../data/Data.h" line="51"/>
-        <location filename="../data/Data.h" line="57"/>
-        <location filename="../data/Data.h" line="70"/>
-        <location filename="../data/Data.h" line="75"/>
-        <location filename="../data/Data.h" line="92"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="128"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="136"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="141"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="147"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="150"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="181"/>
         <source>Yes</source>
         <translation>是</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="39"/>
-        <location filename="../data/Data.h" line="52"/>
-        <location filename="../data/Data.h" line="58"/>
-        <location filename="../data/Data.h" line="71"/>
-        <location filename="../data/Data.h" line="76"/>
-        <location filename="../data/Data.h" line="93"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="128"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="136"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="141"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="147"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="150"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="181"/>
         <source>No</source>
         <translation>否</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="40"/>
-        <location filename="../data/Data.h" line="53"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="128"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="136"/>
         <source>Requested</source>
         <translation>已请求</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="41"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="128"/>
         <source>Queued</source>
         <translation>排队中</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="42"/>
-        <location filename="../data/Data.h" line="54"/>
-        <location filename="../data/Data.h" line="94"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="128"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="136"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="181"/>
         <source>Invalid</source>
         <translation>无效</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="45"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="131"/>
         <source>Bureau</source>
         <translation>卡片局</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="46"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="131"/>
         <source>Direct</source>
         <translation>直邮</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="47"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="131"/>
         <source>Electronic</source>
         <translation>电子卡片</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="48"/>
-        <location filename="../data/Data.h" line="60"/>
-        <location filename="../data/Data.h" line="67"/>
-        <location filename="../data/Data.h" line="72"/>
-        <location filename="../data/Data.h" line="79"/>
-        <location filename="../data/Data.h" line="89"/>
-        <location filename="../data/Data.h" line="95"/>
-        <location filename="../data/Data.h" line="102"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="187"/>
+        <source>Africa</source>
+        <translation type="unfinished">非洲</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="187"/>
+        <source>Antarctica</source>
+        <translation type="unfinished">南极洲</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="187"/>
+        <source>Asia</source>
+        <translation type="unfinished">亚洲</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="188"/>
+        <source>Europe</source>
+        <translation type="unfinished">欧洲</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="188"/>
+        <source>North America</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="188"/>
+        <source>Oceania</source>
+        <translation type="unfinished">大洋洲</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="188"/>
+        <source>South America</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="191"/>
+        <source>Outside a WAE or CQ region</source>
+        <translation type="unfinished">不在 WAE 或 CQ 区域内</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="191"/>
+        <source>ITU Vienna</source>
+        <translation type="unfinished">ITU 维也纳</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="192"/>
+        <source>African Italy</source>
+        <translation type="unfinished">意大利的非洲部分</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="192"/>
+        <source>Sicily</source>
+        <translation type="unfinished">西西里岛</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="192"/>
+        <source>Bear Island</source>
+        <translation type="unfinished">熊岛</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="193"/>
+        <source>Shetland Islands</source>
+        <translation type="unfinished">设得兰群岛</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="193"/>
+        <source>Kosovo</source>
+        <translation type="unfinished">科索沃</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="193"/>
+        <source>European Turkey</source>
+        <translation type="unfinished">土耳其的欧洲部分</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="199"/>
         <source>Blank</source>
         <translation>空白</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="59"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="141"/>
         <source>Modified</source>
         <translation>已修改</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="63"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="133"/>
+        <source>Manager (historical)</source>
+        <translation type="unfinished">QSL 管理员 (历史值)</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="138"/>
+        <source>Verified (historical)</source>
+        <translation type="unfinished">已核验 (历史值)</translation>
+    </message>
+    <message>
+        <location filename="../data/QSOFieldEnums.cpp" line="144"/>
         <source>Grayline</source>
         <translation>灰线</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="64"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="144"/>
         <source>Other</source>
         <translation>其他</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="65"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="144"/>
         <source>Short Path</source>
         <translation>短路径</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="66"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="144"/>
         <source>Long Path</source>
         <translation>长路径</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="77"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="150"/>
         <source>Not Heard</source>
         <translation>没听到过</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="78"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="150"/>
         <source>Uncertain</source>
         <translation>不确定</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="82"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="175"/>
         <source>Straight Key</source>
         <translation>直键</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="83"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="175"/>
         <source>Sideswiper</source>
         <translation>扫拨键</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="84"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="176"/>
         <source>Mechanical semi-automatic keyer or Bug</source>
         <translation>机械半自动或臭虫键</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="85"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="177"/>
         <source>Mechanical fully-automatic keyer or Bug</source>
         <translation>机械全自动或臭虫键</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="86"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="178"/>
         <source>Single Paddle</source>
         <translation>单桨键</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="87"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="178"/>
         <source>Dual Paddle</source>
         <translation>双桨键</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="88"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="178"/>
         <source>Computer Driven</source>
         <translation>电脑驱动</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="99"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="184"/>
         <source>Confirmed (AG)</source>
         <translation>已确认 (AG)</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="100"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="184"/>
         <source>Confirmed (no AG)</source>
         <translation>已确认 (无 AG)</translation>
     </message>
     <message>
-        <location filename="../data/Data.h" line="101"/>
+        <location filename="../data/QSOFieldEnums.cpp" line="184"/>
         <source>Unknown</source>
         <translation>未知</translation>
     </message>
@@ -5657,7 +5907,7 @@ The database copy and previous backups have been kept.</source>
 <context>
     <name>DateFormatDelegate</name>
     <message>
-        <location filename="../ui/component/StyleItemDelegate.h" line="61"/>
+        <location filename="../ui/component/StyleItemDelegate.h" line="95"/>
         <source>Blank</source>
         <translation>空白</translation>
     </message>
@@ -6790,57 +7040,57 @@ Example: %3</source>
 <context>
     <name>DxTableModel</name>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="204"/>
+        <location filename="../ui/DxWidget.cpp" line="249"/>
         <source>Time</source>
         <translation>时间</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="205"/>
+        <location filename="../ui/DxWidget.cpp" line="250"/>
         <source>Callsign</source>
         <translation>呼号</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="206"/>
+        <location filename="../ui/DxWidget.cpp" line="251"/>
         <source>Frequency</source>
         <translation>频率</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="207"/>
+        <location filename="../ui/DxWidget.cpp" line="252"/>
         <source>Mode</source>
         <translation>模式</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="208"/>
+        <location filename="../ui/DxWidget.cpp" line="253"/>
         <source>Spotter</source>
         <translation>报点者</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="209"/>
+        <location filename="../ui/DxWidget.cpp" line="254"/>
         <source>Comment</source>
         <translation>备注</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="210"/>
+        <location filename="../ui/DxWidget.cpp" line="255"/>
         <source>Continent</source>
         <translation>大洲</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="211"/>
+        <location filename="../ui/DxWidget.cpp" line="256"/>
         <source>Spotter Continent</source>
         <translation>报点者大洲</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="212"/>
+        <location filename="../ui/DxWidget.cpp" line="257"/>
         <source>Band</source>
         <translation>波段</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="213"/>
+        <location filename="../ui/DxWidget.cpp" line="258"/>
         <source>Member</source>
         <translation>成员</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="214"/>
+        <location filename="../ui/DxWidget.cpp" line="259"/>
         <source>Country</source>
         <translation>国家/地区</translation>
     </message>
@@ -6859,7 +7109,7 @@ Example: %3</source>
     </message>
     <message>
         <location filename="../ui/DxWidget.ui" line="108"/>
-        <location filename="../ui/DxWidget.cpp" line="852"/>
+        <location filename="../ui/DxWidget.cpp" line="903"/>
         <source>Connect</source>
         <translation>连接</translation>
     </message>
@@ -6925,7 +7175,7 @@ Example: %3</source>
     </message>
     <message>
         <location filename="../ui/DxWidget.ui" line="638"/>
-        <location filename="../ui/DxWidget.cpp" line="1651"/>
+        <location filename="../ui/DxWidget.cpp" line="1711"/>
         <source>Spot QSO</source>
         <translation type="unfinished">为 QSO 报点</translation>
     </message>
@@ -6940,77 +7190,87 @@ Example: %3</source>
         <translation type="unfinished">备注模板</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="655"/>
+        <location filename="../ui/DxWidget.ui" line="654"/>
+        <source>Comment Takeover</source>
+        <translation type="unfinished">带入备注</translation>
+    </message>
+    <message>
+        <location filename="../ui/DxWidget.ui" line="657"/>
+        <source>Copy the DX Cluster comment into the new QSO when tuning a spot.</source>
+        <translation type="unfinished">调谐到报点频率时，将 DX 集群的备注复制到新建 QSO 中。</translation>
+    </message>
+    <message>
+        <location filename="../ui/DxWidget.ui" line="666"/>
         <source>Command Warning</source>
         <translation type="unfinished">命令警告</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="680"/>
+        <location filename="../ui/DxWidget.ui" line="691"/>
         <source>Column Visibility...</source>
         <translation>列可见性...</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="691"/>
+        <location filename="../ui/DxWidget.ui" line="702"/>
         <source>Connect on startup</source>
         <translation>启动时自动连接</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="694"/>
+        <location filename="../ui/DxWidget.ui" line="705"/>
         <source>Automatic connection after start</source>
         <translation>程序启动后自动连接服务器</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="699"/>
+        <location filename="../ui/DxWidget.ui" line="710"/>
         <source>Delete Server</source>
         <translation>删除服务器</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="702"/>
+        <location filename="../ui/DxWidget.ui" line="713"/>
         <source>DXC - Delete Server</source>
         <translation>DXC - 删除服务器</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="707"/>
+        <location filename="../ui/DxWidget.ui" line="718"/>
         <source>Clear Password</source>
         <translation>清除密码</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="715"/>
+        <location filename="../ui/DxWidget.ui" line="726"/>
         <source>Keep Spots</source>
         <translation>保留报点</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="718"/>
+        <location filename="../ui/DxWidget.ui" line="729"/>
         <source>Spots are not cleared when connecting to a new DX Cluster.</source>
         <translation>连接至新的 DX 集群后，不清除旧的报点。</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="723"/>
+        <location filename="../ui/DxWidget.ui" line="734"/>
         <source>Clear</source>
         <translation>清除</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="726"/>
+        <location filename="../ui/DxWidget.ui" line="737"/>
         <source>Clear all data</source>
         <translation>清除所有数据</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="731"/>
+        <location filename="../ui/DxWidget.ui" line="742"/>
         <source>Search...</source>
         <translation>搜索...</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="734"/>
+        <location filename="../ui/DxWidget.ui" line="745"/>
         <source>DXC - Search</source>
         <translation>DXC - 搜索</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="752"/>
+        <location filename="../ui/DxWidget.ui" line="763"/>
         <source>Server Password</source>
         <translation type="unfinished">服务器密码</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="755"/>
+        <location filename="../ui/DxWidget.ui" line="766"/>
         <source>A password was used for this connection.</source>
         <translation type="unfinished">本次连接使用了密码。</translation>
     </message>
@@ -7020,128 +7280,128 @@ Example: %3</source>
         <translation>DXC 过滤器</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="660"/>
+        <location filename="../ui/DxWidget.ui" line="671"/>
         <source>Show HF Stats</source>
         <translation>显示 HF 状态</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="665"/>
+        <location filename="../ui/DxWidget.ui" line="676"/>
         <source>Show VHF Stats</source>
         <translation>显示 VHF 状态</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="670"/>
+        <location filename="../ui/DxWidget.ui" line="681"/>
         <source>Show WCY</source>
         <translation>显示 WCY</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="675"/>
+        <location filename="../ui/DxWidget.ui" line="686"/>
         <source>Show WWV</source>
         <translation>显示 WWV</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.ui" line="683"/>
+        <location filename="../ui/DxWidget.ui" line="694"/>
         <source>Which columns should be displayed</source>
         <translation>应该显示哪些列</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="695"/>
+        <location filename="../ui/DxWidget.cpp" line="745"/>
         <source>My Continent</source>
         <translation>我的大洲</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="700"/>
+        <location filename="../ui/DxWidget.cpp" line="750"/>
         <source>Auto</source>
         <translation>自动</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="800"/>
+        <location filename="../ui/DxWidget.cpp" line="851"/>
         <source>Connecting...</source>
         <translation>正在连接...</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="846"/>
+        <location filename="../ui/DxWidget.cpp" line="897"/>
         <source>DX Cluster is temporarily unavailable</source>
         <translation>DX 集群暂时不可用</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1140"/>
+        <location filename="../ui/DxWidget.cpp" line="1191"/>
         <source>DXC Server Error</source>
         <translation>DXC 服务器出错</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1141"/>
+        <location filename="../ui/DxWidget.cpp" line="1192"/>
         <source>An invalid callsign</source>
         <translation>无效的呼号</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1152"/>
+        <location filename="../ui/DxWidget.cpp" line="1203"/>
         <source>DX Cluster Password</source>
         <translation>DX 集群密码</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1153"/>
+        <location filename="../ui/DxWidget.cpp" line="1204"/>
         <source>Security Notice</source>
         <translation>安全注意</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1153"/>
+        <location filename="../ui/DxWidget.cpp" line="1204"/>
         <source>The password can be sent via an unsecured channel</source>
         <translation>密码可能通过不安全的通道发送</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1155"/>
+        <location filename="../ui/DxWidget.cpp" line="1206"/>
         <source>Server</source>
         <translation>服务器</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1157"/>
+        <location filename="../ui/DxWidget.cpp" line="1208"/>
         <source>Username</source>
         <translation>用户名</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1424"/>
+        <location filename="../ui/DxWidget.cpp" line="1475"/>
         <source>Disconnect</source>
         <translation>断开连接</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1425"/>
+        <location filename="../ui/DxWidget.cpp" line="1476"/>
         <source>DX Cluster Command</source>
         <translation>DX集群命令</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1569"/>
+        <location filename="../ui/DxWidget.cpp" line="1620"/>
         <source>A callsign is required to spot a QSO.</source>
         <translation type="unfinished">为 QSO 报点必须填写呼号。</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1589"/>
+        <location filename="../ui/DxWidget.cpp" line="1640"/>
         <source>Comment not added: missing %1.</source>
         <translation type="unfinished">未添加备注：缺少 %1。</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1634"/>
-        <location filename="../ui/DxWidget.cpp" line="1887"/>
+        <location filename="../ui/DxWidget.cpp" line="1694"/>
+        <location filename="../ui/DxWidget.cpp" line="1954"/>
         <source>No last QSO is available. Log a QSO first.</source>
         <translation type="unfinished">没有最近保存的 QSO。请先记录一次 QSO。</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1644"/>
+        <location filename="../ui/DxWidget.cpp" line="1704"/>
         <source>Prepare a spot for %1 at %2 kHz.</source>
         <translation type="unfinished">准备为 %1 报点，频率为 %2 kHz。</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1646"/>
+        <location filename="../ui/DxWidget.cpp" line="1706"/>
         <source>Prepare a spot for %1. An exact frequency is required.</source>
         <translation type="unfinished">准备为 %1 报点。需要填写准确频率。</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1651"/>
+        <location filename="../ui/DxWidget.cpp" line="1711"/>
         <source>Last QSO</source>
         <translation type="unfinished">最近一次 QSO</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1575"/>
+        <location filename="../ui/DxWidget.cpp" line="1626"/>
         <source>An exact frequency is required to spot a QSO</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7283,47 +7543,47 @@ Example: %3</source>
 <context>
     <name>EQSLQSLDownloader</name>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="417"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="492"/>
         <source>QSL download canceled</source>
         <translation type="unfinished">已取消 QSL 下载</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="440"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="515"/>
         <source>Incorrect Password or QTHProfile Id</source>
         <translation>无效的密码或者 QTH 配置文件 ID</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="459"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="534"/>
         <source>ADIF file not found in eQSL response</source>
         <translation>在 eQSL 响应中找不到 ADIF 文件</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="475"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="550"/>
         <source>Incorrect Username or password</source>
         <translation>用户名或密码不正确</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="511"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="586"/>
         <source>Unknown Error</source>
         <translation>未知错误</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="531"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="606"/>
         <source>eQSL returned an invalid or incomplete ADIF response</source>
         <translation type="unfinished">eQSL 返回了无效或不完整的 ADIF 响应</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="545"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="620"/>
         <source>Cannot open temporary file: %1</source>
         <translation type="unfinished">无法打开临时文件：%1</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="554"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="629"/>
         <source>Cannot save eQSL response to temporary file: %1</source>
         <translation type="unfinished">无法将 eQSL 响应保存到临时文件：%1</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="606"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="681"/>
         <source>Cannot save the image to file</source>
         <translation>无法保存图像至文件</translation>
     </message>
@@ -7331,9 +7591,45 @@ Example: %3</source>
 <context>
     <name>EQSLUploader</name>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="262"/>
-        <source>Unknown Reply from eQSL</source>
-        <translation>来自 eQSL 的未知回复</translation>
+        <location filename="../service/eqsl/Eqsl.cpp" line="193"/>
+        <source>eQSL username or password is missing</source>
+        <translation type="unfinished">未填写 eQSL 用户名或密码</translation>
+    </message>
+    <message>
+        <location filename="../service/eqsl/Eqsl.cpp" line="277"/>
+        <source>eQSL request failed (HTTP %1): %2</source>
+        <translation type="unfinished">eQSL 请求失败 (HTTP %1)：%2</translation>
+    </message>
+    <message>
+        <location filename="../service/eqsl/Eqsl.cpp" line="284"/>
+        <source>%1 (%2 UTC)</source>
+        <translation type="unfinished">%1 (%2 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../service/eqsl/Eqsl.cpp" line="289"/>
+        <source>Unknown reply from eQSL</source>
+        <translation type="unfinished">eQSL 返回了未知响应</translation>
+    </message>
+    <message>
+        <location filename="../service/eqsl/Eqsl.cpp" line="290"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="297"/>
+        <source>%1: %2</source>
+        <translation type="unfinished">%1: %2</translation>
+    </message>
+    <message>
+        <location filename="../service/eqsl/Eqsl.cpp" line="295"/>
+        <source>eQSL did not accept the QSO</source>
+        <translation type="unfinished">eQSL 未接受此 QSO</translation>
+    </message>
+    <message>
+        <location filename="../service/eqsl/Eqsl.cpp" line="329"/>
+        <source>Some QSOs were rejected by eQSL</source>
+        <translation type="unfinished">部分 QSO 被 eQSL 拒绝</translation>
+    </message>
+    <message>
+        <location filename="../service/eqsl/Eqsl.cpp" line="340"/>
+        <source>eQSL: %1 added, %2 already present, %3 rejected, %4 not processed.</source>
+        <translation type="unfinished">eQSL：已添加 %1 条，已存在 %2 条，已拒绝 %3 条，未处理 %4 条。</translation>
     </message>
 </context>
 <context>
@@ -7403,7 +7699,7 @@ Example: %3</source>
     </message>
     <message>
         <location filename="../ui/ExportDialog.ui" line="83"/>
-        <location filename="../ui/ExportDialog.cpp" line="465"/>
+        <location filename="../ui/ExportDialog.cpp" line="466"/>
         <source>POTA</source>
         <translation>POTA</translation>
     </message>
@@ -7548,90 +7844,90 @@ Example: %3</source>
         <translation>台站配置</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="27"/>
+        <location filename="../ui/ExportDialog.cpp" line="28"/>
         <source>Export QSOs</source>
         <translation>导出 QSO</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="57"/>
+        <location filename="../ui/ExportDialog.cpp" line="58"/>
         <source>&amp;Export</source>
         <translation>导出(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="88"/>
+        <location filename="../ui/ExportDialog.cpp" line="89"/>
         <source>Export POTA Files</source>
         <translation type="unfinished">导出 POTA 文件</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="188"/>
+        <location filename="../ui/ExportDialog.cpp" line="189"/>
         <source>Export only QSOs matching this station profile</source>
         <translation>仅导出匹配此台站配置的 QSO</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="214"/>
+        <location filename="../ui/ExportDialog.cpp" line="215"/>
         <source>Choose a logbook export file before exporting.</source>
         <translation type="unfinished">请先选择通联日志导出文件，再进行导出。</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="227"/>
+        <location filename="../ui/ExportDialog.cpp" line="228"/>
         <source>The logbook export file %1 already exists. Overwrite it?</source>
         <translation type="unfinished">通联日志导出文件 %1 已存在。是否覆盖？</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="244"/>
-        <location filename="../ui/ExportDialog.cpp" line="257"/>
-        <location filename="../ui/ExportDialog.cpp" line="352"/>
+        <location filename="../ui/ExportDialog.cpp" line="245"/>
+        <location filename="../ui/ExportDialog.cpp" line="258"/>
+        <location filename="../ui/ExportDialog.cpp" line="353"/>
         <source>Export Logbook</source>
         <translation type="unfinished">导出通联日志</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="245"/>
+        <location filename="../ui/ExportDialog.cpp" line="246"/>
         <source>Cannot create the %1 logbook export file %2:
 %3</source>
         <translation type="unfinished">无法创建 %1 通联日志导出文件 %2：
 %3</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="258"/>
+        <location filename="../ui/ExportDialog.cpp" line="259"/>
         <source>Cannot save the logbook export %1. The selected format %2 is unavailable.</source>
         <translation type="unfinished">无法保存通联日志导出文件 %1。所选格式 %2 不可用。</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="272"/>
+        <location filename="../ui/ExportDialog.cpp" line="273"/>
         <source>The file %1 already exists. Replace it?</source>
         <translation type="unfinished">文件 %1 已存在。是否替换？</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="321"/>
+        <location filename="../ui/ExportDialog.cpp" line="322"/>
         <source>Exporting...</source>
         <translation>正在导出...</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="321"/>
+        <location filename="../ui/ExportDialog.cpp" line="322"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="322"/>
+        <location filename="../ui/ExportDialog.cpp" line="323"/>
         <source>Export Progress</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="344"/>
+        <location filename="../ui/ExportDialog.cpp" line="345"/>
         <source>Cannot finish writing the %1 logbook export %2:
 %3</source>
         <translation type="unfinished">无法完成 %1 通联日志导出文件 %2 的写入：
 %3</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="347"/>
+        <location filename="../ui/ExportDialog.cpp" line="348"/>
         <source>Cannot save the completed main POTA export as %1:
 %2</source>
         <translation type="unfinished">无法将已完成的 POTA 主导出文件保存为 %1：
 %2</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="353"/>
+        <location filename="../ui/ExportDialog.cpp" line="354"/>
         <source>%1
 
 Some files may already have been saved.</source>
@@ -7640,57 +7936,57 @@ Some files may already have been saved.</source>
 部分文件可能已保存。</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="360"/>
+        <location filename="../ui/ExportDialog.cpp" line="361"/>
         <source>QLog Error</source>
         <translation>QLog 错误</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="360"/>
+        <location filename="../ui/ExportDialog.cpp" line="361"/>
         <source>Cannot mark exported QSOs as Sent</source>
         <translation>无法标记已导出的 QSOs 为已发送</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="418"/>
+        <location filename="../ui/ExportDialog.cpp" line="419"/>
         <source>Generic</source>
         <translation>常规</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="422"/>
+        <location filename="../ui/ExportDialog.cpp" line="423"/>
         <source>QSLs</source>
         <translation>QSL</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="463"/>
+        <location filename="../ui/ExportDialog.cpp" line="464"/>
         <source>All</source>
         <translation>全部</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="464"/>
+        <location filename="../ui/ExportDialog.cpp" line="465"/>
         <source>Minimal</source>
         <translation>最小化</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="466"/>
+        <location filename="../ui/ExportDialog.cpp" line="467"/>
         <source>QSL-specific</source>
         <translation>QSL-特定</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="467"/>
+        <location filename="../ui/ExportDialog.cpp" line="468"/>
         <source>Custom 1</source>
         <translation>自定义1</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="468"/>
+        <location filename="../ui/ExportDialog.cpp" line="469"/>
         <source>Custom 2</source>
         <translation>自定义2</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="469"/>
+        <location filename="../ui/ExportDialog.cpp" line="470"/>
         <source>Custom 3</source>
         <translation>自定义3</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="593"/>
+        <location filename="../ui/ExportDialog.cpp" line="594"/>
         <source>%1 Files (%2);;All Files (*)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7875,18 +8171,18 @@ The password will be needed to restore them later.</source>
 <context>
     <name>FreqQSpinBox</name>
     <message>
-        <location filename="../ui/component/FreqQSpinBox.cpp" line="95"/>
-        <location filename="../ui/component/FreqQSpinBox.cpp" line="96"/>
+        <location filename="../ui/component/FreqQSpinBox.cpp" line="98"/>
+        <location filename="../ui/component/FreqQSpinBox.cpp" line="99"/>
         <source>Select Band or Frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/component/FreqQSpinBox.cpp" line="438"/>
+        <location filename="../ui/component/FreqQSpinBox.cpp" line="447"/>
         <source>MHz</source>
         <translation type="unfinished">MHz</translation>
     </message>
     <message>
-        <location filename="../ui/component/FreqQSpinBox.cpp" line="549"/>
+        <location filename="../ui/component/FreqQSpinBox.cpp" line="558"/>
         <source>Frequency is outside a known band</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7977,6 +8273,8 @@ The password will be needed to restore them later.</source>
     </message>
     <message>
         <location filename="../rig/drivers/HamlibRigDrv.cpp" line="424"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="552"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="573"/>
         <source>Set Frequency Error</source>
         <translation>设置频率出错</translation>
     </message>
@@ -7986,97 +8284,98 @@ The password will be needed to restore them later.</source>
         <translation>设置 Split 出错</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="516"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="563"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="586"/>
         <source>Set Mode Error</source>
         <translation>设置模式出错</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="531"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="601"/>
         <source>Set Split Mode Error</source>
         <translation>设置 Split 模式出错</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="555"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="625"/>
         <source>Set PTT Error</source>
         <translation>设置 PTT 出错</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="622"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="692"/>
         <source>Cannot sent Morse</source>
         <translation>无法发送摩尔斯</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="641"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="711"/>
         <source>Cannot stop Morse</source>
         <translation>无法停止摩尔斯</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="793"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="863"/>
         <source>Get PTT Error</source>
         <translation>获取PTT出错</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="828"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="898"/>
         <source>Get Frequency Error</source>
         <translation>获取频率出错</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="874"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="944"/>
         <source>Get Mode Error</source>
         <translation>获取模式出错</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="923"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="993"/>
         <source>Get VFO Error</source>
         <translation>获取VFO出错</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="961"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1031"/>
         <source>Get PWR Error</source>
         <translation>获取功率出错</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="965"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1035"/>
         <source>Get PWR (power2mw) Error</source>
         <translation>获取功率（power2mw）出错</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1004"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1074"/>
         <source>Get RIT Function Error</source>
         <translation>获取RIT功能出错</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1010"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1080"/>
         <source>Get RIT Error</source>
         <translation>获取RIT出错</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1062"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1132"/>
         <source>Get XIT Function Error</source>
         <translation>获取XIT功能出错</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1068"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1138"/>
         <source>Get XIT Error</source>
         <translation>获取XIT出错</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1122"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1192"/>
         <source>Get Split Error</source>
         <translation>获取 Split 出错</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1153"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1223"/>
         <source>Get TX Frequency Error</source>
         <translation>获取 TX 频率出错</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1190"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1260"/>
         <source>Get KeySpeed Error</source>
         <translation>获取电键速度出错</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1242"/>
+        <location filename="../rig/drivers/HamlibRigDrv.cpp" line="1312"/>
         <source>Set KeySpeed Error</source>
         <translation>设置电键速度出错</translation>
     </message>
@@ -8118,17 +8417,17 @@ The password will be needed to restore them later.</source>
         <translation>导入</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="88"/>
+        <location filename="../ui/ImportDialog.ui" line="87"/>
         <source>Date Range</source>
         <translation>日期范围</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="100"/>
+        <location filename="../ui/ImportDialog.ui" line="99"/>
         <source>Import all or only QSOs from the given period</source>
         <translation>导入所有或仅导入指定时间段的 QSO</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="103"/>
+        <location filename="../ui/ImportDialog.ui" line="102"/>
         <source>All</source>
         <translation>全部</translation>
     </message>
@@ -8148,114 +8447,114 @@ The password will be needed to restore them later.</source>
         <translation>浏览</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="424"/>
+        <location filename="../ui/ImportDialog.ui" line="423"/>
         <source>Options</source>
         <translation>选项</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="184"/>
+        <location filename="../ui/ImportDialog.ui" line="183"/>
         <location filename="../ui/ImportDialog.cpp" line="158"/>
         <source>The value is used when an input record does not contain the ADIF value</source>
         <translation>当输入记录不包含ADIF值时使用该值</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="187"/>
+        <location filename="../ui/ImportDialog.ui" line="186"/>
         <source>Defaults</source>
         <translation>默认</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="199"/>
+        <location filename="../ui/ImportDialog.ui" line="198"/>
         <source>Values are used only for fields that are missing in the import file. Existing values are preserved.</source>
         <translation>值仅用于导入文件中缺失的字段。现有值将被保留。</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="215"/>
+        <location filename="../ui/ImportDialog.ui" line="214"/>
         <source>&lt;p&gt;⚠ Missing QSL Sent fields are set to &lt;b&gt;&quot;N&quot;&lt;/b&gt; (do not send) by default in ADIF.</source>
         <translation>&lt;p&gt;⚠ 在 ADIF 中，缺失的 QSL Sent 字段默认会被设为 &lt;b&gt;&quot;N&quot;&lt;/b&gt;（不发送）。</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="228"/>
+        <location filename="../ui/ImportDialog.ui" line="227"/>
         <source>My Profile</source>
         <translation>我的配置文件</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="251"/>
+        <location filename="../ui/ImportDialog.ui" line="250"/>
         <source>My Rig</source>
         <translation>我的设备</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="280"/>
+        <location filename="../ui/ImportDialog.ui" line="279"/>
         <location filename="../ui/ImportDialog.cpp" line="159"/>
         <source>Comment</source>
         <translation>备注</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="309"/>
+        <location filename="../ui/ImportDialog.ui" line="308"/>
         <source>Used only for missing QSL_SENT, LOTW_QSL_SENT, EQSL_QSL_SENT, and DCL_QSL_SENT fields where default is &quot;N&quot;; otherwise, the value from the input is used.</source>
         <translation>仅用于导入文件中缺失的 QSL_SENT, LOTW_QSL_SENT, EQSL_QSL_SENT 和 DCL_QSL_SENT 字段，如果默认值为 &quot;N&quot;；否则，使用输入中的值。</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="312"/>
+        <location filename="../ui/ImportDialog.ui" line="311"/>
         <source>QSL Sent status</source>
         <translation>QSL发送状态</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="331"/>
+        <location filename="../ui/ImportDialog.ui" line="330"/>
         <source>Used only for missing QSL_SENT, LOTW_QSL_SENT, EQSL_QSL_SENT, and DCL_QSL_SENT fields where default is &quot;N&quot;; otherwise, the value from the input is used.&lt;p&gt;&lt;b&gt;Queued&lt;/b&gt; (ready), &lt;b&gt;No&lt;/b&gt; (do not send), &lt;b&gt;Ignore&lt;/b&gt; (do not track), &lt;b&gt;Requested&lt;/b&gt; (requested), &lt;b&gt;Yes&lt;/b&gt; (already sent).</source>
         <translation>仅用于导入文件中缺失的 QSL_SENT, LOTW_QSL_SENT, EQSL_QSL_SENT 和 DCL_QSL_SENT 字段，如果默认值为 &quot;N&quot;；否则，使用输入中的值。&lt;p&gt;&lt;b&gt;Queued&lt;/b&gt; (ready), &lt;b&gt;No&lt;/b&gt; (do not send), &lt;b&gt;Ignore&lt;/b&gt; (do not track), &lt;b&gt;Requested&lt;/b&gt; (requested), &lt;b&gt;Yes&lt;/b&gt; (already sent).</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="338"/>
+        <location filename="../ui/ImportDialog.ui" line="337"/>
         <source>Used only when the imported ADIF record does not contain the selected field. Explicit ADIF values are kept.</source>
         <translation>仅在导入的 ADIF 记录不包含所选字段时使用。显式 ADIF 值将被保留。</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="359"/>
+        <location filename="../ui/ImportDialog.ui" line="358"/>
         <source>Default value for missing DCL_QSL_SENT. &lt;p&gt;&lt;b&gt;Queued&lt;/b&gt; (ready), &lt;b&gt;No&lt;/b&gt; (do not send), &lt;b&gt;Ignore&lt;/b&gt; (do not track), &lt;b&gt;Requested&lt;/b&gt; (requested), &lt;b&gt;Yes&lt;/b&gt; (already sent).</source>
         <translation>缺失 DCL_QSL_SENT 的默认值。&lt;p&gt;&lt;b&gt;Queued&lt;/b&gt; (ready), &lt;b&gt;No&lt;/b&gt; (do not send), &lt;b&gt;Ignore&lt;/b&gt; (do not track), &lt;b&gt;Requested&lt;/b&gt; (requested), &lt;b&gt;Yes&lt;/b&gt; (already sent).</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="366"/>
+        <location filename="../ui/ImportDialog.ui" line="365"/>
         <source>Default value for missing EQSL_QSL_SENT. &lt;p&gt;&lt;b&gt;Queued&lt;/b&gt; (ready), &lt;b&gt;No&lt;/b&gt; (do not send), &lt;b&gt;Ignore&lt;/b&gt; (do not track), &lt;b&gt;Requested&lt;/b&gt; (requested), &lt;b&gt;Yes&lt;/b&gt; (already sent).</source>
         <translation>缺失 EQSL_QSL_SENT 的默认值。&lt;p&gt;&lt;b&gt;Queued&lt;/b&gt; (ready), &lt;b&gt;No&lt;/b&gt; (do not send), &lt;b&gt;Ignore&lt;/b&gt; (do not track), &lt;b&gt;Requested&lt;/b&gt; (requested), &lt;b&gt;Yes&lt;/b&gt; (already sent).</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="373"/>
+        <location filename="../ui/ImportDialog.ui" line="372"/>
         <source>Default value for missing LOTW_QSL_SENT. &lt;p&gt;&lt;b&gt;Queued&lt;/b&gt; (ready), &lt;b&gt;No&lt;/b&gt; (do not send), &lt;b&gt;Ignore&lt;/b&gt; (do not track), &lt;b&gt;Requested&lt;/b&gt; (requested), &lt;b&gt;Yes&lt;/b&gt; (already sent).</source>
         <translation>缺失 LOTW_QSL_SENT 的默认值。&lt;p&gt;&lt;b&gt;Queued&lt;/b&gt; (ready), &lt;b&gt;No&lt;/b&gt; (do not send), &lt;b&gt;Ignore&lt;/b&gt; (do not track), &lt;b&gt;Requested&lt;/b&gt; (requested), &lt;b&gt;Yes&lt;/b&gt; (already sent).</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="380"/>
+        <location filename="../ui/ImportDialog.ui" line="379"/>
         <source>LoTW</source>
         <translation>LoTW</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="387"/>
+        <location filename="../ui/ImportDialog.ui" line="386"/>
         <source>DCL</source>
         <translation>DCL</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="394"/>
+        <location filename="../ui/ImportDialog.ui" line="393"/>
         <source>Paper QSL</source>
         <translation>纸质 QSL</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="401"/>
+        <location filename="../ui/ImportDialog.ui" line="400"/>
         <source>eQSL</source>
         <translation>eQSL</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="408"/>
+        <location filename="../ui/ImportDialog.ui" line="407"/>
         <source>Default value for missing QSL_SENT.&lt;p&gt;&lt;b&gt;Queued&lt;/b&gt; (ready), &lt;b&gt;No&lt;/b&gt; (do not send), &lt;b&gt;Ignore&lt;/b&gt; (do not track), &lt;b&gt;Requested&lt;/b&gt; (requested), &lt;b&gt;Yes&lt;/b&gt; (already sent).</source>
         <translation>缺失 QSL_SENT 的默认值。&lt;p&gt;&lt;b&gt;Queued&lt;/b&gt; (ready), &lt;b&gt;No&lt;/b&gt; (do not send), &lt;b&gt;Ignore&lt;/b&gt; (do not track), &lt;b&gt;Requested&lt;/b&gt; (requested), &lt;b&gt;Yes&lt;/b&gt; (already sent).</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="430"/>
+        <location filename="../ui/ImportDialog.ui" line="429"/>
         <source>If DXCC is missing in the imported record, it will be resolved from the callsign.</source>
         <translation>如果导入的记录中缺少 DXCC 信息，它将从呼号中解析。</translation>
     </message>
     <message>
-        <location filename="../ui/ImportDialog.ui" line="440"/>
+        <location filename="../ui/ImportDialog.ui" line="439"/>
         <source>Fill missing DXCC Entity Information</source>
         <translation>填充缺失的 DXCC 实体信息</translation>
     </message>
@@ -8526,7 +8825,7 @@ The password will be needed to restore them later.</source>
         <translation>清除窗口内的所有消息</translation>
     </message>
     <message>
-        <location filename="../ui/KSTChatWidget.cpp" line="187"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="188"/>
         <source>You</source>
         <translation>你</translation>
     </message>
@@ -8655,7 +8954,7 @@ The password will be needed to restore them later.</source>
 <context>
     <name>KeySequenceEdit</name>
     <message>
-        <location filename="../ui/component/StyleItemDelegate.h" line="456"/>
+        <location filename="../ui/component/StyleItemDelegate.h" line="490"/>
         <source>Clear</source>
         <translation>清除</translation>
     </message>
@@ -8901,25 +9200,32 @@ The password will be needed to restore them later.</source>
     </message>
     <message>
         <location filename="../logformat/LogFormat.cpp" line="1262"/>
-        <location filename="../logformat/LogFormat.cpp" line="1712"/>
+        <location filename="../logformat/LogFormat.cpp" line="1754"/>
         <source>QSL import canceled</source>
         <translation type="unfinished">已取消 QSL 导入</translation>
     </message>
     <message>
-        <location filename="../logformat/LogFormat.cpp" line="1391"/>
+        <location filename="../logformat/LogFormat.cpp" line="1341"/>
+        <location filename="../logformat/LogFormat.cpp" line="1363"/>
+        <location filename="../logformat/LogFormat.cpp" line="1425"/>
+        <source>Cannot match QSL in logbook: </source>
+        <translation type="unfinished">无法在通联日志中找到匹配的 QSL： </translation>
+    </message>
+    <message>
+        <location filename="../logformat/LogFormat.cpp" line="1433"/>
         <source>Reason: multiple matches</source>
         <translation>原因：存在多个匹配项</translation>
     </message>
     <message>
-        <location filename="../logformat/LogFormat.cpp" line="1392"/>
+        <location filename="../logformat/LogFormat.cpp" line="1434"/>
         <source>Reason: no match</source>
         <translation>原因：无匹配项</translation>
     </message>
     <message>
-        <location filename="../logformat/LogFormat.cpp" line="1553"/>
-        <location filename="../logformat/LogFormat.cpp" line="1560"/>
-        <location filename="../logformat/LogFormat.cpp" line="1667"/>
-        <location filename="../logformat/LogFormat.cpp" line="1674"/>
+        <location filename="../logformat/LogFormat.cpp" line="1595"/>
+        <location filename="../logformat/LogFormat.cpp" line="1602"/>
+        <location filename="../logformat/LogFormat.cpp" line="1709"/>
+        <location filename="../logformat/LogFormat.cpp" line="1716"/>
         <source>Cannot update QSO in logbook: </source>
         <translation>无法更新日志中的 QSO：</translation>
     </message>
@@ -8929,17 +9235,17 @@ The password will be needed to restore them later.</source>
         <translation>DXCC状态：</translation>
     </message>
     <message>
-        <location filename="../logformat/LogFormat.cpp" line="1718"/>
+        <location filename="../logformat/LogFormat.cpp" line="1760"/>
         <source>Cannot commit QSL updates: </source>
         <translation>无法提交 QSL 更新：</translation>
     </message>
     <message>
-        <location filename="../logformat/LogFormat.cpp" line="1835"/>
+        <location filename="../logformat/LogFormat.cpp" line="1877"/>
         <source>Error</source>
         <translation>错误</translation>
     </message>
     <message>
-        <location filename="../logformat/LogFormat.cpp" line="1838"/>
+        <location filename="../logformat/LogFormat.cpp" line="1880"/>
         <source>Warning</source>
         <translation>告警</translation>
     </message>
@@ -8947,957 +9253,953 @@ The password will be needed to restore them later.</source>
 <context>
     <name>LogbookModel</name>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="751"/>
+        <location filename="../models/LogbookModel.cpp" line="738"/>
         <source>QSO ID</source>
         <translation>QSO ID</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="752"/>
+        <location filename="../models/LogbookModel.cpp" line="739"/>
         <source>Time on</source>
         <translation>开始时间</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="753"/>
+        <location filename="../models/LogbookModel.cpp" line="740"/>
         <source>Time off</source>
         <translation>结束时间</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="754"/>
+        <location filename="../models/LogbookModel.cpp" line="741"/>
         <source>Call</source>
         <translation>呼号</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="755"/>
+        <location filename="../models/LogbookModel.cpp" line="742"/>
         <source>RSTs</source>
         <translation>RST发</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="756"/>
+        <location filename="../models/LogbookModel.cpp" line="743"/>
         <source>RSTr</source>
         <translation>RST收</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="757"/>
+        <location filename="../models/LogbookModel.cpp" line="744"/>
         <source>Frequency</source>
         <translation>频率</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="199"/>
-        <location filename="../models/LogbookModel.cpp" line="758"/>
+        <location filename="../models/LogbookModel.cpp" line="745"/>
         <source>Band</source>
         <translation>波段</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="203"/>
-        <location filename="../models/LogbookModel.cpp" line="759"/>
+        <location filename="../models/LogbookModel.cpp" line="746"/>
         <source>Mode</source>
         <translation>模式</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="760"/>
+        <location filename="../models/LogbookModel.cpp" line="747"/>
         <source>Submode</source>
         <translation>子模式</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="761"/>
+        <location filename="../models/LogbookModel.cpp" line="748"/>
         <source>Name (ASCII)</source>
         <translation>姓名(ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="762"/>
+        <location filename="../models/LogbookModel.cpp" line="749"/>
         <source>QTH (ASCII)</source>
         <translation>QTH (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="215"/>
-        <location filename="../models/LogbookModel.cpp" line="763"/>
+        <location filename="../models/LogbookModel.cpp" line="750"/>
         <source>Gridsquare</source>
         <translation>网格坐标</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="764"/>
+        <location filename="../models/LogbookModel.cpp" line="751"/>
         <source>DXCC</source>
         <translation>DXCC</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="765"/>
+        <location filename="../models/LogbookModel.cpp" line="752"/>
         <source>Country (ASCII)</source>
         <translation>国家(ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="766"/>
+        <location filename="../models/LogbookModel.cpp" line="753"/>
         <source>Continent</source>
         <translation>大洲</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="767"/>
+        <location filename="../models/LogbookModel.cpp" line="754"/>
         <source>CQZ</source>
         <translation>CQ分区</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="768"/>
+        <location filename="../models/LogbookModel.cpp" line="755"/>
         <source>ITU</source>
         <translation>ITU</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="769"/>
+        <location filename="../models/LogbookModel.cpp" line="756"/>
         <source>Prefix</source>
         <translation>前缀</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="770"/>
+        <location filename="../models/LogbookModel.cpp" line="757"/>
         <source>State</source>
         <translation>省</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="771"/>
+        <location filename="../models/LogbookModel.cpp" line="758"/>
         <source>County</source>
         <translation>县/郡</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="773"/>
+        <location filename="../models/LogbookModel.cpp" line="760"/>
         <source>IOTA</source>
         <translation>IOTA</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="774"/>
+        <location filename="../models/LogbookModel.cpp" line="761"/>
         <source>QSLr</source>
         <translation>QSL收</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="775"/>
+        <location filename="../models/LogbookModel.cpp" line="762"/>
         <source>QSLr Date</source>
         <translation>QSL收日期</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="776"/>
+        <location filename="../models/LogbookModel.cpp" line="763"/>
         <source>QSLs</source>
         <translation>QSL发</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="777"/>
+        <location filename="../models/LogbookModel.cpp" line="764"/>
         <source>QSLs Date</source>
         <translation>QSL发日期</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="778"/>
+        <location filename="../models/LogbookModel.cpp" line="765"/>
         <source>LoTWr</source>
         <translation>LoTW收</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="779"/>
+        <location filename="../models/LogbookModel.cpp" line="766"/>
         <source>LoTWr Date</source>
         <translation>LoTW收日期</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="780"/>
+        <location filename="../models/LogbookModel.cpp" line="767"/>
         <source>LoTWs</source>
         <translation>LoTW发</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="781"/>
+        <location filename="../models/LogbookModel.cpp" line="768"/>
         <source>LoTWs Date</source>
         <translation>LoTW发日期</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="782"/>
+        <location filename="../models/LogbookModel.cpp" line="769"/>
         <source>TX PWR</source>
         <translation>发送功率</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="783"/>
+        <location filename="../models/LogbookModel.cpp" line="770"/>
         <source>Additional Fields</source>
         <translation>附加字段</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="784"/>
+        <location filename="../models/LogbookModel.cpp" line="771"/>
         <source>Address (ASCII)</source>
         <translation>地址 (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="785"/>
+        <location filename="../models/LogbookModel.cpp" line="772"/>
         <source>Address</source>
         <translation>地址</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="786"/>
+        <location filename="../models/LogbookModel.cpp" line="773"/>
         <source>Age</source>
         <translation>年龄</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="787"/>
+        <location filename="../models/LogbookModel.cpp" line="774"/>
         <source>Altitude</source>
         <translation>海拔</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="788"/>
+        <location filename="../models/LogbookModel.cpp" line="775"/>
         <source>A-Index</source>
         <translation>A-指数</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="789"/>
+        <location filename="../models/LogbookModel.cpp" line="776"/>
         <source>Antenna Az</source>
         <translation>天线方位</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="790"/>
+        <location filename="../models/LogbookModel.cpp" line="777"/>
         <source>Antenna El</source>
         <translation>天线单元数</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="791"/>
+        <location filename="../models/LogbookModel.cpp" line="778"/>
         <source>Signal Path</source>
         <translation>信号路径</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="792"/>
+        <location filename="../models/LogbookModel.cpp" line="779"/>
         <source>ARRL Section</source>
         <translation>ARRL 划分</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="793"/>
+        <location filename="../models/LogbookModel.cpp" line="780"/>
         <source>Award Submitted</source>
         <translation>已提交奖项</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="794"/>
+        <location filename="../models/LogbookModel.cpp" line="781"/>
         <source>Award Granted</source>
         <translation>已授予奖项</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="795"/>
+        <location filename="../models/LogbookModel.cpp" line="782"/>
         <source>Band RX</source>
         <translation>波段 RX</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="796"/>
+        <location filename="../models/LogbookModel.cpp" line="783"/>
         <source>Gridsquare Extended</source>
         <translation>网格坐标扩展</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="797"/>
+        <location filename="../models/LogbookModel.cpp" line="784"/>
         <source>Contest Check</source>
         <translation>竞赛检查</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="798"/>
+        <location filename="../models/LogbookModel.cpp" line="785"/>
         <source>Class</source>
         <translation>等级</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="799"/>
+        <location filename="../models/LogbookModel.cpp" line="786"/>
         <source>ClubLog Upload Date</source>
         <translation>ClubLog 上传日期</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="800"/>
+        <location filename="../models/LogbookModel.cpp" line="787"/>
         <source>ClubLog Upload State</source>
         <translation>ClubLog 上传状态</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="801"/>
+        <location filename="../models/LogbookModel.cpp" line="788"/>
         <source>Comment (ASCII)</source>
         <translation>备注 (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="223"/>
-        <location filename="../models/LogbookModel.cpp" line="802"/>
+        <location filename="../models/LogbookModel.cpp" line="259"/>
+        <location filename="../models/LogbookModel.cpp" line="789"/>
         <source>Comment</source>
         <translation>备注</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="803"/>
+        <location filename="../models/LogbookModel.cpp" line="790"/>
         <source>Contacted Operator</source>
         <translation>联系过的操作员</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="804"/>
+        <location filename="../models/LogbookModel.cpp" line="791"/>
         <source>Contest ID</source>
         <translation>竞赛标识</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="195"/>
-        <location filename="../models/LogbookModel.cpp" line="805"/>
+        <location filename="../models/LogbookModel.cpp" line="792"/>
         <source>Country</source>
         <translation>国家/地区</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="41"/>
+        <location filename="../models/LogbookModel.cpp" line="44"/>
         <source>Mode/Submode</source>
         <translation>模式/子模式</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="84"/>
+        <location filename="../models/LogbookModel.cpp" line="87"/>
         <source>Mode: %1
 Submode: %2</source>
         <translation>模式：%1
 子模式：%2</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="772"/>
+        <location filename="../models/LogbookModel.cpp" line="759"/>
         <source>County Alt</source>
         <translation>县/郡备用标识</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="806"/>
+        <location filename="../models/LogbookModel.cpp" line="793"/>
         <source>Credit Submitted</source>
         <translation>积分已提交</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="807"/>
+        <location filename="../models/LogbookModel.cpp" line="794"/>
         <source>Credit Granted</source>
         <translation>已授予的积分</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="808"/>
+        <location filename="../models/LogbookModel.cpp" line="795"/>
         <source>DOK</source>
         <translation>DOK</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="809"/>
+        <location filename="../models/LogbookModel.cpp" line="796"/>
         <source>DCLr Date</source>
         <translation>DCLr 日期</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="810"/>
+        <location filename="../models/LogbookModel.cpp" line="797"/>
         <source>DCLs Date</source>
         <translation>DCLs 日期</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="811"/>
+        <location filename="../models/LogbookModel.cpp" line="798"/>
         <source>DCLr</source>
         <translation>DCLr</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="812"/>
+        <location filename="../models/LogbookModel.cpp" line="799"/>
         <source>DCLs</source>
         <translation>DCLs</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="813"/>
+        <location filename="../models/LogbookModel.cpp" line="800"/>
         <source>Distance</source>
         <translation>距离</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="814"/>
+        <location filename="../models/LogbookModel.cpp" line="801"/>
         <source>Email</source>
         <translation>电子邮件</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="815"/>
-        <location filename="../models/LogbookModel.cpp" line="885"/>
+        <location filename="../models/LogbookModel.cpp" line="802"/>
+        <location filename="../models/LogbookModel.cpp" line="872"/>
         <source>Owner Callsign</source>
         <translation>主人呼号</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="816"/>
+        <location filename="../models/LogbookModel.cpp" line="803"/>
         <source>eQSL AG</source>
         <translation>eQSL AG</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="817"/>
+        <location filename="../models/LogbookModel.cpp" line="804"/>
         <source>eQSLr Date</source>
         <translation>eQSL 接收日期</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="818"/>
+        <location filename="../models/LogbookModel.cpp" line="805"/>
         <source>eQSLs Date</source>
         <translation>eQSL 发送日期</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="819"/>
+        <location filename="../models/LogbookModel.cpp" line="806"/>
         <source>eQSLr</source>
         <translation>eQSL 接收</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="820"/>
+        <location filename="../models/LogbookModel.cpp" line="807"/>
         <source>eQSLs</source>
         <translation>eQSL 发送</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="821"/>
+        <location filename="../models/LogbookModel.cpp" line="808"/>
         <source>FISTS Number</source>
         <translation>FISTS 序号</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="822"/>
+        <location filename="../models/LogbookModel.cpp" line="809"/>
         <source>FISTS CC</source>
         <translation>FISTS CC</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="823"/>
+        <location filename="../models/LogbookModel.cpp" line="810"/>
         <source>EME Init</source>
         <translation>EME Init</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="824"/>
+        <location filename="../models/LogbookModel.cpp" line="811"/>
         <source>Frequency RX</source>
         <translation>频率 RX</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="825"/>
+        <location filename="../models/LogbookModel.cpp" line="812"/>
         <source>Guest Operator</source>
         <translation>客座操作员</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="826"/>
+        <location filename="../models/LogbookModel.cpp" line="813"/>
         <source>HamlogEU Upload Date</source>
         <translation>HamlogEU 上传日期</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="827"/>
+        <location filename="../models/LogbookModel.cpp" line="814"/>
         <source>HamlogEU Upload Status</source>
         <translation>HamlogEU 上传状态</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="828"/>
+        <location filename="../models/LogbookModel.cpp" line="815"/>
         <source>HamQTH Upload Date</source>
         <translation>HamQTH 上传日期</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="829"/>
+        <location filename="../models/LogbookModel.cpp" line="816"/>
         <source>HamQTH Upload Status</source>
         <translation>HamQTH 上传状态</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="830"/>
+        <location filename="../models/LogbookModel.cpp" line="817"/>
         <source>HRDLog Upload Date</source>
         <translation>HRDLog 上传日期</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="831"/>
+        <location filename="../models/LogbookModel.cpp" line="818"/>
         <source>HRDLog Upload Status</source>
         <translation>HRDLog 上传状态</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="832"/>
+        <location filename="../models/LogbookModel.cpp" line="819"/>
         <source>IOTA Island ID</source>
         <translation>IOTA 岛屿 ID</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="833"/>
+        <location filename="../models/LogbookModel.cpp" line="820"/>
         <source>K-Index</source>
         <translation>K-指数</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="834"/>
+        <location filename="../models/LogbookModel.cpp" line="821"/>
         <source>Latitude</source>
         <translation>纬度</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="835"/>
+        <location filename="../models/LogbookModel.cpp" line="822"/>
         <source>Longitude</source>
         <translation>经度</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="836"/>
+        <location filename="../models/LogbookModel.cpp" line="823"/>
         <source>Max Bursts</source>
         <translation>最大流星散射爆发</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="839"/>
+        <location filename="../models/LogbookModel.cpp" line="826"/>
         <source>MS Shower Name</source>
         <translation>流星雨名称</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="840"/>
+        <location filename="../models/LogbookModel.cpp" line="827"/>
         <source>My Altitude</source>
         <translation>我的海拔</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="841"/>
+        <location filename="../models/LogbookModel.cpp" line="828"/>
         <source>My Antenna (ASCII)</source>
         <translation>我的天线 (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="842"/>
+        <location filename="../models/LogbookModel.cpp" line="829"/>
         <source>My Antenna</source>
         <translation>我的天线</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="843"/>
+        <location filename="../models/LogbookModel.cpp" line="830"/>
         <source>My City (ASCII)</source>
         <translation>我的城市 (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="844"/>
+        <location filename="../models/LogbookModel.cpp" line="831"/>
         <source>My City</source>
         <translation>我的城市</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="845"/>
+        <location filename="../models/LogbookModel.cpp" line="832"/>
         <source>My County</source>
         <translation>我的县/郡</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="846"/>
+        <location filename="../models/LogbookModel.cpp" line="833"/>
         <source>My County Alt</source>
         <translation>我的县/郡备用标识</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="847"/>
+        <location filename="../models/LogbookModel.cpp" line="834"/>
         <source>My Country (ASCII)</source>
         <translation>我的国家/地区 (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="848"/>
+        <location filename="../models/LogbookModel.cpp" line="835"/>
         <source>My Country</source>
         <translation>我的国家/地区</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="849"/>
+        <location filename="../models/LogbookModel.cpp" line="836"/>
         <source>My CQZ</source>
         <translation>我的 CQ 分区</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="850"/>
+        <location filename="../models/LogbookModel.cpp" line="837"/>
         <source>My DARC DOK</source>
         <translation>我的DARC DOK</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="851"/>
+        <location filename="../models/LogbookModel.cpp" line="838"/>
         <source>My DXCC</source>
         <translation>我的 DXCC</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="852"/>
+        <location filename="../models/LogbookModel.cpp" line="839"/>
         <source>My FISTS</source>
         <translation>我的 FISTS</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="853"/>
+        <location filename="../models/LogbookModel.cpp" line="840"/>
         <source>My Gridsquare</source>
         <translation>我的网格坐标</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="854"/>
+        <location filename="../models/LogbookModel.cpp" line="841"/>
         <source>My Gridsquare Extended</source>
         <translation>我的网格扩展</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="855"/>
+        <location filename="../models/LogbookModel.cpp" line="842"/>
         <source>My IOTA</source>
         <translation>我的 IOTA</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="856"/>
+        <location filename="../models/LogbookModel.cpp" line="843"/>
         <source>My IOTA Island ID</source>
         <translation>我的 IOTA 海岛 ID</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="857"/>
+        <location filename="../models/LogbookModel.cpp" line="844"/>
         <source>My ITU</source>
         <translation>我的 ITU</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="858"/>
+        <location filename="../models/LogbookModel.cpp" line="845"/>
         <source>My Latitude</source>
         <translation>我的纬度</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="859"/>
+        <location filename="../models/LogbookModel.cpp" line="846"/>
         <source>My Longitude</source>
         <translation>我的经度</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="862"/>
+        <location filename="../models/LogbookModel.cpp" line="849"/>
         <source>My Name (ASCII)</source>
         <translation>我的姓名 (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="863"/>
+        <location filename="../models/LogbookModel.cpp" line="850"/>
         <source>My Name</source>
         <translation>我的姓名</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="864"/>
+        <location filename="../models/LogbookModel.cpp" line="851"/>
         <source>My Postal Code (ASCII)</source>
         <translation>我的邮编 (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="865"/>
+        <location filename="../models/LogbookModel.cpp" line="852"/>
         <source>My Postal Code</source>
         <translation>我的邮编</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="866"/>
+        <location filename="../models/LogbookModel.cpp" line="853"/>
         <source>My POTA Ref</source>
         <translation>我的 POTA 编号</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="867"/>
+        <location filename="../models/LogbookModel.cpp" line="854"/>
         <source>My Rig (ASCII)</source>
         <translation>我的设备 (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="868"/>
+        <location filename="../models/LogbookModel.cpp" line="855"/>
         <source>My Rig</source>
         <translation>我的设备</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="869"/>
+        <location filename="../models/LogbookModel.cpp" line="856"/>
         <source>My Special Interest Activity (ASCII)</source>
         <translation>我的特殊兴趣活动 (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="870"/>
+        <location filename="../models/LogbookModel.cpp" line="857"/>
         <source>My Special Interest Activity</source>
         <translation>我的特殊兴趣活动</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="871"/>
+        <location filename="../models/LogbookModel.cpp" line="858"/>
         <source>My Spec. Interes Activity Info (ASCII)</source>
         <translation>我的特殊兴趣活动信息 (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="872"/>
+        <location filename="../models/LogbookModel.cpp" line="859"/>
         <source>My Spec. Interest Activity Info</source>
         <translation>我的特殊兴趣活动信息</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="873"/>
+        <location filename="../models/LogbookModel.cpp" line="860"/>
         <source>My SOTA</source>
         <translation>我的 SOTA</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="874"/>
+        <location filename="../models/LogbookModel.cpp" line="861"/>
         <source>My State</source>
         <translation>我的省/州</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="875"/>
-        <location filename="../models/LogbookModel.cpp" line="876"/>
+        <location filename="../models/LogbookModel.cpp" line="862"/>
+        <location filename="../models/LogbookModel.cpp" line="863"/>
         <source>My Street</source>
         <translation>我的街道</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="877"/>
+        <location filename="../models/LogbookModel.cpp" line="864"/>
         <source>My USA-CA Counties</source>
         <translation>我的 USA-CA 县</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="878"/>
+        <location filename="../models/LogbookModel.cpp" line="865"/>
         <source>My VUCC Grids</source>
         <translation>我的 VUCC 网格</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="879"/>
+        <location filename="../models/LogbookModel.cpp" line="866"/>
         <source>Name</source>
         <translation>名称</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="880"/>
+        <location filename="../models/LogbookModel.cpp" line="867"/>
         <source>Notes (ASCII)</source>
         <translation>笔记(ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="890"/>
+        <location filename="../models/LogbookModel.cpp" line="877"/>
         <source>QRZ Download Date</source>
         <translation>QRZ下载数据</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="891"/>
+        <location filename="../models/LogbookModel.cpp" line="878"/>
         <source>QRZ Download Status</source>
         <translation>QRZ下载状态</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="894"/>
+        <location filename="../models/LogbookModel.cpp" line="881"/>
         <source>QSLs Message (ASCII)</source>
         <translation>QSLs 信息 (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="895"/>
+        <location filename="../models/LogbookModel.cpp" line="882"/>
         <source>QSLs Message</source>
         <translation>QSLs 信息</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="896"/>
+        <location filename="../models/LogbookModel.cpp" line="883"/>
         <source>QSLr Message</source>
         <translation>QSLr 信息</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="906"/>
+        <location filename="../models/LogbookModel.cpp" line="893"/>
         <source>RcvPWR</source>
         <translation>接收功率</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="917"/>
+        <location filename="../models/LogbookModel.cpp" line="904"/>
         <source>RcvNr</source>
         <translation>接收序号</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="918"/>
+        <location filename="../models/LogbookModel.cpp" line="905"/>
         <source>RcvExch</source>
         <translation>接收交换信息</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="920"/>
+        <location filename="../models/LogbookModel.cpp" line="907"/>
         <source>SentNr</source>
         <translation>发送序号</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="921"/>
+        <location filename="../models/LogbookModel.cpp" line="908"/>
         <source>SentExch</source>
         <translation>发送交换信息</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="227"/>
-        <location filename="../models/LogbookModel.cpp" line="881"/>
+        <location filename="../models/LogbookModel.cpp" line="260"/>
+        <location filename="../models/LogbookModel.cpp" line="868"/>
         <source>Notes</source>
         <translation>笔记</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="882"/>
+        <location filename="../models/LogbookModel.cpp" line="869"/>
         <source>#MS Bursts</source>
         <translation>流星散射爆发数</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="883"/>
+        <location filename="../models/LogbookModel.cpp" line="870"/>
         <source>#MS Pings</source>
         <translation>流星散射 ping 数</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="886"/>
+        <location filename="../models/LogbookModel.cpp" line="873"/>
         <source>POTA</source>
         <translation>POTA</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="887"/>
+        <location filename="../models/LogbookModel.cpp" line="874"/>
         <source>Contest Precedence</source>
         <translation>比赛优先</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="888"/>
+        <location filename="../models/LogbookModel.cpp" line="875"/>
         <source>Propagation Mode</source>
         <translation>传播模式</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="889"/>
+        <location filename="../models/LogbookModel.cpp" line="876"/>
         <source>Public Encryption Key</source>
         <translation>公钥加密算法</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="892"/>
+        <location filename="../models/LogbookModel.cpp" line="879"/>
         <source>QRZ Upload Date</source>
         <translation>QRZ 上传日期</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="893"/>
+        <location filename="../models/LogbookModel.cpp" line="880"/>
         <source>QRZ Upload Status</source>
         <translation>QRZ 上传状态</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="219"/>
+        <location filename="../models/LogbookModel.cpp" line="258"/>
         <source>QSL Message</source>
         <translation>QSL 信息</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="837"/>
+        <location filename="../models/LogbookModel.cpp" line="824"/>
         <source>CW Key Info</source>
         <translation>CW电键信息</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="838"/>
+        <location filename="../models/LogbookModel.cpp" line="825"/>
         <source>CW Key Type</source>
         <translation>CW电键类型</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="860"/>
+        <location filename="../models/LogbookModel.cpp" line="847"/>
         <source>My CW Key Info</source>
         <translation>我的CW电键信息</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="861"/>
+        <location filename="../models/LogbookModel.cpp" line="848"/>
         <source>My CW Key Type</source>
         <translation>我的CW电键类型</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="884"/>
+        <location filename="../models/LogbookModel.cpp" line="871"/>
         <source>Operator Callsign</source>
         <translation>操作员呼号</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="897"/>
+        <location filename="../models/LogbookModel.cpp" line="884"/>
         <source>QSLr Via</source>
         <translation>QSL 接收经由</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="898"/>
+        <location filename="../models/LogbookModel.cpp" line="885"/>
         <source>QSLs Via</source>
         <translation>QSL 发送经由</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="899"/>
+        <location filename="../models/LogbookModel.cpp" line="886"/>
         <source>QSL Via</source>
         <translation>QSL 经由</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="900"/>
+        <location filename="../models/LogbookModel.cpp" line="887"/>
         <source>QSO Completed</source>
         <translation>通联完成</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="901"/>
+        <location filename="../models/LogbookModel.cpp" line="888"/>
         <source>QSO Random</source>
         <translation>随机通联</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="902"/>
+        <location filename="../models/LogbookModel.cpp" line="889"/>
         <source>QTH</source>
         <translation>QTH</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="903"/>
+        <location filename="../models/LogbookModel.cpp" line="890"/>
         <source>Region</source>
         <translation>地区</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="904"/>
+        <location filename="../models/LogbookModel.cpp" line="891"/>
         <source>Rig (ASCII)</source>
         <translation>设备 (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="905"/>
+        <location filename="../models/LogbookModel.cpp" line="892"/>
         <source>Rig</source>
         <translation>设备</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="907"/>
+        <location filename="../models/LogbookModel.cpp" line="894"/>
         <source>SAT Mode</source>
         <translation>卫星模式</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="908"/>
+        <location filename="../models/LogbookModel.cpp" line="895"/>
         <source>SAT Name</source>
         <translation>卫星名称</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="909"/>
+        <location filename="../models/LogbookModel.cpp" line="896"/>
         <source>Solar Flux</source>
         <translation>太阳通量</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="910"/>
+        <location filename="../models/LogbookModel.cpp" line="897"/>
         <source>SIG (ASCII)</source>
         <translation>特别活动或兴趣团体名 (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="911"/>
+        <location filename="../models/LogbookModel.cpp" line="898"/>
         <source>SIG</source>
         <translation>SIG</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="912"/>
+        <location filename="../models/LogbookModel.cpp" line="899"/>
         <source>SIG Info (ASCII)</source>
         <translation>特别活动或兴趣团体信息 (ASCII)</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="913"/>
+        <location filename="../models/LogbookModel.cpp" line="900"/>
         <source>SIG Info</source>
         <translation>SIG 信息</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="914"/>
+        <location filename="../models/LogbookModel.cpp" line="901"/>
         <source>Silent Key</source>
         <translation>Silent Key</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="915"/>
+        <location filename="../models/LogbookModel.cpp" line="902"/>
         <source>SKCC Member</source>
         <translation>SKCC 成员</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="916"/>
+        <location filename="../models/LogbookModel.cpp" line="903"/>
         <source>SOTA</source>
         <translation>SOTA</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="919"/>
+        <location filename="../models/LogbookModel.cpp" line="906"/>
         <source>Logging Station Callsign</source>
         <translation>日志电台呼号</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="922"/>
+        <location filename="../models/LogbookModel.cpp" line="909"/>
         <source>SWL</source>
         <translation>SWL</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="923"/>
+        <location filename="../models/LogbookModel.cpp" line="910"/>
         <source>Ten-Ten Number</source>
         <translation>Ten-Ten 序号</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="924"/>
+        <location filename="../models/LogbookModel.cpp" line="911"/>
         <source>UKSMG Member</source>
         <translation>UKSMG 成员</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="925"/>
+        <location filename="../models/LogbookModel.cpp" line="912"/>
         <source>USA-CA Counties</source>
         <translation>USA-CA 县</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="926"/>
+        <location filename="../models/LogbookModel.cpp" line="913"/>
         <source>VE Prov</source>
         <translation>VE 省</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="927"/>
+        <location filename="../models/LogbookModel.cpp" line="914"/>
         <source>VUCC</source>
         <translation>VUCC</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="928"/>
+        <location filename="../models/LogbookModel.cpp" line="915"/>
         <source>Web</source>
         <translation>网站</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="929"/>
+        <location filename="../models/LogbookModel.cpp" line="916"/>
         <source>My ARRL Section</source>
         <translation>我的 ARRL 划分</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="930"/>
+        <location filename="../models/LogbookModel.cpp" line="917"/>
         <source>My WWFF</source>
         <translation>我的 WWFF</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="931"/>
+        <location filename="../models/LogbookModel.cpp" line="918"/>
         <source>WWFF</source>
         <translation>WWFF</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="207"/>
+        <location filename="../models/LogbookModel.cpp" line="226"/>
         <source>RST Sent</source>
         <translation>RST 发</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="211"/>
+        <location filename="../models/LogbookModel.cpp" line="229"/>
         <source>RST Rcvd</source>
         <translation>RST 收</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="234"/>
+        <location filename="../models/LogbookModel.cpp" line="232"/>
         <source>Paper</source>
         <translation>纸质卡片</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="234"/>
+        <location filename="../models/LogbookModel.cpp" line="233"/>
         <source>LoTW</source>
         <translation>LoTW</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="234"/>
+        <location filename="../models/LogbookModel.cpp" line="233"/>
         <source>eQSL</source>
         <translation>eQSL</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="237"/>
+        <location filename="../models/LogbookModel.cpp" line="234"/>
         <source>QSL Received</source>
         <translation>QSL 已接收</translation>
     </message>
     <message>
-        <location filename="../models/LogbookModel.cpp" line="243"/>
+        <location filename="../models/LogbookModel.cpp" line="236"/>
         <source>QSL Sent</source>
         <translation>QSL 已发送</translation>
     </message>
@@ -9906,265 +10208,265 @@ Submode: %2</source>
     <name>LogbookWidget</name>
     <message>
         <location filename="../ui/LogbookWidget.ui" line="194"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1508"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1554"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1511"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1557"/>
         <source>Filter parameters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="277"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1014"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1034"/>
+        <location filename="../ui/LogbookWidget.ui" line="279"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1017"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1037"/>
         <source>Delete</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="280"/>
+        <location filename="../ui/LogbookWidget.ui" line="282"/>
         <source>Logbook - Delete QSO</source>
         <translation>日志本 - 删除 QSO</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="295"/>
+        <location filename="../ui/LogbookWidget.ui" line="297"/>
         <source>Upload to Clublog</source>
         <translation>上传至Clublog</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="304"/>
-        <location filename="../ui/LogbookWidget.ui" line="307"/>
+        <location filename="../ui/LogbookWidget.ui" line="306"/>
+        <location filename="../ui/LogbookWidget.ui" line="309"/>
         <source>Lookup on Web</source>
         <translation>在网页中查看</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="316"/>
+        <location filename="../ui/LogbookWidget.ui" line="318"/>
         <source>Update from Callbook</source>
         <translation>从电台黄页更新</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="319"/>
+        <location filename="../ui/LogbookWidget.ui" line="321"/>
         <source>Add Missing Info</source>
         <translation>添加丢失的信息</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="324"/>
+        <location filename="../ui/LogbookWidget.ui" line="326"/>
         <source>Mark QSL RCVD</source>
         <translation>标记QSL已接收</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="329"/>
+        <location filename="../ui/LogbookWidget.ui" line="331"/>
         <source>Mark QSL Sent</source>
         <translation>标记QSL已发送</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="334"/>
+        <location filename="../ui/LogbookWidget.ui" line="336"/>
         <source>Mark QSL Requested</source>
         <translation>标记QSL已请求</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="343"/>
+        <location filename="../ui/LogbookWidget.ui" line="345"/>
         <source>Filter Callsign</source>
         <translation>过滤呼号</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="348"/>
+        <location filename="../ui/LogbookWidget.ui" line="350"/>
         <source>Edit Value</source>
         <translation>编辑值</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="351"/>
+        <location filename="../ui/LogbookWidget.ui" line="353"/>
         <source>Logbook - Edit Value</source>
         <translation>日志本 - 编辑值</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="356"/>
+        <location filename="../ui/LogbookWidget.ui" line="358"/>
         <source>Column Visibility </source>
         <translation>列可见性 </translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="359"/>
+        <location filename="../ui/LogbookWidget.ui" line="361"/>
         <source>Which columns should be displayed</source>
         <translation>应该显示哪些列</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="368"/>
+        <location filename="../ui/LogbookWidget.ui" line="369"/>
         <source>Export Selected</source>
         <translation>导出已选择项</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="371"/>
+        <location filename="../ui/LogbookWidget.ui" line="372"/>
         <source>Export selected QSOs</source>
         <translation>导出已选择的QSOs</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="376"/>
+        <location filename="../ui/LogbookWidget.ui" line="377"/>
         <source>Send DX Spot</source>
         <translation>发送DX报点</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="379"/>
+        <location filename="../ui/LogbookWidget.ui" line="380"/>
         <source>Logbook - Send DX Spot</source>
         <translation>Logbook - 发送DX报点</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="387"/>
-        <location filename="../ui/LogbookWidget.cpp" line="678"/>
+        <location filename="../ui/LogbookWidget.ui" line="388"/>
+        <location filename="../ui/LogbookWidget.cpp" line="681"/>
         <source>Callsign</source>
         <translation>呼号</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="395"/>
-        <location filename="../ui/LogbookWidget.cpp" line="689"/>
+        <location filename="../ui/LogbookWidget.ui" line="396"/>
+        <location filename="../ui/LogbookWidget.cpp" line="692"/>
         <source>Gridsquare</source>
         <translation>网格坐标</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="403"/>
-        <location filename="../ui/LogbookWidget.cpp" line="697"/>
+        <location filename="../ui/LogbookWidget.ui" line="404"/>
+        <location filename="../ui/LogbookWidget.cpp" line="700"/>
         <source>POTA</source>
         <translation>POTA</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="411"/>
-        <location filename="../ui/LogbookWidget.cpp" line="705"/>
+        <location filename="../ui/LogbookWidget.ui" line="412"/>
+        <location filename="../ui/LogbookWidget.cpp" line="708"/>
         <source>SOTA</source>
         <translation>SOTA</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="419"/>
-        <location filename="../ui/LogbookWidget.cpp" line="713"/>
+        <location filename="../ui/LogbookWidget.ui" line="420"/>
+        <location filename="../ui/LogbookWidget.cpp" line="716"/>
         <source>WWFF</source>
         <translation>WWFF</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="427"/>
-        <location filename="../ui/LogbookWidget.cpp" line="721"/>
+        <location filename="../ui/LogbookWidget.ui" line="428"/>
+        <location filename="../ui/LogbookWidget.cpp" line="724"/>
         <source>SIG</source>
         <translation>SIG</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="435"/>
-        <location filename="../ui/LogbookWidget.cpp" line="729"/>
+        <location filename="../ui/LogbookWidget.ui" line="436"/>
+        <location filename="../ui/LogbookWidget.cpp" line="732"/>
         <source>IOTA</source>
         <translation>IOTA</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1014"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1017"/>
         <source>Delete the selected contacts?</source>
         <translation>删除选中的联系人?</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1035"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1038"/>
         <source>Clublog&apos;s &lt;b&gt;Immediately Send&lt;/b&gt; supports only one-by-one deletion&lt;br&gt;&lt;br&gt;Do you want to continue despite the fact&lt;br&gt;that the DELETE operation will not be sent to Clublog?</source>
         <translation>Clublog&apos;s &lt;b&gt;Immediately Send&lt;/b&gt; supports only one-by-one deletion&lt;br&gt;&lt;br&gt;Do you want to continue despite the fact&lt;br&gt;that the DELETE operation will not be sent to Clublog?</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1053"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1056"/>
         <source>Deleting QSOs</source>
         <translation>删除 QSO</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1135"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1138"/>
         <source>Update</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1136"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1139"/>
         <source>By updating, all selected rows will be affected.&lt;br&gt;The value currently edited in the column will be applied to all selected rows.&lt;br&gt;&lt;br&gt;Do you want to edit them?</source>
         <translation>通过更新，所有选定的行都将受到影响。&lt;br&gt;当前在列中编辑的值将应用于所有选定的行。&lt;br&gt;&lt;br&gt;您想要编辑他们吗？</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/LogbookWidget.cpp" line="1186"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1189"/>
         <source>Count: %n</source>
         <translation>
             <numerusform>计数：%n</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1301"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1304"/>
         <source>Downloading eQSL Image</source>
         <translation>正在下载 eQSL 图片</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="412"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1054"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1301"/>
+        <location filename="../ui/LogbookWidget.cpp" line="415"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1057"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1304"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="300"/>
+        <location filename="../ui/LogbookWidget.cpp" line="303"/>
         <source>All Bands</source>
         <translation>所有波段</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="308"/>
+        <location filename="../ui/LogbookWidget.cpp" line="311"/>
         <source>All Modes</source>
         <translation>所有模式</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="318"/>
+        <location filename="../ui/LogbookWidget.cpp" line="321"/>
         <source>All Countries</source>
         <translation>所有国家和地区</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="329"/>
+        <location filename="../ui/LogbookWidget.cpp" line="332"/>
         <source>No User Filter</source>
         <translation>无用户筛选器</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="407"/>
+        <location filename="../ui/LogbookWidget.cpp" line="410"/>
         <source>QLog Warning</source>
         <translation>QLog警告</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="407"/>
+        <location filename="../ui/LogbookWidget.cpp" line="410"/>
         <source>Each batch supports up to 100 QSOs.</source>
         <translation>每个批次最多支持 100 个 QSO。</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="411"/>
-        <location filename="../ui/LogbookWidget.cpp" line="415"/>
+        <location filename="../ui/LogbookWidget.cpp" line="414"/>
+        <location filename="../ui/LogbookWidget.cpp" line="418"/>
         <source>QSOs Update Progress</source>
         <translation>QSO更新进度</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="662"/>
-        <location filename="../ui/LogbookWidget.cpp" line="670"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1320"/>
+        <location filename="../ui/LogbookWidget.cpp" line="665"/>
+        <location filename="../ui/LogbookWidget.cpp" line="673"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1323"/>
         <source>QLog Error</source>
         <translation>QLog 错误</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="662"/>
+        <location filename="../ui/LogbookWidget.cpp" line="665"/>
         <source>Callbook login failed</source>
         <translation>电台黄页登陆失败</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="670"/>
+        <location filename="../ui/LogbookWidget.cpp" line="673"/>
         <source>Callbook error: </source>
         <translation>电台黄页错误: </translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="917"/>
+        <location filename="../ui/LogbookWidget.cpp" line="920"/>
         <source>All Clubs</source>
         <translation>所有俱乐部</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1058"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1061"/>
         <source>Delete QSOs Progress</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1302"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1305"/>
         <source>eQSL Image Download</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1320"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1323"/>
         <source>eQSL Download Image failed: </source>
         <translation>eQSL 图片下载失败: </translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1554"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1557"/>
         <source>Filter parameters (temporary values)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10356,93 +10658,103 @@ Submode: %2</source>
     </message>
     <message>
         <location filename="../core/MacroExpander.cpp" line="18"/>
+        <source>QSO Comment</source>
+        <translation type="unfinished">QSO 备注</translation>
+    </message>
+    <message>
+        <location filename="../core/MacroExpander.cpp" line="19"/>
+        <source>My Notes</source>
+        <translation type="unfinished">我的笔记</translation>
+    </message>
+    <message>
+        <location filename="../core/MacroExpander.cpp" line="20"/>
         <source>My Callsign</source>
         <translation type="unfinished">我的呼号</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="19"/>
+        <location filename="../core/MacroExpander.cpp" line="21"/>
         <source>My Name</source>
         <translation type="unfinished">我的姓名</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="20"/>
+        <location filename="../core/MacroExpander.cpp" line="22"/>
         <source>My QTH</source>
         <translation type="unfinished">我的 QTH</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="21"/>
-        <location filename="../core/MacroExpander.cpp" line="22"/>
+        <location filename="../core/MacroExpander.cpp" line="23"/>
+        <location filename="../core/MacroExpander.cpp" line="24"/>
         <source>My Gridsquare</source>
         <translation type="unfinished">我的网格坐标</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="23"/>
+        <location filename="../core/MacroExpander.cpp" line="25"/>
         <source>My SIG</source>
         <translation type="unfinished">我的 SIG</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="24"/>
+        <location filename="../core/MacroExpander.cpp" line="26"/>
         <source>My SIG Information</source>
         <translation type="unfinished">我的 SIG 信息</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="25"/>
+        <location filename="../core/MacroExpander.cpp" line="27"/>
         <source>My IOTA</source>
         <translation type="unfinished">我的 IOTA</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="26"/>
+        <location filename="../core/MacroExpander.cpp" line="28"/>
         <source>My SOTA</source>
         <translation type="unfinished">我的 SOTA</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="27"/>
+        <location filename="../core/MacroExpander.cpp" line="29"/>
         <source>My WWFF</source>
         <translation type="unfinished">我的 WWFF</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="28"/>
+        <location filename="../core/MacroExpander.cpp" line="30"/>
         <source>My VUCC Gridsquares</source>
         <translation type="unfinished">我的 VUCC 网格坐标</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="29"/>
+        <location filename="../core/MacroExpander.cpp" line="31"/>
         <source>My Power in W</source>
         <translation type="unfinished">我的功率，单位 W</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="30"/>
+        <location filename="../core/MacroExpander.cpp" line="32"/>
         <source>Contest Exchange Message</source>
         <translation type="unfinished">比赛交换信息</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="31"/>
+        <location filename="../core/MacroExpander.cpp" line="33"/>
         <source>Contest Exchange Serial Number</source>
         <translation type="unfinished">比赛交换流水号</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="32"/>
+        <location filename="../core/MacroExpander.cpp" line="34"/>
         <source>Contest Exchange Serial Number (9 → N, 0 → T)</source>
         <translation type="unfinished">比赛交换流水号 (9 → N, 0 → T)</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="33"/>
-        <location filename="../core/MacroExpander.cpp" line="34"/>
+        <location filename="../core/MacroExpander.cpp" line="35"/>
+        <location filename="../core/MacroExpander.cpp" line="36"/>
         <source>DX Gridsquare</source>
         <translation type="unfinished">DX 网格坐标</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="35"/>
+        <location filename="../core/MacroExpander.cpp" line="37"/>
         <source>QSO Mode</source>
         <translation type="unfinished">QSO 工作模式</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="36"/>
+        <location filename="../core/MacroExpander.cpp" line="38"/>
         <source>Propagation Mode (e.g. ES)</source>
         <translation type="unfinished">传播模式 (如 ES)</translation>
     </message>
     <message>
-        <location filename="../core/MacroExpander.cpp" line="37"/>
+        <location filename="../core/MacroExpander.cpp" line="39"/>
         <source>Propagation Mode for a Spot (e.g. &lt;ES&gt;)</source>
         <translation type="unfinished">报点传播模式 (如 &lt;ES&gt;)</translation>
     </message>
@@ -10460,629 +10772,675 @@ Submode: %2</source>
         <translation>日志本(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="88"/>
+        <location filename="../ui/MainWindow.ui" line="90"/>
         <source>&amp;Help</source>
         <translation>帮助(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="101"/>
+        <location filename="../ui/MainWindow.ui" line="103"/>
         <source>&amp;Window</source>
         <translation>窗口(&amp;W)</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="118"/>
+        <location filename="../ui/MainWindow.ui" line="120"/>
         <source>Se&amp;rvice</source>
         <translation>服务(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="202"/>
+        <location filename="../ui/MainWindow.ui" line="277"/>
         <source>Toolbar</source>
         <translation>工具栏</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="230"/>
-        <location filename="../ui/MainWindow.ui" line="616"/>
+        <location filename="../ui/MainWindow.ui" line="305"/>
+        <location filename="../ui/MainWindow.ui" line="692"/>
         <source>Clock</source>
         <translation>时钟</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="239"/>
-        <location filename="../ui/MainWindow.ui" line="514"/>
+        <location filename="../ui/MainWindow.ui" line="314"/>
+        <location filename="../ui/MainWindow.ui" line="590"/>
         <source>Map</source>
         <translation>地图</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="252"/>
-        <location filename="../ui/MainWindow.ui" line="502"/>
+        <location filename="../ui/MainWindow.ui" line="327"/>
+        <location filename="../ui/MainWindow.ui" line="578"/>
         <source>DX Cluster</source>
         <translation>DX动态</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="261"/>
+        <location filename="../ui/MainWindow.ui" line="336"/>
         <source>WSJTX</source>
         <translation>WSJTX</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="270"/>
-        <location filename="../ui/MainWindow.ui" line="592"/>
+        <location filename="../ui/MainWindow.ui" line="345"/>
+        <location filename="../ui/MainWindow.ui" line="668"/>
         <source>Rotator</source>
         <translation>云台</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="279"/>
-        <location filename="../ui/MainWindow.ui" line="600"/>
+        <location filename="../ui/MainWindow.ui" line="354"/>
+        <location filename="../ui/MainWindow.ui" line="676"/>
         <source>Bandmap</source>
         <translation>波段地图</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="288"/>
-        <location filename="../ui/MainWindow.ui" line="608"/>
+        <location filename="../ui/MainWindow.ui" line="363"/>
+        <location filename="../ui/MainWindow.ui" line="684"/>
         <source>Rig</source>
         <translation>设备</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="297"/>
-        <location filename="../ui/MainWindow.ui" line="636"/>
+        <location filename="../ui/MainWindow.ui" line="372"/>
+        <location filename="../ui/MainWindow.ui" line="712"/>
         <source>Online Map</source>
         <translation>在线地图</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="306"/>
-        <location filename="../ui/MainWindow.ui" line="702"/>
+        <location filename="../ui/MainWindow.ui" line="381"/>
+        <location filename="../ui/MainWindow.ui" line="776"/>
         <source>CW Console</source>
         <translation>CW 控制台</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="315"/>
-        <location filename="../ui/MainWindow.ui" line="760"/>
+        <location filename="../ui/MainWindow.ui" line="390"/>
+        <location filename="../ui/MainWindow.ui" line="833"/>
         <source>Chat</source>
         <translation>聊天</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="324"/>
-        <location filename="../ui/MainWindow.ui" line="790"/>
+        <location filename="../ui/MainWindow.ui" line="399"/>
+        <location filename="../ui/MainWindow.ui" line="863"/>
         <source>Profile Image</source>
         <translation>资料图片</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="333"/>
-        <location filename="../ui/MainWindow.ui" line="977"/>
+        <location filename="../ui/MainWindow.ui" line="408"/>
+        <location filename="../ui/MainWindow.ui" line="1070"/>
         <source>Alerts</source>
         <translation>提醒</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="367"/>
+        <location filename="../ui/MainWindow.ui" line="440"/>
         <source>&amp;Settings</source>
         <translation>设置（&amp;S）</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="430"/>
+        <location filename="../ui/MainWindow.ui" line="509"/>
         <source>&amp;Import</source>
         <translation>导入(&amp;I)</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="442"/>
+        <location filename="../ui/MainWindow.ui" line="520"/>
         <source>&amp;Export</source>
         <translation>导出(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="457"/>
+        <location filename="../ui/MainWindow.ui" line="535"/>
         <source>Connect R&amp;ig</source>
         <translation>连接设备(&amp;I)</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="472"/>
+        <location filename="../ui/MainWindow.ui" line="549"/>
         <source>&amp;About</source>
         <translation>关于(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="561"/>
+        <location filename="../ui/MainWindow.ui" line="637"/>
         <source>Print QS&amp;L</source>
         <translation>打印 QSL</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="744"/>
+        <location filename="../ui/MainWindow.ui" line="817"/>
         <source>Discussion...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="747"/>
+        <location filename="../ui/MainWindow.ui" line="820"/>
         <source>Discussion</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1101"/>
+        <location filename="../ui/MainWindow.ui" line="1193"/>
         <source>Upload</source>
         <translation>上传</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1104"/>
+        <location filename="../ui/MainWindow.ui" line="1196"/>
         <source>Service - Upload QSOs</source>
         <translation>服务-上传 QSOs</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1118"/>
+        <location filename="../ui/MainWindow.ui" line="1210"/>
         <source>Download QSLs</source>
         <translation>下载 QSLs</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1121"/>
+        <location filename="../ui/MainWindow.ui" line="1213"/>
         <source>Service - Download QSLs</source>
         <translation>服务-下载 QSLs</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="346"/>
+        <location filename="../ui/MainWindow.ui" line="420"/>
         <source>Quit</source>
         <translation>退出</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="349"/>
+        <location filename="../ui/MainWindow.ui" line="423"/>
         <source>Application - Quit</source>
         <translation>程序 - 退出</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="395"/>
-        <location filename="../ui/MainWindow.ui" line="398"/>
+        <location filename="../ui/MainWindow.ui" line="467"/>
+        <location filename="../ui/MainWindow.ui" line="470"/>
         <source>New QSO - Clear</source>
         <translation>新 QSO - 清除</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="484"/>
-        <location filename="../ui/MainWindow.ui" line="487"/>
+        <location filename="../ui/MainWindow.ui" line="560"/>
+        <location filename="../ui/MainWindow.ui" line="563"/>
         <source>New QSO - Save</source>
         <translation>新 QSO - 保存</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="526"/>
+        <location filename="../ui/MainWindow.ui" line="601"/>
         <source>S&amp;tatistics</source>
         <translation>统计(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="569"/>
+        <location filename="../ui/MainWindow.ui" line="645"/>
         <source>Wsjtx</source>
         <translation>Wsjtx</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="584"/>
+        <location filename="../ui/MainWindow.ui" line="660"/>
         <source>Connect R&amp;otator</source>
         <translation>连接云台(&amp;O)</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="628"/>
+        <location filename="../ui/MainWindow.ui" line="704"/>
         <source>QSO &amp;Filters</source>
         <translation>QSO过滤(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="648"/>
+        <location filename="../ui/MainWindow.ui" line="723"/>
         <source>&amp;Awards</source>
         <translation>奖项(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="671"/>
+        <location filename="../ui/MainWindow.ui" line="745"/>
         <source>Edit Rules</source>
         <translation>编辑规则</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="993"/>
+        <location filename="../ui/MainWindow.ui" line="1086"/>
         <source>Show Alerts</source>
         <translation>显示提醒</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="127"/>
-        <location filename="../ui/MainWindow.cpp" line="2088"/>
+        <location filename="../ui/MainWindow.ui" line="129"/>
+        <location filename="../ui/MainWindow.cpp" line="2170"/>
         <source>Contest</source>
         <translation>比赛</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="131"/>
+        <location filename="../ui/MainWindow.ui" line="133"/>
         <source>Dupe Check</source>
         <translation>查重</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="140"/>
+        <location filename="../ui/MainWindow.ui" line="142"/>
         <source>Sequence</source>
         <translation>序列</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="149"/>
+        <location filename="../ui/MainWindow.ui" line="151"/>
         <source>Linking Exchange With</source>
         <translation>链接交换信息至</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="190"/>
+        <location filename="../ui/MainWindow.ui" line="268"/>
         <source>Backup failed</source>
         <translation type="unfinished">备份失败</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="193"/>
+        <location filename="../ui/MainWindow.ui" line="252"/>
         <source>Backup could not be completed. Check Settings → Backup.</source>
         <translation type="unfinished">无法完成备份。请检查设置 → 备份。</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="375"/>
+        <location filename="../ui/MainWindow.ui" line="221"/>
+        <source>Show the logbook check and its results</source>
+        <translation type="unfinished">显示通联日志检查及其结果</translation>
+    </message>
+    <message>
+        <location filename="../ui/MainWindow.ui" line="224"/>
+        <source>Logbook check progress</source>
+        <translation type="unfinished">通联日志检查进度</translation>
+    </message>
+    <message>
+        <location filename="../ui/MainWindow.ui" line="230"/>
+        <location filename="../ui/MainWindow.cpp" line="231"/>
+        <location filename="../ui/MainWindow.cpp" line="2816"/>
+        <source>Check: %p%</source>
+        <translation type="unfinished">检查：%p%</translation>
+    </message>
+    <message>
+        <location filename="../ui/MainWindow.ui" line="448"/>
         <source>Pack Data &amp;&amp; Settings</source>
         <translation>打包数据 &amp;&amp; 设置</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="383"/>
+        <location filename="../ui/MainWindow.ui" line="456"/>
         <source>Unpack Data &amp;&amp; Settings</source>
         <translation>解压数据 &amp;&amp; 设置</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="409"/>
-        <location filename="../ui/MainWindow.ui" line="412"/>
+        <location filename="../ui/MainWindow.ui" line="481"/>
+        <location filename="../ui/MainWindow.ui" line="484"/>
         <source>New QSO - Wipe</source>
         <translation type="unfinished">新 QSO - 清空</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="534"/>
+        <location filename="../ui/MainWindow.ui" line="501"/>
+        <source>Check Logbook</source>
+        <translation type="unfinished">检查通联日志</translation>
+    </message>
+    <message>
+        <location filename="../ui/MainWindow.ui" line="612"/>
         <source>QSL &amp;Gallery</source>
         <translation>QSL展廊</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="546"/>
+        <location filename="../ui/MainWindow.ui" line="623"/>
         <source>Developer Tools</source>
         <translation>开发者工具</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="549"/>
+        <location filename="../ui/MainWindow.ui" line="626"/>
         <source>Run custom read-only SQL queries against the logbook database</source>
         <translation>对日志数据库运行自定义只读SQL查询</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="660"/>
+        <location filename="../ui/MainWindow.ui" line="734"/>
         <source>DXCC &amp;Submission List</source>
         <translation>DXCC &amp;提交列表</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="663"/>
+        <location filename="../ui/MainWindow.ui" line="737"/>
         <source>Generate a list of contacts to submit for ARRL DXCC award credit</source>
         <translation>生成要提交以获得ARRL DXCC奖项积分的联系人列表</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="682"/>
-        <location filename="../ui/MainWindow.ui" line="685"/>
+        <location filename="../ui/MainWindow.ui" line="756"/>
+        <location filename="../ui/MainWindow.ui" line="759"/>
         <source>Notification Popups</source>
         <translation type="unfinished">通知弹窗</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="697"/>
+        <location filename="../ui/MainWindow.ui" line="771"/>
         <source>Connect &amp;CW Keyer</source>
         <translation>连接CW键(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="714"/>
+        <location filename="../ui/MainWindow.ui" line="787"/>
         <source>&amp;Wiki</source>
         <translation>&amp;Wiki</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="722"/>
+        <location filename="../ui/MainWindow.ui" line="795"/>
         <source>Report &amp;Bug...</source>
         <translation>报告&amp;Bug...</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="733"/>
+        <location filename="../ui/MainWindow.ui" line="806"/>
         <source>&amp;Manual Entry</source>
         <translation>手动输入(&amp;M)</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="736"/>
+        <location filename="../ui/MainWindow.ui" line="809"/>
         <source>Switch New Contact dialog to the manually entry mode&lt;br/&gt;(time, freq, profiles etc. are not taken from their common sources)</source>
         <translation>将 “新建联系人” 对话框切换到手动输入模式&lt;br/&gt;(时间、频率、配置文件等不是从它们的公共来源中获取)</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="755"/>
+        <location filename="../ui/MainWindow.ui" line="828"/>
         <source>Edit</source>
         <translation>编辑</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="768"/>
-        <location filename="../ui/MainWindow.ui" line="771"/>
+        <location filename="../ui/MainWindow.ui" line="841"/>
+        <location filename="../ui/MainWindow.ui" line="844"/>
         <source>Save Arrangement</source>
         <translation>保存布局</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="782"/>
+        <location filename="../ui/MainWindow.ui" line="855"/>
         <source>Keep Options</source>
         <translation>保持选项</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="785"/>
+        <location filename="../ui/MainWindow.ui" line="858"/>
         <source>Restore connection options after application restart</source>
         <translation>应用程序重新启动后恢复连接选项</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="801"/>
+        <location filename="../ui/MainWindow.ui" line="874"/>
         <source>Logbook - Search Callsign</source>
         <translation>日志本 - 查找呼号</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="818"/>
-        <location filename="../ui/MainWindow.ui" line="821"/>
+        <location filename="../ui/MainWindow.ui" line="891"/>
+        <location filename="../ui/MainWindow.ui" line="894"/>
         <source>New QSO - Add text from Callsign field to Bandmap</source>
         <translation>新 QSO - 将呼号字段文本添加到波段图上</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="838"/>
+        <location filename="../ui/MainWindow.ui" line="911"/>
+        <location filename="../ui/MainWindow.ui" line="914"/>
+        <source>Bandmap - Add or Edit Note for Nearest Spot</source>
+        <translation type="unfinished">波段图 - 为最近的报点添加或编辑笔记</translation>
+    </message>
+    <message>
+        <location filename="../ui/MainWindow.ui" line="931"/>
         <source>Rig - Band Down</source>
         <translation>设备 - 波段向下</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="855"/>
+        <location filename="../ui/MainWindow.ui" line="948"/>
         <source>Rig - Band Up</source>
         <translation>设备 - 波段向上</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="872"/>
+        <location filename="../ui/MainWindow.ui" line="965"/>
         <source>New QSO - Use Callsign from the Whisperer</source>
         <translation>新 QSO - 使用来自 Whisperer 的呼号</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="889"/>
+        <location filename="../ui/MainWindow.ui" line="982"/>
         <source>CW Console - Key Speed Up</source>
         <translation>CW 控制台 - 增加键速</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="906"/>
+        <location filename="../ui/MainWindow.ui" line="999"/>
         <source>CW Console - Key Speed Down</source>
         <translation>CW 控制台 - 减慢键速</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="923"/>
+        <location filename="../ui/MainWindow.ui" line="1016"/>
         <source>CW Console - Profile Up</source>
         <translation>CW 控制台 - 上一个配置文件</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="940"/>
+        <location filename="../ui/MainWindow.ui" line="1033"/>
         <source>CW Console - Profile Down</source>
         <translation>CW 控制台 - 下一个配置文件</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="957"/>
+        <location filename="../ui/MainWindow.ui" line="1050"/>
         <source>Rig - PTT On/Off</source>
         <translation>设备 - PTT ON/OFF</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="985"/>
+        <location filename="../ui/MainWindow.ui" line="1078"/>
         <source>Clear All</source>
         <translation>清除全部</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1004"/>
+        <location filename="../ui/MainWindow.ui" line="1097"/>
         <source>All Bands</source>
         <translation>全部波段</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1015"/>
+        <location filename="../ui/MainWindow.ui" line="1108"/>
         <source>Each Band</source>
         <translation>每个波段</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1026"/>
+        <location filename="../ui/MainWindow.ui" line="1119"/>
         <source>Each Band &amp;&amp; Mode</source>
         <translation>每个波段 &amp;&amp; 模式</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1037"/>
+        <location filename="../ui/MainWindow.ui" line="1130"/>
         <source>No Check</source>
         <translation>不做检查</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1048"/>
+        <location filename="../ui/MainWindow.ui" line="1141"/>
         <source>Single</source>
         <translation>统一值</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1059"/>
+        <location filename="../ui/MainWindow.ui" line="1152"/>
         <source>Per Band</source>
         <translation>各波段独立</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1070"/>
+        <location filename="../ui/MainWindow.ui" line="1163"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1078"/>
+        <location filename="../ui/MainWindow.ui" line="1171"/>
         <source>Reset</source>
         <translation>重置</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1089"/>
+        <location filename="../ui/MainWindow.ui" line="1182"/>
         <source>None</source>
         <translation>无</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1135"/>
+        <location filename="../ui/MainWindow.ui" line="1227"/>
         <source>Download LoTW DXCC Credits</source>
         <translation>下载 LoTW DXCC 积分</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1138"/>
+        <location filename="../ui/MainWindow.ui" line="1230"/>
         <source>Service - Download LoTW DXCC Credits</source>
         <translation>服务 - 下载 LoTW DXCC 积分</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1149"/>
+        <location filename="../ui/MainWindow.ui" line="1241"/>
         <source>Theme: Native</source>
         <translation>主题: 原生</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1160"/>
+        <location filename="../ui/MainWindow.ui" line="1252"/>
         <source>Theme: QLog Light</source>
         <translation>主题: QLog Light</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1171"/>
+        <location filename="../ui/MainWindow.ui" line="1263"/>
         <source>Theme: QLog Dark</source>
         <translation>主题: QLog Dark</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1179"/>
+        <location filename="../ui/MainWindow.ui" line="1271"/>
         <source>What&apos;s New</source>
         <translation>新功能</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.ui" line="1187"/>
+        <location filename="../ui/MainWindow.ui" line="1279"/>
         <source>Export Cabrillo</source>
         <translation>导出 Cabrillo</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="104"/>
+        <location filename="../ui/MainWindow.cpp" line="112"/>
         <source>Color Theme</source>
         <translation>颜色主题</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="127"/>
+        <location filename="../ui/MainWindow.cpp" line="135"/>
         <source>Not enabled for non-Fusion style</source>
         <translation>非融合样式不允许使用</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="202"/>
+        <location filename="../ui/MainWindow.cpp" line="213"/>
         <source>Press to tune the alert</source>
         <translation>按下调节提醒</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="345"/>
+        <location filename="../ui/MainWindow.cpp" line="231"/>
+        <location filename="../ui/MainWindow.cpp" line="2823"/>
+        <source>Check finished</source>
+        <translation type="unfinished">检查完成</translation>
+    </message>
+    <message>
+        <location filename="../ui/MainWindow.cpp" line="231"/>
+        <location filename="../ui/MainWindow.cpp" line="2822"/>
+        <source>Check failed</source>
+        <translation type="unfinished">检查失败</translation>
+    </message>
+    <message>
+        <location filename="../ui/MainWindow.cpp" line="231"/>
+        <location filename="../ui/MainWindow.cpp" line="2823"/>
+        <source>Check stopped</source>
+        <translation type="unfinished">检查已停止</translation>
+    </message>
+    <message>
+        <location filename="../ui/MainWindow.cpp" line="424"/>
         <source>FLDigi</source>
         <translation>FLDigi</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="346"/>
+        <location filename="../ui/MainWindow.cpp" line="425"/>
         <source>FLDigi test message received.</source>
         <translation>已收到 FLDigi 测试消息。</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="354"/>
+        <location filename="../ui/MainWindow.cpp" line="433"/>
         <source>Startup ADI</source>
         <translation>启动 ADI</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="545"/>
+        <location filename="../ui/MainWindow.cpp" line="624"/>
         <source>Clublog Immediately Upload Error</source>
         <translation>Clublog 立即上传出错</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="788"/>
-        <location filename="../ui/MainWindow.cpp" line="801"/>
-        <location filename="../ui/MainWindow.cpp" line="811"/>
+        <location filename="../ui/MainWindow.cpp" line="866"/>
+        <location filename="../ui/MainWindow.cpp" line="879"/>
+        <location filename="../ui/MainWindow.cpp" line="889"/>
         <source>&lt;b&gt;Error Detail:&lt;/b&gt; </source>
         <translation>&lt;b&gt;错误详情:&lt;/b&gt; </translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="835"/>
+        <location filename="../ui/MainWindow.cpp" line="913"/>
         <source>op: </source>
         <translation>操作员: </translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1018"/>
+        <location filename="../ui/MainWindow.cpp" line="1096"/>
         <source>A New Version</source>
         <translation>新版本</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1019"/>
+        <location filename="../ui/MainWindow.cpp" line="1097"/>
         <source>A new version %1 is available.</source>
         <translation>新版本 %1 可用。</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1023"/>
+        <location filename="../ui/MainWindow.cpp" line="1101"/>
         <source>Remind Me Later</source>
         <translation>稍后提醒我</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1024"/>
+        <location filename="../ui/MainWindow.cpp" line="1102"/>
         <source>Download</source>
         <translation>下载</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1282"/>
-        <location filename="../ui/MainWindow.cpp" line="1330"/>
+        <location filename="../ui/MainWindow.cpp" line="1364"/>
+        <location filename="../ui/MainWindow.cpp" line="1412"/>
         <source>QLog Warning</source>
         <translation>QLog 警告</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1283"/>
+        <location filename="../ui/MainWindow.cpp" line="1365"/>
         <source>LoTW is not configured properly.&lt;p&gt;Please, use &lt;b&gt;Settings&lt;/b&gt; dialog to configure it.&lt;/p&gt;</source>
         <translation>LoTW 配置不正确。&lt;p&gt;请使用 &lt;b&gt;设置&lt;/b&gt; 对话框进行配置。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1304"/>
-        <location filename="../ui/MainWindow.cpp" line="1382"/>
+        <location filename="../ui/MainWindow.cpp" line="1386"/>
+        <location filename="../ui/MainWindow.cpp" line="1464"/>
         <source>QLog Error</source>
         <translation>QLog 错误</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1305"/>
+        <location filename="../ui/MainWindow.cpp" line="1387"/>
         <source>Cannot load local DXCC entities from the logbook: </source>
         <translation>无法从日志簿中加载本地 DXCC 实体: </translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1319"/>
+        <location filename="../ui/MainWindow.cpp" line="1401"/>
         <source>Unknown DXCC Entity</source>
         <translation>未知的 DXCC 实体</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1331"/>
+        <location filename="../ui/MainWindow.cpp" line="1413"/>
         <source>Cannot determine a local DXCC entity from logbook contacts.</source>
         <translation>无法从日志簿联系人中确定本地 DXCC 实体。</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1337"/>
+        <location filename="../ui/MainWindow.cpp" line="1419"/>
         <source>LoTW DXCC Credits</source>
         <translation>LoTW DXCC 积分</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1338"/>
+        <location filename="../ui/MainWindow.cpp" line="1420"/>
         <source>Select the local DXCC entity for which LoTW DXCC credits will be downloaded:</source>
         <translation>选择要下载 LoTW DXCC 积分的本地 DXCC 实体:</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1349"/>
+        <location filename="../ui/MainWindow.cpp" line="1431"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1350"/>
+        <location filename="../ui/MainWindow.cpp" line="1432"/>
         <source>LoTW DXCC Credit Download</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1354"/>
+        <location filename="../ui/MainWindow.cpp" line="1436"/>
         <source>Downloading LoTW DXCC credits</source>
         <translation>正在下载 LoTW DXCC 积分</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1362"/>
+        <location filename="../ui/MainWindow.cpp" line="1444"/>
         <source>Processing LoTW DXCC credits</source>
         <translation>正在处理 LoTW DXCC 积分</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1374"/>
+        <location filename="../ui/MainWindow.cpp" line="1456"/>
         <source>LoTW DXCC Credit Import Summary</source>
         <translation>LoTW DXCC 积分导入摘要</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1382"/>
+        <location filename="../ui/MainWindow.cpp" line="1464"/>
         <source>LoTW DXCC credit import failed: </source>
         <translation>LoTW DXCC 积分导入失败: </translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1426"/>
-        <location filename="../ui/MainWindow.cpp" line="1441"/>
-        <location filename="../ui/MainWindow.cpp" line="1449"/>
-        <location filename="../ui/MainWindow.cpp" line="1454"/>
-        <location filename="../ui/MainWindow.cpp" line="1471"/>
-        <location filename="../ui/MainWindow.cpp" line="1486"/>
-        <location filename="../ui/MainWindow.cpp" line="1497"/>
-        <location filename="../ui/MainWindow.cpp" line="1515"/>
-        <location filename="../ui/MainWindow.cpp" line="1527"/>
-        <location filename="../ui/MainWindow.cpp" line="1533"/>
-        <location filename="../ui/MainWindow.cpp" line="1538"/>
+        <location filename="../ui/MainWindow.cpp" line="1508"/>
+        <location filename="../ui/MainWindow.cpp" line="1523"/>
+        <location filename="../ui/MainWindow.cpp" line="1531"/>
+        <location filename="../ui/MainWindow.cpp" line="1536"/>
+        <location filename="../ui/MainWindow.cpp" line="1553"/>
+        <location filename="../ui/MainWindow.cpp" line="1568"/>
+        <location filename="../ui/MainWindow.cpp" line="1579"/>
+        <location filename="../ui/MainWindow.cpp" line="1597"/>
+        <location filename="../ui/MainWindow.cpp" line="1609"/>
+        <location filename="../ui/MainWindow.cpp" line="1615"/>
+        <location filename="../ui/MainWindow.cpp" line="1620"/>
         <source>Pack Data &amp; Settings</source>
         <translation type="unfinished">打包数据和设置</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1427"/>
+        <location filename="../ui/MainWindow.cpp" line="1509"/>
         <source>Data and settings cannot be packed because an import is unfinished.
 
 Restart QLog and complete password recovery or choose &quot;Stop Password Recovery&quot;.</source>
@@ -11091,40 +11449,40 @@ Restart QLog and complete password recovery or choose &quot;Stop Password Recove
 请重启 QLog，完成密码恢复，或选择&quot;停止密码恢复&quot;。</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1442"/>
+        <location filename="../ui/MainWindow.cpp" line="1524"/>
         <source>Failed to encrypt credentials.</source>
         <translation>加密凭据失败。</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1451"/>
-        <location filename="../ui/MainWindow.cpp" line="1456"/>
+        <location filename="../ui/MainWindow.cpp" line="1533"/>
+        <location filename="../ui/MainWindow.cpp" line="1538"/>
         <source>Database files (*.dbe);;All files (*)</source>
         <translation>数据库文件 (*.dbe);;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1472"/>
+        <location filename="../ui/MainWindow.cpp" line="1554"/>
         <source>The file %1 already exists. Replace it?</source>
         <translation type="unfinished">文件 %1 已存在。是否替换？</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1487"/>
+        <location filename="../ui/MainWindow.cpp" line="1569"/>
         <source>Cannot pack into %1 because it is the open logbook database. Choose another file.</source>
         <translation type="unfinished">无法压缩到 %1，因为它是当前打开的通联日志数据库。请选择其他文件。</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1498"/>
+        <location filename="../ui/MainWindow.cpp" line="1580"/>
         <source>Cannot create a temporary database file for packing in %1:
 %2</source>
         <translation type="unfinished">无法在 %1 中创建用于压缩的临时数据库文件：
 %2</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1520"/>
+        <location filename="../ui/MainWindow.cpp" line="1602"/>
         <source>Compressing database...</source>
         <translation>正在压缩数据库...</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1528"/>
+        <location filename="../ui/MainWindow.cpp" line="1610"/>
         <source>Database successfully dumped to
 %1
 Some credentials could not be removed.</source>
@@ -11133,21 +11491,21 @@ Some credentials could not be removed.</source>
 部分凭据未能移除。</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1534"/>
+        <location filename="../ui/MainWindow.cpp" line="1616"/>
         <source>Database successfully dumped to
 %1</source>
         <translation>数据库成功转储到
 %1</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1548"/>
-        <location filename="../ui/MainWindow.cpp" line="1598"/>
-        <location filename="../ui/MainWindow.cpp" line="1626"/>
+        <location filename="../ui/MainWindow.cpp" line="1630"/>
+        <location filename="../ui/MainWindow.cpp" line="1680"/>
+        <location filename="../ui/MainWindow.cpp" line="1708"/>
         <source>Unpack Data &amp; Settings</source>
         <translation type="unfinished">解压数据 &amp; 设置</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1549"/>
+        <location filename="../ui/MainWindow.cpp" line="1631"/>
         <source>Data and settings cannot be unpacked because an import is unfinished.
 
 Restart QLog and complete password recovery or choose &quot;Stop Password Recovery&quot;.</source>
@@ -11156,49 +11514,49 @@ Restart QLog and complete password recovery or choose &quot;Stop Password Recove
 请重启 QLog，完成密码恢复，或选择&quot;停止密码恢复&quot;。</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1627"/>
+        <location filename="../ui/MainWindow.cpp" line="1709"/>
         <source>QLog could not be restarted. The prepared import was cancelled.</source>
         <translation type="unfinished">无法重启 QLog。已取消准备好的导入操作。</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1628"/>
+        <location filename="../ui/MainWindow.cpp" line="1710"/>
         <source>QLog could not be restarted.
 %1</source>
         <translation type="unfinished">无法重启 QLog。
 %1</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1776"/>
+        <location filename="../ui/MainWindow.cpp" line="1858"/>
         <source>Classic</source>
         <translation>经典</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2013"/>
+        <location filename="../ui/MainWindow.cpp" line="2095"/>
         <source>Accept any received exchange. %1 is updated only when the received exchange is valid for this field.</source>
         <translation>接受任何接收到的交换信息。仅当接收到的交换信息对此字段有效时，才会更新 %1。</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2035"/>
+        <location filename="../ui/MainWindow.cpp" line="2117"/>
         <source>Standard Linking</source>
         <translation>标准链接</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2051"/>
+        <location filename="../ui/MainWindow.cpp" line="2133"/>
         <source>Flexible Linking</source>
         <translation>灵活链接</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2089"/>
+        <location filename="../ui/MainWindow.cpp" line="2171"/>
         <source>Do you want to remove the Contest filter %1?</source>
         <translation>你要删除比赛过滤器 %1 吗？</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2120"/>
+        <location filename="../ui/MainWindow.cpp" line="2202"/>
         <source>Contest: </source>
         <translation>比赛: </translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2401"/>
+        <location filename="../ui/MainWindow.cpp" line="2481"/>
         <source>Backup could not be completed. Check Settings → Backup.
 
 %1</source>
@@ -11207,17 +11565,17 @@ Restart QLog and complete password recovery or choose &quot;Stop Password Recove
 %1</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2523"/>
+        <location filename="../ui/MainWindow.cpp" line="2603"/>
         <source>&lt;h1&gt;QLog %1&lt;/h1&gt;&lt;p&gt;&amp;copy; 2019 Thomas Gatzweiler DL2IC&lt;br/&gt;&amp;copy; 2021-2026 Ladislav Foldyna OK1MLG&lt;br/&gt;&amp;copy; 2025-2026 Michael Morgan AA5SH&lt;br/&gt;&amp;copy; 2025-2026 Kyle Boyle VE9KZ&lt;/p&gt;&lt;p&gt;Based on Qt %2&lt;br/&gt;%3&lt;br/&gt;%4&lt;br/&gt;%5&lt;/p&gt;&lt;p&gt;Icon by &lt;a href=&apos;http://www.iconshock.com&apos;&gt;Icon Shock&lt;/a&gt;&lt;br /&gt;Satellite images by &lt;a href=&apos;http://www.nasa.gov&apos;&gt;NASA&lt;/a&gt;&lt;br /&gt;ZoneDetect by &lt;a href=&apos;https://github.com/BertoldVdb/ZoneDetect&apos;&gt;Bertold Van den Bergh&lt;/a&gt;&lt;br /&gt;TimeZone Database by &lt;a href=&apos;https://github.com/evansiroky/timezone-boundary-builder&apos;&gt;Evan Siroky&lt;/a&gt;</source>
         <translation>&lt;h1&gt;QLog %1&lt;/h1&gt;&lt;p&gt;&amp;copy; 2019 Thomas Gatzweiler DL2IC&lt;br/&gt;&amp;copy; 2021-2026 Ladislav Foldyna OK1MLG&lt;br/&gt;&amp;copy; 2025-2026 Michael Morgan AA5SH&lt;br/&gt;&amp;copy; 2025-2026 Kyle Boyle VE9KZ&lt;/p&gt;&lt;p&gt;基于 Qt %2&lt;br/&gt;%3&lt;br/&gt;%4&lt;br/&gt;%5&lt;/p&gt;&lt;p&gt;图标由 &lt;a href=&apos;http://www.iconshock.com&apos;&gt;Icon Shock&lt;/a&gt; 提供&lt;br /&gt;卫星图像由 &lt;a href=&apos;http://www.nasa.gov&apos;&gt;NASA&lt;/a&gt; 提供&lt;br /&gt;ZoneDetect 由 &lt;a href=&apos;https://github.com/BertoldVdb/ZoneDetect&apos;&gt;Bertold Van den Bergh&lt;/a&gt; 提供&lt;br /&gt;时区数据库由 &lt;a href=&apos;https://github.com/evansiroky/timezone-boundary-builder&apos;&gt;Evan Siroky&lt;/a&gt; 提供</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2554"/>
+        <location filename="../ui/MainWindow.cpp" line="2634"/>
         <source>About</source>
         <translation>关于</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2605"/>
+        <location filename="../ui/MainWindow.cpp" line="2685"/>
         <source>N/A</source>
         <translation>N/A</translation>
     </message>
@@ -11293,6 +11651,25 @@ Restart QLog and complete password recovery or choose &quot;Stop Password Recove
         <location filename="../ui/MapPageController.cpp" line="651"/>
         <source>Stop Antenna</source>
         <translation>停止天线</translation>
+    </message>
+</context>
+<context>
+    <name>ModeSubmodeEditor</name>
+    <message>
+        <location filename="../ui/component/ModeSubmodeDelegate.cpp" line="43"/>
+        <location filename="../ui/component/ModeSubmodeDelegate.cpp" line="45"/>
+        <source>Mode</source>
+        <translation type="unfinished">模式</translation>
+    </message>
+    <message>
+        <location filename="../ui/component/ModeSubmodeDelegate.cpp" line="44"/>
+        <source>Submode</source>
+        <translation type="unfinished">子模式</translation>
+    </message>
+    <message>
+        <location filename="../ui/component/ModeSubmodeDelegate.cpp" line="46"/>
+        <source>Submode (optional)</source>
+        <translation type="unfinished">子模式 (可选)</translation>
     </message>
 </context>
 <context>
@@ -11484,12 +11861,12 @@ Restart QLog and complete password recovery or choose &quot;Stop Password Recove
         <translation>天线</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4850"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4905"/>
         <source>Blank</source>
         <translation>空白</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4851"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4906"/>
         <source> W</source>
         <translation> W</translation>
     </message>
@@ -11504,240 +11881,240 @@ Restart QLog and complete password recovery or choose &quot;Stop Password Recove
         <translation>成员:</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="106"/>
-        <location filename="../ui/NewContactWidget.cpp" line="119"/>
-        <location filename="../ui/NewContactWidget.cpp" line="132"/>
-        <source>No</source>
-        <translation>否</translation>
-    </message>
-    <message>
         <location filename="../ui/NewContactWidget.cpp" line="107"/>
         <location filename="../ui/NewContactWidget.cpp" line="120"/>
         <location filename="../ui/NewContactWidget.cpp" line="133"/>
-        <source>Yes</source>
-        <translation>是</translation>
+        <source>No</source>
+        <translation>否</translation>
     </message>
     <message>
         <location filename="../ui/NewContactWidget.cpp" line="108"/>
         <location filename="../ui/NewContactWidget.cpp" line="121"/>
         <location filename="../ui/NewContactWidget.cpp" line="134"/>
-        <source>Requested</source>
-        <translation>已请求</translation>
+        <source>Yes</source>
+        <translation>是</translation>
     </message>
     <message>
         <location filename="../ui/NewContactWidget.cpp" line="109"/>
         <location filename="../ui/NewContactWidget.cpp" line="122"/>
         <location filename="../ui/NewContactWidget.cpp" line="135"/>
-        <source>Queued</source>
-        <translation>排队中</translation>
+        <source>Requested</source>
+        <translation>已请求</translation>
     </message>
     <message>
         <location filename="../ui/NewContactWidget.cpp" line="110"/>
         <location filename="../ui/NewContactWidget.cpp" line="123"/>
         <location filename="../ui/NewContactWidget.cpp" line="136"/>
+        <source>Queued</source>
+        <translation>排队中</translation>
+    </message>
+    <message>
+        <location filename="../ui/NewContactWidget.cpp" line="111"/>
+        <location filename="../ui/NewContactWidget.cpp" line="124"/>
+        <location filename="../ui/NewContactWidget.cpp" line="137"/>
         <source>Ignored</source>
         <translation>已忽视</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="146"/>
+        <location filename="../ui/NewContactWidget.cpp" line="147"/>
         <source>Bureau</source>
         <translation>卡片局</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="147"/>
+        <location filename="../ui/NewContactWidget.cpp" line="148"/>
         <source>Direct</source>
         <translation>直邮</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="148"/>
+        <location filename="../ui/NewContactWidget.cpp" line="149"/>
         <source>Electronic</source>
         <translation>电子卡片</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="238"/>
-        <location filename="../ui/NewContactWidget.cpp" line="2036"/>
-        <location filename="../ui/NewContactWidget.cpp" line="2043"/>
+        <location filename="../ui/NewContactWidget.cpp" line="239"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2037"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2044"/>
         <source>QLog Error</source>
         <translation>QLog错误</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="238"/>
+        <location filename="../ui/NewContactWidget.cpp" line="239"/>
         <source>Callbook login failed</source>
         <translation>电台黄页登陆失败</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="884"/>
-        <source>Member</source>
-        <translation>成员</translation>
-    </message>
-    <message>
-        <location filename="../ui/NewContactWidget.cpp" line="956"/>
-        <location filename="../ui/NewContactWidget.cpp" line="984"/>
+        <location filename="../ui/NewContactWidget.cpp" line="957"/>
+        <location filename="../ui/NewContactWidget.cpp" line="985"/>
         <source>QLog Information</source>
         <translation>QLog 信息</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="1015"/>
+        <location filename="../ui/NewContactWidget.cpp" line="1016"/>
         <source>not provided</source>
         <translation>未提供</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2724"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2725"/>
         <source>LP</source>
         <translation>长路径</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2787"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2788"/>
         <source>New Entity!</source>
         <translation>新实体！</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2790"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2791"/>
         <source>New Band!</source>
         <translation>新波段！</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2793"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2794"/>
         <source>New Mode!</source>
         <translation>新模式！</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2796"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2797"/>
         <source>New Band &amp; Mode!</source>
         <translation>新波段与模式！</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2799"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2800"/>
         <source>New Slot!</source>
         <translation>新组合！</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2802"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2803"/>
         <source>Worked</source>
         <translation>已通联</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2805"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2806"/>
         <source>Confirmed</source>
         <translation>已确认</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="3780"/>
+        <location filename="../ui/NewContactWidget.cpp" line="3832"/>
         <source>GE</source>
         <translation>GE</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="3790"/>
+        <location filename="../ui/NewContactWidget.cpp" line="3842"/>
         <source>GM</source>
         <translation>GM</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="3796"/>
+        <location filename="../ui/NewContactWidget.cpp" line="3848"/>
         <source>GA</source>
         <translation>GA</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4124"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4176"/>
         <source> m</source>
         <translation> m</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4577"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4632"/>
         <source>Callbook search is active</source>
         <translation>电台黄页搜索可用</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4655"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4710"/>
         <source>Contest ID must be filled in to activate</source>
         <translation>必须填写 竞赛标识 才能激活</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4838"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4893"/>
         <source>It is not the name of the contest but it is an assigned&lt;br&gt;Contest ID (ex. CQ-WW-CW for CQ WW DX Contest (CW)) </source>
         <translation>这里要填的不是比赛名称，而是分配的竞赛标识&lt;br&gt;（例如CQ-WW-CW 代表CQ WW DX比赛(CW)） </translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4853"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4908"/>
         <source>Description of the contacted station&apos;s equipment</source>
         <translation>已通联台站的设备描述</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4572"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4627"/>
         <source>Callbook search is inactive</source>
         <translation>电台黄页搜索不可用</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="77"/>
+        <location filename="../ui/NewContactWidget.cpp" line="78"/>
         <source>Expand/Collapse</source>
         <translation>展开/折叠</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="973"/>
+        <location filename="../ui/NewContactWidget.cpp" line="885"/>
+        <source>Memberships</source>
+        <translation type="unfinished">会员资格</translation>
+    </message>
+    <message>
+        <location filename="../ui/NewContactWidget.cpp" line="974"/>
         <source>QSO was saved using matching Station Profile &quot;%1&quot;. No Station Profile is active.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="978"/>
+        <location filename="../ui/NewContactWidget.cpp" line="979"/>
         <source>QSO was saved using matching Station Profile &quot;%1&quot;. Active profile is &quot;%2&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="1000"/>
+        <location filename="../ui/NewContactWidget.cpp" line="1001"/>
         <source>The external QSO was saved without Station Profile data: received station %1 / %2 matches multiple Station Profiles (%3).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="1009"/>
+        <location filename="../ui/NewContactWidget.cpp" line="1010"/>
         <source>The external QSO was saved without Station Profile data because no matching Station Profile was found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="1018"/>
+        <location filename="../ui/NewContactWidget.cpp" line="1019"/>
         <source>The external QSO was saved without Station Profile data: received station %1 / %2 does not match active Station Profile &quot;%3&quot; (%4 / %5).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2037"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2038"/>
         <source>TX Frequency or Band must be filled</source>
         <translation>必须填入发射频率或波段</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2044"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2045"/>
         <source>RX Frequency or Band must be filled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2645"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2646"/>
         <source>QLog Warning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2646"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2647"/>
         <source>An exact RX frequency is required to add a Bandmap mark</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4779"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4834"/>
         <source>two or four adjacent Maidenhead grid locators, each four characters long, (ex. EN98,FM08,EM97,FM07)</source>
         <translation>两个或四个相邻的梅登黑德网格定位器，每个四个字符长，(例如 EN98, FM08, EM97, FM07)</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4782"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4837"/>
         <source>the contacted station&apos;s DARC DOK (District Location Code) (ex. A01)</source>
         <translation>联络电台的DARC DOK (地区位置代码) (例如 A01)</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4802"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4857"/>
         <source>World Wide Flora &amp; Fauna</source>
         <translation>世界动植物 (可选参数)</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4806"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4861"/>
         <source>Special Activity Group</source>
         <translation>特别活动或兴趣团体名称</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4810"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4865"/>
         <source>Special Activity Group Information</source>
         <translation>特别活动或兴趣团体信息</translation>
     </message>
@@ -11995,7 +12372,7 @@ You can leave fields empty and configure them later in Settings.</source>
 <context>
     <name>QCoreApplication</name>
     <message>
-        <location filename="../core/main.cpp" line="513"/>
+        <location filename="../core/main.cpp" line="514"/>
         <source>QLog Help</source>
         <translation>QLog 帮助</translation>
     </message>
@@ -12032,30 +12409,30 @@ You can leave fields empty and configure them later in Settings.</source>
         <location filename="../core/MembershipQE.cpp" line="212"/>
         <location filename="../core/MembershipQE.cpp" line="339"/>
         <location filename="../core/MembershipQE.cpp" line="346"/>
-        <location filename="../ui/ExportDialog.cpp" line="213"/>
+        <location filename="../ui/ExportDialog.cpp" line="214"/>
         <location filename="../ui/ImportDialog.cpp" line="344"/>
-        <location filename="../ui/MainWindow.cpp" line="786"/>
-        <location filename="../ui/MainWindow.cpp" line="799"/>
-        <location filename="../ui/MainWindow.cpp" line="809"/>
-        <location filename="../ui/NewContactWidget.cpp" line="1739"/>
-        <location filename="../ui/SettingsDialog.cpp" line="823"/>
-        <location filename="../ui/SettingsDialog.cpp" line="848"/>
-        <location filename="../ui/SettingsDialog.cpp" line="857"/>
-        <location filename="../ui/SettingsDialog.cpp" line="868"/>
-        <location filename="../ui/SettingsDialog.cpp" line="986"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1005"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1365"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1727"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1800"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1845"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2030"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2038"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2045"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2054"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2062"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2069"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2076"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2551"/>
+        <location filename="../ui/MainWindow.cpp" line="864"/>
+        <location filename="../ui/MainWindow.cpp" line="877"/>
+        <location filename="../ui/MainWindow.cpp" line="887"/>
+        <location filename="../ui/NewContactWidget.cpp" line="1740"/>
+        <location filename="../ui/SettingsDialog.cpp" line="813"/>
+        <location filename="../ui/SettingsDialog.cpp" line="838"/>
+        <location filename="../ui/SettingsDialog.cpp" line="847"/>
+        <location filename="../ui/SettingsDialog.cpp" line="858"/>
+        <location filename="../ui/SettingsDialog.cpp" line="976"/>
+        <location filename="../ui/SettingsDialog.cpp" line="995"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1373"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1735"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1808"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1868"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2053"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2061"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2068"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2077"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2085"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2092"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2099"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2574"/>
         <source>QLog Warning</source>
         <translation>QLog 告警</translation>
     </message>
@@ -12085,18 +12462,18 @@ You can leave fields empty and configure them later in Settings.</source>
         <translation>网络错误。无法下载俱乐部列表</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="605"/>
+        <location filename="../core/main.cpp" line="606"/>
         <location filename="../ui/AlertRuleDetail.cpp" line="327"/>
-        <location filename="../ui/KSTChatWidget.cpp" line="311"/>
-        <location filename="../ui/NewContactWidget.cpp" line="2022"/>
-        <location filename="../ui/QSOFilterDetail.cpp" line="488"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1013"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1022"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="312"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2023"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="497"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1003"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1012"/>
         <source>QLog Error</source>
         <translation>QLog 出错</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="606"/>
+        <location filename="../core/main.cpp" line="607"/>
         <source>QLog is already running</source>
         <translation>已经有 QLog 实例正在运行</translation>
     </message>
@@ -12106,7 +12483,7 @@ You can leave fields empty and configure them later in Settings.</source>
         <location filename="../ui/AlertRuleDetail.cpp" line="126"/>
         <location filename="../ui/AlertRuleDetail.cpp" line="133"/>
         <location filename="../ui/KSTHighlightRuleDetail.cpp" line="143"/>
-        <location filename="../ui/QSOFilterDetail.cpp" line="481"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="490"/>
         <source>QLog Info</source>
         <translation>QLog 信息</translation>
     </message>
@@ -12136,27 +12513,27 @@ You can leave fields empty and configure them later in Settings.</source>
         <translation>无法更新提醒规则</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="750"/>
+        <location filename="../ui/DxWidget.cpp" line="801"/>
         <source>DXC Server Name Error</source>
         <translation>DXC 服务器名称错误</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="751"/>
+        <location filename="../ui/DxWidget.cpp" line="802"/>
         <source>DXC Server address must be in format&lt;p&gt;&lt;b&gt;[username@]hostname:port&lt;/b&gt; (ex. hamqth.com:7300)&lt;/p&gt;</source>
         <translation>DXC 服务器地址格式必须为&lt;p&gt;&lt;b&gt;[用户名@]主机名:端口&lt;/b&gt; (例. hamqth.com:7300)&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1185"/>
+        <location filename="../ui/DxWidget.cpp" line="1236"/>
         <source>DX Cluster Password</source>
         <translation>DX 集群密码</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1186"/>
+        <location filename="../ui/DxWidget.cpp" line="1237"/>
         <source>Invalid Password</source>
         <translation>无效的密码</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1356"/>
+        <location filename="../ui/DxWidget.cpp" line="1407"/>
         <source>DXC Server Connection Error</source>
         <translation>DXC 服务器连接出错</translation>
     </message>
@@ -12166,152 +12543,152 @@ You can leave fields empty and configure them later in Settings.</source>
         <translation>文件名为空</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="366"/>
-        <location filename="../ui/ExportDialog.cpp" line="369"/>
+        <location filename="../ui/ExportDialog.cpp" line="367"/>
+        <location filename="../ui/ExportDialog.cpp" line="370"/>
         <source>QLog Information</source>
         <translation>QLog 信息</translation>
     </message>
     <message>
-        <location filename="../ui/ExportDialog.cpp" line="367"/>
+        <location filename="../ui/ExportDialog.cpp" line="368"/>
         <source>Exported.</source>
         <translation>已导出。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/ExportDialog.cpp" line="370"/>
+        <location filename="../ui/ExportDialog.cpp" line="371"/>
         <source>Exported %n contact(s).</source>
         <translation>
             <numerusform>已导出 %n 通联记录。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../ui/KSTChatWidget.cpp" line="312"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="313"/>
         <source>Chat Error: </source>
         <translation>聊天出错: </translation>
     </message>
     <message>
         <location filename="../ui/KSTHighlightRuleDetail.cpp" line="144"/>
-        <location filename="../ui/QSOFilterDetail.cpp" line="482"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="491"/>
         <source>Filter name is already exists.</source>
         <translation>过滤器名称已存在。</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="787"/>
+        <location filename="../ui/MainWindow.cpp" line="865"/>
         <source>&lt;b&gt;Rig Error:&lt;/b&gt; </source>
         <translation>&lt;b&gt;设备出错:&lt;/b&gt; </translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="800"/>
+        <location filename="../ui/MainWindow.cpp" line="878"/>
         <source>&lt;b&gt;Rotator Error:&lt;/b&gt; </source>
         <translation>&lt;b&gt;旋转云台出错:&lt;/b&gt; </translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="810"/>
+        <location filename="../ui/MainWindow.cpp" line="888"/>
         <source>&lt;b&gt;CW Keyer Error:&lt;/b&gt; </source>
         <translation>&lt;b&gt;CW 键控器出错:&lt;/b&gt; </translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="1740"/>
+        <location filename="../ui/NewContactWidget.cpp" line="1741"/>
         <source>The fields &lt;b&gt;%0&lt;/b&gt; will not be saved because the &lt;b&gt;%1&lt;/b&gt; is not filled.</source>
         <translation>不会保存字段&lt;b&gt;%0&lt;/b&gt;，因为&lt;b&gt;%1&lt;/b&gt;未填充。</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2023"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2024"/>
         <source>Your callsign is empty. Please, set your Station Profile</source>
         <translation>你的呼号为空。请先设置台站配置文件</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="824"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2552"/>
+        <location filename="../ui/SettingsDialog.cpp" line="814"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2575"/>
         <source>Please, define at least one Station Locations Profile</source>
         <translation>请至少定义一个站点配置文件</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="858"/>
+        <location filename="../ui/SettingsDialog.cpp" line="848"/>
         <source>WSJTX Multicast is enabled but the Address is not a multicast address.</source>
         <translation>WSJTX 多播已启用，但地址不是多播地址。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="869"/>
+        <location filename="../ui/SettingsDialog.cpp" line="859"/>
         <source>Loop detected. Raw UDP forward uses the same port as the WSJT-X receiving port.</source>
         <translation>检测到循环。原始 UDP 转发使用与 WSJT-X 接收端口相同的端口。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="987"/>
+        <location filename="../ui/SettingsDialog.cpp" line="977"/>
         <source>Rig port must be a valid COM port.&lt;br&gt;For Windows use COMxx, for unix-like OS use a path to device</source>
         <translation>设备端口必须是一个有效的 COM 端口。&lt;br&gt;Windows 使用 COMxxx，对于unix-like OS 使用设备路径</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="1006"/>
+        <location filename="../ui/SettingsDialog.cpp" line="996"/>
         <source>Rig PTT port must be a valid COM port.&lt;br&gt;For Windows use COMxx, for unix-like OS use a path to device</source>
         <translation>电台PTT端口必须为可用的串口。&lt;br&gt;Windows是类似COMxx，类UNIX操作系统则为设备路径名</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="1014"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1004"/>
         <source>&lt;b&gt;TX Range&lt;/b&gt;: Max Frequency must not be 0.</source>
         <translation>&lt;b&gt;TX 范围&lt;/b&gt;: 最大频率不能为 0。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="1023"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1013"/>
         <source>&lt;b&gt;TX Range&lt;/b&gt;: Max Frequency must not be under Min Frequency.</source>
         <translation>&lt;b&gt;TX 范围&lt;/b&gt;: 最大频率不能低于最小频率。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="1366"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1374"/>
         <source>Rotator port must be a valid COM port.&lt;br&gt;For Windows use COMxx, for unix-like OS use a path to device</source>
         <translation>旋转云台端口必须是一个有效的 COM 端口。&lt;br&gt;对于Windows 使用 COMxxx，对于unix-like OS 使用设备路径</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="1728"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1736"/>
         <source>CW Keyer port must be a valid COM port.&lt;br&gt;For Windows use COMxx, for unix-like OS use a path to device</source>
         <translation>CW 键控器端口必须是一个有效的 COM 端口。&lt;br&gt;对于Windows 使用 COMxxx，对于unix-like OS 使用设备路径</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="1801"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1809"/>
         <source>Cannot change the CW Keyer Model to &lt;b&gt;Morse over CAT&lt;/b&gt;&lt;br&gt;No Morse over CAT support for Rig(s) &lt;b&gt;%1&lt;/b&gt;</source>
         <translation>无法将 CW 键控器模型改为 &lt;b&gt;Morse over CAT&lt;/b&gt;&lt;br&gt;设备 &lt;b&gt;%1&lt;/b&gt;不支持Morse over CAT</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="1846"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1869"/>
         <source>Cannot delete the CW Keyer Profile&lt;br&gt;The CW Key Profile is used by Rig(s): &lt;b&gt;%1&lt;/b&gt;</source>
         <translation>无法删除 CW 键控器配置文件&lt;br&gt;本 CW 键控器配置文件正在被设备&lt;b&gt;%1&lt;/b&gt;使用</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2031"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2054"/>
         <source>Callsign has an invalid format</source>
         <translation>呼号格式无效</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2039"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2062"/>
         <source>Operator Callsign has an invalid format</source>
         <translation>操作员呼号格式无效</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2046"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2069"/>
         <source>Gridsquare has an invalid format</source>
         <translation>网格坐标格式无效</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2055"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2078"/>
         <source>VUCC Grids have an invalid format (must be 2 or 4 Gridsquares separated by &apos;,&apos;)</source>
         <translation>VUCC 网格格式无效 (必须是 2 或 4 个被 &apos;,&apos; 分隔的网格坐标)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2063"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2086"/>
         <source>Country must not be empty</source>
         <translation>国家/地区 不能为空</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2070"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2093"/>
         <source>CQZ must not be empty</source>
         <translation>CQ 分区不能为空</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2077"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2100"/>
         <source>ITU must not be empty</source>
         <translation>ITU 不能为空</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.cpp" line="489"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="498"/>
         <source>Cannot update QSO Filter Conditions</source>
         <translation>无法更新QSO过滤器条件</translation>
     </message>
@@ -12331,165 +12708,165 @@ You can leave fields empty and configure them later in Settings.</source>
     <message>
         <location filename="../rig/drivers/TCIRigDrv.cpp" line="412"/>
         <location filename="../service/kstchat/KSTChat.cpp" line="569"/>
-        <location filename="../ui/DxWidget.cpp" line="1326"/>
+        <location filename="../ui/DxWidget.cpp" line="1377"/>
         <source>Connection Refused</source>
         <translation>连接被拒绝</translation>
     </message>
     <message>
         <location filename="../rig/drivers/TCIRigDrv.cpp" line="416"/>
         <location filename="../service/kstchat/KSTChat.cpp" line="572"/>
-        <location filename="../ui/DxWidget.cpp" line="1329"/>
+        <location filename="../ui/DxWidget.cpp" line="1380"/>
         <source>Host closed the connection</source>
         <translation>主机关闭连接</translation>
     </message>
     <message>
         <location filename="../rig/drivers/TCIRigDrv.cpp" line="421"/>
         <location filename="../service/kstchat/KSTChat.cpp" line="577"/>
-        <location filename="../ui/DxWidget.cpp" line="1334"/>
+        <location filename="../ui/DxWidget.cpp" line="1385"/>
         <source>Host not found</source>
         <translation>找不到主机</translation>
     </message>
     <message>
         <location filename="../rig/drivers/TCIRigDrv.cpp" line="424"/>
         <location filename="../service/kstchat/KSTChat.cpp" line="580"/>
-        <location filename="../ui/DxWidget.cpp" line="1337"/>
+        <location filename="../ui/DxWidget.cpp" line="1388"/>
         <source>Timeout</source>
         <translation>超时</translation>
     </message>
     <message>
         <location filename="../rig/drivers/TCIRigDrv.cpp" line="428"/>
         <location filename="../service/kstchat/KSTChat.cpp" line="585"/>
-        <location filename="../ui/DxWidget.cpp" line="1341"/>
+        <location filename="../ui/DxWidget.cpp" line="1392"/>
         <source>Network Error</source>
         <translation>网络错误</translation>
     </message>
     <message>
         <location filename="../rig/drivers/TCIRigDrv.cpp" line="431"/>
         <location filename="../service/kstchat/KSTChat.cpp" line="589"/>
-        <location filename="../ui/DxWidget.cpp" line="1344"/>
+        <location filename="../ui/DxWidget.cpp" line="1395"/>
         <source>Internal Error</source>
         <translation>内部错误</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="376"/>
+        <location filename="../core/main.cpp" line="377"/>
         <source>DXCC Entities</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="377"/>
+        <location filename="../core/main.cpp" line="378"/>
         <source>ClubLog DXCC</source>
         <translation type="unfinished">ClubLog DXCC</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="378"/>
+        <location filename="../core/main.cpp" line="379"/>
         <source>Sats Info</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="379"/>
+        <location filename="../core/main.cpp" line="380"/>
         <source>SOTA Summits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="380"/>
+        <location filename="../core/main.cpp" line="381"/>
         <source>WWFF Records</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="381"/>
+        <location filename="../core/main.cpp" line="382"/>
         <source>IOTA Records</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="382"/>
+        <location filename="../core/main.cpp" line="383"/>
         <source>POTA Records</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="383"/>
+        <location filename="../core/main.cpp" line="384"/>
         <source>Membership Directory Records</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="384"/>
+        <location filename="../core/main.cpp" line="385"/>
         <source>List of Values</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="406"/>
+        <location filename="../core/main.cpp" line="407"/>
         <source>Updating %1</source>
         <translation type="unfinished">正在更新 %1</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="431"/>
+        <location filename="../core/main.cpp" line="432"/>
         <source>Updating External Resources</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="432"/>
+        <location filename="../core/main.cpp" line="433"/>
         <source>Updating %1…</source>
         <translation type="unfinished">正在更新 %1…</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="469"/>
+        <location filename="../core/main.cpp" line="470"/>
         <source>QLog Warning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="470"/>
+        <location filename="../core/main.cpp" line="471"/>
         <source>Could not update these reference lists: %1. Existing data have been kept.</source>
         <translation type="unfinished">无法更新以下参考列表：%1。已保留原有数据。</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="619"/>
+        <location filename="../core/main.cpp" line="624"/>
         <source>Importing Database</source>
         <translation>导入数据库</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="620"/>
+        <location filename="../core/main.cpp" line="625"/>
         <source>Opening Database</source>
         <translation>打开数据库</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="630"/>
+        <location filename="../core/main.cpp" line="635"/>
         <source>Open Logbook</source>
         <translation type="unfinished">打开通联日志</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="634"/>
-        <location filename="../core/main.cpp" line="656"/>
+        <location filename="../core/main.cpp" line="639"/>
+        <location filename="../core/main.cpp" line="661"/>
         <source>Unpack Data &amp; Settings</source>
         <translation type="unfinished">解压数据 &amp; 设置</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="637"/>
+        <location filename="../core/main.cpp" line="642"/>
         <source>The import has not been completed. You can retry it, or cancel it and start QLog without importing the prepared database.</source>
         <translation type="unfinished">导入尚未完成。您可以重试，也可以取消导入，直接启动 QLog 而不导入已准备好的数据库。</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="638"/>
-        <location filename="../core/main.cpp" line="663"/>
+        <location filename="../core/main.cpp" line="643"/>
+        <location filename="../core/main.cpp" line="668"/>
         <source>Retry</source>
         <translation type="unfinished">重试</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="639"/>
+        <location filename="../core/main.cpp" line="644"/>
         <source>Cancel Import and Start QLog</source>
         <translation type="unfinished">取消导入并启动 QLog</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="640"/>
-        <location filename="../core/main.cpp" line="666"/>
+        <location filename="../core/main.cpp" line="645"/>
+        <location filename="../core/main.cpp" line="671"/>
         <source>Exit QLog</source>
         <translation type="unfinished">退出 QLog</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="648"/>
+        <location filename="../core/main.cpp" line="653"/>
         <source>Cancel Unpacking</source>
         <translation type="unfinished">取消解压</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="659"/>
+        <location filename="../core/main.cpp" line="664"/>
         <source>You can continue logging and decide again at the next startup. Packing or unpacking data and settings remains unavailable until recovery is finished or stopped.
 
 Retrying recovery may overwrite passwords changed manually. Stopping recovery keeps the current passwords; missing passwords must be entered manually, and old passwords may remain stored.</source>
@@ -12498,127 +12875,127 @@ Retrying recovery may overwrite passwords changed manually. Stopping recovery ke
 重试恢复可能会覆盖手动更改的密码。停止恢复会保留当前密码；缺失的密码需要手动输入，旧密码也可能仍被保留。</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="664"/>
+        <location filename="../core/main.cpp" line="669"/>
         <source>Continue Logging</source>
         <translation type="unfinished">继续记录通联</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="665"/>
+        <location filename="../core/main.cpp" line="670"/>
         <source>Stop Password Recovery</source>
         <translation type="unfinished">停止密码恢复</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="682"/>
+        <location filename="../core/main.cpp" line="687"/>
         <source>QLog Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="682"/>
+        <location filename="../core/main.cpp" line="687"/>
         <source>Could not complete reference-list initialization.</source>
         <translation type="unfinished">无法完成参考列表初始化。</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="687"/>
+        <location filename="../core/main.cpp" line="692"/>
         <source>Starting Application</source>
         <translation>启动应用程序</translation>
     </message>
     <message>
-        <location filename="../data/RigProfile.cpp" line="299"/>
+        <location filename="../data/RigProfile.cpp" line="309"/>
         <source>My Rig</source>
         <translation>我的设备</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="240"/>
+        <location filename="../data/StationProfile.cpp" line="222"/>
         <source>Logging Station Callsign</source>
         <translation>记录电台呼号</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="241"/>
+        <location filename="../data/StationProfile.cpp" line="223"/>
         <source>My Gridsquare</source>
         <translation>我的网格坐标</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="242"/>
+        <location filename="../data/StationProfile.cpp" line="224"/>
         <source>Operator Name</source>
         <translation>操作员姓名</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="243"/>
+        <location filename="../data/StationProfile.cpp" line="225"/>
         <source>Operator Callsign</source>
         <translation>操作员呼号</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="244"/>
+        <location filename="../data/StationProfile.cpp" line="226"/>
         <source>My City</source>
         <translation>我的城市</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="245"/>
+        <location filename="../data/StationProfile.cpp" line="227"/>
         <source>My Country</source>
         <translation>我的国家/地区</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="246"/>
+        <location filename="../data/StationProfile.cpp" line="228"/>
         <source>My County</source>
         <translation>我的县/郡</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="247"/>
+        <location filename="../data/StationProfile.cpp" line="229"/>
         <source>My IOTA</source>
         <translation>我的 IOTA</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="248"/>
+        <location filename="../data/StationProfile.cpp" line="230"/>
         <source>My SOTA</source>
         <translation>我的 SOTA</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="249"/>
+        <location filename="../data/StationProfile.cpp" line="231"/>
         <source>My Special Interest Activity</source>
         <translation>我的特殊兴趣活动</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="250"/>
+        <location filename="../data/StationProfile.cpp" line="232"/>
         <source>My Spec. Interes Activity Info</source>
         <translation>我的特殊兴趣活动信息</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="251"/>
+        <location filename="../data/StationProfile.cpp" line="233"/>
         <source>My VUCC Grids</source>
         <translation>我的 VUCC 网格</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="252"/>
+        <location filename="../data/StationProfile.cpp" line="234"/>
         <source>My WWFF</source>
         <translation>我的 WWFF</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="253"/>
+        <location filename="../data/StationProfile.cpp" line="235"/>
         <source>My POTA Ref</source>
         <translation>我的 POTA 编号</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="254"/>
+        <location filename="../data/StationProfile.cpp" line="236"/>
         <source>My DARC DOK</source>
         <translation>我的DARC DOK</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="255"/>
+        <location filename="../data/StationProfile.cpp" line="237"/>
         <source>My ITU</source>
         <translation>我的 ITU</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="256"/>
+        <location filename="../data/StationProfile.cpp" line="238"/>
         <source>My CQZ</source>
         <translation>我的 CQ 分区</translation>
     </message>
     <message>
-        <location filename="../data/StationProfile.cpp" line="257"/>
+        <location filename="../data/StationProfile.cpp" line="239"/>
         <source>My DXCC</source>
         <translation>我的 DXCC</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="1319"/>
+        <location filename="../ui/DxWidget.cpp" line="1370"/>
         <source>Cannot connect to DXC Server &lt;p&gt;Reason &lt;b&gt;: </source>
         <translation>无法连接至 DXC 服务器 &lt;p&gt;原因 &lt;b&gt;: </translation>
     </message>
@@ -13374,6 +13751,41 @@ The import is complete. Restart to retry cleanup.</source>
         <source>Cannot release the QLog instance semaphore: %1</source>
         <translation type="unfinished">无法释放 QLog 实例的信号量: %1</translation>
     </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationContext.cpp" line="69"/>
+        <source>Cannot read the frequency bands.</source>
+        <translation type="unfinished">无法读取波段。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationContext.cpp" line="110"/>
+        <source>Cannot read the values used to check QSO fields.</source>
+        <translation type="unfinished">无法读取用于检查 QSO 字段的取值列表。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationContext.cpp" line="122"/>
+        <source>Cannot finish reading the values used to check QSO fields.</source>
+        <translation type="unfinished">无法完成 QSO 字段检查所用取值列表的读取。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationContext.cpp" line="137"/>
+        <source>Cannot read the propagation modes.</source>
+        <translation type="unfinished">无法读取传播模式。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationContext.cpp" line="138"/>
+        <source>The values used to check QSO fields are missing.</source>
+        <translation type="unfinished">缺少用于检查 QSO 字段的取值列表。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationContext.cpp" line="141"/>
+        <source>%1 references were not checked: the local catalog is empty.</source>
+        <translation type="unfinished">未检查 %1 编号：本地目录为空。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationContext.cpp" line="196"/>
+        <source>Cannot read the modes and submodes.</source>
+        <translation type="unfinished">无法读取工作模式和子模式。</translation>
+    </message>
 </context>
 <context>
     <name>QRZCallbook</name>
@@ -13698,7 +14110,7 @@ The import is complete. Restart to retry cleanup.</source>
     </message>
     <message>
         <location filename="../ui/QSLPrintLabelDialog.ui" line="335"/>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="61"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="62"/>
         <source>QSL Card</source>
         <translation>QSL 卡片</translation>
     </message>
@@ -13930,193 +14342,193 @@ The import is complete. Restart to retry cleanup.</source>
         <translation>(数据库列名)</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.ui" line="1420"/>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1141"/>
+        <location filename="../ui/QSLPrintLabelDialog.ui" line="1423"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1150"/>
         <source>No matching QSOs found</source>
         <translation>未找到匹配的 QSO</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.ui" line="1520"/>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1180"/>
+        <location filename="../ui/QSLPrintLabelDialog.ui" line="1523"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1189"/>
         <source>Page 0 of 0</source>
         <translation>第 0 页，共 0 页</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.ui" line="1573"/>
+        <location filename="../ui/QSLPrintLabelDialog.ui" line="1576"/>
         <source>Labels: 0 (0 pages)</source>
         <translation>标签: 0 (0 页)</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.ui" line="1596"/>
+        <location filename="../ui/QSLPrintLabelDialog.ui" line="1599"/>
         <source>Print</source>
         <translation>打印</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.ui" line="1626"/>
+        <location filename="../ui/QSLPrintLabelDialog.ui" line="1629"/>
         <source>Export as PDF</source>
         <translation>导出为 PDF</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.ui" line="1656"/>
+        <location filename="../ui/QSLPrintLabelDialog.ui" line="1659"/>
         <source>Export as Images</source>
         <translation>导出为图像</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="60"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="61"/>
         <source>Label Sheet</source>
         <translation>标签纸</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="68"/>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="74"/>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="343"/>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="402"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="69"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="75"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="352"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="411"/>
         <source>Custom</source>
         <translation>自定义</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="634"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="643"/>
         <source>Empty</source>
         <translation>空</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="617"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="626"/>
         <source>QSOs matching this station profile</source>
         <translation>匹配此台站配置的 QSO</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="63"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="64"/>
         <source>Callsign</source>
         <translation type="unfinished">呼号</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="64"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="65"/>
         <source>QSL Route</source>
         <translation type="unfinished">QSL 寄送途径</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="761"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="770"/>
         <source>Select Label Text Color</source>
         <translation>选择标签文本颜色</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="777"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="786"/>
         <source>Select Label Background Color</source>
         <translation>选择标签背景颜色</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="792"/>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="802"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="801"/>
         <location filename="../ui/QSLPrintLabelDialog.cpp" line="811"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="820"/>
         <source>Select QSL Card Background</source>
         <translation>选择 QSL 卡片背景</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="794"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="803"/>
         <source>Images (*.png *.jpg *.jpeg *.bmp)</source>
         <translation>图像 (*.png *.jpg *.jpeg *.bmp)</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="803"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="812"/>
         <source>Cannot read selected image file.</source>
         <translation>无法读取选定的图像文件。</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="812"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="821"/>
         <source>Selected file is not a valid image.</source>
         <translation>选定的文件不是有效的图像。</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1055"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1064"/>
         <source>Loading QSOs...</source>
         <translation type="unfinished">正在加载 QSO...</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1057"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1066"/>
         <source>Updating labels...</source>
         <translation type="unfinished">正在更新标签...</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1117"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1126"/>
         <source>Cards: %1 (%2 pages)</source>
         <translation>卡片: %1 (%2 页)</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1121"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1130"/>
         <source>Labels: %1 (%2 pages)</source>
         <translation>标签: %1 (%2 页)</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1139"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1148"/>
         <source>The QSL card does not fit on the selected page size</source>
         <translation>QSL 卡片不适合所选页面尺寸</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1178"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1187"/>
         <source>Page %1 of %2</source>
         <translation>第 %1 页，共 %2 页</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1218"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1227"/>
         <source>Print Failed</source>
         <translation type="unfinished">打印失败</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1218"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1227"/>
         <source>Cannot print QSLs. QSOs were not marked as sent.</source>
         <translation type="unfinished">无法打印 QSL 卡。通联记录未标记为已发送 QSL 卡。</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1233"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1242"/>
         <source>Export PDF</source>
         <translation>导出 PDF</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1235"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1244"/>
         <source>PDF Files (*.pdf)</source>
         <translation>PDF 文件 (*.pdf)</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1248"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1257"/>
         <source>Cannot create the QSL PDF export %1:
 %2</source>
         <translation type="unfinished">无法创建 QSL PDF 导出文件 %1：
 %2</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1250"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1259"/>
         <source>Cannot render the QSL PDF export %1:
 %2</source>
         <translation type="unfinished">无法渲染 QSL PDF 导出文件 %1：
 %2</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1251"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1260"/>
         <source>The QSL pages could not be rendered.</source>
         <translation type="unfinished">无法渲染 QSL 页面。</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1253"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1262"/>
         <source>Cannot finish writing the QSL PDF export %1:
 %2</source>
         <translation type="unfinished">无法完成 QSL PDF 导出文件 %1 的写入：
 %2</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1255"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1264"/>
         <source>Cannot save the completed QSL PDF export as %1:
 %2</source>
         <translation type="unfinished">无法将已完成的 QSL PDF 导出文件保存为 %1：
 %2</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1259"/>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1270"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1268"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1279"/>
         <source>Export QSL PDF</source>
         <translation type="unfinished">导出 QSL PDF</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1260"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1269"/>
         <source>%1
 
 QSOs were not marked as sent.</source>
@@ -14125,57 +14537,57 @@ QSOs were not marked as sent.</source>
 QSOs 没有标记为已发送。</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1271"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1280"/>
         <source>Cannot complete the QSL PDF output %1. QSOs were not marked as sent.</source>
         <translation type="unfinished">无法完成 QSL PDF 输出 %1。QSOs 没有标记为已发送。</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1287"/>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1314"/>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1363"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1296"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1323"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1372"/>
         <source>Export QSL Card Images</source>
         <translation>导出 QSL 卡片图像</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1315"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1324"/>
         <source>Some image files already exist. Overwrite them?</source>
         <translation>一些图像文件已存在。要覆盖它们吗？</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1334"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1343"/>
         <source>Cannot render the QSL card image %1.</source>
         <translation type="unfinished">无法渲染 QSL 卡片图像 %1。</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1341"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1350"/>
         <source>Cannot create the rendered QSL card image file %1:
 %2</source>
         <translation type="unfinished">无法创建渲染后的 QSL 卡片图像文件 %1：
 %2</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1350"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1359"/>
         <source>Cannot write the rendered QSL card image as JPEG %1:
 %2</source>
         <translation type="unfinished">无法将渲染后的 QSL 卡片图像写入 JPEG 文件 %1：
 %2</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1356"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1365"/>
         <source>Cannot finish writing the rendered QSL card image %1:
 %2</source>
         <translation type="unfinished">无法完成渲染后的 QSL 卡片图像 %1 的写入：
 %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1369"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1378"/>
         <source>Exported %n QSL card image(s).</source>
         <translation>
             <numerusform>已导出 %n 张 QSL 卡片图像。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1375"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1384"/>
         <source>Exported %1 of %2 QSL card images.
 
 %3
@@ -14188,12 +14600,12 @@ QSOs were not marked as sent.</source>
 QSOs 没有标记为已发送。</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1386"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1395"/>
         <source>Mark as Sent</source>
         <translation>标记为已发送</translation>
     </message>
     <message>
-        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1387"/>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1396"/>
         <source>Mark printed/exported QSOs as sent?</source>
         <translation>标记打印/导出的 QSO 为已发送？</translation>
     </message>
@@ -14223,797 +14635,836 @@ QSOs 没有标记为已发送。</translation>
 <context>
     <name>QSODetailDialog</name>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="57"/>
-        <location filename="../ui/QSODetailDialog.ui" line="76"/>
+        <location filename="../ui/QSODetailDialog.ui" line="61"/>
+        <location filename="../ui/QSODetailDialog.ui" line="80"/>
         <source>dd/MM/yyyy HH:mm:ss</source>
         <translation>dd/MM/yyyy HH:mm:ss</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="177"/>
+        <location filename="../ui/QSODetailDialog.ui" line="181"/>
         <source>RSTs</source>
         <translation>RST发</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="184"/>
+        <location filename="../ui/QSODetailDialog.ui" line="188"/>
         <source>RSTr</source>
         <translation>RST收</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="193"/>
+        <location filename="../ui/QSODetailDialog.ui" line="197"/>
         <source>Mode</source>
         <translation>模式</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="211"/>
+        <location filename="../ui/QSODetailDialog.ui" line="215"/>
         <source>Time On</source>
         <translation>起始时间</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="224"/>
+        <location filename="../ui/QSODetailDialog.ui" line="228"/>
         <source>Time Off</source>
         <translation>结束时间</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="377"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1391"/>
+        <location filename="../ui/QSODetailDialog.ui" line="381"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1395"/>
         <source>Callsign</source>
         <translation>呼号</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="394"/>
+        <location filename="../ui/QSODetailDialog.ui" line="398"/>
         <source>TX: </source>
         <translation>发射: </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="413"/>
-        <location filename="../ui/QSODetailDialog.ui" line="467"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1671"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1738"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1871"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1909"/>
-        <location filename="../ui/QSODetailDialog.ui" line="2075"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="275"/>
+        <location filename="../ui/QSODetailDialog.ui" line="417"/>
+        <location filename="../ui/QSODetailDialog.ui" line="471"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1675"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1742"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1879"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1917"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2087"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="270"/>
         <source>Blank</source>
         <translation>空白</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="419"/>
+        <location filename="../ui/QSODetailDialog.ui" line="423"/>
         <source> MHz</source>
         <translation> MHz</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="451"/>
+        <location filename="../ui/QSODetailDialog.ui" line="455"/>
         <source>RX: </source>
         <translation>接收: </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="507"/>
+        <location filename="../ui/QSODetailDialog.ui" line="511"/>
         <source>Frequency</source>
         <translation>频率</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="530"/>
+        <location filename="../ui/QSODetailDialog.ui" line="534"/>
         <source>Band</source>
         <translation>波段</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="559"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1491"/>
+        <location filename="../ui/QSODetailDialog.ui" line="563"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1495"/>
         <source>QTH</source>
         <translation>QTH</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="566"/>
+        <location filename="../ui/QSODetailDialog.ui" line="570"/>
         <source>Name</source>
         <translation>姓名</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="573"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1481"/>
+        <location filename="../ui/QSODetailDialog.ui" line="577"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1485"/>
         <source>Gridsquare</source>
         <translation>网格坐标</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="602"/>
+        <location filename="../ui/QSODetailDialog.ui" line="606"/>
         <source>Comment</source>
         <translation>备注</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="645"/>
+        <location filename="../ui/QSODetailDialog.ui" line="649"/>
         <source>My Notes</source>
         <translation>我的笔记</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="704"/>
+        <location filename="../ui/QSODetailDialog.ui" line="708"/>
         <source>about:blank</source>
         <translation>about:blank</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="729"/>
+        <location filename="../ui/QSODetailDialog.ui" line="733"/>
         <source>&amp;Details</source>
         <translation>详情(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="740"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1411"/>
+        <location filename="../ui/QSODetailDialog.ui" line="744"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1415"/>
         <source>Country</source>
         <translation>国家/地区</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="747"/>
+        <location filename="../ui/QSODetailDialog.ui" line="751"/>
         <source>Cont</source>
         <translation>大洲</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="754"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1420"/>
+        <location filename="../ui/QSODetailDialog.ui" line="758"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1424"/>
         <source>ITU</source>
         <translation>ITU</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="783"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1443"/>
+        <location filename="../ui/QSODetailDialog.ui" line="787"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1447"/>
         <source>CQ</source>
         <translation>CQ</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="812"/>
+        <location filename="../ui/QSODetailDialog.ui" line="816"/>
         <source>State</source>
         <translation>省</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="838"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1501"/>
+        <location filename="../ui/QSODetailDialog.ui" line="842"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1505"/>
         <source>County</source>
         <translation>县/郡</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="864"/>
+        <location filename="../ui/QSODetailDialog.ui" line="868"/>
         <source>Age</source>
         <translation>年龄</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="911"/>
+        <location filename="../ui/QSODetailDialog.ui" line="915"/>
         <source>AF</source>
         <translation>AF</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="916"/>
+        <location filename="../ui/QSODetailDialog.ui" line="920"/>
         <source>AN</source>
         <translation>AN</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="921"/>
+        <location filename="../ui/QSODetailDialog.ui" line="925"/>
         <source>AS</source>
         <translation>AS</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="926"/>
+        <location filename="../ui/QSODetailDialog.ui" line="930"/>
         <source>EU</source>
         <translation>EU</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="931"/>
+        <location filename="../ui/QSODetailDialog.ui" line="935"/>
         <source>NA</source>
         <translation>NA</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="936"/>
+        <location filename="../ui/QSODetailDialog.ui" line="940"/>
         <source>OC</source>
         <translation>OC</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="941"/>
+        <location filename="../ui/QSODetailDialog.ui" line="945"/>
         <source>SA</source>
         <translation>SA</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="949"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1611"/>
+        <location filename="../ui/QSODetailDialog.ui" line="953"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1615"/>
         <source>VUCC</source>
         <translation>VUCC</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="959"/>
+        <location filename="../ui/QSODetailDialog.ui" line="963"/>
         <source>two or four adjacent Gridsquares, each four characters long, (ex. EN98,FM08,EM97,FM07)</source>
         <translation>两个或四个相邻的网格坐标，每个网格坐标长四个字符，(如 EN98, FM08, EM97, FM07)</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1084"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1088"/>
         <source>FISTS</source>
         <translation>FISTS</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1094"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1098"/>
         <source>SKCC</source>
         <translation>SKCC</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1101"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1105"/>
         <source>Ten-Ten</source>
         <translation>Ten-Ten</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1108"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1112"/>
         <source>UKSMG</source>
         <translation>UKSMG</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1124"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1618"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1128"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1622"/>
         <source>DOK</source>
         <translation>DOK</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1134"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1138"/>
         <source>the contacted station&apos;s DARC DOK (District Location Code) (ex. A01)</source>
         <translation>联络电台的DARC DOK (地区位置代码) (例如 A01)</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="986"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1548"/>
+        <location filename="../ui/QSODetailDialog.ui" line="990"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1552"/>
         <source>IOTA</source>
         <translation>IOTA</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1006"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1558"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1010"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1562"/>
         <source>POTA</source>
         <translation>POTA</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1016"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1568"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1020"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1572"/>
         <source>SOTA</source>
         <translation>SOTA</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1036"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1578"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1040"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1582"/>
         <source>WWFF</source>
         <translation>WWFF</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1046"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1588"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1050"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1592"/>
         <source>SIG</source>
         <translation>SIG</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1060"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1064"/>
         <source>SIG Info</source>
         <translation>SIG信息</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1141"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1145"/>
         <source>FISTS CC</source>
         <translation>FISTS CC</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1158"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1162"/>
         <source>E-Mail</source>
         <translation>电子邮件</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1178"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1182"/>
         <source>URL</source>
         <translation>URL</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1198"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1202"/>
         <source>Propagation Mode</source>
         <translation>传播模式</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1224"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1228"/>
         <source>Satellite Name</source>
         <translation>卫星名</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1247"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1251"/>
         <source>Satellite Mode</source>
         <translation>卫星模式</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1380"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1384"/>
         <source>M&amp;y Station</source>
         <translation>我的电台(&amp;Y)</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1401"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1405"/>
         <source>Operator Name</source>
         <translation>操作员姓名</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1511"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1515"/>
         <source>Operator Callsign</source>
         <translation>操作员呼号</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1635"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1639"/>
         <source>Rig</source>
         <translation>设备</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1645"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1649"/>
         <source>Antenna</source>
         <translation>天线</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1655"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1659"/>
         <source>Power</source>
         <translation>功率</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1674"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1678"/>
         <source> W</source>
         <translation> W</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2105"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2117"/>
         <source>QSLr Message</source>
         <translation>QSLr 信息</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2130"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2142"/>
         <source>QSLs Message</source>
         <translation>QSLs 信息</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2166"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2178"/>
         <source>Contest ID</source>
         <translation>竞赛标识</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1598"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1602"/>
         <source>Sig Info</source>
         <translation>SIG 信息</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1279"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1283"/>
         <source>D&amp;X Stats</source>
         <translation>D&amp;X 统计</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1291"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1295"/>
         <source>&lt;b&gt;DXCC Statistics&lt;/b&gt;</source>
         <translation>&lt;b&gt;DXCC 统计&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1338"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1342"/>
         <source>&lt;b&gt;Station Statistics&lt;/b&gt;</source>
         <translation>&lt;b&gt;电台统计&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1693"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1697"/>
         <source>&amp;QSL</source>
         <translation>&amp;QSL</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2060"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2072"/>
         <source>Sent</source>
         <translation>发出</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1792"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1799"/>
-        <location filename="../ui/QSODetailDialog.ui" line="2000"/>
-        <location filename="../ui/QSODetailDialog.ui" line="2007"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1796"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1807"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2008"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2019"/>
         <source>-</source>
         <translation>-</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1991"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1999"/>
         <source>Manage QSL Card</source>
         <translation>管理 QSL 卡片</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1827"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1835"/>
         <source>QSL Sent via</source>
         <translation>QSL 发送经由</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1892"/>
-        <location filename="../ui/QSODetailDialog.ui" line="1948"/>
-        <location filename="../ui/QSODetailDialog.ui" line="2096"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1900"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1956"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2108"/>
         <source>&lt;b&gt;Yes&lt;/b&gt; - an outgoing QSL card has been sent; the QSO has been uploaded to, and accepted by, the online service&lt;br/&gt;&lt;b&gt;No&lt;/b&gt; - do not send an outgoing QSL card; do not upload the QSO to the online service&lt;br/&gt;&lt;b&gt;Requested&lt;/b&gt; - the contacted station has requested a QSL card; the contacted station has requested the QSO be uploaded to the online service&lt;br/&gt;&lt;b&gt;Queued&lt;/b&gt; - an outgoing QSL card has been selected to be sent; a QSO has been selected to be uploaded to the online service&lt;br/&gt;</source>
         <translation>&lt;b&gt;是&lt;/b&gt; -已发出 QSL卡; QSO 已上传至在线服务&lt;br/&gt;&lt;b&gt;否&lt;/b&gt; -不发送 QSL卡;&lt;br/&gt;&lt;b&gt;已请求&lt;/b&gt; -被联系站点已请求 QSL卡;被联系站点已请求将 QSO 上传到在线服务&lt;br/&gt;&lt;b&gt;排队&lt;/b&gt;—已选择要发送的 QSL 卡;已选定一个 QSO 上载至在线服务&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2034"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2046"/>
         <source>Paper</source>
         <translation>纸质卡片</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1723"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1727"/>
         <source>Show QSL Card</source>
         <translation>显示 QSL 卡片</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1774"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1778"/>
         <source>&lt;b&gt;Yes&lt;/b&gt; - an incoming QSL card has been received; the QSO has been confirmed by the online service&lt;br/&gt;&lt;b&gt;No&lt;/b&gt; - an incoming QSL card has not been received; the QSO has not been confirmed by the online service&lt;br/&gt;&lt;b&gt;Requested&lt;/b&gt; - the logging station has requested a QSL card; the logging station has requested the QSO be uploaded to the online service&lt;br/&gt;</source>
         <translation>&lt;b&gt;是&lt;/b&gt; -已收到 QSL 卡; QSO 已被在线服务确认&lt;br/&gt;&lt;b&gt;否&lt;/b&gt; -未收到 QSL 卡;在线服务请求的QSO未得到确认&lt;br&gt;&lt;b&gt;已请求&lt;/b&gt; -日志记录站已请求 QSL卡; 日志记录站要求将QSO上传到在线服务&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1963"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1971"/>
         <source>Received</source>
         <translation>收到</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1853"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1861"/>
         <source>QSL via</source>
         <translation>QSL 通过</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2123"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2135"/>
         <source>LoTW</source>
         <translation>LoTW</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="1981"/>
+        <location filename="../ui/QSODetailDialog.ui" line="1989"/>
         <source>eQSL</source>
         <translation>eQSL</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2156"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2168"/>
         <source>&amp;Contest</source>
         <translation>比赛(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2176"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2188"/>
         <source>RcvNr</source>
         <translation>接收序号</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2190"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2202"/>
         <source>RcvExch</source>
         <translation>接收交换信息</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2204"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2216"/>
         <source>SendNr</source>
         <translation>发送序号</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2218"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2230"/>
         <source>SendExch</source>
         <translation>发送交换信息</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.ui" line="2270"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2282"/>
         <source>Member:</source>
         <translation>成员:</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="62"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2326"/>
         <source>&amp;Reset</source>
         <translation>重置(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="67"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2334"/>
         <source>&amp;Lookup</source>
         <translation>查找(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="196"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="207"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="218"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="191"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="202"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="213"/>
         <source>No</source>
         <translation>否</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="197"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="208"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="219"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="192"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="203"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="214"/>
         <source>Yes</source>
         <translation>是</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="198"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="209"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="220"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="193"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="204"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="215"/>
         <source>Requested</source>
         <translation>已请求</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="199"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="210"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="221"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="194"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="205"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="216"/>
         <source>Queued</source>
         <translation>排队中</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="200"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="211"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="222"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="195"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="206"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="217"/>
         <source>Ignored</source>
         <translation>已忽视</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="237"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="232"/>
         <source>Bureau</source>
         <translation>卡片局</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="238"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="233"/>
         <source>Direct</source>
         <translation>直邮</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="239"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="234"/>
         <source>Electronic</source>
         <translation>电子卡片</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="431"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="427"/>
         <source>Submit changes</source>
         <translation>提交更改</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="431"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="427"/>
         <source>Really submit all changes?</source>
         <translation>确认提交所有更改吗？</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="440"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="486"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="677"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="1218"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="436"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="482"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="658"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1168"/>
         <source>QLog Error</source>
         <translation>QLog 错误</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="440"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="436"/>
         <source>Cannot save all changes - internal error</source>
         <translation>无法保存所有更改 - 内部错误</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="486"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="482"/>
         <source>Cannot save all changes - try to reset all changes</source>
         <translation>无法保存所有更改 - 尝试重置所有更改</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="632"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="613"/>
         <source>QSO Detail</source>
         <translation>QSO 详情</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="632"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="613"/>
         <source>Edit QSO</source>
         <translation>编辑 QSO</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="658"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="639"/>
         <source>Downloading eQSL Image</source>
         <translation>下载 eQSL 图片</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="658"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="639"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="659"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="640"/>
         <source>eQSL Image Download</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="677"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="658"/>
         <source>eQSL Download Image failed: </source>
         <translation>下载 eQSL 图片失败: </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="865"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="846"/>
         <source>DX Callsign must not be empty</source>
         <translation>DX 呼号不能为空</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="869"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="850"/>
         <source>DX callsign has an incorrect format</source>
         <translation>DX 呼号格式不正确</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="873"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="884"/>
-        <source>TX Frequency or Band must be filled</source>
-        <translation>必须填入发射频率或波段</translation>
+        <location filename="../ui/QSODetailDialog.cpp" line="1275"/>
+        <source>Memberships</source>
+        <translation type="unfinished">会员资格</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="880"/>
-        <source>TX Band should be </source>
-        <translation>发射波段应该为 </translation>
+        <location filename="../ui/QSODetailDialog.cpp" line="1537"/>
+        <source>Some fields need your attention.&lt;p&gt;Save the changes anyway?&lt;/p&gt;</source>
+        <translation type="unfinished">部分字段需要您检查。&lt;p&gt;仍要保存更改吗？&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="891"/>
-        <source>RX Band should be </source>
-        <translation>接收波段应该为 </translation>
-    </message>
-    <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="895"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="941"/>
-        <source>DX Grid has an incorrect format</source>
-        <translation>DX 网格格式错误</translation>
-    </message>
-    <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="901"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="856"/>
         <source>Based on callsign, DXCC Country is different from the entered value - expecting </source>
         <translation>根据呼号，DXCC 国家与输入值不同 - 期望 </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="905"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="860"/>
         <source>Based on callsign, DXCC Continent is different from the entered value - expecting </source>
         <translation>根据呼号，DXCC 大洲与输入值期望不同 - 期望 </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="909"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="864"/>
         <source>Based on callsign, DXCC ITU is different from the entered value - expecting </source>
         <translation>根据呼号，DXCC ITU 与输入值不同 - 期望 </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="913"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="868"/>
         <source>Based on callsign, DXCC CQZ is different from the entered value - expecting </source>
         <translation>根据呼号，DXCC CQZ 与输入值不同 - 期望 </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="917"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="872"/>
         <source>VUCC has an incorrect format</source>
         <translation>VUCC 格式错误</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="923"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="880"/>
         <source>Based on Frequencies, Sat Mode should be </source>
         <translation>基于频率，卫星模式应该为 </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="923"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="880"/>
         <source>blank</source>
         <translation>空白</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="927"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="884"/>
         <source>Sat name must not be empty</source>
         <translation>卫星名不能为空</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="933"/>
-        <source>Own Callsign must not be empty</source>
-        <translation>自己的呼号不能为空</translation>
-    </message>
-    <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="937"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="890"/>
         <source>Own callsign has an incorrect format</source>
         <translation>自己的呼号格式错误</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="945"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="894"/>
         <source>Own VUCC Grids have an incorrect format</source>
         <translation>自己的 VUCC 网格格式错误</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="949"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="898"/>
         <source>Based on own callsign, own DXCC ITU is different from the entered value - expecting </source>
         <translation>基于自己的呼号,自己的 DXCC ITU 与输入的值不同 - 期望 </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="953"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="902"/>
         <source>Based on own callsign, own DXCC CQZ is different from the entered value - expecting </source>
         <translation>基于自己的呼号,自己的 DXCC CQ分区 与输入的值不同 - 期望 </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="957"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="906"/>
         <source>Based on own callsign, own DXCC Country is different from the entered value - expecting </source>
         <translation>基于自己的呼号,自己的 DXCC 国家/地区与输入的值不同 - 期望 </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="976"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="925"/>
         <source>Based on SOTA Summit, QTH does not match SOTA Summit Name - expecting </source>
         <translation>基于 SOTA 山峰，QTH 不匹配 SOTA 山峰名称 - 期待 </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="985"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="934"/>
         <source>Based on SOTA Summit, Grid does not match SOTA Grid - expecting </source>
         <translation>基于 SOTA 山峰，网格坐标不匹配 SOTA 山峰名称 - 期待 </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="991"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="940"/>
         <source>Based on POTA record, QTH does not match POTA Name - expecting </source>
         <translation>基于 POTA 记录，QTH 不匹配 POTA 名称 - 期待 </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1000"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="949"/>
         <source>Based on POTA record, Grid does not match POTA Grid - expecting </source>
         <translation>基于 POTA 记录，网格坐标不匹配 POTA 名称 - 期待 </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1019"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="968"/>
         <source>Based on SOTA Summit, my QTH does not match SOTA Summit Name - expecting </source>
         <translation>基于 SOTA 山峰，我的 QTH 不匹配 SOTA 山峰名称 - 期待 </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1028"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="977"/>
         <source>Based on SOTA Summit, my Grid does not match SOTA Grid - expecting </source>
         <translation>基于 SOTA 山峰，我的网格坐标不匹配 SOTA 山峰名称 - 期待 </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1034"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="983"/>
         <source>Based on POTA record, my QTH does not match POTA Name - expecting </source>
         <translation>基于 POTA 记录，我的 QTH 不匹配 POTA 名称 - 期待 </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1043"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="992"/>
         <source>Based on POTA record, my Grid does not match POTA Grid - expecting </source>
         <translation>基于 POTA 记录，我的网格坐标不匹配 POTA 名称 - 期待 </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1048"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="997"/>
         <source>LoTW Sent Status to &lt;b&gt;No&lt;/b&gt; does not make any sense if QSL Sent Date is set. Set Date to 1.1.1900 to leave the date field blank</source>
         <translation>如果已经设置了 QSL 发送日期, LoTW 发送状态设为&lt;b&gt;否&lt;/b&gt; 没有任何意义。设置日期为 1.1.1900 以让日期字段为空</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1056"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1005"/>
         <source>Date should be present for LoTW Sent Status &lt;b&gt;Yes&lt;/b&gt;</source>
         <translation>需要为 LoTW 发送状态 提供日期。&lt;b&gt;是&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1061"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1010"/>
         <source>eQSL Sent Status to &lt;b&gt;No&lt;/b&gt; does not make any sense if QSL Sent Date is set. Set Date to 1.1.1900 to leave the date field blank</source>
         <translation>如果已经设置了 QSL 发送日期, eQSL 发送状态设为&lt;b&gt;否&lt;/b&gt; 没有任何意义。设置日期为 1.1.1900 以让日期字段为空</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1069"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1018"/>
         <source>Date should be present for eQSL Sent Status &lt;b&gt;Yes&lt;/b&gt;</source>
         <translation>需要为 eQSL 发送状态提供日期 &lt;b&gt;是&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1074"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1023"/>
         <source>Paper Sent Status to &lt;b&gt;No&lt;/b&gt; does not make any sense if QSL Sent Date is set. Set Date to 1.1.1900 to leave the date field blank</source>
         <translation>如果已经设置了 QSL 发送日期, 纸质卡片发送状态设为&lt;b&gt;否&lt;/b&gt; 没有任何意义。设置日期为 1.1.1900 以让日期字段为空</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1082"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1031"/>
         <source>Date should be present for Paper Sent Status &lt;b&gt;Yes&lt;/b&gt;</source>
         <translation>需要为纸质卡片发送状态提供日期 &lt;b&gt;是&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1218"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1168"/>
         <source>Callbook error: </source>
         <translation>电台黄页错误: </translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1325"/>
-        <source>Member</source>
-        <translation>成员</translation>
-    </message>
-    <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1366"/>
-        <location filename="../ui/QSODetailDialog.cpp" line="1371"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1316"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1321"/>
         <source>&lt;b&gt;Warning: &lt;/b&gt;</source>
         <translation>&lt;b&gt;警告：&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1579"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1537"/>
         <source>Validation</source>
         <translation>验证</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1579"/>
-        <source>Yellow marked fields are invalid.&lt;p&gt;Nevertheless, save the changes?&lt;/p&gt;</source>
-        <translation>黄色标记的字段无效。&lt;p&gt;依然保存更改?&lt;/p&gt;</translation>
-    </message>
-    <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1631"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1589"/>
         <source>DXCC Statistics</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1653"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1611"/>
         <source>&amp;Save</source>
         <translation>保存(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../ui/QSODetailDialog.cpp" line="1654"/>
+        <location filename="../ui/QSODetailDialog.ui" line="2321"/>
+        <location filename="../ui/QSODetailDialog.cpp" line="1612"/>
         <source>&amp;Edit</source>
         <translation>编辑(&amp;E)</translation>
+    </message>
+</context>
+<context>
+    <name>QSODuplicateRule</name>
+    <message>
+        <location filename="../validationEngine/rules/QSODuplicateRule.cpp" line="16"/>
+        <source>Possible duplicates</source>
+        <translation type="unfinished">疑似重复记录</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSODuplicateRule.cpp" line="17"/>
+        <source>Find matching callsigns, start times to the second, bands, modes, submodes and satellites. Repeated contacts at different times are allowed.</source>
+        <translation type="unfinished">查找呼号、精确到秒的开始时间、波段、工作模式、子模式和卫星均相同的记录。允许在不同时间重复通联。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSODuplicateRule.cpp" line="91"/>
+        <location filename="../validationEngine/rules/QSODuplicateRule.cpp" line="103"/>
+        <location filename="../validationEngine/rules/QSODuplicateRule.cpp" line="115"/>
+        <source>Cannot check for duplicate QSOs.</source>
+        <translation type="unfinished">无法检查重复 QSO。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSODuplicateRule.cpp" line="127"/>
+        <source>Another QSO has the same callsign, start time, band, mode, submode and satellite.</source>
+        <translation type="unfinished">另一条 QSO 的呼号、开始时间、波段、工作模式、子模式和卫星均与此记录相同。</translation>
+    </message>
+</context>
+<context>
+    <name>QSOEnumValuesRule</name>
+    <message>
+        <location filename="../validationEngine/rules/QSOEnumValuesRule.cpp" line="12"/>
+        <source>Unknown references</source>
+        <translation type="unfinished">未知编号</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOEnumValuesRule.cpp" line="12"/>
+        <source>Invalid field values</source>
+        <translation type="unfinished">无效字段值</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOEnumValuesRule.cpp" line="13"/>
+        <source>Check POTA, SOTA, WWFF and IOTA references against the local catalogs. Historical references may be missing.</source>
+        <translation type="unfinished">对照本地目录检查 POTA、SOTA、WWFF 和 IOTA 编号。目录可能未收录历史编号。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOEnumValuesRule.cpp" line="14"/>
+        <source>Check that QSO field values belong to their supported lists, including historical values.</source>
+        <translation type="unfinished">检查 QSO 字段值是否在支持的取值列表中，包括历史取值。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOEnumValuesRule.cpp" line="98"/>
+        <source>%1: %2</source>
+        <translation type="unfinished">%1: %2</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOEnumValuesRule.cpp" line="114"/>
+        <source>These references were not found in the local catalogs. A historical reference may still be correct. Review the values before changing them.
+%1</source>
+        <translation type="unfinished">本地目录中未找到这些编号。历史编号仍可能有效。请先核实，再修改。
+%1</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOEnumValuesRule.cpp" line="115"/>
+        <source>The marked fields contain unsupported values. Choose the correct values from the lists. Review any related dates or satellite details before saving.</source>
+        <translation type="unfinished">标记的字段含有不支持的值。请从列表中选择正确的值，并在保存前核实相关日期或卫星详情。</translation>
     </message>
 </context>
 <context>
@@ -15159,63 +15610,68 @@ This week and This month run through today.</source>
         <translation>QSO过滤器详情</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.ui" line="28"/>
+        <location filename="../ui/QSOFilterDetail.ui" line="41"/>
+        <source>Filter Parameters</source>
+        <translation type="unfinished">筛选参数</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOFilterDetail.ui" line="53"/>
         <source>Filter Name:</source>
         <translation>过滤器名称:</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.ui" line="35"/>
+        <location filename="../ui/QSOFilterDetail.ui" line="60"/>
         <source>Find QSO which match</source>
         <translation>查找QSO符合</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.ui" line="56"/>
+        <location filename="../ui/QSOFilterDetail.ui" line="81"/>
         <source>All the following conditions</source>
         <translation>所有以下条件</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.ui" line="61"/>
+        <location filename="../ui/QSOFilterDetail.ui" line="86"/>
         <source>Any of the following conditions</source>
         <translation>任意以下条件</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.ui" line="119"/>
+        <location filename="../ui/QSOFilterDetail.ui" line="144"/>
         <source>Add Condition</source>
         <translation>添加条件</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.ui" line="140"/>
+        <location filename="../ui/QSOFilterDetail.ui" line="165"/>
         <source>The end of the period must not be before its start.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.cpp" line="56"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="58"/>
         <source>Enter a new name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.cpp" line="67"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="71"/>
         <source>Filter Parameters: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.cpp" line="311"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="320"/>
         <source>All conditions must match</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.cpp" line="312"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="321"/>
         <source>Any condition must match</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.cpp" line="417"/>
-        <location filename="../ui/QSOFilterDetail.cpp" line="443"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="426"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="452"/>
         <source>Blank</source>
         <translation>空白</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.cpp" line="475"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="484"/>
         <source>Must not be empty</source>
         <translation>不能为空</translation>
     </message>
@@ -15322,6 +15778,1321 @@ This week and This month run through today.</source>
     </message>
 </context>
 <context>
+    <name>QSOFrequencyRule</name>
+    <message>
+        <location filename="../validationEngine/rules/QSOFrequencyRule.cpp" line="14"/>
+        <source>Frequency and band</source>
+        <translation type="unfinished">频率与波段</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOFrequencyRule.cpp" line="15"/>
+        <source>Check transmit and receive frequencies against their recorded bands. A band without a frequency is allowed.</source>
+        <translation type="unfinished">检查发射和接收频率是否属于记录的波段。允许只填写波段而不填写频率。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOFrequencyRule.cpp" line="40"/>
+        <source>RX frequency</source>
+        <translation type="unfinished">接收频率</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOFrequencyRule.cpp" line="40"/>
+        <source>TX frequency</source>
+        <translation type="unfinished">发射频率</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOFrequencyRule.cpp" line="49"/>
+        <source>Enter a TX frequency or band.</source>
+        <translation type="unfinished">请输入发射频率或波段。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOFrequencyRule.cpp" line="56"/>
+        <source>The %1 is invalid.</source>
+        <translation type="unfinished">%1无效。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOFrequencyRule.cpp" line="78"/>
+        <source>The %1 %2 MHz is outside the listed bands.</source>
+        <translation type="unfinished">%1 %2 MHz 不在所列波段内。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOFrequencyRule.cpp" line="82"/>
+        <source>The %1 %2 MHz belongs to %3; the recorded band is %4.</source>
+        <translation type="unfinished">%1 %2 MHz 属于 %3；记录的波段为 %4。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOFrequencyRule.cpp" line="83"/>
+        <source>empty</source>
+        <translation type="unfinished">空</translation>
+    </message>
+</context>
+<context>
+    <name>QSOGridsquareRule</name>
+    <message>
+        <location filename="../validationEngine/rules/QSOGridsquareRule.cpp" line="13"/>
+        <source>Gridsquares</source>
+        <translation type="unfinished">网格定位码</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOGridsquareRule.cpp" line="14"/>
+        <source>Check Grids (2, 4, 6 or 8 characters) and VUCC lists (two or four grids, each with 4 or 6 characters). Empty values are allowed.</source>
+        <translation type="unfinished">检查网格定位码 (2、4、6 或 8 个字符) 和 VUCC 列表 (两个或四个网格定位码，每个为 4 或 6 个字符)。允许留空。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOGridsquareRule.cpp" line="71"/>
+        <source>Enter a valid grid with 2, 4, 6 or 8 characters, or leave the value empty. For longer grids, the additional characters belong in the separate extended locator field.</source>
+        <translation type="unfinished">请输入有效的 2、4、6 或 8 字符网格定位码，或留空。更长定位码的后续字符应填入单独的扩展定位码字段。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOGridsquareRule.cpp" line="74"/>
+        <source>Enter two or four comma-separated VUCC grids, each with 4 or 6 characters, or leave the value empty.</source>
+        <translation type="unfinished">请输入两个或四个以逗号分隔的 VUCC 网格定位码，每个为 4 或 6 个字符，或留空。</translation>
+    </message>
+</context>
+<context>
+    <name>QSOInvalidCharactersRule</name>
+    <message>
+        <location filename="../validationEngine/rules/QSOInvalidCharactersRule.cpp" line="14"/>
+        <source>Invalid characters</source>
+        <translation type="unfinished">无效字符</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOInvalidCharactersRule.cpp" line="15"/>
+        <source>Find invalid characters in QSO text fields. Checking never changes the logbook.</source>
+        <translation type="unfinished">查找 QSO 文本字段中的无效字符。检查不会修改通联日志。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOInvalidCharactersRule.cpp" line="76"/>
+        <source>Invalid characters: %1. Affected fields: %2.
+Replace the marked characters with spaces, then review or edit the new values before saving. All other text is preserved.</source>
+        <translation type="unfinished">无效字符：%1。受影响的字段：%2。
+请将标记的字符替换为空格，然后在保存前核实或编辑新值。其他文本均保持不变。</translation>
+    </message>
+</context>
+<context>
+    <name>QSOModeSubmodeRule</name>
+    <message>
+        <location filename="../validationEngine/rules/QSOModeSubmodeRule.cpp" line="13"/>
+        <source>Mode and submode</source>
+        <translation type="unfinished">工作模式与子模式</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOModeSubmodeRule.cpp" line="14"/>
+        <source>Check that the mode and optional submode form a valid pair according to ADIF. Historical import-only mode names need conversion to their mode/submode pair.</source>
+        <translation type="unfinished">根据 ADIF 检查工作模式与可选子模式的组合是否有效。仅供导入使用的历史模式名称需要转换为对应的工作模式与子模式组合。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOModeSubmodeRule.cpp" line="45"/>
+        <source>%1 is a submode of %2. Choose the mode and submode separately.</source>
+        <translation type="unfinished">%1 是 %2 的子模式。请分别选择工作模式和子模式。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOModeSubmodeRule.cpp" line="47"/>
+        <source>Choose a mode.</source>
+        <translation type="unfinished">请选择工作模式。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOModeSubmodeRule.cpp" line="47"/>
+        <source>The mode %1 is not recognized.</source>
+        <translation type="unfinished">无法识别工作模式 %1。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOModeSubmodeRule.cpp" line="54"/>
+        <source>The submode %1 is not recognized.</source>
+        <translation type="unfinished">无法识别子模式 %1。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOModeSubmodeRule.cpp" line="56"/>
+        <source>The submode %1 belongs to %2, not %3.</source>
+        <translation type="unfinished">子模式 %1 属于 %2，而非 %3。</translation>
+    </message>
+</context>
+<context>
+    <name>QSOSatelliteRule</name>
+    <message>
+        <location filename="../validationEngine/rules/QSOSatelliteRule.cpp" line="12"/>
+        <source>Satellite data</source>
+        <translation type="unfinished">卫星数据</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOSatelliteRule.cpp" line="13"/>
+        <source>Check that recorded satellite details use satellite propagation. Missing satellite details are allowed.</source>
+        <translation type="unfinished">检查填写了卫星信息的记录是否使用卫星传播方式。允许不填写卫星信息。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOSatelliteRule.cpp" line="41"/>
+        <source>Satellite details are recorded without satellite propagation. Review the propagation mode, satellite name and satellite mode.</source>
+        <translation type="unfinished">记录了卫星信息，但未使用卫星传播方式。请核实传播方式、卫星名称和卫星工作模式。</translation>
+    </message>
+</context>
+<context>
+    <name>QSOStationCallsignRule</name>
+    <message>
+        <location filename="../validationEngine/rules/QSOStationCallsignRule.cpp" line="13"/>
+        <source>Station identification</source>
+        <translation type="unfinished">电台标识</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOStationCallsignRule.cpp" line="14"/>
+        <source>Check that the station callsign or the operator&apos;s callsign is recorded and that all supplied callsigns have a valid format.</source>
+        <translation type="unfinished">检查是否填写了电台呼号或操作员呼号，以及所有已填呼号的格式是否有效。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOStationCallsignRule.cpp" line="57"/>
+        <source>Enter the station callsign or the operator&apos;s callsign. When the station callsign is missing, ADIF uses the operator&apos;s callsign for the station.</source>
+        <translation type="unfinished">请输入电台呼号或操作员呼号。未填写电台呼号时，ADIF 使用操作员呼号作为电台呼号。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOStationCallsignRule.cpp" line="60"/>
+        <source>The affected fields do not contain valid callsigns.</source>
+        <translation type="unfinished">受影响字段中的呼号无效。</translation>
+    </message>
+</context>
+<context>
+    <name>QSOTimeRule</name>
+    <message>
+        <location filename="../validationEngine/rules/QSOTimeRule.cpp" line="13"/>
+        <source>Time order</source>
+        <translation type="unfinished">时间顺序</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOTimeRule.cpp" line="14"/>
+        <source>Check that the QSO has a valid start and does not end before it starts. An empty end time is allowed.</source>
+        <translation type="unfinished">检查 QSO 的开始时间是否有效，并确保结束时间不早于开始时间。结束时间可以留空。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOTimeRule.cpp" line="38"/>
+        <source>The start time is missing or invalid.</source>
+        <translation type="unfinished">开始时间缺失或无效。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOTimeRule.cpp" line="41"/>
+        <source>The end time is invalid.</source>
+        <translation type="unfinished">结束时间无效。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/rules/QSOTimeRule.cpp" line="43"/>
+        <source>The QSO ends before it starts.</source>
+        <translation type="unfinished">QSO 的结束时间早于开始时间。</translation>
+    </message>
+</context>
+<context>
+    <name>QSOValidationCardDelegate</name>
+    <message>
+        <location filename="../ui/component/QSOValidationQueueView.cpp" line="101"/>
+        <source>%1 · %2</source>
+        <translation type="unfinished">%1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../ui/component/QSOValidationQueueView.cpp" line="109"/>
+        <source>Review findings</source>
+        <translation type="unfinished">核实检查结果</translation>
+    </message>
+    <message>
+        <location filename="../ui/component/QSOValidationQueueView.cpp" line="110"/>
+        <source>Unsaved changes</source>
+        <translation type="unfinished">未保存的更改</translation>
+    </message>
+    <message>
+        <location filename="../ui/component/QSOValidationQueueView.cpp" line="111"/>
+        <source>%1 + %2 more</source>
+        <translation type="unfinished">%1 + 另外 %2 项</translation>
+    </message>
+</context>
+<context>
+    <name>QSOValidationChangesDialog</name>
+    <message>
+        <location filename="../ui/QSOValidationChangesDialog.ui" line="14"/>
+        <source>Review shared changes</source>
+        <translation type="unfinished">核实批量更改</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationChangesDialog.ui" line="23"/>
+        <source>Review changes before saving.</source>
+        <translation type="unfinished">保存前请核实更改。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationChangesDialog.ui" line="67"/>
+        <source>Changes are saved in short batches. If saving is stopped or fails, completed batches remain saved and the remaining edits are kept.</source>
+        <translation type="unfinished">更改将分成小批次保存。如果保存中止或失败，已完成的批次仍保持已保存状态，其余编辑也会保留。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationChangesDialog.cpp" line="17"/>
+        <source>%1 QSO(s) will be changed. Review the current and new values before saving.</source>
+        <translation type="unfinished">将更改 %1 条 QSO。保存前请核实当前值和新值。</translation>
+    </message>
+</context>
+<context>
+    <name>QSOValidationChangesModel</name>
+    <message>
+        <location filename="../models/QSOValidationChangesModel.cpp" line="44"/>
+        <source>#%1 · %2 · %3 · %4 · %5</source>
+        <translation type="unfinished">#%1 · %2 · %3 · %4 · %5</translation>
+    </message>
+    <message>
+        <location filename="../models/QSOValidationChangesModel.cpp" line="64"/>
+        <source>QSO</source>
+        <translation type="unfinished">QSO</translation>
+    </message>
+    <message>
+        <location filename="../models/QSOValidationChangesModel.cpp" line="65"/>
+        <source>Field</source>
+        <translation type="unfinished">字段</translation>
+    </message>
+    <message>
+        <location filename="../models/QSOValidationChangesModel.cpp" line="66"/>
+        <source>Current value</source>
+        <translation type="unfinished">当前值</translation>
+    </message>
+    <message>
+        <location filename="../models/QSOValidationChangesModel.cpp" line="67"/>
+        <source>New value</source>
+        <translation type="unfinished">新值</translation>
+    </message>
+</context>
+<context>
+    <name>QSOValidationDialog</name>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="20"/>
+        <source>Check Logbook</source>
+        <translation type="unfinished">检查通联日志</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="23"/>
+        <source>QWidget#fieldsPage, QWidget#duplicatePage, QWidget#editorHost, QWidget#comparisonContainer { background: transparent; }
+QPlainTextEdit#originalValue { border: 0; background: transparent; }
+QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparent; }</source>
+        <translation type="unfinished">QWidget#fieldsPage, QWidget#duplicatePage, QWidget#editorHost, QWidget#comparisonContainer { background: transparent; }
+QPlainTextEdit#originalValue { border: 0; background: transparent; }
+QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparent; }</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="54"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="860"/>
+        <source>Start a check to find records that need your attention.</source>
+        <translation type="unfinished">开始检查，查找需要处理的记录。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="80"/>
+        <source>Choose which rules are checked</source>
+        <translation type="unfinished">选择要启用的检查规则</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="83"/>
+        <source>Rules</source>
+        <translation type="unfinished">规则</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="153"/>
+        <location filename="../ui/QSOValidationDialog.ui" line="183"/>
+        <location filename="../ui/QSOValidationDialog.ui" line="219"/>
+        <source>0</source>
+        <translation type="unfinished">0</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="163"/>
+        <source>Checked QSOs</source>
+        <translation type="unfinished">已检查的 QSO</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="196"/>
+        <source>QSOs to review</source>
+        <translation type="unfinished">待核实的 QSO</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="232"/>
+        <source>Issues</source>
+        <translation type="unfinished">问题</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="277"/>
+        <source>Search callsign…</source>
+        <translation type="unfinished">搜索呼号…</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="287"/>
+        <source>Severity filter</source>
+        <translation type="unfinished">按严重程度筛选</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="297"/>
+        <source>All severities</source>
+        <translation type="unfinished">所有严重程度</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="302"/>
+        <source>Errors</source>
+        <translation type="unfinished">错误</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="307"/>
+        <source>Warnings</source>
+        <translation type="unfinished">警告</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="312"/>
+        <source>Information</source>
+        <translation type="unfinished">提示</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="324"/>
+        <source>No check has been run.</source>
+        <translation type="unfinished">尚未运行检查。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="334"/>
+        <source>Sort by:</source>
+        <translation type="unfinished">排序方式：</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="344"/>
+        <location filename="../ui/QSOValidationDialog.ui" line="347"/>
+        <source>Sort QSOs</source>
+        <translation type="unfinished">QSO 排序</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="357"/>
+        <source>Severity</source>
+        <translation type="unfinished">严重程度</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="362"/>
+        <source>Newest first</source>
+        <translation type="unfinished">最新优先</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="367"/>
+        <source>Callsign</source>
+        <translation type="unfinished">呼号</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="383"/>
+        <source>Select a QSO to review its findings. Use Ctrl or Shift to select several QSOs for shared changes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="386"/>
+        <source>QSOs requiring review</source>
+        <translation type="unfinished">需要核实的 QSO</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="389"/>
+        <source>QListView { background: transparent; outline: 0; }</source>
+        <translation type="unfinished">QListView { background: transparent; outline: 0; }</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="470"/>
+        <source>Discard</source>
+        <translation type="unfinished">放弃</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="499"/>
+        <source>Save</source>
+        <translation type="unfinished">保存</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="549"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="869"/>
+        <source>Start Check</source>
+        <translation type="unfinished">开始检查</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="578"/>
+        <source>Stop</source>
+        <translation type="unfinished">停止</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.ui" line="608"/>
+        <source>Close</source>
+        <translation type="unfinished">关闭</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="34"/>
+        <source>Wavelog Upload Status</source>
+        <translation type="unfinished">Wavelog 上传状态</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="35"/>
+        <source>Wavelog Upload Date</source>
+        <translation type="unfinished">Wavelog 上传日期</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="290"/>
+        <source>Select a QSO to review its findings.</source>
+        <translation type="unfinished">选择一条 QSO 以核实检查结果。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="401"/>
+        <source>Start a check, then select a QSO to review its findings.</source>
+        <translation type="unfinished">开始检查，然后选择一条 QSO 以核实检查结果。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="403"/>
+        <source>The check could not finish. Run the check again to review the logbook.</source>
+        <translation type="unfinished">检查未能完成。请重新运行检查以核实通联日志。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="405"/>
+        <source>The check was stopped. Run it again to review the whole logbook.</source>
+        <translation type="unfinished">检查已停止。请重新运行，以核实整个通联日志。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="407"/>
+        <source>No issues found with the enabled rules.</source>
+        <translation type="unfinished">按已启用的规则检查，未发现问题。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="409"/>
+        <source>No QSOs to review with this filter.</source>
+        <translation type="unfinished">当前筛选条件下没有待核实的 QSO。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="411"/>
+        <source>Select a QSO to review.</source>
+        <translation type="unfinished">选择一条 QSO 进行核实。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="415"/>
+        <source>This QSO has no remaining findings. Review or discard its unsaved edits before continuing.</source>
+        <translation type="unfinished">此 QSO 已无待处理的检查结果。继续前请核实或放弃尚未保存的编辑。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="502"/>
+        <source>Save or discard edits to these QSOs before marking a duplicate for deletion.</source>
+        <translation type="unfinished">将重复记录标记为待删除前，请先保存或放弃对这些 QSO 的编辑。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="511"/>
+        <source>Wait for the full comparison before marking a QSO for deletion.</source>
+        <translation type="unfinished">请等待完整比对结束后，再将 QSO 标记为待删除。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="660"/>
+        <source>Save changes</source>
+        <translation type="unfinished">保存更改</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="661"/>
+        <source>Permanently delete %1 selected QSO(s)? At least one QSO in each duplicate group will be kept.</source>
+        <translation type="unfinished">永久删除选中的 %1 条 QSO？每组重复记录中至少会保留一条 QSO。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="699"/>
+        <source>The values already match the logbook; no changes were needed.</source>
+        <translation type="unfinished">这些值已与通联日志一致，无需更改。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="849"/>
+        <source>%1 of %2 QSOs checked. You can close this window; the check will continue.</source>
+        <translation type="unfinished">已检查 %1 条 QSO，共 %2 条。可以关闭此窗口，检查仍会继续。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="850"/>
+        <source>Preparing, saving or checking your changes…</source>
+        <translation type="unfinished">正在准备、保存或检查更改…</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="856"/>
+        <source>Check stopped · %1 QSOs checked. Results are incomplete.</source>
+        <translation type="unfinished">检查已停止 · 已检查 %1 条 QSO。结果不完整。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="863"/>
+        <source>Logbook changed</source>
+        <translation type="unfinished">通联日志已更改</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="863"/>
+        <source>%1 · Logbook changed</source>
+        <translation type="unfinished">%1 · 通联日志已更改</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="869"/>
+        <source>Check Again</source>
+        <translation type="unfinished">重新检查</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="871"/>
+        <source>Save or discard all edits before starting another check.</source>
+        <translation type="unfinished">开始新的检查前，请先保存或放弃所有编辑。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="877"/>
+        <source>%1 of %2 QSOs</source>
+        <translation type="unfinished">%1 条 QSO，共 %2 条</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="878"/>
+        <source>%1 of %2 QSOs · %3 unsaved</source>
+        <translation type="unfinished">%1 条 QSO，共 %2 条 · %3 条未保存</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="936"/>
+        <source>Save &amp;&amp; Validate selected edits</source>
+        <translation type="unfinished">保存 &amp;&amp; 验证所选编辑</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="937"/>
+        <source>Discard selected edits</source>
+        <translation type="unfinished">放弃所选编辑</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="940"/>
+        <source>Use these edits for selected QSOs</source>
+        <translation type="unfinished">将这些编辑应用于所选 QSO</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="979"/>
+        <source>Save or discard other selected QSO edits before applying a shared value.</source>
+        <translation type="unfinished">批量应用同一值前，请先保存或放弃对其他所选 QSO 的编辑。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="997"/>
+        <source>The selected QSOs do not all have the same affected fields.</source>
+        <translation type="unfinished">所选 QSO 受影响的字段不完全相同。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="1017"/>
+        <source>Review station details individually when the selected QSOs use different resulting station callsigns.</source>
+        <translation type="unfinished">如果所选 QSO 最终使用的电台呼号不同，请逐条核实电台信息。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="1025"/>
+        <source>Review this station&apos;s country and zones individually; they could not be determined automatically.</source>
+        <translation type="unfinished">无法自动确定此电台的国家和分区，请单独核实。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="1056"/>
+        <source>Unsaved changes</source>
+        <translation type="unfinished">未保存的更改</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationDialog.cpp" line="1057"/>
+        <source>Discard unsaved edits and deletion marks for %1 QSO(s) and close?</source>
+        <translation type="unfinished">放弃 %1 条 QSO 的未保存编辑和删除标记并关闭？</translation>
+    </message>
+</context>
+<context>
+    <name>QSOValidationEngine</name>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="194"/>
+        <source>Enable at least one rule before starting the check.</source>
+        <translation type="unfinished">开始检查前，请至少启用一条规则。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="265"/>
+        <source>Cannot verify the current QSO values.</source>
+        <translation type="unfinished">无法核验 QSO 的当前值。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="267"/>
+        <source>A QSO has changed or was removed. This batch was not saved. Discard the affected edits and run another check to reload current values.</source>
+        <translation type="unfinished">有 QSO 已被更改或删除。本批次未保存。请放弃受影响的编辑，然后重新检查以加载当前值。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="274"/>
+        <source>Cannot verify the QSO to keep.</source>
+        <translation type="unfinished">无法核验要保留的 QSO。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="277"/>
+        <source>The QSO to keep changed or was removed. The current batch was not saved.</source>
+        <translation type="unfinished">要保留的 QSO 已被更改或删除。当前批次未保存。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="281"/>
+        <source>Cannot prepare the duplicate deletion.</source>
+        <translation type="unfinished">无法准备删除重复记录。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="284"/>
+        <source>Cannot delete the duplicate QSO.</source>
+        <translation type="unfinished">无法删除重复的 QSO。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="311"/>
+        <source>Cannot save the current batch of changes.</source>
+        <translation type="unfinished">无法保存当前批次的更改。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="316"/>
+        <source>Cannot prepare the Wavelog status update.</source>
+        <translation type="unfinished">无法准备更新 Wavelog 状态。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="321"/>
+        <source>Cannot save the Wavelog status. This batch was not saved.</source>
+        <translation type="unfinished">无法保存 Wavelog 状态。本批次未保存。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="324"/>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="339"/>
+        <source>Cannot read the updated QSO.</source>
+        <translation type="unfinished">无法读取更新后的 QSO。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="337"/>
+        <source>Cannot save the selected upload statuses.</source>
+        <translation type="unfinished">无法保存所选上传状态。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="356"/>
+        <source>The remaining changes were cancelled.</source>
+        <translation type="unfinished">其余更改已取消。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="369"/>
+        <source>The logbook is busy. Try applying the remaining changes again.</source>
+        <translation type="unfinished">通联日志正忙。请重试应用其余更改。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="389"/>
+        <source>Cannot commit the current batch of changes.</source>
+        <translation type="unfinished">无法提交当前批次的更改。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="432"/>
+        <source>%1 QSO(s) updated; %2 deleted.</source>
+        <translation type="unfinished">已更新 %1 条 QSO；已删除 %2 条。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="433"/>
+        <source>%1 QSO(s) updated; %2 deleted; %3 remain unsaved. %4</source>
+        <translation type="unfinished">已更新 %1 条 QSO；已删除 %2 条；还有 %3 条未保存。%4</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="562"/>
+        <source>Error</source>
+        <translation type="unfinished">错误</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="563"/>
+        <source>Warning</source>
+        <translation type="unfinished">告警</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationEngine.cpp" line="564"/>
+        <source>Information</source>
+        <translation type="unfinished">提示</translation>
+    </message>
+</context>
+<context>
+    <name>QSOValidationFrequencyEditor</name>
+    <message>
+        <location filename="../ui/QSOValidationFrequencyEditor.ui" line="12"/>
+        <source> MHz</source>
+        <translation type="unfinished"> MHz</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationFrequencyEditor.ui" line="15"/>
+        <source>Empty</source>
+        <translation type="unfinished">空</translation>
+    </message>
+</context>
+<context>
+    <name>QSOValidationInspector</name>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="71"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="93"/>
+        <source>Select a QSO to review its findings.</source>
+        <translation type="unfinished">选择一条 QSO 以核实检查结果。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="191"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="194"/>
+        <source>Previous issue</source>
+        <translation type="unfinished">上一个问题</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="210"/>
+        <source>Issue</source>
+        <translation type="unfinished">问题</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="220"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="223"/>
+        <source>Next issue</source>
+        <translation type="unfinished">下一个问题</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="312"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="190"/>
+        <source>Finding</source>
+        <translation type="unfinished">检查结果</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="338"/>
+        <source>Warning</source>
+        <translation type="unfinished">告警</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="350"/>
+        <source>Review the affected values below.</source>
+        <translation type="unfinished">请核实下方受影响的值。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="366"/>
+        <source>Replace invalid characters</source>
+        <translation type="unfinished">替换无效字符</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="369"/>
+        <source>Replace each invalid character with a space, keeping all other text unchanged. Review the new values, then use Save &amp; Validate.</source>
+        <translation type="unfinished">将每个无效字符替换为空格，其他文本保持不变。核实新值后，使用“保存 &amp; 验证”。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="416"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="476"/>
+        <source>Original value</source>
+        <translation type="unfinished">原值</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="429"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="488"/>
+        <source>New value</source>
+        <translation type="unfinished">新值</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="506"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="530"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="554"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="602"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="647"/>
+        <source>—</source>
+        <translation type="unfinished">—</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="579"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="624"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="669"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="377"/>
+        <source>Manually edited</source>
+        <translation type="unfinished">已手动编辑</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="617"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="662"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="450"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="451"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="588"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="638"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="671"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="695"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="839"/>
+        <source>Empty</source>
+        <translation type="unfinished">空</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="693"/>
+        <source>Review the station details before saving.</source>
+        <translation type="unfinished">保存前请核实电台信息。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="742"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="827"/>
+        <source>Compared QSO</source>
+        <translation type="unfinished">用于比对的 QSO</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="755"/>
+        <source>Review the compared QSO in the queue</source>
+        <translation type="unfinished">在队列中核实用于比对的 QSO</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="758"/>
+        <source>Go to QSO</source>
+        <translation type="unfinished">转到 QSO</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="773"/>
+        <source>Differences</source>
+        <translation type="unfinished">差异</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="780"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="913"/>
+        <source>Loading QSO details…</source>
+        <translation type="unfinished">正在加载 QSO 详情…</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="814"/>
+        <source>This QSO</source>
+        <translation type="unfinished">此 QSO</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="834"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="844"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="984"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="985"/>
+        <source>Mark for deletion</source>
+        <translation type="unfinished">标记为待删除</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="857"/>
+        <source>Nothing is deleted until you save and confirm. At least one QSO is kept.</source>
+        <translation type="unfinished">保存并确认后才会删除。至少保留一条 QSO。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="111"/>
+        <source>#%1 · %2 · %3 · %4</source>
+        <translation type="unfinished">#%1 · %2 · %3 · %4</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="227"/>
+        <source>QSO #%1</source>
+        <translation type="unfinished">QSO #%1</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="228"/>
+        <source>%1 · %2</source>
+        <translation type="unfinished">%1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="241"/>
+        <source>Review the station details before saving. You can adjust the suggested values.</source>
+        <translation type="unfinished">保存前请核对电台信息。您可以调整建议值。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="287"/>
+        <source>Updated when the SOTA reference changes.</source>
+        <translation type="unfinished">随 SOTA 编号的更改而更新。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="288"/>
+        <source>Related value · unchanged</source>
+        <translation type="unfinished">关联值 · 未更改</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="317"/>
+        <source>The country list could not be loaded.</source>
+        <translation type="unfinished">无法加载国家/地区列表。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="329"/>
+        <source>Unknown DXCC (%1)</source>
+        <translation type="unfinished">未知 DXCC 实体 (%1)</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="377"/>
+        <source>Suggested</source>
+        <translation type="unfinished">建议值</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="426"/>
+        <source>Suggested from %1. Review the country and zones before saving.</source>
+        <translation type="unfinished">根据 %1 给出建议。保存前请核对国家/地区和分区。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="427"/>
+        <source>The station details could not be determined. Review the country and zones manually.</source>
+        <translation type="unfinished">无法确定电台信息。请手动核对国家/地区和分区。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="430"/>
+        <source>The station callsign is unchanged. Existing station details are kept.</source>
+        <translation type="unfinished">电台呼号未更改。保留现有电台信息。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="447"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="450"/>
+        <source>%1 / %2</source>
+        <translation type="unfinished">%1 / %2</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="480"/>
+        <source>%1 (%2)</source>
+        <translation type="unfinished">%1 (%2)</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="510"/>
+        <source>This field is managed by QLog and cannot be changed here.</source>
+        <translation type="unfinished">此字段由 QLog 管理，无法在此更改。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="544"/>
+        <source>Issue %1 of %2</source>
+        <translation type="unfinished">第 %1 个问题，共 %2 个</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="595"/>
+        <source>Choose the correct value from the list.</source>
+        <translation type="unfinished">请从列表中选择正确的值。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="836"/>
+        <source>Not set</source>
+        <translation type="unfinished">未设置</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="848"/>
+        <source>%1 UTC</source>
+        <translation type="unfinished">%1 UTC</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="856"/>
+        <source>%1 MHz</source>
+        <translation type="unfinished">%1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="912"/>
+        <source>QSO details could not be loaded. Run the check again to retry.</source>
+        <translation type="unfinished">无法加载 QSO 详情。请重新运行检查以重试。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="929"/>
+        <source>No differences</source>
+        <translation type="unfinished">无差异</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="930"/>
+        <source>Differences: %1</source>
+        <translation type="unfinished">差异：%1</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="931"/>
+        <source>All compared QSO fields match.</source>
+        <translation type="unfinished">所有参与比较的 QSO 字段均一致。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="932"/>
+        <source>Only differing fields are listed. All other compared QSO fields match.</source>
+        <translation type="unfinished">仅列出有差异的字段。其余参与比较的 QSO 字段均一致。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="958"/>
+        <source>These values differ.&lt;br&gt;Stored value: %1</source>
+        <translation type="unfinished">这些值不同。&lt;br&gt;已存储的值：%1</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="959"/>
+        <source>These values differ.</source>
+        <translation type="unfinished">这些值不同。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.cpp" line="984"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="985"/>
+        <source>Undo deletion</source>
+        <translation type="unfinished">撤销删除</translation>
+    </message>
+</context>
+<context>
+    <name>QSOValidationModel</name>
+    <message>
+        <location filename="../models/QSOValidationModel.cpp" line="26"/>
+        <source>Empty</source>
+        <translation type="unfinished">空</translation>
+    </message>
+    <message>
+        <location filename="../models/QSOValidationModel.cpp" line="36"/>
+        <source>%1 MHz</source>
+        <translation type="unfinished">%1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../models/QSOValidationModel.cpp" line="124"/>
+        <source>Unsaved changes</source>
+        <translation type="unfinished">未保存的更改</translation>
+    </message>
+    <message>
+        <location filename="../models/QSOValidationModel.cpp" line="141"/>
+        <source>%1 · %2</source>
+        <translation type="unfinished">%1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../models/QSOValidationModel.cpp" line="145"/>
+        <source>Unsaved</source>
+        <translation type="unfinished">未保存</translation>
+    </message>
+</context>
+<context>
+    <name>QSOValidationRuleRow</name>
+    <message>
+        <location filename="../ui/QSOValidationRuleRow.ui" line="14"/>
+        <source>Rule name</source>
+        <translation type="unfinished">规则名称</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationRuleRow.ui" line="19"/>
+        <source>Rule description</source>
+        <translation type="unfinished">规则说明</translation>
+    </message>
+</context>
+<context>
+    <name>QSOValidationRulesDialog</name>
+    <message>
+        <location filename="../ui/QSOValidationRulesDialog.ui" line="14"/>
+        <source>Check Logbook — Rule Settings</source>
+        <translation type="unfinished">检查通联日志 — 规则设置</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationRulesDialog.ui" line="23"/>
+        <source>Choose which checks to run. Saving starts a new logbook check.</source>
+        <translation type="unfinished">选择要执行的检查。保存后将重新检查通联日志。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationRulesDialog.ui" line="33"/>
+        <source>Finish the current operation and save or discard your edits before changing rules.</source>
+        <translation type="unfinished">更改规则前，请完成当前操作，并保存或放弃编辑。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationRulesDialog.ui" line="61"/>
+        <source>Unselect All</source>
+        <translation type="unfinished">反选全部</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationRulesDialog.ui" line="81"/>
+        <source>Select All</source>
+        <translation type="unfinished">选择全部</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationRulesDialog.ui" line="141"/>
+        <source>Cannot save the rule preference.</source>
+        <translation type="unfinished">无法保存规则设置。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationRulesDialog.ui" line="153"/>
+        <source>Save &amp;&amp; Check</source>
+        <translation type="unfinished">保存 &amp;&amp; 检查</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationRulesDialog.cpp" line="47"/>
+        <source>Close</source>
+        <translation type="unfinished">关闭</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationRulesDialog.cpp" line="84"/>
+        <source>Enable at least one rule before starting the check.</source>
+        <translation type="unfinished">开始检查前，请至少启用一条规则。</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationRulesDialog.cpp" line="95"/>
+        <source>Cannot save the rule preferences. Saved preferences are shown below.</source>
+        <translation type="unfinished">无法保存规则设置。下方显示的是已保存的设置。</translation>
+    </message>
+</context>
+<context>
+    <name>QSOValidationTask</name>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="34"/>
+        <source>Cannot open the logbook for checking.</source>
+        <translation type="unfinished">无法打开通联日志进行检查。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="67"/>
+        <source>Cannot start the logbook check.</source>
+        <translation type="unfinished">无法开始检查通联日志。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="88"/>
+        <source>Cannot count the QSOs.</source>
+        <translation type="unfinished">无法统计 QSO 数量。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="99"/>
+        <source>Cannot read the logbook.</source>
+        <translation type="unfinished">无法读取通联日志。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="123"/>
+        <source>Cannot finish reading the logbook.</source>
+        <translation type="unfinished">无法完成通联日志的读取。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="131"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="401"/>
+        <source>Cannot close the logbook snapshot.</source>
+        <translation type="unfinished">无法关闭通联日志快照。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="176"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="295"/>
+        <source>This value must not be empty.</source>
+        <translation type="unfinished">此值不能为空。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="188"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="319"/>
+        <source>Choose a value from the list.</source>
+        <translation type="unfinished">请从列表中选择一个值。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="200"/>
+        <source>Enter a valid date, or leave the value empty.</source>
+        <translation type="unfinished">请输入有效日期，或留空。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="221"/>
+        <source>Enter a valid DXCC entity or zone, or leave the value empty.</source>
+        <translation type="unfinished">请输入有效的 DXCC 实体或分区，或留空。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="235"/>
+        <source>Enter a valid UTC date and time.</source>
+        <translation type="unfinished">请输入有效的 UTC 日期和时间。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="242"/>
+        <source>The start time must not be empty.</source>
+        <translation type="unfinished">开始时间不能为空。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="254"/>
+        <source>Enter a valid frequency in MHz.</source>
+        <translation type="unfinished">请输入有效频率，单位为 MHz。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="272"/>
+        <source>Enter a valid Maidenhead locator with 2, 4, 6 or 8 characters, or leave the value empty.</source>
+        <translation type="unfinished">请输入有效的梅登黑德网格定位码，长度为 2、4、6 或 8 个字符，或留空。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="279"/>
+        <source>Enter two or four comma-separated VUCC locators, each with 4 or 6 characters, or leave the value empty.</source>
+        <translation type="unfinished">请输入两个或四个用逗号分隔的 VUCC 网格定位码，每个长度为 4 或 6 个字符，或留空。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="288"/>
+        <source>Enter a valid callsign.</source>
+        <translation type="unfinished">请输入有效呼号。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="304"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="311"/>
+        <source>Cannot validate the selected value.</source>
+        <translation type="unfinished">无法验证所选值。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="355"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="366"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="376"/>
+        <source>Cannot read the available bands and modes.</source>
+        <translation type="unfinished">无法读取可用波段和工作模式。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="382"/>
+        <source>Loading the available values was cancelled.</source>
+        <translation type="unfinished">已取消加载可选值。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="391"/>
+        <source>Cannot start reading the selected QSOs.</source>
+        <translation type="unfinished">无法开始读取所选 QSO。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="407"/>
+        <source>Loading the selected QSOs was cancelled.</source>
+        <translation type="unfinished">已取消加载所选 QSO。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="409"/>
+        <source>A selected QSO was removed. Refresh the check before comparing these QSOs.</source>
+        <translation type="unfinished">所选的一条 QSO 已被删除。请刷新检查结果后再比较这些 QSOs。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="467"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="485"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="503"/>
+        <source>Cannot check for related duplicate QSOs.</source>
+        <translation type="unfinished">无法检查相关的重复 QSO。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="516"/>
+        <source>Cannot start checking the updated QSOs.</source>
+        <translation type="unfinished">无法开始检查已更新的 QSO。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="547"/>
+        <source>Cannot close the updated QSO snapshot.</source>
+        <translation type="unfinished">无法关闭已更新 QSO 的快照。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="552"/>
+        <source>Checking the updated QSOs was cancelled.</source>
+        <translation type="unfinished">已取消检查已更新的 QSO。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="581"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="591"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="601"/>
+        <source>Cannot read the selected QSOs.</source>
+        <translation type="unfinished">无法读取所选 QSO。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="621"/>
+        <source>The selected QSOs could not be identified.</source>
+        <translation type="unfinished">无法识别所选 QSO。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="635"/>
+        <source>Keep at least one unchanged QSO in this duplicate group.</source>
+        <translation type="unfinished">请在这组重复记录中至少保留一条未更改的 QSO。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="644"/>
+        <source>Cannot prepare the changes.</source>
+        <translation type="unfinished">无法准备更改。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="655"/>
+        <source>Cannot close the preview snapshot.</source>
+        <translation type="unfinished">无法关闭预览快照。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="659"/>
+        <source>Preparing the changes was cancelled.</source>
+        <translation type="unfinished">已取消准备更改。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="672"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="679"/>
+        <source>Cannot read the DXCC country.</source>
+        <translation type="unfinished">无法读取 DXCC 国家/地区。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="680"/>
+        <source>Choose a DXCC country from the list, or leave it empty.</source>
+        <translation type="unfinished">请从列表中选择 DXCC 国家/地区，或留空。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="726"/>
+        <source>Cannot read the SOTA summit.</source>
+        <translation type="unfinished">无法读取 SOTA 山峰信息。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="773"/>
+        <source>A selected QSO has changed or was removed. Your edits were kept; review the current values before saving.</source>
+        <translation type="unfinished">所选的一条 QSO 已被更改或删除。您的编辑已保留；保存前请核对当前值。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="788"/>
+        <source>The duplicate comparison has changed. Review both QSOs before deleting one.</source>
+        <translation type="unfinished">重复记录的比较结果已变化。删除其中一条前，请核对两条 QSO。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="804"/>
+        <source>This field cannot be changed here.</source>
+        <translation type="unfinished">无法在此更改此字段。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="813"/>
+        <source>This field has no invalid characters to correct.</source>
+        <translation type="unfinished">此字段没有需要修正的无效字符。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="818"/>
+        <source>Correct invalid characters before saving this text.</source>
+        <translation type="unfinished">保存此文本前，请修正无效字符。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="877"/>
+        <source>%1 does not permit a confirmation date with this status. Review or clear %2 before saving.</source>
+        <translation type="unfinished">%1 在此状态下不允许填写确认日期。保存前请核对或清空 %2。</translation>
+    </message>
+    <message>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="895"/>
+        <source>Choose a valid mode and a matching submode, or leave the submode empty.</source>
+        <translation type="unfinished">请选择有效的工作模式及匹配的子模式，或将子模式留空。</translation>
+    </message>
+</context>
+<context>
     <name>Rig</name>
     <message>
         <location filename="../rig/Rig.cpp" line="257"/>
@@ -15344,9 +17115,137 @@ This week and This month run through today.</source>
         <translation>内部错误</translation>
     </message>
     <message>
-        <location filename="../rig/Rig.cpp" line="460"/>
+        <location filename="../rig/Rig.cpp" line="465"/>
         <source>Cannot open Rig</source>
         <translation>无法打开设备</translation>
+    </message>
+</context>
+<context>
+    <name>RigCWSettingsDialog</name>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="5"/>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="113"/>
+        <source>CW Settings</source>
+        <translation type="unfinished">CW 设置</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="9"/>
+        <source>Keyer</source>
+        <translation type="unfinished">电键</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="11"/>
+        <source>Output</source>
+        <translation type="unfinished">输出</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="13"/>
+        <source>Unchanged does not send an output-selection command. Select A or B in every rig profile that shares the WinKeyer.</source>
+        <translation type="unfinished">“保持不变”不会发送输出选择命令。共用同一 WinKeyer 的每个收发信机配置都应选择 A 或 B。</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="14"/>
+        <source>Unchanged</source>
+        <translation type="unfinished">保持不变</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="15"/>
+        <source>A</source>
+        <translation type="unfinished">A</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="16"/>
+        <source>B</source>
+        <translation type="unfinished">B</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="19"/>
+        <source>Set PTT timing for this rig</source>
+        <translation type="unfinished">为此收发信机设置 PTT 时序</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="21"/>
+        <source>PTT lead-in</source>
+        <translation type="unfinished">PTT 提前时间</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="22"/>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="24"/>
+        <source> ms</source>
+        <translation type="unfinished"> 毫秒</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="23"/>
+        <source>PTT tail</source>
+        <translation type="unfinished">PTT 延后时间</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="26"/>
+        <source>Adjust the PTT timing to match the selected keyer.</source>
+        <translation type="unfinished">调整 PTT 时序以匹配所选电键。</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.ui" line="27"/>
+        <source>Keep the keyer&apos;s current PTT timing. Values previously set by another rig or application may remain active.</source>
+        <translation type="unfinished">保留电键当前的 PTT 时序。其他收发信机或应用程序之前设置的值可能仍然生效。</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="24"/>
+        <source>CW Settings — %1</source>
+        <translation type="unfinished">CW 设置 — %1</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="24"/>
+        <source>New Rig</source>
+        <translation type="unfinished">新收发信机</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="30"/>
+        <source>The current PTT timing is not supported by this keyer. Enter values from 0 to %1 ms in steps of %2 ms (for example: 0, %2, %3 ms), or turn off PTT timing.</source>
+        <translation type="unfinished">此电键不支持当前的 PTT 时序。请输入 0 至 %1 ms 之间的值，步长为 %2 ms（例如：0, %2, %3 ms），或关闭 PTT 时序设置。</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="42"/>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="53"/>
+        <source>Enter 0–%1 ms in steps of %2 ms.</source>
+        <translation type="unfinished">请输入 0–%1 ms 之间的值，步长为 %2 ms。</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="51"/>
+        <source>WinKey adds three dot lengths at the current CW speed to this value. This setting applies to CW messages, not paddle hang time.
+</source>
+        <translation type="unfinished">WinKey 会在此值上加上当前 CW 速度下三个点的时长。此设置适用于 CW 消息，不影响桨式电键的发射保持时间。
+</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="57"/>
+        <source>CWDaemon accepts 0–50 ms. Zero disables automatic PTT.</source>
+        <translation type="unfinished">CWDaemon 允许的范围为 0–50 ms。设为零可禁用自动 PTT。</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="58"/>
+        <source>Not supported by CWDaemon</source>
+        <translation type="unfinished">CWDaemon 不支持</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="62"/>
+        <source>Configure PTT timing in FLDigi</source>
+        <translation type="unfinished">请在 FLDigi 中配置 PTT 时序</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="64"/>
+        <source>PTT timing is controlled by the transceiver</source>
+        <translation type="unfinished">PTT 时序由收发信机控制</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="66"/>
+        <source>PTT tail is not supported by CWDaemon</source>
+        <translation type="unfinished">CWDaemon 不支持 PTT 延后时间</translation>
+    </message>
+    <message>
+        <location filename="../ui/RigCWSettingsDialog.cpp" line="68"/>
+        <source>PTT timing is not supported by this keyer</source>
+        <translation type="unfinished">此电键不支持 PTT 时序设置</translation>
     </message>
 </context>
 <context>
@@ -15768,8 +17667,8 @@ Please install Hamlib or specify the path manually.</source>
         <translation>IOTA (可选参数)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3787"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3841"/>
+        <location filename="../ui/SettingsDialog.ui" line="3777"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3873"/>
         <source>Callsign</source>
         <translation>呼号</translation>
     </message>
@@ -15804,8 +17703,8 @@ Please install Hamlib or specify the path manually.</source>
         <location filename="../ui/SettingsDialog.ui" line="693"/>
         <location filename="../ui/SettingsDialog.ui" line="1031"/>
         <location filename="../ui/SettingsDialog.ui" line="1631"/>
-        <location filename="../ui/SettingsDialog.ui" line="2689"/>
-        <location filename="../ui/SettingsDialog.ui" line="3065"/>
+        <location filename="../ui/SettingsDialog.ui" line="2679"/>
+        <location filename="../ui/SettingsDialog.ui" line="3055"/>
         <source>Profile Name</source>
         <translation>配置名</translation>
     </message>
@@ -15835,24 +17734,24 @@ Please install Hamlib or specify the path manually.</source>
         <location filename="../ui/SettingsDialog.ui" line="963"/>
         <location filename="../ui/SettingsDialog.ui" line="1009"/>
         <location filename="../ui/SettingsDialog.ui" line="1585"/>
-        <location filename="../ui/SettingsDialog.ui" line="2644"/>
-        <location filename="../ui/SettingsDialog.ui" line="3036"/>
-        <location filename="../ui/SettingsDialog.ui" line="4050"/>
-        <location filename="../ui/SettingsDialog.ui" line="4193"/>
+        <location filename="../ui/SettingsDialog.ui" line="2634"/>
+        <location filename="../ui/SettingsDialog.ui" line="3026"/>
+        <location filename="../ui/SettingsDialog.ui" line="4040"/>
+        <location filename="../ui/SettingsDialog.ui" line="4183"/>
         <location filename="../ui/SettingsDialog.cpp" line="1029"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1229"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1371"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1487"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1556"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1627"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1641"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1710"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1807"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1905"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1919"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1989"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2083"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2200"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1237"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1379"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1495"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1564"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1635"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1649"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1718"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1830"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1928"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1942"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2012"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2106"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2223"/>
         <source>Add</source>
         <translation>添加</translation>
     </message>
@@ -15862,9 +17761,9 @@ Please install Hamlib or specify the path manually.</source>
         <location filename="../ui/SettingsDialog.ui" line="986"/>
         <location filename="../ui/SettingsDialog.ui" line="1002"/>
         <location filename="../ui/SettingsDialog.ui" line="1578"/>
-        <location filename="../ui/SettingsDialog.ui" line="2651"/>
-        <location filename="../ui/SettingsDialog.ui" line="3043"/>
-        <location filename="../ui/SettingsDialog.ui" line="4073"/>
+        <location filename="../ui/SettingsDialog.ui" line="2641"/>
+        <location filename="../ui/SettingsDialog.ui" line="3033"/>
+        <location filename="../ui/SettingsDialog.ui" line="4063"/>
         <source>Delete</source>
         <translation>删除</translation>
     </message>
@@ -15916,13 +17815,13 @@ Please install Hamlib or specify the path manually.</source>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="454"/>
         <location filename="../ui/SettingsDialog.ui" line="1557"/>
-        <location filename="../ui/SettingsDialog.ui" line="2638"/>
+        <location filename="../ui/SettingsDialog.ui" line="2628"/>
         <source>Profiles</source>
         <translation>配置文件</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="486"/>
-        <location filename="../ui/SettingsDialog.cpp" line="206"/>
+        <location filename="../ui/SettingsDialog.cpp" line="203"/>
         <source>Description</source>
         <translation>描述</translation>
     </message>
@@ -15949,10 +17848,10 @@ Please install Hamlib or specify the path manually.</source>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="526"/>
         <location filename="../ui/SettingsDialog.ui" line="545"/>
-        <location filename="../ui/SettingsDialog.ui" line="3256"/>
-        <location filename="../ui/SettingsDialog.ui" line="3281"/>
-        <location filename="../ui/SettingsDialog.ui" line="3306"/>
-        <location filename="../ui/SettingsDialog.ui" line="3331"/>
+        <location filename="../ui/SettingsDialog.ui" line="3246"/>
+        <location filename="../ui/SettingsDialog.ui" line="3271"/>
+        <location filename="../ui/SettingsDialog.ui" line="3296"/>
+        <location filename="../ui/SettingsDialog.ui" line="3321"/>
         <source>°</source>
         <translation>°</translation>
     </message>
@@ -16019,84 +17918,84 @@ Please install Hamlib or specify the path manually.</source>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="842"/>
         <location filename="../ui/SettingsDialog.ui" line="933"/>
-        <location filename="../ui/SettingsDialog.ui" line="2579"/>
-        <location filename="../ui/SettingsDialog.ui" line="2785"/>
-        <location filename="../ui/SettingsDialog.ui" line="2976"/>
+        <location filename="../ui/SettingsDialog.ui" line="2569"/>
+        <location filename="../ui/SettingsDialog.ui" line="2775"/>
+        <location filename="../ui/SettingsDialog.ui" line="2966"/>
         <source>Port</source>
         <translation>端口</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="849"/>
-        <location filename="../ui/SettingsDialog.ui" line="2199"/>
-        <location filename="../ui/SettingsDialog.ui" line="2792"/>
+        <location filename="../ui/SettingsDialog.ui" line="2189"/>
+        <location filename="../ui/SettingsDialog.ui" line="2782"/>
         <source>Use COMxx for Window or path to COM port under Unix-like OS</source>
         <translation>Windows 使用 COMxx，类unix操作系统使用路径</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="856"/>
-        <location filename="../ui/SettingsDialog.ui" line="2215"/>
-        <location filename="../ui/SettingsDialog.ui" line="2799"/>
+        <location filename="../ui/SettingsDialog.ui" line="2205"/>
+        <location filename="../ui/SettingsDialog.ui" line="2789"/>
         <source>Baudrate</source>
         <translation>波特率</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="864"/>
-        <location filename="../ui/SettingsDialog.ui" line="2807"/>
+        <location filename="../ui/SettingsDialog.ui" line="2797"/>
         <source>115200</source>
         <translation>115200</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="869"/>
-        <location filename="../ui/SettingsDialog.ui" line="2239"/>
-        <location filename="../ui/SettingsDialog.ui" line="2812"/>
+        <location filename="../ui/SettingsDialog.ui" line="2229"/>
+        <location filename="../ui/SettingsDialog.ui" line="2802"/>
         <source>57600</source>
         <translation>57600</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="874"/>
-        <location filename="../ui/SettingsDialog.ui" line="2244"/>
-        <location filename="../ui/SettingsDialog.ui" line="2817"/>
+        <location filename="../ui/SettingsDialog.ui" line="2234"/>
+        <location filename="../ui/SettingsDialog.ui" line="2807"/>
         <source>38400</source>
         <translation>38400</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="879"/>
-        <location filename="../ui/SettingsDialog.ui" line="2249"/>
-        <location filename="../ui/SettingsDialog.ui" line="2822"/>
+        <location filename="../ui/SettingsDialog.ui" line="2239"/>
+        <location filename="../ui/SettingsDialog.ui" line="2812"/>
         <source>19200</source>
         <translation>19200</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="884"/>
-        <location filename="../ui/SettingsDialog.ui" line="2254"/>
-        <location filename="../ui/SettingsDialog.ui" line="2827"/>
+        <location filename="../ui/SettingsDialog.ui" line="2244"/>
+        <location filename="../ui/SettingsDialog.ui" line="2817"/>
         <source>9600</source>
         <translation>9600</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="889"/>
-        <location filename="../ui/SettingsDialog.ui" line="2259"/>
-        <location filename="../ui/SettingsDialog.ui" line="2832"/>
+        <location filename="../ui/SettingsDialog.ui" line="2249"/>
+        <location filename="../ui/SettingsDialog.ui" line="2822"/>
         <source>4800</source>
         <translation>4800</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="894"/>
-        <location filename="../ui/SettingsDialog.ui" line="2264"/>
-        <location filename="../ui/SettingsDialog.ui" line="2837"/>
+        <location filename="../ui/SettingsDialog.ui" line="2254"/>
+        <location filename="../ui/SettingsDialog.ui" line="2827"/>
         <source>2400</source>
         <translation>2400</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="899"/>
-        <location filename="../ui/SettingsDialog.ui" line="2842"/>
+        <location filename="../ui/SettingsDialog.ui" line="2832"/>
         <source>1200</source>
         <translation>1200</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="923"/>
-        <location filename="../ui/SettingsDialog.ui" line="2564"/>
-        <location filename="../ui/SettingsDialog.ui" line="2961"/>
+        <location filename="../ui/SettingsDialog.ui" line="2554"/>
+        <location filename="../ui/SettingsDialog.ui" line="2951"/>
         <source>Host Name</source>
         <translation>主机名</translation>
     </message>
@@ -16112,7 +18011,7 @@ Please install Hamlib or specify the path manually.</source>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="1522"/>
-        <location filename="../ui/SettingsDialog.ui" line="3026"/>
+        <location filename="../ui/SettingsDialog.ui" line="3016"/>
         <source>List of all available CW Shortcuts Profiles</source>
         <translation>所有可用 CW 快捷配置文件列表</translation>
     </message>
@@ -16129,10 +18028,10 @@ Please install Hamlib or specify the path manually.</source>
         <location filename="../ui/SettingsDialog.ui" line="1435"/>
         <location filename="../ui/SettingsDialog.ui" line="1468"/>
         <location filename="../ui/SettingsDialog.ui" line="1501"/>
-        <location filename="../ui/SettingsDialog.ui" line="3115"/>
-        <location filename="../ui/SettingsDialog.ui" line="3163"/>
-        <location filename="../ui/SettingsDialog.ui" line="3199"/>
-        <location filename="../ui/SettingsDialog.ui" line="3235"/>
+        <location filename="../ui/SettingsDialog.ui" line="3105"/>
+        <location filename="../ui/SettingsDialog.ui" line="3153"/>
+        <location filename="../ui/SettingsDialog.ui" line="3189"/>
+        <location filename="../ui/SettingsDialog.ui" line="3225"/>
         <source>Short Desciption of the Button (up to 7 chars)</source>
         <translation>按钮的简短说明 (不超过7个字符)</translation>
     </message>
@@ -16172,79 +18071,79 @@ Please install Hamlib or specify the path manually.</source>
         <translation>电台</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2277"/>
+        <location filename="../ui/SettingsDialog.ui" line="2267"/>
         <source>CIV Addr</source>
         <translation>CIV 地址</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2296"/>
+        <location filename="../ui/SettingsDialog.ui" line="2286"/>
         <source>Auto</source>
         <translation>自动</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2424"/>
+        <location filename="../ui/SettingsDialog.ui" line="2414"/>
         <source>RTS</source>
         <translation>RTS</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2455"/>
+        <location filename="../ui/SettingsDialog.ui" line="2445"/>
         <source>DTR</source>
         <translation>DTR</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2618"/>
-        <location filename="../ui/SettingsDialog.ui" line="2664"/>
+        <location filename="../ui/SettingsDialog.ui" line="2608"/>
+        <location filename="../ui/SettingsDialog.ui" line="2654"/>
         <source>List of all available Rigs</source>
         <translation>所有可用电台列表</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3896"/>
+        <location filename="../ui/SettingsDialog.ui" line="3886"/>
         <source>Leave empty for auto-detection</source>
         <translation>留空以进行自动检测</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3916"/>
+        <location filename="../ui/SettingsDialog.ui" line="3906"/>
         <source>Auto-detect TQSL path</source>
         <translation>自动检测 TQSL 路径</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3919"/>
+        <location filename="../ui/SettingsDialog.ui" line="3909"/>
         <source>Auto-Detect</source>
         <translation>自动检测</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3928"/>
+        <location filename="../ui/SettingsDialog.ui" line="3918"/>
         <source>TQSL Version</source>
         <translation>TQSL 版本</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4764"/>
+        <location filename="../ui/SettingsDialog.ui" line="4754"/>
         <source>Color CQ Spots</source>
         <translation>彩色 CQ 标记</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4777"/>
+        <location filename="../ui/SettingsDialog.ui" line="4767"/>
         <source>Enable/Disable sending color-coded status indicators back to WSJT-X for each callsign calling CQ</source>
         <translation>启用/禁用向 WSJT-X 发送颜色编码的状态指示器，用于每个呼叫 CQ 的呼号</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5114"/>
+        <location filename="../ui/SettingsDialog.ui" line="5104"/>
         <source>Unit System</source>
         <translation>单位系统</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5123"/>
+        <location filename="../ui/SettingsDialog.ui" line="5113"/>
         <source>Metric</source>
         <translation>公制</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5133"/>
+        <location filename="../ui/SettingsDialog.ui" line="5123"/>
         <source>Imperial</source>
         <translation>英制</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="1648"/>
-        <location filename="../ui/SettingsDialog.ui" line="2706"/>
+        <location filename="../ui/SettingsDialog.ui" line="2696"/>
         <source>Interface</source>
         <translation>界面</translation>
     </message>
@@ -16361,10 +18260,10 @@ Please install Hamlib or specify the path manually.</source>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="1824"/>
-        <location filename="../ui/SettingsDialog.ui" line="3253"/>
-        <location filename="../ui/SettingsDialog.ui" line="3278"/>
-        <location filename="../ui/SettingsDialog.ui" line="3303"/>
-        <location filename="../ui/SettingsDialog.ui" line="3328"/>
+        <location filename="../ui/SettingsDialog.ui" line="3243"/>
+        <location filename="../ui/SettingsDialog.ui" line="3268"/>
+        <location filename="../ui/SettingsDialog.ui" line="3293"/>
+        <location filename="../ui/SettingsDialog.ui" line="3318"/>
         <source>Blank</source>
         <translation>空白</translation>
     </message>
@@ -16379,291 +18278,296 @@ Please install Hamlib or specify the path manually.</source>
         <translation>指定CW电键</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1892"/>
+        <location filename="../ui/SettingsDialog.ui" line="1873"/>
+        <source>Output Setup</source>
+        <translation type="unfinished">输出设置</translation>
+    </message>
+    <message>
+        <location filename="../ui/SettingsDialog.ui" line="1882"/>
         <source>Rig Features</source>
         <translation>电台特性</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1907"/>
+        <location filename="../ui/SettingsDialog.ui" line="1897"/>
         <source>Mode</source>
         <translation>模式</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1917"/>
+        <location filename="../ui/SettingsDialog.ui" line="1907"/>
         <source>VFO</source>
         <translation>VFO</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1927"/>
+        <location filename="../ui/SettingsDialog.ui" line="1917"/>
         <source>Freq</source>
         <translation>频率</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1944"/>
+        <location filename="../ui/SettingsDialog.ui" line="1934"/>
         <source>QSY Wiping</source>
         <translation>QSY擦除</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1951"/>
+        <location filename="../ui/SettingsDialog.ui" line="1941"/>
         <source>Power</source>
         <translation>功率</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1961"/>
+        <location filename="../ui/SettingsDialog.ui" line="1951"/>
         <source>PTT State</source>
         <translation>PTT状态</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1979"/>
+        <location filename="../ui/SettingsDialog.ui" line="1969"/>
         <source>TX Offset (XIT)</source>
         <translation>发射偏移(XIT)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1986"/>
+        <location filename="../ui/SettingsDialog.ui" line="1976"/>
         <source>RX Offset (RIT)</source>
         <translation>接收偏移(RIT)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2007"/>
+        <location filename="../ui/SettingsDialog.ui" line="1997"/>
         <source>CW Keyer Speed</source>
         <translation>CW电键速度</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2014"/>
+        <location filename="../ui/SettingsDialog.ui" line="2004"/>
         <source>CW Speed Sync</source>
         <translation>CW速度同步</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2042"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2892"/>
+        <location filename="../ui/SettingsDialog.ui" line="2032"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2915"/>
         <source>Start rigctld daemon to share rig with other applications (e.g. WSJT-X)</source>
         <translation>启动 rigctld 守护进程以与其他应用程序（例如 WSJT-X）共享电台</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2045"/>
+        <location filename="../ui/SettingsDialog.ui" line="2035"/>
         <source>Share Rig via port</source>
         <translation>通过端口共享电台</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2065"/>
+        <location filename="../ui/SettingsDialog.ui" line="2055"/>
         <source>Advanced...</source>
         <translation>高级...</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2118"/>
+        <location filename="../ui/SettingsDialog.ui" line="2108"/>
         <source>Poll Interval</source>
         <translation>轮询间隔</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2131"/>
+        <location filename="../ui/SettingsDialog.ui" line="2121"/>
         <source> ms</source>
         <translation> 毫秒</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2186"/>
+        <location filename="../ui/SettingsDialog.ui" line="2176"/>
         <source>Rig Port</source>
         <translation>电台端口</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2465"/>
-        <location filename="../ui/SettingsDialog.ui" line="2850"/>
+        <location filename="../ui/SettingsDialog.ui" line="2455"/>
+        <location filename="../ui/SettingsDialog.ui" line="2840"/>
         <source>Data Bits</source>
         <translation>数据位</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2329"/>
-        <location filename="../ui/SettingsDialog.ui" line="2857"/>
+        <location filename="../ui/SettingsDialog.ui" line="2319"/>
+        <location filename="../ui/SettingsDialog.ui" line="2847"/>
         <source>Flow Control</source>
         <translation>流控制</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2354"/>
-        <location filename="../ui/SettingsDialog.ui" line="2927"/>
+        <location filename="../ui/SettingsDialog.ui" line="2344"/>
+        <location filename="../ui/SettingsDialog.ui" line="2917"/>
         <source>Parity</source>
         <translation>校验</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2484"/>
-        <location filename="../ui/SettingsDialog.ui" line="2870"/>
+        <location filename="../ui/SettingsDialog.ui" line="2474"/>
+        <location filename="../ui/SettingsDialog.ui" line="2860"/>
         <source>8</source>
         <translation>8</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2489"/>
-        <location filename="../ui/SettingsDialog.ui" line="2875"/>
+        <location filename="../ui/SettingsDialog.ui" line="2479"/>
+        <location filename="../ui/SettingsDialog.ui" line="2865"/>
         <source>7</source>
         <translation>7</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2494"/>
-        <location filename="../ui/SettingsDialog.ui" line="2880"/>
+        <location filename="../ui/SettingsDialog.ui" line="2484"/>
+        <location filename="../ui/SettingsDialog.ui" line="2870"/>
         <source>6</source>
         <translation>6</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2499"/>
-        <location filename="../ui/SettingsDialog.ui" line="2885"/>
+        <location filename="../ui/SettingsDialog.ui" line="2489"/>
+        <location filename="../ui/SettingsDialog.ui" line="2875"/>
         <source>5</source>
         <translation>5</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2507"/>
-        <location filename="../ui/SettingsDialog.ui" line="2893"/>
+        <location filename="../ui/SettingsDialog.ui" line="2497"/>
+        <location filename="../ui/SettingsDialog.ui" line="2883"/>
         <source>Stop Bits</source>
         <translation>停止位</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2527"/>
-        <location filename="../ui/SettingsDialog.ui" line="2904"/>
+        <location filename="../ui/SettingsDialog.ui" line="2517"/>
+        <location filename="../ui/SettingsDialog.ui" line="2894"/>
         <source>1</source>
         <translation>1</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2532"/>
-        <location filename="../ui/SettingsDialog.ui" line="2909"/>
+        <location filename="../ui/SettingsDialog.ui" line="2522"/>
+        <location filename="../ui/SettingsDialog.ui" line="2899"/>
         <source>2</source>
         <translation>2</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2379"/>
+        <location filename="../ui/SettingsDialog.ui" line="2369"/>
         <source>PTT Type</source>
         <translation>PTT类型</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2394"/>
+        <location filename="../ui/SettingsDialog.ui" line="2384"/>
         <source>PTT Port</source>
         <translation>PTT端口</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2028"/>
+        <location filename="../ui/SettingsDialog.ui" line="2018"/>
         <source>DX Spots to Rig</source>
         <translation>DX 报点到电台</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3707"/>
+        <location filename="../ui/SettingsDialog.ui" line="3697"/>
         <source>QSOs are uploaded immediately</source>
         <translation>QSO 将立即上传</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3984"/>
+        <location filename="../ui/SettingsDialog.ui" line="3974"/>
         <source>Default API Key</source>
         <translation>默认API密钥</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4014"/>
+        <location filename="../ui/SettingsDialog.ui" line="4004"/>
         <source>Callsign-specific API Keys</source>
         <translation>特定呼号的API密匙</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4086"/>
+        <location filename="../ui/SettingsDialog.ui" line="4076"/>
         <source>Wavelog</source>
         <translation>Wavelog</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4122"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3841"/>
+        <location filename="../ui/SettingsDialog.ui" line="4112"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3873"/>
         <source>API Key</source>
         <translation>API密钥</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4108"/>
+        <location filename="../ui/SettingsDialog.ui" line="4098"/>
         <source>Endpoint</source>
         <translation>站点地址</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4278"/>
+        <location filename="../ui/SettingsDialog.ui" line="4268"/>
         <source>Others</source>
         <translation>其他</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4296"/>
+        <location filename="../ui/SettingsDialog.ui" line="4286"/>
         <source>Status Confirmed By</source>
         <translation>确认自</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4318"/>
+        <location filename="../ui/SettingsDialog.ui" line="4308"/>
         <source>Paper</source>
         <translation>纸质卡片</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4591"/>
+        <location filename="../ui/SettingsDialog.ui" line="4581"/>
         <source>The &apos;&gt;&apos; character is interpreted as a marker for the initial cursor position in the Report column. &lt;br/&gt;Ex.: &apos;5&gt;9&apos; means the cursor will be positioned on the second character</source>
         <translation>“&gt;” 字符被解读为 “报告” 列中初始光标位置的标记。 &lt;br/&gt;示例：“5&gt;9” 表示光标将定位在第二个字符上</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4925"/>
+        <location filename="../ui/SettingsDialog.ui" line="4915"/>
         <source>Rig Status</source>
         <translation>设备状态</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4932"/>
+        <location filename="../ui/SettingsDialog.ui" line="4922"/>
         <source>&lt;p&gt; List of IP addresses to which QLog sends UDP notification packets when Rig State changes.&lt;/p&gt;The IP addresses are separated by a space and have the form IP:PORT</source>
         <translation>&lt;p&gt;当设备状态发生变化时，QLog向其发送 UDP 通知数据包的 IP 地址列表。&lt;/p&gt;IP地址用空格分隔，形式为IP:PORT</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4959"/>
+        <location filename="../ui/SettingsDialog.ui" line="4949"/>
         <source>GUI</source>
         <translation>用户界面</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5070"/>
+        <location filename="../ui/SettingsDialog.ui" line="5060"/>
         <source>Time Format</source>
         <translation>时间格式</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5079"/>
+        <location filename="../ui/SettingsDialog.ui" line="5069"/>
         <source>24-hour</source>
         <translation>24小时</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5089"/>
+        <location filename="../ui/SettingsDialog.ui" line="5079"/>
         <source>AM/PM</source>
         <translation>AM/PM</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4967"/>
+        <location filename="../ui/SettingsDialog.ui" line="4957"/>
         <source>Date Format</source>
         <translation>日期格式</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4976"/>
+        <location filename="../ui/SettingsDialog.ui" line="4966"/>
         <source>System</source>
         <translation>系统</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4986"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3364"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3667"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3683"/>
+        <location filename="../ui/SettingsDialog.ui" line="4976"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3396"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3699"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3715"/>
         <source>Custom</source>
         <translation>自定义</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5045"/>
+        <location filename="../ui/SettingsDialog.ui" line="5035"/>
         <source>&lt;a href=&quot;https://doc.qt.io/qt-6/qdate.html#fromString&quot;&gt;Time Format Documentation&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;https://doc.qt.io/qt-6/qdate.html#fromString&quot;&gt;时间格式文档&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2087"/>
-        <location filename="../ui/SettingsDialog.ui" line="2733"/>
+        <location filename="../ui/SettingsDialog.ui" line="2077"/>
+        <location filename="../ui/SettingsDialog.ui" line="2723"/>
         <source>Port Type</source>
         <translation>端口类型</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2741"/>
-        <location filename="../ui/SettingsDialog.cpp" line="462"/>
+        <location filename="../ui/SettingsDialog.ui" line="2731"/>
+        <location filename="../ui/SettingsDialog.cpp" line="459"/>
         <source>Serial</source>
         <translation>串口</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2746"/>
-        <location filename="../ui/SettingsDialog.ui" line="4624"/>
-        <location filename="../ui/SettingsDialog.cpp" line="463"/>
+        <location filename="../ui/SettingsDialog.ui" line="2736"/>
+        <location filename="../ui/SettingsDialog.ui" line="4614"/>
+        <location filename="../ui/SettingsDialog.cpp" line="460"/>
         <source>Network</source>
         <translation>网络</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2632"/>
+        <location filename="../ui/SettingsDialog.ui" line="2622"/>
         <source>Rotators</source>
         <translation>旋转云台</translation>
     </message>
@@ -16713,806 +18617,801 @@ Please install Hamlib or specify the path manually.</source>
         <translation>偏移</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1867"/>
-        <source>Output</source>
-        <translation type="unfinished">输出</translation>
-    </message>
-    <message>
-        <location filename="../ui/SettingsDialog.ui" line="1993"/>
+        <location filename="../ui/SettingsDialog.ui" line="1983"/>
         <source>Split</source>
         <translation>Split</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3014"/>
+        <location filename="../ui/SettingsDialog.ui" line="3004"/>
         <source>User Buttons Profiles</source>
         <translation>用户按钮配置文件</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3090"/>
+        <location filename="../ui/SettingsDialog.ui" line="3080"/>
         <source>Button 1</source>
         <translation>按钮1</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3144"/>
+        <location filename="../ui/SettingsDialog.ui" line="3134"/>
         <source>Button 2</source>
         <translation>按钮2</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3186"/>
+        <location filename="../ui/SettingsDialog.ui" line="3176"/>
         <source>Button 3</source>
         <translation>按钮3</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3222"/>
+        <location filename="../ui/SettingsDialog.ui" line="3212"/>
         <source>Button 4</source>
         <translation>按钮4</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3374"/>
+        <location filename="../ui/SettingsDialog.ui" line="3364"/>
         <source>Callbook</source>
         <translation>电台黄页</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3380"/>
+        <location filename="../ui/SettingsDialog.ui" line="3370"/>
         <source>Query Order</source>
         <translation>查询顺序</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3386"/>
+        <location filename="../ui/SettingsDialog.ui" line="3376"/>
         <source>Primary</source>
         <translation>首选</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3398"/>
+        <location filename="../ui/SettingsDialog.ui" line="3388"/>
         <source>Secondary</source>
         <translation>次选</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3413"/>
-        <location filename="../ui/SettingsDialog.cpp" line="661"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2702"/>
+        <location filename="../ui/SettingsDialog.ui" line="3403"/>
+        <location filename="../ui/SettingsDialog.cpp" line="651"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2725"/>
         <source>HamQTH</source>
         <translation>HamQTH</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3419"/>
-        <location filename="../ui/SettingsDialog.ui" line="3459"/>
-        <location filename="../ui/SettingsDialog.ui" line="3740"/>
-        <location filename="../ui/SettingsDialog.ui" line="3863"/>
-        <location filename="../ui/SettingsDialog.ui" line="4403"/>
+        <location filename="../ui/SettingsDialog.ui" line="3409"/>
+        <location filename="../ui/SettingsDialog.ui" line="3449"/>
+        <location filename="../ui/SettingsDialog.ui" line="3730"/>
+        <location filename="../ui/SettingsDialog.ui" line="3853"/>
+        <location filename="../ui/SettingsDialog.ui" line="4393"/>
         <source>Username</source>
         <translation>用户名</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3433"/>
-        <location filename="../ui/SettingsDialog.ui" line="3473"/>
-        <location filename="../ui/SettingsDialog.ui" line="3683"/>
-        <location filename="../ui/SettingsDialog.ui" line="3750"/>
-        <location filename="../ui/SettingsDialog.ui" line="3873"/>
-        <location filename="../ui/SettingsDialog.ui" line="4413"/>
+        <location filename="../ui/SettingsDialog.ui" line="3423"/>
+        <location filename="../ui/SettingsDialog.ui" line="3463"/>
+        <location filename="../ui/SettingsDialog.ui" line="3673"/>
+        <location filename="../ui/SettingsDialog.ui" line="3740"/>
+        <location filename="../ui/SettingsDialog.ui" line="3863"/>
+        <location filename="../ui/SettingsDialog.ui" line="4403"/>
         <source>Password</source>
         <translation>密码</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3453"/>
-        <location filename="../ui/SettingsDialog.ui" line="3962"/>
-        <location filename="../ui/SettingsDialog.cpp" line="662"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2695"/>
+        <location filename="../ui/SettingsDialog.ui" line="3443"/>
+        <location filename="../ui/SettingsDialog.ui" line="3952"/>
+        <location filename="../ui/SettingsDialog.cpp" line="652"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2718"/>
         <source>QRZ.com</source>
         <translation>QRZ.com</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3490"/>
+        <location filename="../ui/SettingsDialog.ui" line="3480"/>
         <source>&lt;b&gt;Notice:&lt;/b&gt; At least a QRZ XML Subscription is recommended to access detailed information. Without a subscription, you will obtain limited data from QRZ, such as missing grid and other fields.</source>
         <translation>&lt;b&gt;注意：&lt;/b&gt;建议使用 QRZ XML 订阅来获取详细信息。如果没有订阅，您只能从 QRZ 获取有限的数据，例如缺少网格和其他字段。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3510"/>
+        <location filename="../ui/SettingsDialog.ui" line="3500"/>
         <source>QSL Manager</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3516"/>
+        <location filename="../ui/SettingsDialog.ui" line="3506"/>
         <source>Source</source>
         <translation>来源</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3526"/>
+        <location filename="../ui/SettingsDialog.ui" line="3516"/>
         <source>Automatically finds a QSL manager for an empty QSL Via field. Existing values are never replaced.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3539"/>
+        <location filename="../ui/SettingsDialog.ui" line="3529"/>
         <source>Web Lookup Button</source>
         <translation>Web 查找按钮</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3545"/>
+        <location filename="../ui/SettingsDialog.ui" line="3535"/>
         <source>URL</source>
         <translation>URL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3554"/>
+        <location filename="../ui/SettingsDialog.ui" line="3544"/>
         <source>Specify the URL to use for quick search. The &lt;DXCALL&gt; macro will be replaced by the current callsign</source>
         <translation>指定要用于快速搜索的URL。&lt;DXCALL&gt; 宏将被当前的呼号替换</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3561"/>
+        <location filename="../ui/SettingsDialog.ui" line="3551"/>
         <source>Test URL with your Callsign</source>
         <translation>使用您的呼号来测试 URL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3564"/>
+        <location filename="../ui/SettingsDialog.ui" line="3554"/>
         <source>Test</source>
         <translation>测试</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3590"/>
+        <location filename="../ui/SettingsDialog.ui" line="3580"/>
         <source>Clubs</source>
         <translation>俱乐部</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3596"/>
+        <location filename="../ui/SettingsDialog.ui" line="3586"/>
         <source>Active Lists</source>
         <translation>活跃列表</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3622"/>
+        <location filename="../ui/SettingsDialog.ui" line="3612"/>
         <source>Sync &amp;&amp; QSL</source>
         <translation>同步 &amp;&amp; QSL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3651"/>
+        <location filename="../ui/SettingsDialog.ui" line="3641"/>
         <source>ClubLog</source>
         <translation>Clublog</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3673"/>
+        <location filename="../ui/SettingsDialog.ui" line="3663"/>
         <source>E-Mail</source>
         <translation>电子邮件</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3697"/>
+        <location filename="../ui/SettingsDialog.ui" line="3687"/>
         <source>Immediately Upload</source>
         <translation>立即上传</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3718"/>
-        <location filename="../ui/SettingsDialog.ui" line="4241"/>
-        <location filename="../ui/SettingsDialog.ui" line="4325"/>
+        <location filename="../ui/SettingsDialog.ui" line="3708"/>
+        <location filename="../ui/SettingsDialog.ui" line="4231"/>
+        <location filename="../ui/SettingsDialog.ui" line="4315"/>
         <source>eQSL</source>
         <translation>eQSL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3765"/>
+        <location filename="../ui/SettingsDialog.ui" line="3755"/>
         <source>HRDLog</source>
         <translation>HRDLog</translation>
     </message>
     <message>
+        <location filename="../ui/SettingsDialog.ui" line="3787"/>
         <location filename="../ui/SettingsDialog.ui" line="3797"/>
-        <location filename="../ui/SettingsDialog.ui" line="3807"/>
         <source>It is not a password. It is the upload code received via email after the registration to HRDLOG..net</source>
         <translation>它不是密码。这是注册 HRDLOG.net 后通过电子邮件收到的上传代码</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3800"/>
+        <location filename="../ui/SettingsDialog.ui" line="3790"/>
         <source>Upload Code</source>
         <translation>上传代码</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3817"/>
-        <location filename="../ui/SettingsDialog.ui" line="3830"/>
+        <location filename="../ui/SettingsDialog.ui" line="3807"/>
+        <location filename="../ui/SettingsDialog.ui" line="3820"/>
         <source>If it is enabled and Rig is connected then QLog periodically sends On-Air messages to HRDLog</source>
         <translation>如果它被启用并且设备已连接，那么 QLog 会定期向 HRDLog 发送 On-Air 消息</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3820"/>
+        <location filename="../ui/SettingsDialog.ui" line="3810"/>
         <source>Send On-Air</source>
         <translation>发送 On-Air</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3841"/>
-        <location filename="../ui/SettingsDialog.ui" line="4248"/>
-        <location filename="../ui/SettingsDialog.ui" line="4311"/>
+        <location filename="../ui/SettingsDialog.ui" line="3831"/>
+        <location filename="../ui/SettingsDialog.ui" line="4238"/>
+        <location filename="../ui/SettingsDialog.ui" line="4301"/>
         <source>LoTW</source>
         <translation>LoTW</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3887"/>
+        <location filename="../ui/SettingsDialog.ui" line="3877"/>
         <source>TQSL Path</source>
         <translation>TQSL路径</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3906"/>
-        <location filename="../ui/SettingsDialog.ui" line="5361"/>
+        <location filename="../ui/SettingsDialog.ui" line="3896"/>
+        <location filename="../ui/SettingsDialog.ui" line="5359"/>
         <source>Browse</source>
         <translation>浏览</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3954"/>
+        <location filename="../ui/SettingsDialog.ui" line="3944"/>
         <source>Using an internal TQSL instance</source>
         <translation>使用内部 TQSL 实例</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4137"/>
+        <location filename="../ui/SettingsDialog.ui" line="4127"/>
         <source>Startup ADI</source>
         <translation>启动 ADI</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4143"/>
+        <location filename="../ui/SettingsDialog.ui" line="4133"/>
         <source>Configured ADI/ADIF files are checked only at startup. A newly added file starts at its current end, so only later appended QSOs are loaded. This is not a live watcher; if many new QSOs are found, loading stops and the standard Import should be used.</source>
         <translation>配置的 ADI/ADIF 文件仅在启动时检查。新添加的文件从其当前位置开始，因此只有后来追加的 QSO 会被加载。这不是一个实时监视器；如果发现很多新的 QSO，加载会停止，应使用标准导入功能。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4200"/>
+        <location filename="../ui/SettingsDialog.ui" line="4190"/>
         <source>Removing a file also forgets its recovery position.</source>
         <translation>删除文件也会忘记其恢复位置。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4203"/>
+        <location filename="../ui/SettingsDialog.ui" line="4193"/>
         <source>Remove</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4225"/>
+        <location filename="../ui/SettingsDialog.ui" line="4215"/>
         <source>Used when a file row has Missing QSL Sent set to Custom. Explicit ADIF values are kept.</source>
         <translation>当文件行的“缺失 QSL 已发送”设置为“自定义”时使用。显式的 ADIF 值会被保留。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4228"/>
+        <location filename="../ui/SettingsDialog.ui" line="4218"/>
         <source>Custom QSL Sent Defaults</source>
         <translation>自定义 QSL 已发送默认值</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4234"/>
+        <location filename="../ui/SettingsDialog.ui" line="4224"/>
         <source>Paper QSL</source>
         <translation>纸质 QSL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4255"/>
+        <location filename="../ui/SettingsDialog.ui" line="4245"/>
         <source>DCL</source>
         <translation>DCL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4368"/>
+        <location filename="../ui/SettingsDialog.ui" line="4358"/>
         <source>Chat</source>
         <translation>聊天</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4440"/>
+        <location filename="../ui/SettingsDialog.ui" line="4430"/>
         <source>&lt;b&gt;Security Notice:&lt;/b&gt; QLog stores all passwords in the Secure Storage. Unfortunately, ON4KST uses a protocol where this password is sent over an unsecured channel as plaintext.&lt;/p&gt;&lt;p&gt;Please exercise caution when choosing your password for this service, as your password is sent over an unsecured channel in plaintext form.&lt;/p&gt;</source>
         <translation>&lt;b&gt;安全通知:&lt;/b&gt; QLog将所有密码存储在安全存储中。不幸的是，ON4KST使用一种协议，该协议将密码以明文形式通过不安全的通道发送。&lt;/p&gt;&lt;p&gt;请谨慎选择此服务的密码，因为您的密码以明文形式通过不安全的通道发送。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4468"/>
+        <location filename="../ui/SettingsDialog.ui" line="4458"/>
         <source>Bands</source>
         <translation>波段</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4479"/>
+        <location filename="../ui/SettingsDialog.ui" line="4469"/>
         <source>Select the &lt;b&gt;Bandmap Guide&lt;/b&gt; profile shown as visual frequency hints. It does not affect mode identification.</source>
         <translation>选择显示为视觉频率提示的 &lt;b&gt;Bandmap Guide&lt;/b&gt; 配置文件。这不会影响模式识别。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4524"/>
+        <location filename="../ui/SettingsDialog.ui" line="4514"/>
         <source>Manage</source>
         <translation>管理</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4552"/>
+        <location filename="../ui/SettingsDialog.ui" line="4542"/>
         <source>Double-click cells to edit start/end frequency, enabled state, or SAT mode. Band names are fixed; new bands cannot be added here.</source>
         <translation>双击单元格以编辑起始/结束频率、启用状态或卫星模式。波段名称是固定的；不能在此处添加新波段。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4585"/>
+        <location filename="../ui/SettingsDialog.ui" line="4575"/>
         <source>Modes</source>
         <translation>模式</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4796"/>
+        <location filename="../ui/SettingsDialog.ui" line="4786"/>
         <source>ADIF UDP Port</source>
         <translation>ADIF UDP 端口</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4809"/>
+        <location filename="../ui/SettingsDialog.ui" line="4799"/>
         <source>Port where QLog listens for incoming ADIF records from FLDigi</source>
         <translation>QLog 用于监听来自 FLDigi 的传入 ADIF 记录的端口</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5158"/>
+        <location filename="../ui/SettingsDialog.ui" line="5148"/>
         <source>DXCC Entity Flags</source>
         <translation>DXCC 实体旗帜</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5165"/>
+        <location filename="../ui/SettingsDialog.ui" line="5155"/>
         <source>Show DXCC entity flags</source>
         <translation>显示 DXCC 实体旗帜</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5168"/>
+        <location filename="../ui/SettingsDialog.ui" line="5158"/>
         <source>Show</source>
         <translation>显示</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5186"/>
+        <location filename="../ui/SettingsDialog.ui" line="5176"/>
         <source>QSO DXCC Status Colors</source>
         <translation>QSO DXCC 状态颜色</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5198"/>
+        <location filename="../ui/SettingsDialog.ui" line="5188"/>
         <source>Used for DX spots, Bandmap, WSJT-X and QSO status hints. Confirmed has no highlight by default. Click a color cell to choose a color or set No color.</source>
         <translation>用于 DX spots、Bandmap、WSJT-X 和 QSO 状态提示。已确认的 QSO 默认没有高亮显示。点击颜色单元格选择颜色或设置为无颜色。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5248"/>
+        <location filename="../ui/SettingsDialog.ui" line="5238"/>
         <source>Restore Defaults</source>
         <translation>恢复默认值</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5271"/>
+        <location filename="../ui/SettingsDialog.ui" line="5261"/>
         <source>Shortcuts</source>
         <translation>快捷键</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5313"/>
+        <location filename="../ui/SettingsDialog.ui" line="5303"/>
         <source>Backup</source>
         <translation type="unfinished">备份</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5319"/>
+        <location filename="../ui/SettingsDialog.ui" line="5309"/>
         <source>QLog automatically backs up your QSOs in ADX format every seven days at startup, and before an upgrade. ADX preserves accented characters. These backups contain QSOs, not all QLog settings.</source>
         <translation type="unfinished">QLog 在启动时自动以 ADX 格式备份您的 QSO，间隔为七天，升级前也会备份。ADX 可保留带重音符号的字符。这些备份包含 QSO，而非完整的 QLog 设置。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5329"/>
+        <location filename="../ui/SettingsDialog.ui" line="5319"/>
         <source>Changes take effect at the next startup.</source>
         <translation type="unfinished">更改将在下次启动时生效。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5332"/>
+        <location filename="../ui/SettingsDialog.ui" line="5322"/>
         <source>Keep an additional copy in another folder</source>
         <translation type="unfinished">在另一个文件夹中保留额外副本</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5342"/>
+        <location filename="../ui/SettingsDialog.ui" line="5334"/>
         <source>Folder</source>
         <translation type="unfinished">文件夹</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5373"/>
+        <location filename="../ui/SettingsDialog.ui" line="5374"/>
         <source>Copies to keep</source>
         <translation type="unfinished">保留份数</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5405"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3162"/>
+        <location filename="../ui/SettingsDialog.ui" line="5408"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3184"/>
         <source>No successful backup yet.</source>
         <translation type="unfinished">尚无成功的备份。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5428"/>
+        <location filename="../ui/SettingsDialog.ui" line="5431"/>
         <source>Backup could not be completed.</source>
         <translation type="unfinished">无法完成备份。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5446"/>
+        <location filename="../ui/SettingsDialog.ui" line="5449"/>
         <source>Open Copy Folder</source>
         <translation type="unfinished">打开副本文件夹</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5456"/>
+        <location filename="../ui/SettingsDialog.ui" line="5459"/>
         <source>Open Internal Backup Folder</source>
         <translation type="unfinished">打开内部备份文件夹</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5482"/>
+        <location filename="../ui/SettingsDialog.ui" line="5485"/>
         <source>Danger Zone</source>
         <translation>危险区域</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5501"/>
+        <location filename="../ui/SettingsDialog.ui" line="5504"/>
         <source>&lt;b&gt;⚠ This is a danger zone. Proceed with caution, as actions performed here cannot be undone and may have a significant impact on your log.&lt;/b&gt;</source>
         <translation>&lt;b&gt;⚠ 这是一个危险区域。请谨慎操作，因为在此处执行的操作无法撤销，并且可能对您的日志产生重大影响。&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5536"/>
+        <location filename="../ui/SettingsDialog.ui" line="5539"/>
         <source>Delete All QSOs</source>
         <translation>删除所有 QSO</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5565"/>
+        <location filename="../ui/SettingsDialog.ui" line="5568"/>
         <source>Delete All Passwords from the Secure Store</source>
         <translation>从安全存储中删除所有密码</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4290"/>
-        <location filename="../ui/SettingsDialog.cpp" line="558"/>
+        <location filename="../ui/SettingsDialog.ui" line="4280"/>
+        <location filename="../ui/SettingsDialog.cpp" line="548"/>
         <source>DXCC</source>
         <translation>DXCC</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4630"/>
+        <location filename="../ui/SettingsDialog.ui" line="4620"/>
         <source>Wsjtx</source>
         <translation>Wsjtx</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4636"/>
+        <location filename="../ui/SettingsDialog.ui" line="4626"/>
         <source>Raw UDP Forward</source>
         <translation>原始UDP转发</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4643"/>
+        <location filename="../ui/SettingsDialog.ui" line="4633"/>
         <source>&lt;p&gt;List of IP addresses to which QLog forwards raw UDP WSJT-X packets.&lt;/p&gt;The IP addresses are separated by a space and have the form IP:PORT</source>
         <translation>&lt;p&gt; QLog转发UDP WSJT-X原始报文的IP地址列表。&lt;/p&gt; IP地址之间用空格分隔，格式为IP:PORT</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4646"/>
-        <location filename="../ui/SettingsDialog.ui" line="4867"/>
-        <location filename="../ui/SettingsDialog.ui" line="4884"/>
-        <location filename="../ui/SettingsDialog.ui" line="4901"/>
-        <location filename="../ui/SettingsDialog.ui" line="4918"/>
-        <location filename="../ui/SettingsDialog.ui" line="4935"/>
+        <location filename="../ui/SettingsDialog.ui" line="4636"/>
+        <location filename="../ui/SettingsDialog.ui" line="4857"/>
+        <location filename="../ui/SettingsDialog.ui" line="4874"/>
+        <location filename="../ui/SettingsDialog.ui" line="4891"/>
+        <location filename="../ui/SettingsDialog.ui" line="4908"/>
+        <location filename="../ui/SettingsDialog.ui" line="4925"/>
         <source>ex. 192.168.1.1:1234 192.168.2.1:1234</source>
         <translation>例. 192.168.1.1:1234 192.168.2.1:1234</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4653"/>
+        <location filename="../ui/SettingsDialog.ui" line="4643"/>
         <source>Port </source>
         <translation>端口 </translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4666"/>
+        <location filename="../ui/SettingsDialog.ui" line="4656"/>
         <source>Port where QLog listens an incoming traffic from WSJT-X</source>
         <translation>QLog 监听来自 WSJT-X 的传入数据流的端口</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4682"/>
+        <location filename="../ui/SettingsDialog.ui" line="4672"/>
         <source>Join Multicast</source>
         <translation>加入多播</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4748"/>
+        <location filename="../ui/SettingsDialog.ui" line="4738"/>
         <source>Enable/Disable Multicast option for WSJTX</source>
         <translation>启用/禁用 WSJTX 的多播选项</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4735"/>
+        <location filename="../ui/SettingsDialog.ui" line="4725"/>
         <source>Multicast Address</source>
         <translation>多播地址</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4697"/>
+        <location filename="../ui/SettingsDialog.ui" line="4687"/>
         <source>Specify Multicast Address. &lt;br&gt;On some Linux systems it may be necessary to enable multicast on the loop-back network interface.</source>
         <translation>指定组播地址。&lt;br&gt;在某些Linux系统上，可能需要在环路网络接口上启用多播。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4704"/>
+        <location filename="../ui/SettingsDialog.ui" line="4694"/>
         <source>TTL</source>
         <translation>TTL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4717"/>
+        <location filename="../ui/SettingsDialog.ui" line="4707"/>
         <source>Time-To-Live determines the range&lt;br&gt; over which a multicast packet is propagated in your intranet. </source>
         <translation>生存时间 (Time-To-Live) 决定了组播数据包在内部网中传播的范围。 </translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4828"/>
+        <location filename="../ui/SettingsDialog.ui" line="4818"/>
         <source>Notifications</source>
         <translation>通知</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4834"/>
+        <location filename="../ui/SettingsDialog.ui" line="4824"/>
         <source>LogID</source>
         <translation>日志ID</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4844"/>
+        <location filename="../ui/SettingsDialog.ui" line="4834"/>
         <source>&lt;p&gt;Assigned LogID to the current log.&lt;/p&gt;The LogID is sent in the Network Nofitication messages as a unique instance identified.&lt;p&gt; The ID is generated automatically and cannot be changed&lt;/&gt;</source>
         <translation>&lt;p&gt;为当前日志分配 LogID。&lt;/p&gt; LogID作为唯一实例标识在网络通知消息中发送。&lt;p&gt;该ID为自动生成，不可手动修改&lt;/&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4857"/>
+        <location filename="../ui/SettingsDialog.ui" line="4847"/>
         <source>DX Spots</source>
         <translation>DX 报点</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4864"/>
+        <location filename="../ui/SettingsDialog.ui" line="4854"/>
         <source>&lt;p&gt; List of IP addresses to which QLog sends  UDP notification packets with DX Cluster Spots.&lt;/p&gt;The IP addresses are separated by a space and have the form IP:PORT</source>
         <translation>&lt;p&gt; QLog 发送 DX 集群报点 UDP 通知报文的 IP 地址列表。&lt;/p&gt; IP 地址之间用空格分隔，格式为 IP:PORT</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4874"/>
+        <location filename="../ui/SettingsDialog.ui" line="4864"/>
         <source>Spot Alerts</source>
         <translation>实时报点提醒</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4881"/>
+        <location filename="../ui/SettingsDialog.ui" line="4871"/>
         <source>&lt;p&gt; List of IP addresses to which QLog sends  UDP notification packets about user Spot Alerts.&lt;/p&gt;The IP addresses are separated by a space and have the form IP:PORT</source>
         <translation>&lt;p&gt; QLog 向用户发送 实时报点提醒 UDP 报文的 IP 地址列表。&lt;/p&gt; IP 地址之间用空格分隔，格式为 IP:PORT</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4891"/>
+        <location filename="../ui/SettingsDialog.ui" line="4881"/>
         <source>QSO Changes </source>
         <translation>QSO 变更 </translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4898"/>
+        <location filename="../ui/SettingsDialog.ui" line="4888"/>
         <source>&lt;p&gt; List of IP addresses to which QLog sends  UDP notification packets about a new/updated/deleted QSO in the log.&lt;/p&gt;The IP addresses are separated by a space and have the form IP:PORT</source>
         <translation>&lt;p&gt;日志中 新增/更新/删 除QSO时，QLog 向其发送 UDP 通知报文的 IP 地址列表。&lt;/p&gt; IP地址之间用空格分隔，格式为 IP:PORT</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4908"/>
+        <location filename="../ui/SettingsDialog.ui" line="4898"/>
         <source>Wsjtx CQ Spots</source>
         <translation>WSJTX CQ 报点</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4915"/>
+        <location filename="../ui/SettingsDialog.ui" line="4905"/>
         <source>&lt;p&gt; List of IP addresses to which QLog sends  UDP notification packets with WSJTX CQ Spots.&lt;/p&gt;The IP addresses are separated by a space and have the form IP:PORT</source>
         <translation>&lt;p&gt; QLog 通过 WSJTX CQ 报点 发送 UDP 通知报文的 IP 地址列表。&lt;/p&gt; IP地址之间用空格分隔，格式为 IP:PORT</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="464"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1317"/>
+        <location filename="../ui/SettingsDialog.cpp" line="461"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1325"/>
         <source>Special - Omnirig</source>
         <translation>特别的 - Ominirig</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="469"/>
+        <location filename="../ui/SettingsDialog.cpp" line="466"/>
         <source>Cannot be changed</source>
         <translation>无法被更改</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="556"/>
-        <location filename="../ui/SettingsDialog.cpp" line="574"/>
+        <location filename="../ui/SettingsDialog.cpp" line="546"/>
+        <location filename="../ui/SettingsDialog.cpp" line="564"/>
         <source>Name</source>
         <translation>姓名</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="557"/>
+        <location filename="../ui/SettingsDialog.cpp" line="547"/>
         <source>Report</source>
         <translation>报告</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="559"/>
-        <location filename="../ui/SettingsDialog.cpp" line="577"/>
+        <location filename="../ui/SettingsDialog.cpp" line="549"/>
+        <location filename="../ui/SettingsDialog.cpp" line="567"/>
         <source>State</source>
         <translation>状态</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="575"/>
+        <location filename="../ui/SettingsDialog.cpp" line="565"/>
         <source>Start (MHz)</source>
         <translation>起始(MHz)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="576"/>
+        <location filename="../ui/SettingsDialog.cpp" line="566"/>
         <source>End (MHz)</source>
         <translation>结束(MHz)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="578"/>
+        <location filename="../ui/SettingsDialog.cpp" line="568"/>
         <source>SAT Mode</source>
         <translation>卫星模式</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="660"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2694"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2701"/>
+        <location filename="../ui/SettingsDialog.cpp" line="650"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2717"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2724"/>
         <source>Disabled</source>
         <translation>禁用</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="117"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1434"/>
+        <location filename="../ui/SettingsDialog.cpp" line="118"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1442"/>
         <source>None</source>
         <translation>无</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="118"/>
+        <location filename="../ui/SettingsDialog.cpp" line="119"/>
         <source>Hardware</source>
         <translation>硬件</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="119"/>
+        <location filename="../ui/SettingsDialog.cpp" line="120"/>
         <source>Software</source>
         <translation>软件</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="124"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3362"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3619"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3663"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3679"/>
+        <location filename="../ui/SettingsDialog.cpp" line="125"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3394"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3651"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3695"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3711"/>
         <source>No</source>
         <translation>否</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="125"/>
+        <location filename="../ui/SettingsDialog.cpp" line="126"/>
         <source>Even</source>
         <translation>偶校验</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="126"/>
+        <location filename="../ui/SettingsDialog.cpp" line="127"/>
         <source>Odd</source>
         <translation>奇校验</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="127"/>
+        <location filename="../ui/SettingsDialog.cpp" line="128"/>
         <source>Mark</source>
         <translation>1校验</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="128"/>
+        <location filename="../ui/SettingsDialog.cpp" line="129"/>
         <source>Space</source>
         <translation>0校验</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="670"/>
+        <location filename="../ui/SettingsDialog.cpp" line="660"/>
         <source>Dummy</source>
         <translation>虚拟</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="671"/>
+        <location filename="../ui/SettingsDialog.cpp" line="661"/>
         <source>Morse Over CAT</source>
         <translation>Morse Over CAT</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="672"/>
+        <location filename="../ui/SettingsDialog.cpp" line="662"/>
         <source>WinKey</source>
         <translation>WinKey</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="673"/>
+        <location filename="../ui/SettingsDialog.cpp" line="663"/>
         <source>CWDaemon</source>
         <translation>CWDaemon</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4790"/>
-        <location filename="../ui/SettingsDialog.cpp" line="674"/>
+        <location filename="../ui/SettingsDialog.ui" line="4780"/>
+        <location filename="../ui/SettingsDialog.cpp" line="664"/>
         <source>FLDigi</source>
         <translation>FLDigi</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="677"/>
+        <location filename="../ui/SettingsDialog.cpp" line="667"/>
         <source>Single Paddle</source>
         <translation>单桨电键</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="678"/>
+        <location filename="../ui/SettingsDialog.cpp" line="668"/>
         <source>IAMBIC A</source>
         <translation>IAMBIC A</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="679"/>
+        <location filename="../ui/SettingsDialog.cpp" line="669"/>
         <source>IAMBIC B</source>
         <translation>IAMBIC B</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="680"/>
+        <location filename="../ui/SettingsDialog.cpp" line="670"/>
         <source>Ultimate</source>
         <translation>Ultimate</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="134"/>
+        <location filename="../ui/SettingsDialog.cpp" line="135"/>
         <source>High</source>
         <translation>高</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="133"/>
+        <location filename="../ui/SettingsDialog.cpp" line="134"/>
         <source>Unset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="135"/>
+        <location filename="../ui/SettingsDialog.cpp" line="136"/>
         <source>Low</source>
         <translation>低</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="191"/>
+        <location filename="../ui/SettingsDialog.cpp" line="188"/>
         <source>Duplicate</source>
         <translation>重复</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="191"/>
+        <location filename="../ui/SettingsDialog.cpp" line="188"/>
         <source>Already worked QSO</source>
         <translation>已通联 QSO</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="192"/>
+        <location filename="../ui/SettingsDialog.cpp" line="189"/>
         <source>New Entity</source>
         <translation>新实体</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="192"/>
+        <location filename="../ui/SettingsDialog.cpp" line="189"/>
         <source>DXCC entity not worked yet</source>
         <translation>DXCC 实体尚未通联</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="193"/>
+        <location filename="../ui/SettingsDialog.cpp" line="190"/>
         <source>New Band / Mode</source>
         <translation>新波段 / 模式</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="193"/>
+        <location filename="../ui/SettingsDialog.cpp" line="190"/>
         <source>New band, mode, or band and mode</source>
         <translation>新波段、模式或波段和模式</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="194"/>
+        <location filename="../ui/SettingsDialog.cpp" line="191"/>
         <source>New Slot</source>
         <translation>新组合</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="194"/>
+        <location filename="../ui/SettingsDialog.cpp" line="191"/>
         <source>New band and mode combination</source>
         <translation>新波段和模式组合</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="195"/>
+        <location filename="../ui/SettingsDialog.cpp" line="192"/>
         <source>Worked</source>
         <translation>已通联</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="195"/>
+        <location filename="../ui/SettingsDialog.cpp" line="192"/>
         <source>Worked but not confirmed</source>
         <translation>已通联但未确认</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="196"/>
+        <location filename="../ui/SettingsDialog.cpp" line="193"/>
         <source>Confirmed</source>
         <translation>已确认</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="196"/>
+        <location filename="../ui/SettingsDialog.cpp" line="193"/>
         <source>Confirmed QSO; no highlight by default</source>
         <translation>已确认 QSO；默认不突出显示</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="205"/>
+        <location filename="../ui/SettingsDialog.cpp" line="202"/>
         <source>Status</source>
         <translation>状态</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="207"/>
+        <location filename="../ui/SettingsDialog.cpp" line="204"/>
         <source>Color</source>
         <translation>颜色</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="291"/>
+        <location filename="../ui/SettingsDialog.cpp" line="288"/>
         <source>Choose Color...</source>
         <translation>选择颜色...</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="292"/>
+        <location filename="../ui/SettingsDialog.cpp" line="289"/>
         <source>Default</source>
         <translation>默认</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="293"/>
+        <location filename="../ui/SettingsDialog.cpp" line="290"/>
         <source>No Color</source>
         <translation>无颜色</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="325"/>
+        <location filename="../ui/SettingsDialog.cpp" line="322"/>
         <source>Status Color</source>
         <translation>状态颜色</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="344"/>
+        <location filename="../ui/SettingsDialog.cpp" line="341"/>
         <source>No color</source>
         <translation>无颜色</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="345"/>
+        <location filename="../ui/SettingsDialog.cpp" line="342"/>
         <source>No highlight. Click to choose a color or set no color.</source>
         <translation>无突出显示。点击选择颜色或设置无颜色。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="354"/>
+        <location filename="../ui/SettingsDialog.cpp" line="351"/>
         <source>Click to change color or set no color.</source>
         <translation>点击以更改颜色或设置无颜色。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="444"/>
+        <location filename="../ui/SettingsDialog.cpp" line="441"/>
         <source>
 &lt;+&gt; = Speed +5 WPM (&lt;++&gt; = +10 WPM, etc.)
 &lt;-&gt; = Speed -5 WPM (&lt;--&gt; = -10 WPM, etc.)</source>
@@ -17521,281 +19420,277 @@ Please install Hamlib or specify the path manually.</source>
 &lt;-&gt; = 速度 -5 WPM (&lt;--&gt; = -10 WPM, 依此类推)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="501"/>
-        <source>Unchanged</source>
-        <translation type="unfinished">保持不变</translation>
-    </message>
-    <message>
-        <location filename="../ui/SettingsDialog.cpp" line="502"/>
-        <source>A</source>
-        <translation type="unfinished">A</translation>
-    </message>
-    <message>
-        <location filename="../ui/SettingsDialog.cpp" line="503"/>
-        <source>B</source>
-        <translation type="unfinished">B</translation>
-    </message>
-    <message>
-        <location filename="../ui/SettingsDialog.cpp" line="504"/>
-        <source>Unchanged does not send an output-selection command. Select A or B in every rig profile that shares the WinKeyer.</source>
-        <translation type="unfinished">“保持不变”不会发送输出选择命令。共用同一 WinKeyer 的每个收发信机配置都应选择 A 或 B。</translation>
-    </message>
-    <message>
-        <location filename="../ui/SettingsDialog.cpp" line="664"/>
+        <location filename="../ui/SettingsDialog.cpp" line="654"/>
         <source>From Callbook</source>
         <translation>来自电台黄页</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="665"/>
+        <location filename="../ui/SettingsDialog.cpp" line="655"/>
         <source>QSLInfo.de</source>
         <translation>QSLInfo.de</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="703"/>
+        <location filename="../ui/SettingsDialog.cpp" line="693"/>
         <source>Automatically select this antenna profile when this is the current TX band and no Activity Antenna Override is active</source>
         <translation>当这是当前发射波段且未启用活动天线覆盖时，自动选择此天线配置</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="793"/>
+        <location filename="../ui/SettingsDialog.cpp" line="783"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="802"/>
+        <location filename="../ui/SettingsDialog.cpp" line="792"/>
         <source>&lt;b&gt;Warning:&lt;/b&gt; These bands are also assigned to other antenna profiles: %1.&lt;br&gt;If multiple profiles match, QLog keeps the current matching profile; otherwise it selects the first profile by name.</source>
         <translation>&lt;b&gt;警告：&lt;/b&gt;这些波段也分配给了其他天线配置：%1。&lt;br&gt;如果有多个配置匹配，QLog 将保留当前匹配的配置；否则将按名称选择第一个配置。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="828"/>
+        <location filename="../ui/SettingsDialog.cpp" line="818"/>
         <source>Press &lt;b&gt;Modify&lt;/b&gt; to confirm the profile changes or &lt;b&gt;Cancel&lt;/b&gt;.</source>
         <translation>按&lt;b&gt;修改&lt;/b&gt;确认更改配置文件或按&lt;b&gt;取消&lt;/b&gt;。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="843"/>
+        <location filename="../ui/SettingsDialog.cpp" line="833"/>
         <location filename="../ui/SettingsDialog.cpp" line="1028"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1187"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1370"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1466"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1554"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1609"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1640"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1693"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1805"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1885"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1918"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1971"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2081"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2171"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1192"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1378"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1474"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1562"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1617"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1648"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1701"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1828"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1908"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1941"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1994"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2104"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2194"/>
         <source>Modify</source>
         <translation>修改</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="888"/>
+        <location filename="../ui/SettingsDialog.cpp" line="878"/>
         <source>Choose a folder for the additional backup.</source>
         <translation type="unfinished">请选择用于额外备份的文件夹。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="889"/>
+        <location filename="../ui/SettingsDialog.cpp" line="879"/>
         <source>Cannot write to backup folder %1:
 %2</source>
         <translation type="unfinished">无法写入备份文件夹 %1：
 %2</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="897"/>
+        <location filename="../ui/SettingsDialog.cpp" line="887"/>
         <source>Could not save the backup settings.</source>
         <translation type="unfinished">无法保存备份设置。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="972"/>
-        <location filename="../ui/SettingsDialog.cpp" line="979"/>
-        <location filename="../ui/SettingsDialog.cpp" line="998"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1358"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1550"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1636"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1720"/>
-        <location filename="../ui/SettingsDialog.cpp" line="1914"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2012"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2018"/>
-        <location filename="../ui/SettingsDialog.cpp" line="2024"/>
+        <location filename="../ui/SettingsDialog.cpp" line="962"/>
+        <location filename="../ui/SettingsDialog.cpp" line="969"/>
+        <location filename="../ui/SettingsDialog.cpp" line="988"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1366"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1558"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1644"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1728"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1937"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2035"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2041"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2047"/>
         <source>Must not be empty</source>
         <translation>不能为空</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2396"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1022"/>
+        <location filename="../ui/SettingsDialog.cpp" line="1821"/>
+        <source>CW Settings</source>
+        <translation type="unfinished">CW 设置</translation>
+    </message>
+    <message>
+        <location filename="../ui/SettingsDialog.cpp" line="1023"/>
+        <source>The stored PTT timing is not supported by the assigned keyer. Adjust it in CW Settings before saving the rig profile.</source>
+        <translation type="unfinished">所指定的电键不支持已保存的 PTT 时序。保存收发信机配置前，请在 CW 设置中调整。</translation>
+    </message>
+    <message>
+        <location filename="../ui/SettingsDialog.cpp" line="1822"/>
+        <source>The PTT timing of rig profile %1 is not supported by this keyer. Adjust or disable its timing before changing the CW keyer profile.</source>
+        <translation type="unfinished">此电键不支持收发信机配置 %1 的 PTT 时序。更改 CW 电键配置前，请调整或禁用该收发信机的时序设置。</translation>
+    </message>
+    <message>
+        <location filename="../ui/SettingsDialog.cpp" line="2419"/>
         <source>Select File</source>
         <translation>选择文件</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2432"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2455"/>
         <source>Auto Detect</source>
         <translation>自动检测</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2433"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2456"/>
         <source>TQSL was not found on this system.
 Please install TQSL or specify the path manually.</source>
         <translation>TQSL 在此系统上未找到。
 请安装 TQSL 或手动指定路径。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2449"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2472"/>
         <source>Not found</source>
         <translation>未找到</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2791"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2814"/>
         <source>RTS is controlled by hardware flow control</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2887"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2910"/>
         <source>Rig sharing is only available for Hamlib driver</source>
         <translation>天线共享仅适用于 Hamlib 驱动</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2889"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2912"/>
         <source>Rig sharing is not available for network connection</source>
         <translation>网络连接不支持天线共享</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2907"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2930"/>
         <source>Off</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2962"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2985"/>
         <source>Delete Passwords</source>
         <translation>删除密码</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2962"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2985"/>
         <source>All passwords have been deleted</source>
         <translation>所有密码已被删除</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2973"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2996"/>
         <source>Deleting all QSOs...</source>
         <translation>正在删除所有 QSO...</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2974"/>
+        <location filename="../ui/SettingsDialog.cpp" line="2997"/>
         <source>Delete QSOs Progress</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2991"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3014"/>
         <source>Error</source>
         <translation>错误</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="2991"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3014"/>
         <source>Failed to delete all QSOs.</source>
         <translation>删除所有 QSO 失败。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3149"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3171"/>
         <source>Select Backup Folder</source>
         <translation type="unfinished">选择备份文件夹</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3161"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3183"/>
         <source>Last successful internal backup: %1</source>
         <translation type="unfinished">上次成功的内部备份：%1</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3323"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3355"/>
         <source>Enabled</source>
         <translation>启用</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3324"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3356"/>
         <source>Path</source>
         <translation>路径</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3325"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3357"/>
         <source>Station Profile</source>
         <translation>台站配置</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3325"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3357"/>
         <source>Missing QSL Sent</source>
         <translation>缺失的 QSL 发送</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3326"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3358"/>
         <source>Last Recovery</source>
         <translation>最后恢复</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3359"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3616"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3684"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3391"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3648"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3716"/>
         <source>Queued</source>
         <translation>排队中</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3360"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3618"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3659"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3675"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3392"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3650"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3691"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3707"/>
         <source>Ignored</source>
         <translation>已忽视</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3361"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3617"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3661"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3677"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3393"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3649"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3693"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3709"/>
         <source>Requested</source>
         <translation>已请求</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3363"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3620"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3665"/>
-        <location filename="../ui/SettingsDialog.cpp" line="3681"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3395"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3652"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3697"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3713"/>
         <source>Yes</source>
         <translation>是</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3403"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3435"/>
         <source>Station Profile does not exist. Select another profile and enable this row again.</source>
         <translation>台站配置不存在。请选择另一个配置并重新启用此行。</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3419"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3451"/>
         <source>File exists</source>
         <translation>文件存在</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3419"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3451"/>
         <source>File does not exist</source>
         <translation>文件不存在</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3548"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3580"/>
         <source>Startup ADI initialized</source>
         <translation>启动 ADI 已初始化</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3562"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3594"/>
         <source>Select ADIF File</source>
         <translation>选择 ADIF 文件</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3564"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3596"/>
         <source>ADIF Files (*.adi *.adif);;All Files (*)</source>
         <translation>ADIF 文件 (*.adi *.adif);;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3826"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3858"/>
         <source>members</source>
         <translation>成员</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.cpp" line="3833"/>
+        <location filename="../ui/SettingsDialog.cpp" line="3865"/>
         <source>Required internet connection during application start</source>
         <translation>在应用程序启动时需要互联网连接</translation>
     </message>
@@ -18222,7 +20117,7 @@ Please install TQSL or specify the path manually.</source>
 <context>
     <name>TimestampFormatDelegate</name>
     <message>
-        <location filename="../ui/component/StyleItemDelegate.h" line="119"/>
+        <location filename="../ui/component/StyleItemDelegate.h" line="153"/>
         <source>Blank</source>
         <translation>空白</translation>
     </message>
@@ -18230,17 +20125,17 @@ Please install TQSL or specify the path manually.</source>
 <context>
     <name>ToAllTableModel</name>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="570"/>
+        <location filename="../ui/DxWidget.cpp" line="615"/>
         <source>Time</source>
         <translation>时间</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="571"/>
+        <location filename="../ui/DxWidget.cpp" line="616"/>
         <source>Spotter</source>
         <translation>报点者</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="572"/>
+        <location filename="../ui/DxWidget.cpp" line="617"/>
         <source>Message</source>
         <translation>消息</translation>
     </message>
@@ -18255,39 +20150,39 @@ Please install TQSL or specify the path manually.</source>
     <message>
         <location filename="../ui/UploadQSODialog.ui" line="44"/>
         <location filename="../ui/UploadQSODialog.ui" line="319"/>
-        <location filename="../ui/UploadQSODialog.cpp" line="39"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="64"/>
         <source>eQSL</source>
         <translation>eQSL</translation>
     </message>
     <message>
         <location filename="../ui/UploadQSODialog.ui" line="68"/>
-        <location filename="../ui/UploadQSODialog.cpp" line="30"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="55"/>
         <source>LoTW</source>
         <translation>LoTW</translation>
     </message>
     <message>
         <location filename="../ui/UploadQSODialog.ui" line="102"/>
-        <location filename="../ui/UploadQSODialog.cpp" line="66"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="91"/>
         <source>QRZ.com</source>
         <translation>QRZ.com</translation>
     </message>
     <message>
         <location filename="../ui/UploadQSODialog.ui" line="126"/>
         <location filename="../ui/UploadQSODialog.ui" line="410"/>
-        <location filename="../ui/UploadQSODialog.cpp" line="48"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="73"/>
         <source>Clublog</source>
         <translation>Clublog</translation>
     </message>
     <message>
         <location filename="../ui/UploadQSODialog.ui" line="160"/>
-        <location filename="../ui/UploadQSODialog.cpp" line="57"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="82"/>
         <source>HRDLog</source>
         <translation>HRDLog</translation>
     </message>
     <message>
         <location filename="../ui/UploadQSODialog.ui" line="187"/>
         <location filename="../ui/UploadQSODialog.ui" line="507"/>
-        <location filename="../ui/UploadQSODialog.cpp" line="75"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="100"/>
         <source>Wavelog</source>
         <translation>Wavelog</translation>
     </message>
@@ -18363,8 +20258,28 @@ Please install TQSL or specify the path manually.</source>
     </message>
     <message>
         <location filename="../ui/UploadQSODialog.ui" line="443"/>
-        <source>This option deletes all QSOs in the Clublog&lt;br&gt;and based on filter, it uploads all QSOs regardless of their status.</source>
-        <translation>该选项删除 Clublog 中的所有 QSO，&lt;br&gt;并根据过滤器上传所有 QSO，而不管它们的状态如何。</translation>
+        <source>Deletes all QSOs from the Club Log logbook for the selected callsign, then reuploads only QSOs matching the current filters and status options, including previously uploaded QSOs. QSOs outside this selection are not restored.</source>
+        <translation type="unfinished">删除 Club Log 通联日志中所选呼号的所有 QSO，然后仅重新上传符合当前筛选条件和状态选项的 QSO，包括之前已上传的 QSO。不在此选择范围内的 QSO 不会恢复。</translation>
+    </message>
+    <message>
+        <location filename="../ui/UploadQSODialog.ui" line="673"/>
+        <source>Monitoring</source>
+        <translation type="unfinished">监控</translation>
+    </message>
+    <message>
+        <location filename="../ui/UploadQSODialog.ui" line="711"/>
+        <source>Watch QSOs matching the selected filter</source>
+        <translation type="unfinished">监视与所选过滤器匹配的 QSO</translation>
+    </message>
+    <message>
+        <location filename="../ui/UploadQSODialog.ui" line="716"/>
+        <source>Watch all QSOs without filter</source>
+        <translation type="unfinished">监视所有 QSO，不使用过滤器</translation>
+    </message>
+    <message>
+        <location filename="../ui/UploadQSODialog.ui" line="721"/>
+        <source>Stop watching</source>
+        <translation type="unfinished">停止监视</translation>
     </message>
     <message>
         <location filename="../ui/UploadQSODialog.ui" line="453"/>
@@ -18394,137 +20309,277 @@ Please install TQSL or specify the path manually.</source>
     </message>
     <message>
         <location filename="../ui/UploadQSODialog.ui" line="647"/>
-        <location filename="../ui/UploadQSODialog.cpp" line="182"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="286"/>
         <source>Show QSOs...</source>
         <translation>显示QSOs...</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="83"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="108"/>
         <source>&amp;Upload</source>
         <translation>&amp;上传</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="103"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="128"/>
         <source>Unspecified</source>
         <translation>未指定</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="182"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="178"/>
+        <source>Monitoring is off</source>
+        <translation type="unfinished">监视已关闭</translation>
+    </message>
+    <message>
+        <location filename="../ui/UploadQSODialog.cpp" line="232"/>
+        <source>Monitoring could not be saved. The previous selection is still active.</source>
+        <translation type="unfinished">无法保存监视设置。之前的选择仍然有效。</translation>
+    </message>
+    <message>
+        <location filename="../ui/UploadQSODialog.cpp" line="286"/>
         <source>Hide QSOs...</source>
         <translation>隐藏 QSOs...</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="266"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="364"/>
+        <source>%1: uploader is unavailable</source>
+        <translation type="unfinished">%1: 上传器不可用</translation>
+    </message>
+    <message>
+        <location filename="../ui/UploadQSODialog.cpp" line="371"/>
         <source>Uploading to %1</source>
         <translation>上传到 %1</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="267"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="372"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="268"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="373"/>
         <source>QSO Upload Progress</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="312"/>
-        <location filename="../ui/UploadQSODialog.cpp" line="373"/>
-        <source>QLog Warning - %1</source>
-        <translation>QLog警告- %1</translation>
+        <location filename="../ui/UploadQSODialog.cpp" line="421"/>
+        <source>Cannot update %1 status for QSO %2</source>
+        <translation type="unfinished">无法更新 QSO %2 的 %1 状态</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="312"/>
-        <source>Cannot update QSO Status</source>
-        <translation>无法更新 QSO 状态</translation>
+        <location filename="../ui/UploadQSODialog.cpp" line="468"/>
+        <source>Cannot update %1 upload status</source>
+        <translation type="unfinished">无法更新 %1 上传状态</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="374"/>
-        <source>Cannot upload the QSO(s): </source>
-        <translation>无法上传该 QSO(s): </translation>
+        <location filename="../ui/UploadQSODialog.cpp" line="480"/>
+        <source>%1: %2</source>
+        <translation type="unfinished">%1: %2</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="437"/>
-        <location filename="../ui/UploadQSODialog.cpp" line="448"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="638"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="660"/>
         <source>QLog Information</source>
         <translation>QLog 信息</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="437"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="638"/>
         <source>No QSO found to upload.</source>
         <translation>未找到要上传的QSO。</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="448"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="649"/>
         <source>QSO(s) were uploaded to the selected services</source>
         <translation>QSO(s)已上传至选定的服务</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="490"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="650"/>
+        <source>QSO upload completed with errors. Some QSOs may not have been uploaded.</source>
+        <translation type="unfinished">QSO 上传已完成，但出现错误。部分 QSOs 可能未上传。</translation>
+    </message>
+    <message>
+        <location filename="../ui/UploadQSODialog.cpp" line="660"/>
+        <source>QLog Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/UploadQSODialog.cpp" line="707"/>
         <source>Time</source>
         <translation>时间</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="490"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="707"/>
         <source>Callsign</source>
         <translation>呼号</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="490"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="707"/>
         <source>Mode</source>
         <translation>模式</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="490"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="707"/>
         <source>Upload to</source>
         <translation>上传到</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="546"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="738"/>
         <source>The values below will be used when an input record does not contain the ADIF values</source>
         <translation>当输入记录不包含ADIF值时，将使用下面的值</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="676"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="857"/>
         <source>Any</source>
         <translation>任何</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="735"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="916"/>
         <source>Location callsign (%1) and grid (%2) do not match selected filters</source>
         <translation>位置呼号 (%1) 和网格 (%2) 与选定的过滤器不匹配</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="741"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="922"/>
         <source>Location callsign (%1) does not match selected callsign (%2)</source>
         <translation>位置呼号 (%1) 与选定的呼号 (%2) 不匹配</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="747"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="928"/>
         <source>Location grid (%1) does not match selected grid (%2)</source>
         <translation>位置网格 (%1) 与选定的网格 (%2) 不匹配</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.cpp" line="765"/>
+        <location filename="../ui/UploadQSODialog.cpp" line="946"/>
         <source>Unknown</source>
         <translation>未知</translation>
     </message>
     <message>
-        <location filename="../ui/UploadQSODialog.h" line="76"/>
+        <location filename="../ui/UploadQSODialog.h" line="70"/>
         <source>Service is not configured properly.&lt;p&gt; Please, use &lt;b&gt;Settings&lt;/b&gt; dialog to configure it.&lt;/p&gt;</source>
         <translation>服务配置不正确。&lt;p&gt;请使用&lt;b&gt;设置&lt;/b&gt;对话框进行配置。&lt;/p&gt;</translation>
     </message>
 </context>
 <context>
+    <name>UploadSelection</name>
+    <message>
+        <location filename="../service/UploadSelection.cpp" line="44"/>
+        <source>LoTW</source>
+        <translation type="unfinished">LoTW</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadSelection.cpp" line="45"/>
+        <source>eQSL</source>
+        <translation type="unfinished">eQSL</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadSelection.cpp" line="46"/>
+        <source>Club Log</source>
+        <translation type="unfinished">Club Log</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadSelection.cpp" line="47"/>
+        <source>HRDLog</source>
+        <translation type="unfinished">HRDLog</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadSelection.cpp" line="48"/>
+        <source>QRZ.com</source>
+        <translation type="unfinished">QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadSelection.cpp" line="49"/>
+        <source>Wavelog</source>
+        <translation type="unfinished">Wavelog</translation>
+    </message>
+</context>
+<context>
+    <name>UploadStatusMonitor</name>
+    <message>
+        <location filename="../service/UploadStatusMonitor.cpp" line="159"/>
+        <source>All QSOs without filter</source>
+        <translation type="unfinished">所有 QSO，不应用过滤器</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadStatusMonitor.cpp" line="165"/>
+        <source>Filter: %1 · %2</source>
+        <translation type="unfinished">过滤器: %1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadStatusMonitor.cpp" line="166"/>
+        <source>All gridsquares</source>
+        <translation type="unfinished">所有网格坐标</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadStatusMonitor.cpp" line="178"/>
+        <location filename="../service/UploadStatusMonitor.cpp" line="213"/>
+        <source>Filter: %1</source>
+        <translation type="unfinished">过滤器: %1</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadStatusMonitor.cpp" line="178"/>
+        <source>Profile %1 (missing or unavailable)</source>
+        <translation type="unfinished">配置方案 %1 (缺失或不可用)</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadStatusMonitor.cpp" line="223"/>
+        <source>Disabled</source>
+        <translation type="unfinished">禁用</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadStatusMonitor.cpp" line="350"/>
+        <location filename="../service/UploadStatusMonitor.cpp" line="383"/>
+        <location filename="../service/UploadStatusMonitor.cpp" line="402"/>
+        <location filename="../service/UploadStatusMonitor.cpp" line="411"/>
+        <location filename="../service/UploadStatusMonitor.cpp" line="433"/>
+        <location filename="../service/UploadStatusMonitor.cpp" line="445"/>
+        <location filename="../service/UploadStatusMonitor.cpp" line="467"/>
+        <source>Upload counts are unavailable.</source>
+        <translation type="unfinished">无法获取上传数量。</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadStatusMonitor.cpp" line="373"/>
+        <source>The monitored station filter is unavailable.</source>
+        <translation type="unfinished">监控所用的电台过滤器不可用。</translation>
+    </message>
+    <message>
+        <location filename="../service/UploadStatusMonitor.cpp" line="484"/>
+        <source>Some QSOs have no upload status record.</source>
+        <translation type="unfinished">部分 QSO 没有上传状态记录。</translation>
+    </message>
+</context>
+<context>
+    <name>UploadStatusWidget</name>
+    <message>
+        <location filename="../ui/component/UploadStatusWidget.cpp" line="25"/>
+        <source>Uploads</source>
+        <translation type="unfinished">上传</translation>
+    </message>
+    <message>
+        <location filename="../ui/component/UploadStatusWidget.cpp" line="67"/>
+        <source>QSO to upload</source>
+        <translation type="unfinished">待上传的 QSO</translation>
+    </message>
+    <message>
+        <location filename="../ui/component/UploadStatusWidget.cpp" line="80"/>
+        <source>Updating</source>
+        <translation type="unfinished">正在更新</translation>
+    </message>
+    <message>
+        <location filename="../ui/component/UploadStatusWidget.cpp" line="81"/>
+        <source>Unavailable</source>
+        <translation type="unfinished">不可用</translation>
+    </message>
+    <message>
+        <location filename="../ui/component/UploadStatusWidget.cpp" line="100"/>
+        <source>; %1: %2</source>
+        <translation type="unfinished">; %1: %2</translation>
+    </message>
+</context>
+<context>
     <name>UpperCaseUniqueDelegate</name>
     <message>
-        <location filename="../ui/component/StyleItemDelegate.h" line="607"/>
+        <location filename="../ui/component/StyleItemDelegate.h" line="641"/>
         <source>Duplicate value</source>
         <translation type="unfinished">值重复</translation>
     </message>
     <message>
-        <location filename="../ui/component/StyleItemDelegate.h" line="607"/>
+        <location filename="../ui/component/StyleItemDelegate.h" line="641"/>
         <source>The value must be unique.</source>
         <translation type="unfinished">该值必须唯一。</translation>
     </message>
@@ -18532,27 +20587,27 @@ Please install TQSL or specify the path manually.</source>
 <context>
     <name>UserListModel</name>
     <message>
-        <location filename="../ui/KSTChatWidget.cpp" line="745"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="746"/>
         <source>Callsign</source>
         <translation>呼号</translation>
     </message>
     <message>
-        <location filename="../ui/KSTChatWidget.cpp" line="746"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="747"/>
         <source>Gridsquare</source>
         <translation>网格坐标</translation>
     </message>
     <message>
-        <location filename="../ui/KSTChatWidget.cpp" line="747"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="748"/>
         <source>Distance</source>
         <translation>距离</translation>
     </message>
     <message>
-        <location filename="../ui/KSTChatWidget.cpp" line="748"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="749"/>
         <source>Azimuth</source>
         <translation>方位</translation>
     </message>
     <message>
-        <location filename="../ui/KSTChatWidget.cpp" line="749"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="750"/>
         <source>Comment</source>
         <translation>备注</translation>
     </message>
@@ -18560,47 +20615,47 @@ Please install TQSL or specify the path manually.</source>
 <context>
     <name>WCYTableModel</name>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="439"/>
+        <location filename="../ui/DxWidget.cpp" line="484"/>
         <source>Time</source>
         <translation>时间</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="440"/>
+        <location filename="../ui/DxWidget.cpp" line="485"/>
         <source>K</source>
         <translation>K</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="441"/>
+        <location filename="../ui/DxWidget.cpp" line="486"/>
         <source>expK</source>
         <translation>expK</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="442"/>
+        <location filename="../ui/DxWidget.cpp" line="487"/>
         <source>A</source>
         <translation>A</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="443"/>
+        <location filename="../ui/DxWidget.cpp" line="488"/>
         <source>R</source>
         <translation>R</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="444"/>
+        <location filename="../ui/DxWidget.cpp" line="489"/>
         <source>SFI</source>
         <translation>SFI</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="445"/>
+        <location filename="../ui/DxWidget.cpp" line="490"/>
         <source>SA</source>
         <translation>SA</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="446"/>
+        <location filename="../ui/DxWidget.cpp" line="491"/>
         <source>GMF</source>
         <translation>GMF</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="447"/>
+        <location filename="../ui/DxWidget.cpp" line="492"/>
         <source>Au</source>
         <translation>Au</translation>
     </message>
@@ -18608,27 +20663,27 @@ Please install TQSL or specify the path manually.</source>
 <context>
     <name>WWVTableModel</name>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="509"/>
+        <location filename="../ui/DxWidget.cpp" line="554"/>
         <source>Time</source>
         <translation>时间</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="510"/>
+        <location filename="../ui/DxWidget.cpp" line="555"/>
         <source>SFI</source>
         <translation>SFI</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="511"/>
+        <location filename="../ui/DxWidget.cpp" line="556"/>
         <source>A</source>
         <translation>A</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="512"/>
+        <location filename="../ui/DxWidget.cpp" line="557"/>
         <source>K</source>
         <translation>K</translation>
     </message>
     <message>
-        <location filename="../ui/DxWidget.cpp" line="513"/>
+        <location filename="../ui/DxWidget.cpp" line="558"/>
         <source>Info</source>
         <translation>信息</translation>
     </message>
@@ -18729,47 +20784,53 @@ Please install TQSL or specify the path manually.</source>
 <context>
     <name>WsjtxTableModel</name>
     <message>
-        <location filename="../models/WsjtxTableModel.cpp" line="69"/>
-        <source>%1 UTC: %2 dB</source>
-        <translation type="unfinished">%1 UTC: %2 dB</translation>
-    </message>
-    <message>
-        <location filename="../models/WsjtxTableModel.cpp" line="111"/>
+        <location filename="../models/WsjtxTableModel.cpp" line="121"/>
         <source>Callsign</source>
         <translation>呼号</translation>
     </message>
     <message>
-        <location filename="../models/WsjtxTableModel.cpp" line="112"/>
+        <location filename="../models/WsjtxTableModel.cpp" line="122"/>
         <source>Gridsquare</source>
         <translation>网格坐标</translation>
     </message>
     <message>
-        <location filename="../models/WsjtxTableModel.cpp" line="113"/>
+        <location filename="../models/WsjtxTableModel.cpp" line="123"/>
         <source>Distance</source>
         <translation>距离</translation>
     </message>
     <message>
-        <location filename="../models/WsjtxTableModel.cpp" line="114"/>
+        <location filename="../models/WsjtxTableModel.cpp" line="84"/>
+        <location filename="../models/WsjtxTableModel.cpp" line="124"/>
         <source>SNR</source>
         <translation>SNR</translation>
     </message>
     <message>
-        <location filename="../models/WsjtxTableModel.cpp" line="115"/>
+        <location filename="../models/WsjtxTableModel.cpp" line="73"/>
+        <source>%1 dB</source>
+        <translation type="unfinished">%1 dB</translation>
+    </message>
+    <message>
+        <location filename="../models/WsjtxTableModel.cpp" line="84"/>
+        <source>UTC</source>
+        <translation type="unfinished">UTC</translation>
+    </message>
+    <message>
+        <location filename="../models/WsjtxTableModel.cpp" line="125"/>
         <source>Activity</source>
         <translation type="unfinished">活跃情况</translation>
     </message>
     <message>
-        <location filename="../models/WsjtxTableModel.cpp" line="118"/>
+        <location filename="../models/WsjtxTableModel.cpp" line="128"/>
         <source>Frequency</source>
         <translation type="unfinished">频率</translation>
     </message>
     <message>
-        <location filename="../models/WsjtxTableModel.cpp" line="116"/>
+        <location filename="../models/WsjtxTableModel.cpp" line="126"/>
         <source>Last Message</source>
         <translation>前次消息</translation>
     </message>
     <message>
-        <location filename="../models/WsjtxTableModel.cpp" line="117"/>
+        <location filename="../models/WsjtxTableModel.cpp" line="127"/>
         <source>Member</source>
         <translation>成员</translation>
     </message>
@@ -18810,47 +20871,47 @@ Please install TQSL or specify the path manually.</source>
 <context>
     <name>main</name>
     <message>
-        <location filename="../core/main.cpp" line="532"/>
+        <location filename="../core/main.cpp" line="533"/>
         <source>Run with the specific namespace.</source>
         <translation>使用特定的命名空间运行。</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="533"/>
+        <location filename="../core/main.cpp" line="534"/>
         <source>namespace</source>
         <translation>命名空间</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="535"/>
+        <location filename="../core/main.cpp" line="536"/>
         <source>Translation file - absolute or relative path and QM file name.</source>
         <translation>翻译文件 - 绝对或相对路径及 QM 文件名。</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="536"/>
+        <location filename="../core/main.cpp" line="537"/>
         <source>path/QM-filename</source>
         <translation>路径/QM-文件名</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="538"/>
+        <location filename="../core/main.cpp" line="539"/>
         <source>Set language. &lt;code&gt; example: &apos;en&apos; or &apos;en_US&apos;. Ignore environment setting.</source>
         <translation>设置语言。&lt;code&gt; 示例: &apos;en&apos; 或 &apos;en_US&apos;。忽略环境设置。</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="539"/>
+        <location filename="../core/main.cpp" line="540"/>
         <source>code</source>
         <translation>代码</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="541"/>
+        <location filename="../core/main.cpp" line="542"/>
         <source>Writes debug messages to the debug file</source>
         <translation>将调试信息写入debug文件</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="543"/>
+        <location filename="../core/main.cpp" line="544"/>
         <source>Process pending database import (internal use)</source>
         <translation>处理待处理的数据库导入（内部使用）</translation>
     </message>
     <message>
-        <location filename="../core/main.cpp" line="545"/>
+        <location filename="../core/main.cpp" line="546"/>
         <source>Force update of all value lists (DXCC, SATs, etc.)</source>
         <translation>强制更新所有值列表（DXCC、SATs 等）</translation>
     </message>
