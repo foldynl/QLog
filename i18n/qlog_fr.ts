@@ -16079,7 +16079,7 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
     </message>
     <message>
         <location filename="../ui/QSOValidationDialog.ui" line="54"/>
-        <location filename="../ui/QSOValidationDialog.cpp" line="860"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="861"/>
         <source>Start a check to find records that need your attention.</source>
         <translation type="unfinished">Lancez une vérification pour trouver les entrées à examiner.</translation>
     </message>
@@ -16203,7 +16203,7 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
     </message>
     <message>
         <location filename="../ui/QSOValidationDialog.ui" line="549"/>
-        <location filename="../ui/QSOValidationDialog.cpp" line="869"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="870"/>
         <source>Start Check</source>
         <translation type="unfinished">Lancer la vérification</translation>
     </message>
@@ -16284,101 +16284,101 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
     </message>
     <message>
         <location filename="../ui/QSOValidationDialog.cpp" line="661"/>
-        <source>Permanently delete %1 selected QSO(s)? At least one QSO in each duplicate group will be kept.</source>
-        <translation type="unfinished">Supprimer définitivement les %1 QSO sélectionnés ? Au moins un QSO de chaque groupe de doublons sera conservé.</translation>
+        <source>Permanently delete %1 selected QSO(s)? Any QSL cards stored with these QSOs will also be deleted. At least one QSO in each duplicate group will be kept.</source>
+        <translation type="unfinished">Supprimer définitivement %1 QSO de la sélection ? Les cartes QSL enregistrées pour ces contacts seront également supprimées. Au moins un QSO sera conservé dans chaque groupe de doublons.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="699"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="700"/>
         <source>The values already match the logbook; no changes were needed.</source>
         <translation type="unfinished">Les valeurs correspondent déjà au carnet de trafic ; aucune modification n’était nécessaire.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="849"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="850"/>
         <source>%1 of %2 QSOs checked. You can close this window; the check will continue.</source>
         <translation type="unfinished">%1 QSO vérifiés sur %2. Vous pouvez fermer cette fenêtre ; la vérification continuera.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="850"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="851"/>
         <source>Preparing, saving or checking your changes…</source>
         <translation type="unfinished">Préparation, enregistrement ou vérification de vos modifications…</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="856"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="857"/>
         <source>Check stopped · %1 QSOs checked. Results are incomplete.</source>
         <translation type="unfinished">Vérification arrêtée · %1 QSO vérifiés. Les résultats sont incomplets.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="863"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="864"/>
         <source>Logbook changed</source>
         <translation type="unfinished">Carnet de trafic modifié</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="863"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="864"/>
         <source>%1 · Logbook changed</source>
         <translation type="unfinished">%1 · Carnet de trafic modifié</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="869"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="870"/>
         <source>Check Again</source>
         <translation type="unfinished">Relancer la vérification</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="871"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="872"/>
         <source>Save or discard all edits before starting another check.</source>
         <translation type="unfinished">Enregistrez ou abandonnez toutes les modifications avant de lancer une nouvelle vérification.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="877"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="878"/>
         <source>%1 of %2 QSOs</source>
         <translation type="unfinished">%1 QSO sur %2</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="878"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="879"/>
         <source>%1 of %2 QSOs · %3 unsaved</source>
         <translation type="unfinished">%1 QSO sur %2 · %3 non enregistrés</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="936"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="937"/>
         <source>Save &amp;&amp; Validate selected edits</source>
         <translation type="unfinished">Enregistrer &amp;&amp; valider les modifications sélectionnées</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="937"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="938"/>
         <source>Discard selected edits</source>
         <translation type="unfinished">Abandonner les modifications sélectionnées</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="940"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="941"/>
         <source>Use these edits for selected QSOs</source>
         <translation type="unfinished">Appliquer ces modifications aux QSO sélectionnés</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="979"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="980"/>
         <source>Save or discard other selected QSO edits before applying a shared value.</source>
         <translation type="unfinished">Enregistrez ou abandonnez les autres modifications des QSO sélectionnés avant d’appliquer une valeur commune.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="997"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="998"/>
         <source>The selected QSOs do not all have the same affected fields.</source>
         <translation type="unfinished">Les champs concernés ne sont pas tous les mêmes dans les QSO sélectionnés.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="1017"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="1018"/>
         <source>Review station details individually when the selected QSOs use different resulting station callsigns.</source>
         <translation type="unfinished">Vérifiez séparément les données de station lorsque les indicatifs de station obtenus diffèrent selon les QSO sélectionnés.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="1025"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="1026"/>
         <source>Review this station&apos;s country and zones individually; they could not be determined automatically.</source>
         <translation type="unfinished">Vérifiez individuellement le pays et les zones de cette station ; ils n’ont pas pu être déterminés automatiquement.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="1056"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="1057"/>
         <source>Unsaved changes</source>
         <translation type="unfinished">Modifications non enregistrées</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="1057"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="1058"/>
         <source>Discard unsaved edits and deletion marks for %1 QSO(s) and close?</source>
         <translation type="unfinished">Abandonner les modifications non enregistrées et les marques de suppression de %1 QSO, puis fermer ?</translation>
     </message>
@@ -16589,7 +16589,7 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
         <location filename="../ui/QSOValidationInspector.cpp" line="638"/>
         <location filename="../ui/QSOValidationInspector.cpp" line="671"/>
         <location filename="../ui/QSOValidationInspector.cpp" line="695"/>
-        <location filename="../ui/QSOValidationInspector.cpp" line="839"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="845"/>
         <source>Empty</source>
         <translation type="unfinished">Vide</translation>
     </message>
@@ -16621,7 +16621,7 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
     </message>
     <message>
         <location filename="../ui/QSOValidationInspector.ui" line="780"/>
-        <location filename="../ui/QSOValidationInspector.cpp" line="913"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="934"/>
         <source>Loading QSO details…</source>
         <translation type="unfinished">Chargement des détails du QSO…</translation>
     </message>
@@ -16633,13 +16633,30 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
     <message>
         <location filename="../ui/QSOValidationInspector.ui" line="834"/>
         <location filename="../ui/QSOValidationInspector.ui" line="844"/>
-        <location filename="../ui/QSOValidationInspector.cpp" line="984"/>
-        <location filename="../ui/QSOValidationInspector.cpp" line="985"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="1004"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="1005"/>
         <source>Mark for deletion</source>
         <translation type="unfinished">Marquer pour suppression</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationInspector.ui" line="857"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="854"/>
+        <source>QSL card</source>
+        <translation type="unfinished">Carte QSL</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="864"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="925"/>
+        <source>Stored</source>
+        <translation type="unfinished">Enregistrée</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="877"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="926"/>
+        <source>Not stored</source>
+        <translation type="unfinished">Non enregistrée</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="893"/>
         <source>Nothing is deleted until you save and confirm. At least one QSO is kept.</source>
         <translation type="unfinished">Rien n’est supprimé avant l’enregistrement et la confirmation. Au moins un QSO est conservé.</translation>
     </message>
@@ -16730,58 +16747,48 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
         <translation type="unfinished">Choisissez la bonne valeur dans la liste.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationInspector.cpp" line="836"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="842"/>
         <source>Not set</source>
         <translation type="unfinished">Non renseigné</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationInspector.cpp" line="848"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="854"/>
         <source>%1 UTC</source>
         <translation type="unfinished">%1 UTC</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationInspector.cpp" line="856"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="862"/>
         <source>%1 MHz</source>
         <translation type="unfinished">%1 MHz</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationInspector.cpp" line="912"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="933"/>
         <source>QSO details could not be loaded. Run the check again to retry.</source>
         <translation type="unfinished">Impossible de charger les détails du QSO. Relancez la vérification pour réessayer.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationInspector.cpp" line="929"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="951"/>
         <source>No differences</source>
         <translation type="unfinished">Aucune différence</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationInspector.cpp" line="930"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="952"/>
         <source>Differences: %1</source>
         <translation type="unfinished">Différences : %1</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationInspector.cpp" line="931"/>
-        <source>All compared QSO fields match.</source>
-        <translation type="unfinished">Tous les champs comparés des QSO sont identiques.</translation>
-    </message>
-    <message>
-        <location filename="../ui/QSOValidationInspector.cpp" line="932"/>
-        <source>Only differing fields are listed. All other compared QSO fields match.</source>
-        <translation type="unfinished">Seuls les champs différents sont affichés. Tous les autres champs comparés des QSO sont identiques.</translation>
-    </message>
-    <message>
-        <location filename="../ui/QSOValidationInspector.cpp" line="958"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="978"/>
         <source>These values differ.&lt;br&gt;Stored value: %1</source>
         <translation type="unfinished">Ces valeurs diffèrent.&lt;br&gt;Valeur enregistrée : %1</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationInspector.cpp" line="959"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="979"/>
         <source>These values differ.</source>
         <translation type="unfinished">Ces valeurs diffèrent.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationInspector.cpp" line="984"/>
-        <location filename="../ui/QSOValidationInspector.cpp" line="985"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="1004"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="1005"/>
         <source>Undo deletion</source>
         <translation type="unfinished">Annuler la suppression</translation>
     </message>
@@ -16996,7 +17003,7 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
     <message>
         <location filename="../validationEngine/QSOValidationTask.cpp" line="409"/>
         <source>A selected QSO was removed. Refresh the check before comparing these QSOs.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Un QSO sélectionné a été supprimé. Relancez la vérification avant de comparer ces contacts.</translation>
     </message>
     <message>
         <location filename="../validationEngine/QSOValidationTask.cpp" line="467"/>
@@ -17021,85 +17028,85 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
         <translation type="unfinished">La vérification des QSO mis à jour a été annulée.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="581"/>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="591"/>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="601"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="584"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="594"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="604"/>
         <source>Cannot read the selected QSOs.</source>
         <translation type="unfinished">Impossible de lire les QSO sélectionnés.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="621"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="624"/>
         <source>The selected QSOs could not be identified.</source>
         <translation type="unfinished">Impossible d’identifier les QSO sélectionnés.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="635"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="638"/>
         <source>Keep at least one unchanged QSO in this duplicate group.</source>
         <translation type="unfinished">Conservez au moins un QSO inchangé dans ce groupe de doublons.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="644"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="647"/>
         <source>Cannot prepare the changes.</source>
         <translation type="unfinished">Impossible de préparer les modifications.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="655"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="658"/>
         <source>Cannot close the preview snapshot.</source>
         <translation type="unfinished">Impossible de fermer l’instantané de prévisualisation.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="659"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="662"/>
         <source>Preparing the changes was cancelled.</source>
         <translation type="unfinished">La préparation des modifications a été annulée.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="672"/>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="679"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="675"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="682"/>
         <source>Cannot read the DXCC country.</source>
         <translation type="unfinished">Impossible de lire le pays DXCC.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="680"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="683"/>
         <source>Choose a DXCC country from the list, or leave it empty.</source>
         <translation type="unfinished">Choisissez un pays DXCC dans la liste ou laissez le champ vide.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="726"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="729"/>
         <source>Cannot read the SOTA summit.</source>
         <translation type="unfinished">Impossible de lire le sommet SOTA.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="773"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="776"/>
         <source>A selected QSO has changed or was removed. Your edits were kept; review the current values before saving.</source>
         <translation type="unfinished">Un QSO sélectionné a été modifié ou supprimé. Vos modifications ont été conservées ; vérifiez les valeurs actuelles avant d’enregistrer.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="788"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="791"/>
         <source>The duplicate comparison has changed. Review both QSOs before deleting one.</source>
         <translation type="unfinished">La comparaison des doublons a changé. Vérifiez les deux QSO avant d’en supprimer un.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="804"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="807"/>
         <source>This field cannot be changed here.</source>
         <translation type="unfinished">Ce champ ne peut pas être modifié ici.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="813"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="816"/>
         <source>This field has no invalid characters to correct.</source>
         <translation type="unfinished">Ce champ ne contient aucun caractère non valide à corriger.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="818"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="821"/>
         <source>Correct invalid characters before saving this text.</source>
         <translation type="unfinished">Corrigez les caractères non valides avant d’enregistrer ce texte.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="877"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="887"/>
         <source>%1 does not permit a confirmation date with this status. Review or clear %2 before saving.</source>
         <translation type="unfinished">%1 n’autorise pas de date de confirmation avec ce statut. Vérifiez ou effacez %2 avant d’enregistrer.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="895"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="905"/>
         <source>Choose a valid mode and a matching submode, or leave the submode empty.</source>
         <translation type="unfinished">Choisissez un mode valide et un sous-mode compatible, ou laissez le sous-mode vide.</translation>
     </message>
@@ -20404,7 +20411,7 @@ Veuillez installer TQSL ou spécifier le chemin manuellement.</translation>
     <message>
         <location filename="../ui/UploadQSODialog.cpp" line="650"/>
         <source>QSO upload completed with errors. Some QSOs may not have been uploaded.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">L’envoi des QSO s’est terminé avec des erreurs. Certains contacts n’ont peut-être pas été envoyés.</translation>
     </message>
     <message>
         <location filename="../ui/UploadQSODialog.cpp" line="660"/>

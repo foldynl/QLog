@@ -16104,7 +16104,7 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
     </message>
     <message>
         <location filename="../ui/QSOValidationDialog.ui" line="54"/>
-        <location filename="../ui/QSOValidationDialog.cpp" line="860"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="861"/>
         <source>Start a check to find records that need your attention.</source>
         <translation type="unfinished">Spusťte kontrolu a vyhledejte záznamy, které vyžadují vaši pozornost.</translation>
     </message>
@@ -16204,7 +16204,7 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
     <message>
         <location filename="../ui/QSOValidationDialog.ui" line="383"/>
         <source>Select a QSO to review its findings. Use Ctrl or Shift to select several QSOs for shared changes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vyberte QSO a prohlédněte si výsledky jeho kontroly. Pro hromadné úpravy vyberte více spojení pomocí kláves Ctrl nebo Shift.</translation>
     </message>
     <message>
         <location filename="../ui/QSOValidationDialog.ui" line="386"/>
@@ -16228,7 +16228,7 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
     </message>
     <message>
         <location filename="../ui/QSOValidationDialog.ui" line="549"/>
-        <location filename="../ui/QSOValidationDialog.cpp" line="869"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="870"/>
         <source>Start Check</source>
         <translation type="unfinished">Spustit kontrolu</translation>
     </message>
@@ -16309,101 +16309,101 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
     </message>
     <message>
         <location filename="../ui/QSOValidationDialog.cpp" line="661"/>
-        <source>Permanently delete %1 selected QSO(s)? At least one QSO in each duplicate group will be kept.</source>
-        <translation type="unfinished">Trvale smazat vybraná QSO (počet: %1)? V každé skupině duplikátů zůstane zachováno alespoň jedno QSO.</translation>
+        <source>Permanently delete %1 selected QSO(s)? Any QSL cards stored with these QSOs will also be deleted. At least one QSO in each duplicate group will be kept.</source>
+        <translation type="unfinished">Trvale smazat vybraná QSO (počet: %1)? Smažou se také všechny QSL lístky uložené u těchto spojení. V každé skupině duplikátů zůstane alespoň jedno QSO.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="699"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="700"/>
         <source>The values already match the logbook; no changes were needed.</source>
         <translation type="unfinished">Hodnoty již odpovídají deníku; žádné změny nebyly potřeba.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="849"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="850"/>
         <source>%1 of %2 QSOs checked. You can close this window; the check will continue.</source>
         <translation type="unfinished">Zkontrolováno %1 z %2 QSO. Toto okno můžete zavřít; kontrola bude pokračovat.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="850"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="851"/>
         <source>Preparing, saving or checking your changes…</source>
         <translation type="unfinished">Probíhá příprava, ukládání nebo kontrola vašich změn…</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="856"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="857"/>
         <source>Check stopped · %1 QSOs checked. Results are incomplete.</source>
         <translation type="unfinished">Kontrola zastavena · Zkontrolováno %1 QSO. Výsledky nejsou úplné.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="863"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="864"/>
         <source>Logbook changed</source>
         <translation type="unfinished">Deník se změnil</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="863"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="864"/>
         <source>%1 · Logbook changed</source>
         <translation type="unfinished">%1 · Deník se změnil</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="869"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="870"/>
         <source>Check Again</source>
         <translation type="unfinished">Zkontrolovat znovu</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="871"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="872"/>
         <source>Save or discard all edits before starting another check.</source>
         <translation type="unfinished">Před spuštěním další kontroly uložte nebo zahoďte všechny úpravy.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="877"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="878"/>
         <source>%1 of %2 QSOs</source>
         <translation type="unfinished">%1 z %2 QSO</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="878"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="879"/>
         <source>%1 of %2 QSOs · %3 unsaved</source>
         <translation type="unfinished">%1 z %2 QSO · %3 neuloženo</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="936"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="937"/>
         <source>Save &amp;&amp; Validate selected edits</source>
         <translation type="unfinished">Uložit &amp;&amp; zkontrolovat vybrané úpravy</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="937"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="938"/>
         <source>Discard selected edits</source>
         <translation type="unfinished">Zahodit vybrané úpravy</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="940"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="941"/>
         <source>Use these edits for selected QSOs</source>
         <translation type="unfinished">Použít tyto úpravy pro vybraná QSO</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="979"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="980"/>
         <source>Save or discard other selected QSO edits before applying a shared value.</source>
         <translation type="unfinished">Před použitím společné hodnoty uložte nebo zahoďte ostatní úpravy vybraných QSO.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="997"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="998"/>
         <source>The selected QSOs do not all have the same affected fields.</source>
         <translation type="unfinished">Vybraná QSO nemají všechna stejná dotčená pole.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="1017"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="1018"/>
         <source>Review station details individually when the selected QSOs use different resulting station callsigns.</source>
         <translation type="unfinished">Pokud mají vybraná QSO různé výsledné značky stanice, zkontrolujte údaje o stanici u každého zvlášť.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="1025"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="1026"/>
         <source>Review this station&apos;s country and zones individually; they could not be determined automatically.</source>
         <translation type="unfinished">Údaje o zemi a zónách této stanice zkontrolujte samostatně; nepodařilo se je určit automaticky.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="1056"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="1057"/>
         <source>Unsaved changes</source>
         <translation type="unfinished">Neuložené změny</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationDialog.cpp" line="1057"/>
+        <location filename="../ui/QSOValidationDialog.cpp" line="1058"/>
         <source>Discard unsaved edits and deletion marks for %1 QSO(s) and close?</source>
         <translation type="unfinished">Zahodit neuložené úpravy a označení ke smazání u %1 QSO a zavřít?</translation>
     </message>
@@ -16614,7 +16614,7 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
         <location filename="../ui/QSOValidationInspector.cpp" line="638"/>
         <location filename="../ui/QSOValidationInspector.cpp" line="671"/>
         <location filename="../ui/QSOValidationInspector.cpp" line="695"/>
-        <location filename="../ui/QSOValidationInspector.cpp" line="839"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="845"/>
         <source>Empty</source>
         <translation type="unfinished">Prázdné</translation>
     </message>
@@ -16646,7 +16646,7 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
     </message>
     <message>
         <location filename="../ui/QSOValidationInspector.ui" line="780"/>
-        <location filename="../ui/QSOValidationInspector.cpp" line="913"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="934"/>
         <source>Loading QSO details…</source>
         <translation type="unfinished">Načítání podrobností o QSO…</translation>
     </message>
@@ -16658,13 +16658,30 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
     <message>
         <location filename="../ui/QSOValidationInspector.ui" line="834"/>
         <location filename="../ui/QSOValidationInspector.ui" line="844"/>
-        <location filename="../ui/QSOValidationInspector.cpp" line="984"/>
-        <location filename="../ui/QSOValidationInspector.cpp" line="985"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="1004"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="1005"/>
         <source>Mark for deletion</source>
         <translation type="unfinished">Označit ke smazání</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationInspector.ui" line="857"/>
+        <location filename="../ui/QSOValidationInspector.ui" line="854"/>
+        <source>QSL card</source>
+        <translation type="unfinished">QSL lístek</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="864"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="925"/>
+        <source>Stored</source>
+        <translation type="unfinished">Uložen</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="877"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="926"/>
+        <source>Not stored</source>
+        <translation type="unfinished">Neuložen</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSOValidationInspector.ui" line="893"/>
         <source>Nothing is deleted until you save and confirm. At least one QSO is kept.</source>
         <translation type="unfinished">Nic se nesmaže, dokud změny neuložíte a nepotvrdíte. Alespoň jedno QSO zůstane zachováno.</translation>
     </message>
@@ -16755,58 +16772,48 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
         <translation type="unfinished">Vyberte správnou hodnotu ze seznamu.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationInspector.cpp" line="836"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="842"/>
         <source>Not set</source>
         <translation type="unfinished">Nenastaveno</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationInspector.cpp" line="848"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="854"/>
         <source>%1 UTC</source>
         <translation type="unfinished">%1 UTC</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationInspector.cpp" line="856"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="862"/>
         <source>%1 MHz</source>
         <translation type="unfinished">%1 MHz</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationInspector.cpp" line="912"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="933"/>
         <source>QSO details could not be loaded. Run the check again to retry.</source>
         <translation type="unfinished">Podrobnosti QSO se nepodařilo načíst. Zkuste kontrolu spustit znovu.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationInspector.cpp" line="929"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="951"/>
         <source>No differences</source>
         <translation type="unfinished">Bez rozdílů</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationInspector.cpp" line="930"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="952"/>
         <source>Differences: %1</source>
         <translation type="unfinished">Rozdíly: %1</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationInspector.cpp" line="931"/>
-        <source>All compared QSO fields match.</source>
-        <translation type="unfinished">Všechna porovnávaná pole QSO se shodují.</translation>
-    </message>
-    <message>
-        <location filename="../ui/QSOValidationInspector.cpp" line="932"/>
-        <source>Only differing fields are listed. All other compared QSO fields match.</source>
-        <translation type="unfinished">Zobrazena jsou pouze odlišná pole. Všechna ostatní porovnávaná pole QSO se shodují.</translation>
-    </message>
-    <message>
-        <location filename="../ui/QSOValidationInspector.cpp" line="958"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="978"/>
         <source>These values differ.&lt;br&gt;Stored value: %1</source>
         <translation type="unfinished">Tyto hodnoty se liší.&lt;br&gt;Uložená hodnota: %1</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationInspector.cpp" line="959"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="979"/>
         <source>These values differ.</source>
         <translation type="unfinished">Tyto hodnoty se liší.</translation>
     </message>
     <message>
-        <location filename="../ui/QSOValidationInspector.cpp" line="984"/>
-        <location filename="../ui/QSOValidationInspector.cpp" line="985"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="1004"/>
+        <location filename="../ui/QSOValidationInspector.cpp" line="1005"/>
         <source>Undo deletion</source>
         <translation type="unfinished">Zrušit smazání</translation>
     </message>
@@ -17021,7 +17028,7 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
     <message>
         <location filename="../validationEngine/QSOValidationTask.cpp" line="409"/>
         <source>A selected QSO was removed. Refresh the check before comparing these QSOs.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jedno z vybraných spojení bylo odstraněno. Než tato QSO porovnáte, spusťte kontrolu znovu.</translation>
     </message>
     <message>
         <location filename="../validationEngine/QSOValidationTask.cpp" line="467"/>
@@ -17046,85 +17053,85 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
         <translation type="unfinished">Kontrola aktualizovaných QSO byla zrušena.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="581"/>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="591"/>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="601"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="584"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="594"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="604"/>
         <source>Cannot read the selected QSOs.</source>
         <translation type="unfinished">Vybraná QSO nelze načíst.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="621"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="624"/>
         <source>The selected QSOs could not be identified.</source>
         <translation type="unfinished">Vybraná QSO se nepodařilo identifikovat.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="635"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="638"/>
         <source>Keep at least one unchanged QSO in this duplicate group.</source>
         <translation type="unfinished">V této skupině duplicit ponechte alespoň jedno QSO beze změny.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="644"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="647"/>
         <source>Cannot prepare the changes.</source>
         <translation type="unfinished">Změny nelze připravit.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="655"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="658"/>
         <source>Cannot close the preview snapshot.</source>
         <translation type="unfinished">Snímek náhledu nelze uzavřít.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="659"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="662"/>
         <source>Preparing the changes was cancelled.</source>
         <translation type="unfinished">Příprava změn byla zrušena.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="672"/>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="679"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="675"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="682"/>
         <source>Cannot read the DXCC country.</source>
         <translation type="unfinished">Zemi DXCC nelze načíst.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="680"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="683"/>
         <source>Choose a DXCC country from the list, or leave it empty.</source>
         <translation type="unfinished">Vyberte zemi DXCC ze seznamu nebo ponechte pole prázdné.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="726"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="729"/>
         <source>Cannot read the SOTA summit.</source>
         <translation type="unfinished">Vrchol SOTA nelze načíst.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="773"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="776"/>
         <source>A selected QSO has changed or was removed. Your edits were kept; review the current values before saving.</source>
         <translation type="unfinished">Jedno z vybraných QSO bylo změněno nebo odstraněno. Vaše úpravy zůstaly zachovány; před uložením zkontrolujte aktuální hodnoty.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="788"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="791"/>
         <source>The duplicate comparison has changed. Review both QSOs before deleting one.</source>
         <translation type="unfinished">Porovnání duplicit se změnilo. Před smazáním jednoho QSO zkontrolujte obě QSO.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="804"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="807"/>
         <source>This field cannot be changed here.</source>
         <translation type="unfinished">Toto pole zde nelze změnit.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="813"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="816"/>
         <source>This field has no invalid characters to correct.</source>
         <translation type="unfinished">Toto pole neobsahuje žádné neplatné znaky k opravě.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="818"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="821"/>
         <source>Correct invalid characters before saving this text.</source>
         <translation type="unfinished">Před uložením tohoto textu opravte neplatné znaky.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="877"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="887"/>
         <source>%1 does not permit a confirmation date with this status. Review or clear %2 before saving.</source>
         <translation type="unfinished">%1 s tímto stavem nepovoluje datum potvrzení. Před uložením zkontrolujte nebo vymažte %2.</translation>
     </message>
     <message>
-        <location filename="../validationEngine/QSOValidationTask.cpp" line="895"/>
+        <location filename="../validationEngine/QSOValidationTask.cpp" line="905"/>
         <source>Choose a valid mode and a matching submode, or leave the submode empty.</source>
         <translation type="unfinished">Vyberte platný druh provozu a odpovídající poddruh provozu, nebo ponechte poddruh prázdný.</translation>
     </message>
@@ -20448,7 +20455,7 @@ Nainstalujte prosím TQSL nebo zadejte cestu ručně.</translation>
     <message>
         <location filename="../ui/UploadQSODialog.cpp" line="650"/>
         <source>QSO upload completed with errors. Some QSOs may not have been uploaded.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nahrávání QSO skončilo s chybami. Některá spojení se možná nenahrála.</translation>
     </message>
     <message>
         <location filename="../ui/UploadQSODialog.cpp" line="660"/>
