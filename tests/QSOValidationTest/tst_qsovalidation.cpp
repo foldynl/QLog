@@ -402,7 +402,7 @@ void QSOValidationTest::enumValues()
     QCOMPARE(invalid.items.size(), 1);
     QCOMPARE(invalid.items.first().findings.size(), 1);
     const QSOValidationFinding &finding = invalid.items.first().findings.first();
-    QCOMPARE(finding.severity, QSOValidationRuleInfo::ERROR);
+    QCOMPARE(finding.severity, QSOValidationRuleInfo::SEVERITY_ERROR);
     QVERIFY(finding.fields.contains("qsl_sent"));
     QVERIFY(finding.fields.contains("qsl_rcvd"));
     QVERIFY(finding.fields.contains("force_init"));
@@ -427,7 +427,7 @@ void QSOValidationTest::referenceValues()
     qso.setValue("sota_ref", "OK/ST-001@US-WY"); // Location qualifiers belong to POTA only.
     const QSOValidationResult unknown = QSOValidationEngine::validateQSO(qso, db, {"unknown_reference"});
     QCOMPARE(unknown.items.size(), 1);
-    QCOMPARE(unknown.items.first().findings.first().severity, QSOValidationRuleInfo::WARNING);
+    QCOMPARE(unknown.items.first().findings.first().severity, QSOValidationRuleInfo::SEVERITY_WARNING);
     QCOMPARE(unknown.items.first().findings.first().fields, (QStringList{"my_pota_ref", "sota_ref"}));
     QVERIFY(unknown.items.first().findings.first().message.contains("US-9999"));
     QCOMPARE(qso.value("my_pota_ref").toString(), QString("US-9999, CA-0001"));
@@ -756,7 +756,7 @@ void QSOValidationTest::satelliteData()
         return;
     const QSOValidationItem &item = result.items.first();
     QCOMPARE(item.findings.size(), 1);
-    QCOMPARE(item.findings.first().severity, QSOValidationRuleInfo::ERROR);
+    QCOMPARE(item.findings.first().severity, QSOValidationRuleInfo::SEVERITY_ERROR);
     QCOMPARE(item.findings.first().fields, affectedFields);
     QVERIFY(!item.findings.first().message.isEmpty());
     for ( const QString &field : affectedFields )
@@ -932,7 +932,7 @@ void QSOValidationTest::stationCallsign()
         const QSOValidationItem &item = result.items.first();
         QCOMPARE(item.findings.size(), 1);
         QCOMPARE(item.findings.first().fields, affectedFields);
-        QCOMPARE(item.findings.first().severity, QSOValidationRuleInfo::WARNING);
+        QCOMPARE(item.findings.first().severity, QSOValidationRuleInfo::SEVERITY_WARNING);
         QVERIFY(!item.findings.first().message.isEmpty());
     }
 }
@@ -1107,7 +1107,7 @@ void QSOValidationTest::gridsquares()
         const QSOValidationItem &item = result.items.first();
         QCOMPARE(item.findings.size(), 1);
         QCOMPARE(item.findings.first().fields, affectedFields);
-        QCOMPARE(item.findings.first().severity, QSOValidationRuleInfo::ERROR);
+        QCOMPARE(item.findings.first().severity, QSOValidationRuleInfo::SEVERITY_ERROR);
         QVERIFY(!item.findings.first().message.isEmpty());
     }
 }
@@ -1213,7 +1213,7 @@ void QSOValidationTest::vuccGrids()
         return;
     QCOMPARE(result.items.first().findings.size(), 1);
     QCOMPARE(result.items.first().findings.first().fields, affectedFields);
-    QCOMPARE(result.items.first().findings.first().severity, QSOValidationRuleInfo::ERROR);
+    QCOMPARE(result.items.first().findings.first().severity, QSOValidationRuleInfo::SEVERITY_ERROR);
 }
 
 void QSOValidationTest::vuccRepair()
@@ -1297,7 +1297,7 @@ void QSOValidationTest::invalidCharacters()
     {
         QCOMPARE(result.items.first().findings.size(), 1);
         QCOMPARE(result.items.first().findings.first().fields, QStringList{"comment"});
-        QCOMPARE(result.items.first().findings.first().severity, QSOValidationRuleInfo::ERROR);
+        QCOMPARE(result.items.first().findings.first().severity, QSOValidationRuleInfo::SEVERITY_ERROR);
     }
     QCOMPARE(qso.value("comment").toString(), text);
 }
@@ -1826,7 +1826,7 @@ void QSOValidationTest::groupedIssueFields()
     item.findings << finding;
     finding.ruleId = "other_rule";
     finding.message = "Another issue";
-    finding.severity = QSOValidationRuleInfo::ERROR;
+    finding.severity = QSOValidationRuleInfo::SEVERITY_ERROR;
     item.findings << finding;
     QSOValidationResult result;
     result.items << item;
@@ -2059,7 +2059,7 @@ void QSOValidationTest::queueFilteringAndSorting()
     warning.record.setValue("callsign", "DL2ABC");
     warning.record.setValue("start_time", "2026-01-02 12:00:00");
     for ( int index = warning.findings.size() - 1; index >= 0; --index )
-        if ( warning.findings.at(index).severity != QSOValidationRuleInfo::WARNING )
+        if ( warning.findings.at(index).severity != QSOValidationRuleInfo::SEVERITY_WARNING )
             warning.findings.removeAt(index);
     result.items.prepend(warning);
     QSOValidationModel model;
@@ -2068,11 +2068,11 @@ void QSOValidationTest::queueFilteringAndSorting()
     filter.setSourceModel(&model);
     QCOMPARE(filter.rowCount(), 2);
     QCOMPARE(filter.index(0, 0).data(QSOValidationModel::QSO_ID_ROLE).toLongLong(), qint64(1));
-    filter.setSeverity(QSOValidationRuleInfo::WARNING);
+    filter.setSeverity(QSOValidationRuleInfo::SEVERITY_WARNING);
     QCOMPARE(filter.rowCount(), 2);
-    filter.setSeverity(QSOValidationRuleInfo::ERROR);
+    filter.setSeverity(QSOValidationRuleInfo::SEVERITY_ERROR);
     QCOMPARE(filter.rowCount(), 1);
-    filter.setSeverity(QSOValidationRuleInfo::INFORMATION);
+    filter.setSeverity(QSOValidationRuleInfo::SEVERITY_INFORMATION);
     QCOMPARE(filter.rowCount(), 0);
     model.setDraft(2, true);
     QCOMPARE(filter.rowCount(), 1);
@@ -2114,7 +2114,7 @@ void QSOValidationTest::queueSortingTies()
         item.record.setValue("start_time", QString("2026-01-%1 12:00:00").arg(day, 2, 10, QLatin1Char('0')));
         QSOValidationFinding finding;
         finding.ruleId = "test";
-        finding.severity = id == 2 || id == 6 ? QSOValidationRuleInfo::WARNING : QSOValidationRuleInfo::ERROR;
+        finding.severity = id == 2 || id == 6 ? QSOValidationRuleInfo::SEVERITY_WARNING : QSOValidationRuleInfo::SEVERITY_ERROR;
         item.findings.append(finding);
         if ( id == 5 )
         {
@@ -2882,30 +2882,30 @@ void QSOValidationTest::severityPriority()
         }
         result.items.append(item);
     };
-    append(1, {QSOValidationRuleInfo::INFORMATION});
-    append(2, {QSOValidationRuleInfo::WARNING, QSOValidationRuleInfo::ERROR, QSOValidationRuleInfo::INFORMATION});
-    append(3, {QSOValidationRuleInfo::ERROR});
-    append(4, {QSOValidationRuleInfo::WARNING});
+    append(1, {QSOValidationRuleInfo::SEVERITY_INFORMATION});
+    append(2, {QSOValidationRuleInfo::SEVERITY_WARNING, QSOValidationRuleInfo::SEVERITY_ERROR, QSOValidationRuleInfo::SEVERITY_INFORMATION});
+    append(3, {QSOValidationRuleInfo::SEVERITY_ERROR});
+    append(4, {QSOValidationRuleInfo::SEVERITY_WARNING});
     QSOValidationModel model;
     model.setResults(result);
-    QCOMPARE(model.indexForId(1).data(QSOValidationModel::SEVERITY_PRIORITY_ROLE).toInt(), int(QSOValidationRuleInfo::INFORMATION));
-    QCOMPARE(model.indexForId(2).data(QSOValidationModel::SEVERITY_PRIORITY_ROLE).toInt(), int(QSOValidationRuleInfo::ERROR));
-    QCOMPARE(model.indexForId(4).data(QSOValidationModel::SEVERITY_PRIORITY_ROLE).toInt(), int(QSOValidationRuleInfo::WARNING));
+    QCOMPARE(model.indexForId(1).data(QSOValidationModel::SEVERITY_PRIORITY_ROLE).toInt(), int(QSOValidationRuleInfo::SEVERITY_INFORMATION));
+    QCOMPARE(model.indexForId(2).data(QSOValidationModel::SEVERITY_PRIORITY_ROLE).toInt(), int(QSOValidationRuleInfo::SEVERITY_ERROR));
+    QCOMPARE(model.indexForId(4).data(QSOValidationModel::SEVERITY_PRIORITY_ROLE).toInt(), int(QSOValidationRuleInfo::SEVERITY_WARNING));
 
     model.setDraft(3, true);
     result.items.removeAt(2);
     model.updateResults(result, {3});
-    QVERIFY(model.indexForId(3).data(QSOValidationModel::SEVERITY_PRIORITY_ROLE).toInt() > QSOValidationRuleInfo::INFORMATION);
+    QVERIFY(model.indexForId(3).data(QSOValidationModel::SEVERITY_PRIORITY_ROLE).toInt() > QSOValidationRuleInfo::SEVERITY_INFORMATION);
     QSOValidationFilter filter;
     filter.setSourceModel(&model);
     const QList<qint64> ordered = {2, 4, 1, 3};
     for ( int row = 0; row < ordered.size(); ++row )
         QCOMPARE(filter.index(row, 0).data(QSOValidationModel::QSO_ID_ROLE).toLongLong(), ordered.at(row));
-    filter.setSeverity(QSOValidationRuleInfo::ERROR);
+    filter.setSeverity(QSOValidationRuleInfo::SEVERITY_ERROR);
     QCOMPARE(filter.rowCount(), 2);
-    filter.setSeverity(QSOValidationRuleInfo::WARNING);
+    filter.setSeverity(QSOValidationRuleInfo::SEVERITY_WARNING);
     QCOMPARE(filter.rowCount(), 3);
-    filter.setSeverity(QSOValidationRuleInfo::INFORMATION);
+    filter.setSeverity(QSOValidationRuleInfo::SEVERITY_INFORMATION);
     QCOMPARE(filter.rowCount(), 3);
 }
 
@@ -3322,7 +3322,7 @@ void QSOValidationTest::modeSubmode()
     const QSOValidationItem &item = context.result.items.first();
     QCOMPARE(item.findings.size(), 1);
     const QSOValidationFinding &finding = item.findings.first();
-    QCOMPARE(finding.severity, QSOValidationRuleInfo::ERROR);
+    QCOMPARE(finding.severity, QSOValidationRuleInfo::SEVERITY_ERROR);
     QCOMPARE(finding.fields, (QStringList{"mode", "submode"}));
     QCOMPARE(finding.message.split('\n').size(), causes);
 }

@@ -11,7 +11,7 @@ QSOValidationRuleInfo QSOSatelliteRule::metadata(const QSqlRecord &)
     info.id = "satellite_consistency";
     info.name = tr("Satellite data");
     info.description = tr("Check that recorded satellite details use satellite propagation. Missing satellite details are allowed.");
-    info.severity = QSOValidationRuleInfo::ERROR;
+    info.severity = QSOValidationRuleInfo::QLOG_SEVERITY_ERROR;
     info.columns = QStringList{"prop_mode", "sat_name", "sat_mode"};
     info.addField(LogbookModel::COLUMN_PROP_MODE, QSOValidationField::TEXT);
     info.addField(LogbookModel::COLUMN_SAT_NAME, QSOValidationField::TEXT);

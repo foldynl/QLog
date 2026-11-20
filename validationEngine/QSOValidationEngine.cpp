@@ -559,9 +559,9 @@ QString QSOValidationEngine::severityName(QSOValidationRuleInfo::Severity severi
 
     switch ( severity )
     {
-    case QSOValidationRuleInfo::ERROR: return tr("Error");
-    case QSOValidationRuleInfo::WARNING: return tr("Warning");
-    case QSOValidationRuleInfo::INFORMATION: return tr("Information");
+    case QSOValidationRuleInfo::QLOG_SEVERITY_ERROR: return tr("Error");
+    case QSOValidationRuleInfo::QLOG_SEVERITY_WARNING: return tr("Warning");
+    case QSOValidationRuleInfo::QLOG_SEVERITY_INFORMATION: return tr("Information");
     }
     return QString();
 }

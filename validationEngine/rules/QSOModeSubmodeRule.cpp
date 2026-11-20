@@ -12,7 +12,7 @@ QSOValidationRuleInfo QSOModeSubmodeRule::metadata(const QSqlRecord &)
     info.id = "invalid_mode_submode";
     info.name = tr("Mode and submode");
     info.description = tr("Check that the mode and optional submode form a valid pair according to ADIF. Historical import-only mode names need conversion to their mode/submode pair.");
-    info.severity = QSOValidationRuleInfo::ERROR;
+    info.severity = QSOValidationRuleInfo::QLOG_SEVERITY_ERROR;
     info.requiresModes = true;
     info.columns = QStringList{"mode", "submode"};
     info.addField(LogbookModel::COLUMN_MODE, QSOValidationField::MODE);

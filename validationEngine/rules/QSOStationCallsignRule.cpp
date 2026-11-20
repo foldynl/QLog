@@ -12,7 +12,7 @@ QSOValidationRuleInfo QSOStationCallsignRule::metadata(const QSqlRecord &)
     info.id = "missing_station_callsign";
     info.name = tr("Station identification");
     info.description = tr("Check that the station callsign or the operator's callsign is recorded and that all supplied callsigns have a valid format.");
-    info.severity = QSOValidationRuleInfo::WARNING;
+    info.severity = QSOValidationRuleInfo::QLOG_SEVERITY_WARNING;
     info.columns = QStringList{"station_callsign", "operator", "my_dxcc", "my_cq_zone", "my_itu_zone", "my_country", "my_country_intl"};
     info.snapshotColumns = info.columns;
     info.addField(LogbookModel::COLUMN_STATION_CALLSIGN, QSOValidationField::TEXT);

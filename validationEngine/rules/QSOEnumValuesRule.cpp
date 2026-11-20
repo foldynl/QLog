@@ -12,7 +12,7 @@ QSOValidationRuleInfo QSOEnumValuesRule::metadata(const QSqlRecord &schema, bool
     info.name = references ? tr("Unknown references") : tr("Invalid field values");
     info.description = references ? tr("Check POTA, SOTA, WWFF and IOTA references against the local catalogs. Historical references may be missing.")
                                   : tr("Check that QSO field values belong to their supported lists, including historical values.");
-    info.severity = references ? QSOValidationRuleInfo::WARNING : QSOValidationRuleInfo::ERROR;
+    info.severity = references ? QSOValidationRuleInfo::QLOG_SEVERITY_WARNING : QSOValidationRuleInfo::QLOG_SEVERITY_ERROR;
     info.checkInDetail = false;
 
     for ( const QSOFieldEnums::Binding &binding : QSOFieldEnums::bindings() )

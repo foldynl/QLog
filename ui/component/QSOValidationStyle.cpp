@@ -13,9 +13,9 @@ void QSOValidationStyle::drawSeverityDot(QPainter &painter, const QRectF &bounds
 {
     FCT_IDENTIFICATION;
 
-    const QColor &color = severity == QSOValidationRuleInfo::ERROR ? ERROR_COLOR
-                                                                   : severity == QSOValidationRuleInfo::WARNING ? WARNING_COLOR
-                                                                                                                : INFORMATION_COLOR;
+    const QColor &color = severity == QSOValidationRuleInfo::QLOG_SEVERITY_ERROR ? ERROR_COLOR
+                                                                            : severity == QSOValidationRuleInfo::QLOG_SEVERITY_WARNING ? WARNING_COLOR
+                                                                                                                                  : INFORMATION_COLOR;
     painter.save();
     painter.setRenderHint(QPainter::Antialiasing);
     painter.setPen(Qt::NoPen);

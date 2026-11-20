@@ -100,7 +100,7 @@ QVariant QSOValidationModel::data(const QModelIndex &index, int role) const
 
     if ( role == SEVERITY_PRIORITY_ROLE )
     {
-        int priority = int(QSOValidationRuleInfo::INFORMATION) + 1;
+        int priority = int(QSOValidationRuleInfo::QLOG_SEVERITY_INFORMATION) + 1;
 
         for ( const QSOValidationIssue &issue : row.issues )
             priority = qMin(priority, int(issue.severity));
@@ -144,7 +144,7 @@ QVariant QSOValidationModel::data(const QModelIndex &index, int role) const
         if ( row.issues.isEmpty() )
             return tr("Unsaved");
 
-        QSOValidationRuleInfo::Severity highest = QSOValidationRuleInfo::INFORMATION;
+        QSOValidationRuleInfo::Severity highest = QSOValidationRuleInfo::QLOG_SEVERITY_INFORMATION;
 
         for ( const QSOValidationIssue &issue : row.issues )
             highest = qMin(highest, issue.severity);

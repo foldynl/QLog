@@ -12,7 +12,7 @@ QSOValidationRuleInfo QSOGridsquareRule::metadata(const QSqlRecord &)
     info.id = "invalid_gridsquare";
     info.name = tr("Gridsquares");
     info.description = tr("Check Grids (2, 4, 6 or 8 characters) and VUCC lists (two or four grids, each with 4 or 6 characters). Empty values are allowed.");
-    info.severity = QSOValidationRuleInfo::ERROR;
+    info.severity = QSOValidationRuleInfo::QLOG_SEVERITY_ERROR;
     info.columns = QStringList{"gridsquare", "my_gridsquare", "vucc_grids", "my_vucc_grids"};
     info.addField(LogbookModel::COLUMN_GRID, QSOValidationField::TEXT);
     info.addField(LogbookModel::COLUMN_MY_GRIDSQUARE, QSOValidationField::TEXT);

@@ -41,14 +41,14 @@ struct QSOValidationRuleInfo
 {
     enum Severity
     {
-        ERROR,
-        WARNING,
-        INFORMATION
+        QLOG_SEVERITY_ERROR, // ERROR is a macro in the Windows SDK.
+        QLOG_SEVERITY_WARNING,
+        QLOG_SEVERITY_INFORMATION
     };
     QString id;
     QString name;
     QString description;
-    Severity severity = WARNING;
+    Severity severity = QLOG_SEVERITY_WARNING;
     bool enabledByDefault = true;
     bool requiresBands = false;
     bool requiresModes = false;
@@ -70,7 +70,7 @@ struct QSOValidationTextProblem
 struct QSOValidationFinding
 {
     QString ruleId;
-    QSOValidationRuleInfo::Severity severity = QSOValidationRuleInfo::WARNING;
+    QSOValidationRuleInfo::Severity severity = QSOValidationRuleInfo::QLOG_SEVERITY_WARNING;
     QString message;
     QStringList fields;
     QVector<QSOValidationTextProblem> textProblems;

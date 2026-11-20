@@ -10,7 +10,7 @@
 struct QSOValidationIssue
 {
     QString ruleId;
-    QSOValidationRuleInfo::Severity severity = QSOValidationRuleInfo::WARNING;
+    QSOValidationRuleInfo::Severity severity = QSOValidationRuleInfo::QLOG_SEVERITY_WARNING;
     QStringList messages;
     QStringList fields;
     QVector<QSOValidationTextProblem> textProblems;

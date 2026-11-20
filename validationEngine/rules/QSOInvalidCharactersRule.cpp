@@ -13,7 +13,7 @@ QSOValidationRuleInfo QSOInvalidCharactersRule::metadata(const QSqlRecord &schem
     info.id = "xml_invalid_characters";
     info.name = tr("Invalid characters");
     info.description = tr("Find invalid characters in QSO text fields. Checking never changes the logbook.");
-    info.severity = QSOValidationRuleInfo::ERROR;
+    info.severity = QSOValidationRuleInfo::QLOG_SEVERITY_ERROR;
     // Full-record audits are reviewed in Check Logbook; the detail form cannot edit every field.
     info.checkInDetail = false;
     for ( int index = 0; index < schema.count(); ++index )

@@ -12,7 +12,7 @@ QSOValidationRuleInfo QSOTimeRule::metadata(const QSqlRecord &)
     info.id = "time_consistency";
     info.name = tr("Time order");
     info.description = tr("Check that the QSO has a valid start and does not end before it starts. An empty end time is allowed.");
-    info.severity = QSOValidationRuleInfo::ERROR;
+    info.severity = QSOValidationRuleInfo::QLOG_SEVERITY_ERROR;
     info.columns = QStringList{"start_time", "end_time"};
 
     info.addField(LogbookModel::COLUMN_TIME_ON, QSOValidationField::DATE_TIME);
