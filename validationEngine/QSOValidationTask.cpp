@@ -235,7 +235,7 @@ bool QSOValidationTask::normalizeValue(QSOValidationContext &context, const QSOV
                 result.error = tr("Enter a valid UTC date and time.");
                 return false;
             }
-            value = time.toString("yyyy-MM-dd HH:mm:ss");
+            value = time;
         }
         else if ( field == "start_time" )
         {
@@ -821,9 +821,10 @@ void QSOValidationTask::buildPreview(QSqlDatabase database, const QSOValidationR
                 }
                 else
                 {
-                    // Preserve exact text repairs; enum codes must still meet their storage constraints.
-                    const bool exactTextRepair = type != QSOValidationField::FREQUENCY && type != QSOValidationField::ENUM && original != value
-                        && original.userType() == QMetaType::QString && value.userType() == QMetaType::QString
+                    // Preserve exact text repairs where the field has no special storage requirements.
+                    const bool exactTextRepair = type != QSOValidationField::FREQUENCY
+                        && type != QSOValidationField::ENUM && type != QSOValidationField::DATE_TIME
+                        && original != value && original.userType() == QMetaType::QString && value.userType() == QMetaType::QString
                         && XmlText::safeText(original.toString(), QChar(' ')) == value.toString();
                     if ( !exactTextRepair )
                     {
@@ -843,6 +844,12 @@ void QSOValidationTask::buildPreview(QSqlDatabase database, const QSOValidationR
                         }
                     }
                 }
+                // An equivalent timestamp only needs saving if it also repairs invalid text.
+                if ( type == QSOValidationField::DATE_TIME && value.isValid()
+                     && QSOValidationEngine::qsoTime(original) == value.toDateTime()
+                     && !XmlText::hasInvalidCharacters(original.toString()) )
+                    continue;
+
                 change.after.setValue(name, value);
                 if ( !change.fields.contains(name)
                      && (record.value(name) != value || record.isNull(name) != value.isNull()) )

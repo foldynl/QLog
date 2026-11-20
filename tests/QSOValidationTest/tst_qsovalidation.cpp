@@ -1415,9 +1415,12 @@ void QSOValidationTest::textRepairAndRecheck()
 {
     QSqlQuery query(db);
     const QString original = QString(" \tName ") + QChar(0x1c) + "\r\n& <text>  ";
-    QVERIFY(query.prepare("INSERT INTO contacts(id,start_time,callsign,band,mode,name_intl,comment,\"check\",qsl_sent) VALUES(9402,'2026-03-03 12:00:00','OK5ABC',?,'SSB',?,?,?,?)"));
+    const QString originalStart = QString("2026-03-03") + QChar(0x1c) + "12:00:00";
+    QVERIFY(query.prepare("INSERT INTO contacts(id,start_time,callsign,band,mode,name_intl,comment,\"check\",qsl_sent) "
+                          "VALUES(9402,?,'OK5ABC',?,'SSB',?,?,?,?)"));
     const QString originalBand = QString(" 20m") + QChar(0x1c) + " ";
     const QString originalStatus = QString("N") + QChar(0x1c);
+    query.addBindValue(originalStart);
     query.addBindValue(originalBand);
     query.addBindValue(original);
     query.addBindValue(QString(QChar(1)));
@@ -1432,12 +1435,13 @@ void QSOValidationTest::textRepairAndRecheck()
     QVERIFY2(engine.results().error.isEmpty(), qPrintable(engine.results().error));
     QSOValidationChange change;
     change.before = change.after = record(9402);
+    change.after.setValue("start_time", XmlText::safeText(originalStart, QChar(' ')));
     change.after.setValue("name_intl", XmlText::safeText(original, QChar(' ')));
     change.after.setValue("comment", QString(" "));
     change.after.setValue("band", XmlText::safeText(originalBand, QChar(' ')));
     change.after.setValue("check", XmlText::safeText(original, QChar(' ')));
     change.after.setValue("qsl_sent", XmlText::safeText(originalStatus, QChar(' ')));
-    change.fields = QStringList{"name_intl", "comment", "band", "name_intl", "check", "qsl_sent"};
+    change.fields = QStringList{"start_time", "name_intl", "comment", "band", "name_intl", "check", "qsl_sent"};
     QSignalSpy preview(&engine, &QSOValidationEngine::previewReady);
     engine.prepareChanges({change});
     QTRY_COMPARE(preview.count(), 1);
@@ -1450,6 +1454,9 @@ void QSOValidationTest::textRepairAndRecheck()
     QSignalSpy saved(&engine, &QSOValidationEngine::changesApplied);
     engine.applyChanges();
     QTRY_COMPARE(saved.count(), 1);
+    const QDateTime storedStart = record(9402).value("start_time").toDateTime();
+    QVERIFY(storedStart.timeSpec() != Qt::LocalTime);
+    QCOMPARE(storedStart.toUTC(), QDateTime(QDate(2026, 3, 3), QTime(12, 0), QTimeZone::utc()));
     QCOMPARE(record(9402).value("name_intl").toString(), XmlText::safeText(original, QChar(' ')));
     QCOMPARE(record(9402).value("comment").toString(), QString(" "));
     QCOMPARE(record(9402).value("band").toString(), XmlText::safeText(originalBand, QChar(' ')));
@@ -2420,7 +2427,8 @@ void QSOValidationTest::fullRefreshPreservesDrafts()
 void QSOValidationTest::guidedMultiFieldSave()
 {
     QSqlQuery query(db);
-    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,end_time,callsign,freq,band,mode) VALUES(7001,'2026-01-01 20:00:00','2026-01-01 19:00:00','OK7TEST',7.1,'20m','SSB')"));
+    QVERIFY(query.exec("INSERT INTO contacts(id,start_time,end_time,callsign,freq,band,mode) "
+                       "VALUES(7001,'2026-01-01T20:00:00.000+00:00','2026-01-01T19:00:00.000+00:00','OK7TEST',7.1,'20m','SSB')"));
     QSOValidationEngine engine(db.databaseName());
     QSignalSpy scanned(&engine, &QSOValidationEngine::resultsChanged);
     engine.startCheck();
@@ -2430,7 +2438,8 @@ void QSOValidationTest::guidedMultiFieldSave()
     QSOValidationChange request;
     request.before = request.after = query.record();
     request.fields = QStringList{"end_time", "freq"};
-    request.after.setValue("end_time", "2026-01-01 20:01:00");
+    const QDateTime expectedEnd(QDate(2026, 1, 1), QTime(20, 1), QTimeZone::utc());
+    request.after.setValue("end_time", expectedEnd);
     request.after.setValue("freq", 14.1);
     QVector<QSOValidationChange> committed;
     bool guiWrite = false;
@@ -2455,7 +2464,9 @@ void QSOValidationTest::guidedMultiFieldSave()
     QVERIFY(query.exec("SELECT freq,end_time FROM contacts WHERE id=7001"));
     QVERIFY(query.next());
     QCOMPARE(query.value(0).toDouble(), 14.1);
-    QCOMPARE(query.value(1).toString(), QString("2026-01-01 20:01:00"));
+    const QDateTime storedEnd = query.value(1).toDateTime();
+    QVERIFY(storedEnd.timeSpec() != Qt::LocalTime);
+    QCOMPARE(storedEnd.toUTC(), expectedEnd);
     QVERIFY(query.exec("DELETE FROM contacts WHERE id=7001"));
 }
 
@@ -2722,7 +2733,8 @@ void QSOValidationTest::asynchronousFullRecords()
     QCOMPARE(updated.count(), 0);
     QCOMPARE(failed.count(), 0);
     QCOMPARE(engine.preview().changes.size(), 1);
-    QCOMPARE(engine.preview().changes.first().after.value("end_time").toString(), QString("2026-01-01 12:02:00"));
+    QCOMPARE(engine.preview().changes.first().after.value("end_time").toDateTime(),
+             QDateTime(QDate(2026, 1, 1), QTime(12, 2), QTimeZone::utc()));
     QVERIFY(query.exec("DELETE FROM contacts WHERE id BETWEEN 8001 AND 8405"));
 }
 
