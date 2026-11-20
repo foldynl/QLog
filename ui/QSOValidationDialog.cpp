@@ -658,7 +658,8 @@ void QSOValidationDialog::prepared()
         accepted = QSOValidationChangesDialog(preview, fieldLabels, this).exec() == QDialog::Accepted;
     else if ( deletions )
         accepted = QMessageBox::question(this, tr("Save changes"),
-                                        tr("Permanently delete %1 selected QSO(s)? At least one QSO in each duplicate group will be kept.").arg(deletions),
+                                        tr("Permanently delete %1 selected QSO(s)? Any QSL cards stored with these QSOs will also be deleted. "
+                                           "At least one QSO in each duplicate group will be kept.").arg(deletions),
                                         QMessageBox::Save | QMessageBox::Cancel, QMessageBox::Cancel) == QMessageBox::Save;
     if ( !accepted )
     {

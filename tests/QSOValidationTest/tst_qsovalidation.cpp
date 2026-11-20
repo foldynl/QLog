@@ -264,6 +264,8 @@ void QSOValidationTest::initTestCase()
     columns[LogbookModel::COLUMN_CHECK] = "\"check\" TEXT";
     QVERIFY(query.exec("CREATE TABLE contacts(" + columns.join(',') + ")"));
     QVERIFY(query.exec("CREATE TABLE contacts_autovalue(contactid INTEGER PRIMARY KEY, wavelog_qso_upload_status TEXT, wavelog_qso_upload_date TEXT)"));
+    QVERIFY(query.exec("CREATE TABLE contacts_qsl_cards(contactid INTEGER REFERENCES contacts(id) ON DELETE CASCADE, "
+                       "source TEXT, name TEXT, data TEXT)"));
     QVERIFY(query.exec("CREATE TABLE pota_directory(reference TEXT, active INTEGER)"));
     QVERIFY(query.exec("CREATE TABLE sota_summits(summit_code TEXT PRIMARY KEY,summit_name TEXT,altm INTEGER)"));
     QVERIFY(query.exec("CREATE TABLE wwff_directory(reference TEXT)"));
@@ -2286,6 +2288,7 @@ void QSOValidationTest::duplicateQueueRecords()
 {
     QSqlQuery query(db);
     QVERIFY(query.exec("INSERT INTO contacts(id,start_time,callsign,band,mode,qsl_rcvd,station_callsign) SELECT 2,start_time,callsign,band,mode,'Y','OK2XYZ' FROM contacts WHERE id=1"));
+    QVERIFY(query.exec("INSERT INTO contacts_qsl_cards VALUES(1,'0','card','test image')"));
     QSOValidationEngine engine(db.databaseName());
     QSignalSpy done(&engine, &QSOValidationEngine::resultsChanged);
     engine.startCheck();
@@ -2309,6 +2312,10 @@ void QSOValidationTest::duplicateQueueRecords()
     const QSOValidationRecords comparison = loaded.first().first().value<QSOValidationRecords>();
     QCOMPARE(comparison.value(2).value("station_callsign").toString(), QString("OK2XYZ"));
     QCOMPARE(comparison.value(2).value("qsl_rcvd").toString(), QString("Y"));
+    QVERIFY(comparison.value(1).value("has_qsl_cards").toBool());
+    QVERIFY(comparison.value(2).contains("has_qsl_cards"));
+    QVERIFY(!comparison.value(2).value("has_qsl_cards").toBool());
+    QVERIFY(query.exec("DELETE FROM contacts_qsl_cards WHERE contactid=1"));
     QVERIFY(query.exec("DELETE FROM contacts WHERE id=2"));
 }
 
@@ -2722,7 +2729,7 @@ void QSOValidationTest::asynchronousFullRecords()
     const int columns = db.record("contacts").count();
     for ( qint64 id = 8001; id <= 8405; ++id )
     {
-        QCOMPARE(records.value(id).count(), columns);
+        QCOMPARE(records.value(id).count(), columns + 1); // Includes the QSL-card flag.
         QCOMPARE(records.value(id).value(field).toString(), QString("Full record %1").arg(id));
     }
     QVERIFY(query.exec("PRAGMA data_version"));

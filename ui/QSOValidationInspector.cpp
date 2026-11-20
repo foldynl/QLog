@@ -801,7 +801,13 @@ void QSOValidationInspector::comparisonFailed()
 QSqlRecord QSOValidationInspector::comparisonRecord(qint64 id) const
 {
     FCT_IDENTIFICATION;
-    return comparisonRecords.value(id);
+
+    QSqlRecord record = comparisonRecords.value(id);
+    const int flag = record.indexOf("has_qsl_cards");
+    // Draft snapshots are compared against the persisted QSO fields.
+    if ( flag >= 0 )
+        record.remove(flag);
+    return record;
 }
 
 void QSOValidationInspector::invalidateComparison()
@@ -890,12 +896,13 @@ void QSOValidationInspector::showComparison()
 {
     FCT_IDENTIFICATION;
 
+    const int firstFieldRow = 3;
     for ( int index = ui->comparisonLayout->count() - 1; index >= 0; --index )
     {
         int row, column, rowSpan, columnSpan;
         ui->comparisonLayout->getItemPosition(index, &row, &column, &rowSpan, &columnSpan);
 
-        if ( row < 2 )
+        if ( row < firstFieldRow )
             continue;
 
         QLayoutItem *item = ui->comparisonLayout->takeAt(index);
@@ -904,13 +911,27 @@ void QSOValidationInspector::showComparison()
     }
     const qint64 currentId = current.value("id").toLongLong();
     const qint64 peerId = ui->relatedCombo->currentData().toLongLong();
-    const QSqlRecord ours = comparisonRecord(currentId);
-    const QSqlRecord peer = comparisonRecord(peerId);
+    const QSqlRecord ours = comparisonRecords.value(currentId);
+    const QSqlRecord peer = comparisonRecords.value(peerId);
     const bool ready = !ours.isEmpty() && !peer.isEmpty();
+    const bool currentHasCard = ours.value("has_qsl_cards").toBool();
+    const bool peerHasCard = peer.value("has_qsl_cards").toBool();
+    const bool showCards = ready && (currentHasCard || peerHasCard);
+    ui->qslCardLabel->setVisible(showCards);
+    ui->currentQslCardLabel->setVisible(showCards);
+    ui->relatedQslCardLabel->setVisible(showCards);
+    if ( showCards )
+    {
+        const QString stored = QStringLiteral("<b>&bull; %1</b>").arg(tr("Stored").toHtmlEscaped());
+        const QString notStored = tr("Not stored").toHtmlEscaped();
+        ui->currentQslCardLabel->setText(currentHasCard ? stored : notStored);
+        ui->relatedQslCardLabel->setText(peerHasCard ? stored : notStored);
+    }
     ui->comparisonTitle->setVisible(ready);
-    ui->comparisonStatus->show();
-    ui->comparisonStatus->setText(comparisonUnavailable ? tr("QSO details could not be loaded. Run the check again to retry.")
-                                                        : tr("Loading QSO details…"));
+    ui->comparisonStatus->setVisible(!ready);
+    if ( !ready )
+        ui->comparisonStatus->setText(comparisonUnavailable ? tr("QSO details could not be loaded. Run the check again to retry.")
+                                                            : tr("Loading QSO details…"));
     if ( ready )
     {
         QStringList differences;
@@ -923,14 +944,13 @@ void QSOValidationInspector::showComparison()
             if ( !comparisonEqual(values.value(field, ours.value(field)), peer.value(field), field) )
                 differences.append(field);
         }
-        // Matching keys retain enough context when the records have no differing values.
-        const QStringList fields = differences.isEmpty() ? QStringList({"callsign", "start_time", "band", "mode", "submode", "station_callsign"})
-                                                         : differences;
-        ui->comparisonTitle->setText(differences.isEmpty() ? tr("No differences")
-                                                           : tr("Differences: %1").arg(differences.size()));
-        ui->comparisonStatus->setText(differences.isEmpty() ? tr("All compared QSO fields match.")
-                                                            : tr("Only differing fields are listed. All other compared QSO fields match."));
-        int row = 2;
+        const int differenceCount = differences.size() + (currentHasCard != peerHasCard);
+        // Matching keys retain enough context when the records have no differences.
+        const QStringList fields = differenceCount == 0 ? QStringList({"callsign", "start_time", "band", "mode", "submode", "station_callsign"})
+                                                        : differences;
+        ui->comparisonTitle->setText(differenceCount == 0 ? tr("No differences")
+                                                          : tr("Differences: %1").arg(differenceCount));
+        int row = firstFieldRow;
         for ( const QString &field : fields )
         {
             if ( ours.indexOf(field) < 0 )

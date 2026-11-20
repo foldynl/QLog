@@ -567,7 +567,10 @@ QSOValidationRecords QSOValidationTask::readRecords(QSqlDatabase database, const
         for ( const QSOValidationChange &change : static_cast<const QVector<QSOValidationChange>>(requested) )
             auxiliary |= change.before.contains("wavelog_qso_upload_status") || change.after.contains("wavelog_qso_upload_status");
     }
-    const QString select = selectRecords(auxiliary);
+    const QString select = operation == READ_RECORDS
+        ? QStringLiteral("SELECT contacts.*, EXISTS (SELECT 1 FROM contacts_qsl_cards "
+                         "WHERE contactid=contacts.id) AS has_qsl_cards FROM contacts")
+        : selectRecords(auxiliary);
 
     for ( int offset = 0; offset < selected.size() && result.error.isEmpty() && !cancelled.loadRelaxed(); offset += 400 )
     {
