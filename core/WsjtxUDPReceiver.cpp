@@ -571,12 +571,12 @@ void WsjtxUDPReceiver::insertContact(WsjtxLog log)
 
     if ( log.time_on.isValid() )
     {
-        record.setValue("start_time", log.time_on);
+        record.setValue("start_time", log.time_on.toUTC());
     }
 
     if ( log.time_off.isValid() )
     {
-        record.setValue("end_time", log.time_off);
+        record.setValue("end_time", log.time_off.toUTC());
     }
 
     if ( !log.comments.isEmpty() )
