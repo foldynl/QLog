@@ -90,6 +90,10 @@ QSOFilterDetail::QSOFilterDetail(const QSOFilter &filter, QWidget *parent)
     loadFilter(filter);
     setWindowFlags(Qt::Popup | Qt::FramelessWindowHint);
     setAttribute(Qt::WA_TranslucentBackground);
+#ifdef Q_OS_WIN
+    // Limit transparency along the native popup edge to the rounded corners.
+    ui->outerLayout->setContentsMargins(0, 0, 0, 0);
+#endif
     adjustSize();
 }
 
