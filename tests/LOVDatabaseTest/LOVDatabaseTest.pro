@@ -22,4 +22,4 @@ RESOURCES += lov_fixtures.qrc
 !isEmpty(ZLIBINCLUDEPATH): INCLUDEPATH += $$ZLIBINCLUDEPATH
 !isEmpty(ZLIBLIBPATH): LIBS += -L$$ZLIBLIBPATH
 unix: LIBS += -lz
-win32: LIBS += -lzlib
+win32: include(../../windows-zlib.pri)

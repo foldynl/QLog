@@ -20,4 +20,4 @@ HEADERS += \
     LIBS += -L$$ZLIBLIBPATH
 }
 unix: LIBS += -lz
-win32: LIBS += -lzlib
+win32: include(../../windows-zlib.pri)

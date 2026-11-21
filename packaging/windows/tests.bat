@@ -29,18 +29,16 @@ set "VS_VCVARS=C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxili
 set "VS_ARCH=x86_amd64"
 
 rem -- QT Settings
-set "QT_BASE=C:\Qt\6.11.1\msvc2022_64"
+set "QT_BASE=C:\Qt\6.11.3\msvc2022_64"
 set "JOM=C:\Qt\Tools\QtCreator\bin\jom\jom.exe"
 
 rem -- Project Settings
 set "PRO=%PROJECT_BASE%\tests\tests.pro"
 set "BUILDROOT=%PROJECT_BASE%\build\tests"
 
-rem -- Libs Settings
-set "VCPKG_PACKAGES=%DEVROOT%\vcpkg\packages"
-set "VCPKG_QTKEYCHAIN_PKG=qtkeychain-qt6_x64-windows"
-set "VCPKG_PTHREAD_PKG=pthreads_x64-windows"
-set "VCPKG_ZLIB_PKG=zlib_x64-windows"
+rem -- Libs Settings (vcpkg Classic mode)
+set "VCPKG_TRIPLET=x64-windows"
+set "VCPKG_INSTALLED=%DEVROOT%\vcpkg\installed\%VCPKG_TRIPLET%"
 
 rem -- Hamlib Settings
 set "HAMLIBVERSION_MAJOR=4"
@@ -48,7 +46,7 @@ set "HAMLIBVERSION_MINOR=7"
 set "HAMLIBVERSION_PATCH=2"
 
 rem -- OpenSSL (needed at runtime for some configurations)
-set "OPENSSLROOT=%DEVROOT%\openssl-3.0\x64"
+set "OPENSSLROOT=%DEVROOT%\openssl-3.5\x64"
 
 rem === END OF CONFIGURATION ===
 
@@ -60,16 +58,15 @@ set "HAMLIBINCLUDEPATH=%HAMLIBROOT%\include"
 set "HAMLIBLIBPATH=%HAMLIBROOT%\lib\msvc"
 set "HAMLIBBINPATH=%HAMLIBROOT%\bin"
 
-set "QTKEYCHAININCLUDEPATH=%VCPKG_PACKAGES%\%VCPKG_QTKEYCHAIN_PKG%\include"
-set "QTKEYCHAINLIBPATH=%VCPKG_PACKAGES%\%VCPKG_QTKEYCHAIN_PKG%\lib"
-set "QTKEYCHAINBINPATH=%VCPKG_PACKAGES%\%VCPKG_QTKEYCHAIN_PKG%\bin"
+set "QTKEYCHAININCLUDEPATH=%VCPKG_INSTALLED%\include"
+set "QTKEYCHAINLIBPATH=%VCPKG_INSTALLED%\lib"
 
-set "PTHREADINCLUDEPATH=%VCPKG_PACKAGES%\%VCPKG_PTHREAD_PKG%\include"
-set "PTHREADLIBPATH=%VCPKG_PACKAGES%\%VCPKG_PTHREAD_PKG%\lib"
+set "PTHREADINCLUDEPATH=%VCPKG_INSTALLED%\include"
+set "PTHREADLIBPATH=%VCPKG_INSTALLED%\lib"
 
-set "ZLIBINCLUDEPATH=%VCPKG_PACKAGES%\%VCPKG_ZLIB_PKG%\include"
-set "ZLIBLIBPATH=%VCPKG_PACKAGES%\%VCPKG_ZLIB_PKG%\lib"
-set "ZLIBBINPATH=%VCPKG_PACKAGES%\%VCPKG_ZLIB_PKG%\bin"
+set "ZLIBINCLUDEPATH=%VCPKG_INSTALLED%\include"
+set "ZLIBLIBPATH=%VCPKG_INSTALLED%\lib"
+set "VCPKG_BIN=%VCPKG_INSTALLED%\bin"
 
 set "ACTION=%~1"
 if /I "%ACTION%"=="" set "ACTION=all"
@@ -139,7 +136,7 @@ exit /b 0
 
 :doRun
 echo === Running tests ===
-set "PATH=%QT_BASE%\bin;%QTKEYCHAINBINPATH%;%HAMLIBBINPATH%;%ZLIBBINPATH%;%OPENSSLROOT%\bin;%PATH%"
+set "PATH=%QT_BASE%\bin;%OPENSSLROOT%\bin;%VCPKG_BIN%;%HAMLIBBINPATH%;%PATH%"
 
 set "FAILED=0"
 set "COUNT=0"
@@ -211,5 +208,4 @@ if "%EC%"=="0" set "EC=1"
 echo.
 echo FAILED with errorlevel %EC%
 popd >nul
-endlocal
-exit /b %EC%
+endlocal & exit /b %EC%

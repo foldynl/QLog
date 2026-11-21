@@ -835,7 +835,9 @@ win32: {
    QMAKE_TARGET_COMPANY = OK1MLG
    QMAKE_TARGET_DESCRIPTION = Hamradio logging
 
-   LIBS += -lws2_32 -lruntimeobject -lole32 -lshell32 -lpropsys -llibhamlib-4 -lzlib -llibssl -llibcrypto
+   LIBS += -lws2_32 -lruntimeobject -lole32 -lshell32 -lpropsys -llibhamlib-4
+   include(windows-zlib.pri)
+   LIBS += -llibssl -llibcrypto
    equals(QT_MAJOR_VERSION, 6): LIBS += -lqt6keychain
    equals(QT_MAJOR_VERSION, 5): LIBS += -lqt5keychain
 
@@ -849,6 +851,7 @@ DEFINES += HAMLIBVERSION_PATCH=$$HAMLIBVERSION_PATCH
 
 DISTFILES += \
     Changelog \
+    windows-zlib.pri \
     3rdparty/bertoldvdb/zonedetect/LICENSE \
     3rdparty/vincentlaucsb/csv-parser/LICENSE \
     3rdparty/versions.sh \

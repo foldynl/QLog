@@ -28,10 +28,10 @@ rem - Hamlib must be present under %DEVROOT%\hamlib-w64-%HAMLIBVERSION% derived 
 rem   - Expected headers:   %HAMLIBROOT%\include\
 rem   - Expected libraries: %HAMLIBROOT%\lib\msvc\
 rem
-rem - vcpkg packages root (VCPKG_PACKAGES) must exist and contain required packages:
-rem   - %VCPKG_PACKAGES%\%QTKEYCHAIN_PKG%\include  and  ...\lib
-rem   - %VCPKG_PACKAGES%\%PTHREAD_PKG%\include     and  ...\lib
-rem   - %VCPKG_PACKAGES%\%ZLIB_PKG%\include        and  ...\lib
+rem - vcpkg Classic mode: required packages must be installed under:
+rem   - %VCPKG_INSTALLED%\include (shared headers)
+rem   - %VCPKG_INSTALLED%\lib     (shared release libraries)
+rem   - %VCPKG_INSTALLED%\bin     (shared release DLLs)
 rem
 rem ============================================================
 
@@ -46,7 +46,7 @@ rem -- VC Compiler Settings
 set "VS_VCVARS=C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat"
 
 rem -- QT Settings
-set "QT_BASE=C:\Qt\6.11.1\msvc2022_64"
+set "QT_BASE=C:\Qt\6.11.3\msvc2022_64"
 set "QTIFW_BIN=C:\Qt\Tools\QtInstallerFramework\4.6\bin"
 set "JOM=C:\Qt\Tools\QtCreator\bin\jom\jom.exe"
 
@@ -55,11 +55,9 @@ for /f "tokens=3" %%V in ('findstr /R /C:"^VERSION *= *" "%PROJECT_BASE%\QLog.pr
 set "DIST=%PROJECT_BASE%\dist\windows"
 set "INSTALLER_OUT=%DIST%\QLog-%QLOG_VERSION%-x86_64.exe"
 
-rem -- Libs Settings
-set "VCPKG_PACKAGES=%DEVROOT%\vcpkg\packages"
-set "VCPKG_QTKEYCHAIN_PKG=qtkeychain-qt6_x64-windows"
-set "VCPKG_PTHREAD_PKG=pthreads_x64-windows"
-set "VCPKG_ZLIB_PKG=zlib_x64-windows"
+rem -- Libs Settings (vcpkg Classic mode)
+set "VCPKG_TRIPLET=x64-windows"
+set "VCPKG_INSTALLED=%DEVROOT%\vcpkg\installed\%VCPKG_TRIPLET%"
 
 rem -- Hamlib Settings
 set "HAMLIBVERSION_MAJOR=4"
@@ -83,23 +81,23 @@ set "HAMLIBINCLUDEPATH=%HAMLIBROOT%\include"
 set "HAMLIBLIBPATH=%HAMLIBROOT%\lib\msvc"
 set "HAMLIBBINPATH=%HAMLIBROOT%\bin"
 
-set "QTKEYCHAININCLUDEPATH=%VCPKG_PACKAGES%\%VCPKG_QTKEYCHAIN_PKG%\include"
-set "QTKEYCHAINLIBPATH=%VCPKG_PACKAGES%\%VCPKG_QTKEYCHAIN_PKG%\lib"
-set "QTKEYCHAINBINPATH=%VCPKG_PACKAGES%\%VCPKG_QTKEYCHAIN_PKG%\bin"
+set "QTKEYCHAININCLUDEPATH=%VCPKG_INSTALLED%\include"
+set "QTKEYCHAINLIBPATH=%VCPKG_INSTALLED%\lib"
+set "QTKEYCHAINBINPATH=%VCPKG_INSTALLED%\bin"
 
-set "PTHREADINCLUDEPATH=%VCPKG_PACKAGES%\%VCPKG_PTHREAD_PKG%\include"
-set "PTHREADLIBPATH=%VCPKG_PACKAGES%\%VCPKG_PTHREAD_PKG%\lib"
+set "PTHREADINCLUDEPATH=%VCPKG_INSTALLED%\include"
+set "PTHREADLIBPATH=%VCPKG_INSTALLED%\lib"
 
-set "ZLIBINCLUDEPATH=%VCPKG_PACKAGES%\%VCPKG_ZLIB_PKG%\include"
-set "ZLIBLIBPATH=%VCPKG_PACKAGES%\%VCPKG_ZLIB_PKG%\lib"
-set "ZLIBBINPATH=%VCPKG_PACKAGES%\%VCPKG_ZLIB_PKG%\bin"
+set "ZLIBINCLUDEPATH=%VCPKG_INSTALLED%\include"
+set "ZLIBLIBPATH=%VCPKG_INSTALLED%\lib"
+set "ZLIBBINPATH=%VCPKG_INSTALLED%\bin"
 
 
 set "DEPLOY_DIR=%BUILDROOT%\installer\packages\de.dl2ic.qlog\data"
 set "INSTALLER_CONFIG=%BUILDROOT%\installer\config\config.xml"
 set "INSTALLER_PACKAGES=%BUILDROOT%\installer\packages"
 
-set "OPENSSLROOT=%DEVROOT%\openssl-3.0\x64"
+set "OPENSSLROOT=%DEVROOT%\openssl-3.5\x64"
 
 rem === Action ===
 
@@ -127,6 +125,14 @@ rem ============================================================
 rem  BUILD STEPS
 rem ============================================================
 :qmake
+echo === Checking vcpkg build directories ===
+for %%D in (include lib) do (
+  if not exist "%VCPKG_INSTALLED%\%%D\" (
+    echo ERROR: vcpkg directory not found: "%VCPKG_INSTALLED%\%%D"
+    exit /b 1
+  )
+)
+
 echo === Running qmake ===
 "%QMAKE%" "%PRO%" -spec win32-msvc ^
   "CONFIG+=qtquickcompiler" ^
@@ -200,6 +206,11 @@ if not exist "%BUILDROOT%\release\qlog.exe" (
   goto :fail
 )
 
+if not exist "%VCPKG_INSTALLED%\bin\" (
+  echo ERROR: vcpkg directory not found: "%VCPKG_INSTALLED%\bin"
+  goto :fail
+)
+
 robocopy "%PROJECT_BASE%\installer" "%BUILDROOT%\installer" /MIR
 if errorlevel 8 (
   echo ERROR: Cannot ROBOCOPY installer
@@ -238,20 +249,27 @@ if errorlevel 1 (
 rem  ****************
 rem  Copy QtKeychain
 rem  ****************
-copy /Y "%QTKEYCHAINBINPATH%\*.dll" "%DEPLOY_DIR%"
+rem Do not copy all DLLs from the shared vcpkg bin directory.
+copy /Y "%QTKEYCHAINBINPATH%\*keychain*.dll" "%DEPLOY_DIR%\"
 
 if errorlevel 1 (
-  echo ERROR: Cannot copy QTKeychain DLL to "%DEPLOY_DIR%"
+  echo ERROR: Cannot copy QtKeychain DLL to "%DEPLOY_DIR%"
   goto :fail
 )
 
 rem  ****************
 rem  Copy zlib
 rem  ****************
-copy /Y "%ZLIBBINPATH%\*.dll" "%DEPLOY_DIR%"
-
-if errorlevel 1 (
-  echo ERROR: Cannot copy zlib DLL to "%DEPLOY_DIR%"
+set "ZLIB_DLL_FOUND="
+for %%D in (zlib1.dll zlib.dll z.dll libz.dll) do (
+  if exist "%ZLIBBINPATH%\%%D" (
+    copy /Y "%ZLIBBINPATH%\%%D" "%DEPLOY_DIR%\"
+    if errorlevel 1 goto :fail
+    set "ZLIB_DLL_FOUND=1"
+  )
+)
+if not defined ZLIB_DLL_FOUND (
+  echo ERROR: Cannot find zlib DLL in "%ZLIBBINPATH%"
   goto :fail
 )
 
@@ -312,11 +330,19 @@ echo Windows installer: "%INSTALLER_OUT%"
 goto :ok
 
 :all
-call :rebuild
+rem Do not call :rebuild here: it exits via :ok and ends the environment.
+call :qmake
 if errorlevel 1 goto :fail
-call :deploy
+
+echo === Cleaning (Makefile.Release) ===
+"%JOM%" -f Makefile.Release clean
 if errorlevel 1 goto :fail
-goto :ok
+
+echo === Building Release (Makefile.Release) ===
+"%JOM%" -f Makefile.Release
+if errorlevel 1 goto :fail
+
+goto :deploy
 
 rem ============================================================
 rem  END
@@ -332,5 +358,4 @@ if "%EC%"=="0" set "EC=1"
 echo.
 echo FAILED with errorlevel %EC%
 popd >nul
-endlocal
-exit /b %EC%
+endlocal & exit /b %EC%
