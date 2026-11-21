@@ -2865,10 +2865,10 @@ void QSOValidationTest::displayFormats()
     QCOMPARE(QSOValidationModel::displayValue("invalid date", QSOValidationField::DATE, locale), QString("invalid date"));
 }
 
-void QSOValidationTest::QLOG_SEVERITYPriority()
+void QSOValidationTest::severityPriority()
 {
     QSOValidationResult result;
-    const auto append = [&](qint64 id, const QList<QSOValidationRuleInfo::QLOG_SEVERITY> &severities)
+    const auto append = [&](qint64 id, const QList<QSOValidationRuleInfo::Severity> &severities)
     {
         QSOValidationItem item;
         item.record = record();

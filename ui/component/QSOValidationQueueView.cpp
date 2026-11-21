@@ -73,7 +73,7 @@ public:
         }
 
         QRect content = card.adjusted(inset, inset, -inset, -inset);
-        const int severity = index.data(QSOValidationModel::SEVERITY_PRIORITY_ROLE).toInt();
+        const int severity = index.data(QSOValidationModel::QLOG_SEVERITY_PRIORITY_ROLE).toInt();
         const int count = index.data(QSOValidationModel::ISSUE_COUNT_ROLE).toInt();
         const QRect badge(content.right() - line * 2, content.top(), line * 2, line);
         QSOValidationStyle::drawSeverityDot(*painter, QRectF(badge.left(), badge.top(), line, line), severity);

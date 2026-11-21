@@ -64,7 +64,7 @@ QSOValidationDialog::QSOValidationDialog(QSOValidationEngine *validationEngine, 
     });
     filter->setSourceModel(model);
     ui->queueView->setModel(filter);
-    filter->sort(QSOValidationModel::SEVERITY, Qt::AscendingOrder);
+    filter->sort(QSOValidationModel::QLOG_SEVERITY, Qt::AscendingOrder);
 
     setupAppearance();
 
@@ -85,7 +85,7 @@ QSOValidationDialog::QSOValidationDialog(QSOValidationEngine *validationEngine, 
     {
         const QList<int> columns =
         {
-            QSOValidationModel::SEVERITY,
+            QSOValidationModel::QLOG_SEVERITY,
             QSOValidationModel::TIME,
             QSOValidationModel::CALL
         };

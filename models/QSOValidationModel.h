@@ -26,14 +26,14 @@ public:
         CALL,
         TIME,
         BAND_MODE,
-        SEVERITY,
+        QLOG_SEVERITY,
         ISSUES,
         COLUMN_COUNT
     };
     enum Role
     {
         QSO_ID_ROLE = Qt::UserRole + 1,
-        SEVERITY_PRIORITY_ROLE, // Highest severity; resolved drafts sort after INFORMATION.
+        QLOG_SEVERITY_PRIORITY_ROLE, // Highest severity; resolved drafts sort after INFORMATION.
         DRAFT_ROLE,
         ISSUE_COUNT_ROLE,
         RULE_ROLE

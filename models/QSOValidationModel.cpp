@@ -98,7 +98,7 @@ QVariant QSOValidationModel::data(const QModelIndex &index, int role) const
     if ( role == ISSUE_COUNT_ROLE )
         return row.issues.size();
 
-    if ( role == SEVERITY_PRIORITY_ROLE )
+    if ( role == QLOG_SEVERITY_PRIORITY_ROLE )
     {
         int priority = int(QSOValidationRuleInfo::QLOG_SEVERITY_INFORMATION) + 1;
 
@@ -139,7 +139,7 @@ QVariant QSOValidationModel::data(const QModelIndex &index, int role) const
         return displayValue(record.value("start_time"), QSOValidationField::DATE_TIME, locale);
     case BAND_MODE:
         return tr("%1 · %2").arg(record.value("band").toString(), displayMode(record));
-    case SEVERITY:
+    case QLOG_SEVERITY:
     {
         if ( row.issues.isEmpty() )
             return tr("Unsaved");
@@ -419,7 +419,7 @@ QList<QSOValidationIssue> QSOValidationModel::issues(qint64 id) const
 QSOValidationFilter::QSOValidationFilter(QObject *parent) : QSortFilterProxyModel(parent)
 {
     setDynamicSortFilter(true);
-    sort(QSOValidationModel::SEVERITY);
+    sort(QSOValidationModel::QLOG_SEVERITY);
 }
 
 void QSOValidationFilter::setSeverity(int severity)
@@ -489,8 +489,8 @@ bool QSOValidationFilter::lessThan(const QModelIndex &left, const QModelIndex &r
             return comparison < 0;
     }
 
-    const int leftPriority = left.data(QSOValidationModel::SEVERITY_PRIORITY_ROLE).toInt();
-    const int rightPriority = right.data(QSOValidationModel::SEVERITY_PRIORITY_ROLE).toInt();
+    const int leftPriority = left.data(QSOValidationModel::QLOG_SEVERITY_PRIORITY_ROLE).toInt();
+    const int rightPriority = right.data(QSOValidationModel::QLOG_SEVERITY_PRIORITY_ROLE).toInt();
 
     const bool byTime = left.column() == QSOValidationModel::TIME;
     if ( !byTime && leftPriority != rightPriority )
