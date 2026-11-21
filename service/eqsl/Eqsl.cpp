@@ -84,11 +84,17 @@ void EQSLBase::registerCredentials()
     });
 }
 
-EQSLUploader::EQSLUploader( QObject *parent ):
-   GenericQSOUploader(uploadedFields, parent),
-   currentReply(nullptr),
-   commentAsQSLMSG(false),
-   disableqslmsg(true)
+EQSLUploader::EQSLUploader(QObject *parent) :
+    EQSLUploader(parent, nullptr)
+{
+    FCT_IDENTIFICATION;
+}
+
+EQSLUploader::EQSLUploader(QObject *parent, QNetworkAccessManager *network) :
+    GenericQSOUploader(uploadedFields, parent, network),
+    currentReply(nullptr),
+    commentAsQSLMSG(false),
+    disableqslmsg(true)
 {
     FCT_IDENTIFICATION;
 }

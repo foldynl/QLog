@@ -5,10 +5,7 @@
 #include <QSqlField>
 #include <QSqlRecord>
 
-// Replace only the transport; the production uploader and ADIF generator run unchanged.
-#define private public
 #include "service/GenericQSOUploader.h"
-#undef private
 #include "service/eqsl/Eqsl.h"
 
 class ScriptedReply : public QNetworkReply
@@ -67,10 +64,6 @@ private:
 class ScriptedNetwork : public QNetworkAccessManager
 {
 public:
-    explicit ScriptedNetwork(QObject *parent) : QNetworkAccessManager(parent)
-    {
-    }
-
     QList<QByteArray> requests;
     QList<QPointer<ScriptedReply>> replies;
 
@@ -84,23 +77,24 @@ protected:
     }
 };
 
+class TestEQSLUploader : public EQSLUploader
+{
+public:
+    explicit TestEQSLUploader(QNetworkAccessManager *network) : EQSLUploader(nullptr, network) {}
+};
+
 class UploadFixture
 {
 public:
-    UploadFixture() : network(new ScriptedNetwork(&uploader))
-    {
-        uploader.nam = network;
-        QObject::connect(network, &QNetworkAccessManager::finished,
-                         &uploader, &GenericQSOUploader::onNetworkReply);
-    }
+    UploadFixture() : network(new ScriptedNetwork), uploader(network) {}
 
     ~UploadFixture()
     {
         uploader.abortRequest();
     }
 
-    EQSLUploader uploader;
-    ScriptedNetwork *network;
+    ScriptedNetwork *const network;
+    TestEQSLUploader uploader;
 };
 
 class EQSLUploaderTest : public QObject
@@ -334,7 +328,7 @@ void EQSLUploaderTest::abortIgnoresLateReplyAndAllowsRestart()
     fixture.uploader.abortRequest();
     QVERIFY(oldReply->aborted);
     fixture.uploader.uploadQSOList({contact(13, "OK1CCC")}, {});
-    fixture.uploader.onNetworkReply(oldReply);
+    emit fixture.network->finished(oldReply);
     fixture.network->replies.last()->complete("Result: 1 out of 1 records added<BR>");
     QTRY_COMPARE(finished.size(), 1);
     QCOMPARE(uploaded.size(), 1);

@@ -54,6 +54,7 @@ public slots:
     virtual void abortRequest() override;
 
 protected:
+    EQSLUploader(QObject *parent, QNetworkAccessManager *network);
     virtual const QSqlRecord stripRecord(const QSqlRecord &record) override;
 
 private:

@@ -5,10 +5,7 @@
 #include <QSqlField>
 #include <QUrlQuery>
 
-// Replace transport only; run the production uploader, ADIF export and SQL writes.
-#define private public
 #include "service/GenericQSOUploader.h"
-#undef private
 #include "service/clublog/ClubLog.h"
 
 extern bool instantUploadEnabled;
@@ -62,7 +59,6 @@ private:
 class ScriptedNetwork : public QNetworkAccessManager
 {
 public:
-    explicit ScriptedNetwork(QObject *parent) : QNetworkAccessManager(parent) {}
     QList<QUrl> urls;
     QList<QUrlQuery> bodies;
     QList<QPointer<ScriptedReply>> replies;
@@ -116,22 +112,24 @@ private:
     QString status() const;
 };
 
+class TestClubLogUploader : public ClubLogUploader
+{
+public:
+    explicit TestClubLogUploader(QNetworkAccessManager *network) : ClubLogUploader(nullptr, network) {}
+};
+
 class UploadFixture
 {
 public:
-    UploadFixture() : network(new ScriptedNetwork(&uploader))
-    {
-        uploader.nam = network;
-        QObject::connect(network, &QNetworkAccessManager::finished,
-                         &uploader, &GenericQSOUploader::onNetworkReply);
-    }
+    UploadFixture() : network(new ScriptedNetwork), uploader(network) {}
+
     ~UploadFixture()
     {
         QObject::disconnect(network, nullptr, &uploader, nullptr);
         uploader.abortRequest();
     }
-    ClubLogUploader uploader;
-    ScriptedNetwork *network;
+    ScriptedNetwork *const network;
+    TestClubLogUploader uploader;
 };
 
 void ClubLogUploaderTest::initTestCase()
@@ -535,7 +533,7 @@ void ClubLogUploaderTest::forbiddenDisablesRealtime()
     QVERIFY(error.contains("&lt;account&gt;"));
     // A reply may have finished before cancellation and deliver its notification later.
     fixture.network->replies.at(1)->complete(403);
-    fixture.uploader.onNetworkReply(fixture.network->replies.at(1));
+    emit fixture.network->finished(fixture.network->replies.at(1));
     QCOMPARE(errors.size(), 1);
     QCOMPARE(uploaded.size(), 0);
     QCOMPARE(status(), QString("M"));

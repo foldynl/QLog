@@ -72,6 +72,7 @@ public slots:
     void deleteQSOImmediately(const QSqlRecord &record);
 
 protected:
+    ClubLogUploader(QObject *parent, QNetworkAccessManager *network);
     virtual void processReply(QNetworkReply *reply) override;
 
 private:

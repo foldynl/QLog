@@ -101,7 +101,13 @@ void ClubLogBase::registerCredentials()
 }
 
 ClubLogUploader::ClubLogUploader(QObject *parent) :
-    GenericQSOUploader(uploadedFields, parent),
+    ClubLogUploader(parent, nullptr)
+{
+    FCT_IDENTIFICATION;
+}
+
+ClubLogUploader::ClubLogUploader(QObject *parent, QNetworkAccessManager *network) :
+    GenericQSOUploader(uploadedFields, parent, network),
     ClubLogBase(),
     rx("[a-zA-Z]")
 {

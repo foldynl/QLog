@@ -1,15 +1,21 @@
 #include "GenericQSOUploader.h"
 #include <QNetworkReply>
 #include <QTextStream>
+#include "core/debug.h"
 #include "logformat/AdiFormat.h"
 
-GenericQSOUploader::GenericQSOUploader(const QStringList &uploadedFields, QObject *parent)
+MODULE_IDENTIFICATION("qlog.service.genericqsouploader");
+
+GenericQSOUploader::GenericQSOUploader(const QStringList &uploadedFields, QObject *parent,
+                                       QNetworkAccessManager *network)
     : QObject{parent},
+      nam(network ? network : new QNetworkAccessManager),
       uploadedFields(uploadedFields)
 {
-    nam = new QNetworkAccessManager(this);
+    FCT_IDENTIFICATION;
 
-    connect(nam, &QNetworkAccessManager::finished, this, &GenericQSOUploader::onNetworkReply);
+    nam->setParent(this);
+    connect(nam, &QNetworkAccessManager::finished, this, &GenericQSOUploader::processReply);
 }
 
 const QByteArray GenericQSOUploader::generateADIF(const QList<QSqlRecord> &qsos, QMap<QString, QString> *applTags)
@@ -42,9 +48,4 @@ const QSqlRecord GenericQSOUploader::stripRecord(const QSqlRecord &inRecord)
             ret.append(curr);
     }
     return ret;
-}
-
-void GenericQSOUploader::onNetworkReply(QNetworkReply *reply)
-{
-    processReply(reply);
 }
