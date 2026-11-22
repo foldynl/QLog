@@ -20,6 +20,7 @@ TBC - 0.55.0
 - Fixed Club Log callsign for station profile filter
 - Fixed Download QSLs - remembering All Log Callsigns for LoTW (issue #1218 @sq8bwm)
 - Fixed eQSL download fails to match SSB QSOs when one side omits SUBMODE (issue #1245)
+- Fixed Remove redundant keyword from desktop file (PR #1249 @hamarituc)
 - Improved eQSL matching by resolving ambiguous QSOs within the same UTC minute
 
 2026/11/06 - 0.54.2
