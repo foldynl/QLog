@@ -4,6 +4,8 @@
 #include <QBarCategoryAxis>
 #include <QValueAxis>
 #include <QBarSeries>
+#include <QHash>
+#include <QSqlError>
 #include <QSqlQuery>
 #include <QDateTime>
 #include <QDebug>
@@ -351,17 +353,20 @@ void StatisticsWidget::refreshGraph()
 
          qCDebug(runtime) << stmtMyLocations;
 
-         drawMyLocationsOnMap(myLocations);
+         drawMyLocationsOnMap(myLocations, mapRenderKey.isEmpty());
 
          QString stmt;
 
          switch ( ui->statTypeSecCombo->currentIndex() )
          {
          case 0: // QSOs
-         case 1: // Confirmed & WorkedGrids
              stmt = "SELECT callsign, gridsquare, my_gridsquare, SUM(confirmed) FROM (SELECT callsign, gridsquare, my_gridsquare,"
                         + innerCase +" AS confirmed FROM contacts WHERE gridsquare is not NULL AND "
                         + genericFilter.join(" AND ") +" ) GROUP BY callsign, gridsquare, my_gridsquare";
+             break;
+         case 1: // Confirmed & WorkedGrids
+             stmt = "SELECT gridsquare, MAX(" + innerCase + ") FROM contacts WHERE gridsquare IS NOT NULL AND "
+                        + genericFilter.join(" AND ") + " GROUP BY gridsquare";
              break;
          case 2: // ODX
              QString unit;
@@ -378,6 +383,7 @@ void StatisticsWidget::refreshGraph()
          QSqlQuery query(stmt);
          qCDebug(runtime) << stmt;
 
+         bool rendered = true;
          switch ( ui->statTypeSecCombo->currentIndex() )
          {
          case 0:
@@ -386,12 +392,13 @@ void StatisticsWidget::refreshGraph()
              break;
 
          case 1:
-             drawFilledGridsOnMap(query);
+             rendered = drawFilledGridsOnMap(query);
              break;
          }
 
+         // The first request initializes the view even if its data need a retry.
          mapRenderKey = currentRenderKey;
-         mapRenderDirty = false;
+         mapRenderDirty = !rendered;
          mapController->invalidateSize();
      }
 }
@@ -540,7 +547,7 @@ void StatisticsWidget::drawPieGraph(const QString &title, QPieSeries *series)
     ui->graphView->setChart(chart);
 }
 
-void StatisticsWidget::drawMyLocationsOnMap(QSqlQuery &query)
+void StatisticsWidget::drawMyLocationsOnMap(QSqlQuery &query, bool centerMap)
 {
     FCT_IDENTIFICATION;
 
@@ -560,19 +567,21 @@ void StatisticsWidget::drawMyLocationsOnMap(QSqlQuery &query)
             double lat = stationGrid.getLatitude();
             double lon = stationGrid.getLongitude();
             locationIcons << MapPoint(stationGrid.getGrid(), lat, lon, QStringLiteral("homeIcon"));
-            rawLocationsPoint << MapCoordinate(lat, lon);
+            if ( centerMap )
+                rawLocationsPoint << MapCoordinate(lat, lon);
         }
     }
 
-    mapController->clearGridLayers();
     mapController->drawHomePoints(locationIcons);
-    mapController->redrawGridLayer();
-    mapController->panToBoundsLongitudeCenter(rawLocationsPoint);
+    if ( centerMap )
+        mapController->panToBoundsLongitudeCenter(rawLocationsPoint);
 }
 
 void StatisticsWidget::drawPointsOnMap(QSqlQuery &query)
 {
     FCT_IDENTIFICATION;
+
+    mapController->clearGridLayers();
 
     if ( query.lastQuery().isEmpty() )
         return;
@@ -627,47 +636,42 @@ void StatisticsWidget::drawPointsOnMap(QSqlQuery &query)
         }
     }
 
-    mapController->clearGridLayers();
     mapController->drawPointsAndShortPathsBusy(stations, shortPaths, tr("Rendering QSOs..."));
-    mapController->redrawGridLayer();
 }
 
-void StatisticsWidget::drawFilledGridsOnMap(QSqlQuery &query)
+bool StatisticsWidget::drawFilledGridsOnMap(QSqlQuery &query)
 {
     FCT_IDENTIFICATION;
 
+    mapController->drawPointsAndShortPathsBusy({}, {}, QString());
 
-    if ( query.lastQuery().isEmpty() ) return;
+    QHash<QString, bool> squares;
+    while ( query.next() )
+    {
+        const Gridsquare grid = Gridsquare::mapDisplayGrid(query.value(0).toString());
+
+        if ( !grid.isValid() || grid.getGrid().size() < 4 )
+            continue;
+
+        bool &confirmed = squares[grid.getGrid().left(4)];
+        confirmed = confirmed || query.value(1).toInt() > 0;
+    }
+
+    const QSqlError error = query.lastError();
+    if ( !query.isActive() || error.isValid() )
+    {
+        qCWarning(runtime) << "Could not read worked and confirmed grids:" << error;
+        mapController->clearGridLayers();
+        return false;
+    }
 
     QStringList confirmedGrids;
     QStringList workedGrids;
-
-    while ( query.next() )
-    {
-        const Gridsquare grid = Gridsquare::mapDisplayGrid(query.value(1).toString());
-
-        if ( !grid.isValid() )
-            continue;
-
-        const QString gridString = grid.getGrid();
-
-        if ( query.value(3).toInt() > 0 )
-        {
-            if ( !confirmedGrids.contains(gridString) )
-                confirmedGrids << gridString;
-            workedGrids.removeAll(gridString);
-        }
-        else if ( !confirmedGrids.contains(gridString)
-                  && !workedGrids.contains(gridString) )
-        {
-            workedGrids << gridString;
-        }
-    }
+    for ( QHash<QString, bool>::const_iterator square = squares.constBegin(); square != squares.constEnd(); ++square )
+        (square.value() ? confirmedGrids : workedGrids) << square.key();
 
     mapController->setGridLayers(confirmedGrids, workedGrids);
-    mapController->drawPointsBusy(QList<MapPoint>(), QString());
-    mapController->drawShortPathsBusy(QList<MapPath>(), QString());
-    mapController->redrawGridLayer();
+    return true;
 }
 
 void StatisticsWidget::refreshCombos()

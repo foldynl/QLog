@@ -15,6 +15,7 @@
         <file>sql/migration_002.sql</file>
         <file>data/sat_modes.json</file>
         <file>map/onlinemap.html</file>
+        <file>map/maidenhead.js</file>
         <file>sql/migration_003.sql</file>
         <file>sql/migration_004.sql</file>
         <file>sql/migration_005.sql</file>

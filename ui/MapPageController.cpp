@@ -247,16 +247,6 @@ void MapPageController::drawPoints(const QList<MapPoint> &points)
                   .arg(jsonArray(pointsArray(points))));
 }
 
-void MapPageController::drawPointsBusy(const QList<MapPoint> &points,
-                                       const QString &text)
-{
-    FCT_IDENTIFICATION;
-
-    runJavaScript(QStringLiteral("drawPointsBusy(%1, %2);")
-                  .arg(jsonArray(pointsArray(points)),
-                       jsonString(text)));
-}
-
 void MapPageController::drawPointsAndShortPathsBusy(const QList<MapPoint> &points,
                                                     const QList<MapPath> &paths,
                                                     const QString &text)
@@ -317,16 +307,6 @@ void MapPageController::drawShortPaths(const QList<MapPath> &paths)
                   .arg(jsonArray(pathsArray(paths))));
 }
 
-void MapPageController::drawShortPathsBusy(const QList<MapPath> &paths,
-                                           const QString &text)
-{
-    FCT_IDENTIFICATION;
-
-    runJavaScript(QStringLiteral("drawShortPathsBusy(%1, %2);")
-                  .arg(jsonArray(pathsArray(paths)),
-                       jsonString(text)));
-}
-
 void MapPageController::drawAntPath(const MapCoordinate &from,
                                     double azimuth,
                                     double antAngle)
@@ -360,8 +340,7 @@ void MapPageController::setGridLayers(const QStringList &confirmedGrids,
 {
     FCT_IDENTIFICATION;
 
-    runJavaScript(QStringLiteral("grids_confirmed = %1;"
-                                 "grids_worked = %2;")
+    runJavaScript(QStringLiteral("setGridStatus(%1, %2);")
                   .arg(jsonArray(stringArray(confirmedGrids)),
                        jsonArray(stringArray(workedGrids))));
 }
@@ -397,7 +376,8 @@ void MapPageController::panToBoundsLongitudeCenter(const QList<MapCoordinate> &c
     if ( coordinates.isEmpty() )
         return;
 
-    runJavaScript(QStringLiteral("map.panTo([0, L.latLngBounds(%1).getCenter().lng]);")
+    runJavaScript(QStringLiteral("{ const center = L.latLng(0, L.latLngBounds(%1).getCenter().lng);"
+                                 "if (!map.getCenter().equals(center)) map.panTo(center); }")
                   .arg(jsonArray(coordinatesArray(coordinates))));
 }
 

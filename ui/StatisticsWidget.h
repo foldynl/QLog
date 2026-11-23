@@ -42,9 +42,9 @@ private:
 
     void drawBarGraphs(const QString &title, QSqlQuery &query);
     void drawPieGraph(const QString &title, QPieSeries* series);
-    void drawMyLocationsOnMap(QSqlQuery &);
+    void drawMyLocationsOnMap(QSqlQuery &query, bool centerMap);
     void drawPointsOnMap(QSqlQuery&);
-    void drawFilledGridsOnMap(QSqlQuery&);
+    bool drawFilledGridsOnMap(QSqlQuery &query);
     void refreshCombos();
     void setSubTypesCombo(int mainTypeIdx);
     void refreshCombo(QComboBox * combo, const QString &sqlQeury);

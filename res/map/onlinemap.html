@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A==" crossorigin=""/>
   <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js" integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA==" crossorigin=""></script>
-  <script src="https://foldynl.github.io/QLog/js/L.MaidenheadConfWorked.js"></script>
+  <script src="maidenhead.js"></script>
   <script src="https://foldynl.github.io/QLog/js/L.Terminator.js"></script>
   <script src="https://foldynl.github.io/QLog/js/heatmap.js"></script>
   <script src="https://foldynl.github.io/QLog/js/leaflet-heatmap.js"></script>
@@ -200,8 +200,6 @@
 
   <script>
 
-    var grids_worked = [];    //field of Grids used for rendering Worked Grids
-    var grids_confirmed = []; //field of Grids used for rendering Confirmed Grids
     var mylocations = [];     //field of My Locations
     var locations = [];
     var staticMapTime = null;
@@ -801,7 +799,15 @@
       loadMapLibre().then(useVectorBaseMap, function() {});
     });
 
-    var maidenheadConfWorked = L.maidenheadConfWorked({color : 'rgba(255, 0, 0, 0.5)'}).addTo(map);
+    const maidenheadStatusPane = map.createPane('maidenheadStatusPane');
+    maidenheadStatusPane.style.zIndex = 350;
+    maidenheadStatusPane.style.pointerEvents = 'none';
+    var maidenheadConfWorked = new L.MaidenheadGrid().addTo(map);
+
+    function setGridStatus(confirmed, worked) {
+      maidenheadConfWorked.setStatus(confirmed, worked);
+    }
+
     var grayline = L.terminator()
 
     function setTerminatorTheme(isDark) {
@@ -861,15 +867,19 @@
     }
 
     async function runBusy(msg, fn) {
+      const token = ++busyToken;
       if (!msg) {
+        busyHide();
         fn();
         return;
       }
 
-      const token = ++busyToken;
       busyShow(msg);
 
       await new Promise(requestAnimationFrame);
+      if (token !== busyToken)
+        return;
+
       fn();
 
       setTimeout(function() {
@@ -964,10 +974,6 @@
         });
         shortPathsGeodesic.setLatLngs(paths);
         redrawAntPath();
-    }
-
-    function drawShortPathsBusy(coords, text) {
-      return runBusy(text, () => drawShortPaths(coords));
     }
 
     function drawPointsAndShortPathsBusy(points, coords, text) {
@@ -1304,10 +1310,6 @@
 
         drawPointMarkers(markersLayer, points);
      }
-
-    function drawPointsBusy(points, text) {
-      return runBusy(text, () => drawPoints(points));
-    }
 
      // generic function for flying to the point
      function flyToPoint(point, zoom) {

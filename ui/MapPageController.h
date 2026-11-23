@@ -93,8 +93,6 @@ public:
     void setStaticMapTime(const QDateTime &dateTime);
 
     void drawPoints(const QList<MapPoint> &points);
-    void drawPointsBusy(const QList<MapPoint> &points,
-                        const QString &text);
     void drawPointsAndShortPathsBusy(const QList<MapPoint> &points,
                                      const QList<MapPath> &paths,
                                      const QString &text);
@@ -105,8 +103,6 @@ public:
     void drawPath(const QList<MapCoordinate> &points);
     void clearPath();
     void drawShortPaths(const QList<MapPath> &paths);
-    void drawShortPathsBusy(const QList<MapPath> &paths,
-                            const QString &text);
     void drawAntPath(const MapCoordinate &from,
                      double azimuth,
                      double antAngle);
