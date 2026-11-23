@@ -50,6 +50,20 @@ Files: res/data/cty.csv
 Copyright: 1994-, Jim Reisert AD1C
 License: Expat
 
+Files: res/map/L.Terminator.js
+Copyright: 2013, Joerg Dietrich <astro@joergdietrich.com>
+License: Expat
+Comment: Bundled from https://foldynl.github.io/QLog/js/L.Terminator.js
+ Upstream project: https://github.com/joergdietrich/Leaflet.Terminator
+
+Files: res/map/heatmap.js
+       res/map/leaflet-heatmap.js
+Copyright: 2008-2016, Patrick Wied <heatmapjs@patrick-wied.at>
+License: Expat
+Comment: Bundled from https://foldynl.github.io/QLog/js/
+ Upstream project: https://github.com/pa7/heatmap.js
+ The package uses the MIT option of the dual license.
+
 Files: 3rdparty/bertoldvdb/zonedetect/database/builder/builder.cpp
 Copyright: 
 	   2018, Bertold Van den Bergh <vandenbergh@bertold.org>
