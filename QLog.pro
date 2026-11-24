@@ -221,6 +221,7 @@ SOURCES += \
         ui/AwardsDialog.cpp \
         ui/DXCCSubmissionDialog.cpp \
         ui/BandmapWidget.cpp \
+        ui/BandmapRuntimeProvider.cpp \
         ui/BandmapGuideDialog.cpp \
         ui/BandmapSpotNoteDialog.cpp \
         ui/CWConsoleWidget.cpp \
@@ -497,6 +498,7 @@ HEADERS += \
         ui/AwardsDialog.h \
         ui/DXCCSubmissionDialog.h \
         ui/BandmapWidget.h \
+        ui/BandmapRuntimeProvider.h \
         ui/BandmapGuideDialog.h \
         ui/BandmapSpotNoteDialog.h \
         ui/CWConsoleWidget.h \

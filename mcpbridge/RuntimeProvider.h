@@ -26,6 +26,9 @@ public:
     bool addString(const QString &name,
                    const QString &description,
                    const std::function<QJsonValue()> &getter);
+    bool addObject(const QString &name,
+                   const QString &description,
+                   const std::function<QJsonValue()> &getter);
 
     // Metadata access is synchronized; registration freezes field definitions.
     QJsonObject schema() const;

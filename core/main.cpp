@@ -761,10 +761,10 @@ int main(int argc, char* argv[])
         startRotThread(runtimeContext);
         startCWKeyerThread();
 
+        MainWindow w(runtimeContext);
         RuntimeServer runtimeServer(runtimeContext);
         runtimeServer.listen();
 
-        MainWindow w;
         QIcon icon(":/res/qlog.png");
 
         w.setWindowIcon(icon);

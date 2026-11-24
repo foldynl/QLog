@@ -23,12 +23,13 @@ class AdifRecoveryManager;
 class QSOValidationEngine;
 class QSOValidationDialog;
 class UploadStatusMonitor;
+class RuntimeContext;
 
 class MainWindow : public QMainWindow {
     Q_OBJECT
 
 public:
-    explicit MainWindow(QWidget* parent = 0);
+    explicit MainWindow(RuntimeContext &runtimeContext, QWidget *parent = nullptr);
     ~MainWindow();
 
     void closeEvent(QCloseEvent* event) override;

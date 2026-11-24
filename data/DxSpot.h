@@ -40,8 +40,8 @@ public:
     QString potaRef;
     QString sotaRef;
     QString iotaRef;
-    DxccEntity dxcc;
-    DxccEntity dxcc_spotter;
+    DxccEntity dxcc{};
+    DxccEntity dxcc_spotter{};
     DxccStatus status;
     bool dxccStatusSatellite;
     bool containsWWFF;

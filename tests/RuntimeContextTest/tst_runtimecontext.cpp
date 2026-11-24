@@ -1,4 +1,5 @@
 #include <QtTest>
+#include <QJsonArray>
 #include <QThread>
 #include <limits>
 #include <stdexcept>
@@ -57,6 +58,7 @@ private slots:
     void activityStateReadFromAnotherThread();
     void readsInOwnerThread();
     void addingFieldUsesSameCollectionPath();
+    void objectFieldPreservesStructure();
     void fieldWithoutDescriptionCannotBeRegistered();
     void registeredFieldsCannotChange();
     void readsAllFieldsBeforeQueuedMutation();
@@ -1009,6 +1011,31 @@ void RuntimeContextTest::addingFieldUsesSameCollectionPath()
     QTRY_COMPARE(ready.count(), 1);
     QCOMPARE(ready.first().at(1).toJsonObject().value("values").toObject()
              .value("future_field").toInt(), 1);
+}
+
+void RuntimeContextTest::objectFieldPreservesStructure()
+{
+    QObject owner;
+    RuntimeProvider *provider = new RuntimeProvider(&owner);
+    const QJsonObject expected{{"band", "20m"},
+                               {"spots", QJsonArray{QJsonObject{{"callsign", "OK1AAA"},
+                                                                {"frequency_mhz", 14.025}}}},
+                               {"truncated", false}};
+    QVERIFY(provider->addObject("bandmap_snapshot", "Current Band Map snapshot",
+                                [&expected]() { return QJsonValue(expected); }));
+
+    RuntimeContext context;
+    QVERIFY(context.addProvider("bandmap", "Current Band Map", provider));
+    const QJsonObject metadata = context.schema({"bandmap"}).value("fields").toObject()
+                                 .value("bandmap_snapshot").toObject();
+    QCOMPARE(metadata.value("type").toString(), QString("object"));
+
+    QSignalSpy ready(&context, &RuntimeContext::contextReady);
+    context.collect(1, 1000, {"bandmap"});
+    QTRY_COMPARE(ready.count(), 1);
+    const QJsonObject result = ready.first().at(1).toJsonObject();
+    QCOMPARE(result.value("values").toObject().value("bandmap_snapshot").toObject(), expected);
+    QVERIFY(result.value("issues").toObject().isEmpty());
 }
 
 void RuntimeContextTest::fieldWithoutDescriptionCannotBeRegistered()

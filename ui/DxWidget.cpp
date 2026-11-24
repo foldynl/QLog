@@ -1349,7 +1349,7 @@ void DxWidget::receive()
                 //14045.6 K5UV         6-Dec-2023 1359Z CWops CWT Contest             <VE4DL>
                 const QDateTime &dateTime = QDateTime::fromString(SHDXFormatMatch.captured(3) +
                                                                   " " +
-                                                                  SHDXFormatMatch.captured(4), "d-MMM-yyyy hhmmZ");
+                                                                  SHDXFormatMatch.captured(4), "d-MMM-yyyy hhmmt");
                 processDxSpot(SHDXFormatMatch.captured(6),   //spotter
                               SHDXFormatMatch.captured(1),   //freq
                               SHDXFormatMatch.captured(2),   //call

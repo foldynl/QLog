@@ -23,6 +23,7 @@ class BandmapWidget;
 class QGraphicsScene;
 class QPropertyAnimation;
 class BandmapSpotItem;
+class RuntimeProvider;
 
 class BandmapView : public QGraphicsView
 {
@@ -68,6 +69,7 @@ public:
                            QWidget *parent = nullptr);
     ~BandmapWidget();
     const Band& getBand() const {return currentBand;};
+    RuntimeProvider *getRuntimeProvider() const;
     const QList<BandmapWidget *> getNonVfoWidgetList() {return nonVfoWidgets;};
     static void refreshAllBandmaps();
     enum BandmapZoom {
@@ -110,11 +112,14 @@ signals:
     void requestNewNonVfoBandmapWindow(const QString &id, const QString &bandName);
 
 private:
+    friend RuntimeProvider *createBandmapRuntimeProvider(BandmapWidget *bandmap);
+
     // Align the labels and guide while reserving a separate lane for both tuning markers.
     static constexpr qreal FREQUENCY_LABEL_RIGHT = -12.0;
 
     void removeDuplicates(DxSpot &spot);
     void spotAging();
+    bool supportsSpotDisplay() const { return !(rx_freq > 250000.0 || currentBand.start >= 300000.0); }
 
     struct FrequencyMarkerStyle
     {
@@ -178,6 +183,7 @@ private slots:
 
 private:
     Ui::BandmapWidget *ui;
+    RuntimeProvider *statusProvider = nullptr;
 
     double rx_freq;
     double tx_freq;

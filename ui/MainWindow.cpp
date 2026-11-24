@@ -46,6 +46,7 @@
 #include "data/RigProfile.h"
 #include "data/RotProfile.h"
 #include "data/BandPlan.h"
+#include "ui/BandmapRuntimeProvider.h"
 #include "ui/DownloadQSLDialog.h"
 #include "ui/UploadQSODialog.h"
 #include "ui/component/UploadStatusWidget.h"
@@ -79,7 +80,7 @@
 
 MODULE_IDENTIFICATION("qlog.ui.mainwindow");
 
-MainWindow::MainWindow(QWidget* parent) :
+MainWindow::MainWindow(RuntimeContext &runtimeContext, QWidget *parent) :
     QMainWindow(parent),
     ui(new Ui::MainWindow),
     stats(new StatisticsWidget),
@@ -96,6 +97,7 @@ MainWindow::MainWindow(QWidget* parent) :
         });
 
     ui->setupUi(this);
+    registerBandmapRuntimeProvider(runtimeContext, *ui->bandmapWidget);
     ui->rigWidget->setConnectAction(ui->actionConnectRig);
     ui->rotatorWidget->setConnectAction(ui->actionConnectRotator);
     ui->cwconsoleWidget->setConnectAction(ui->actionConnectCWKeyer);

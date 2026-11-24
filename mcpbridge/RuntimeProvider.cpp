@@ -40,6 +40,15 @@ bool RuntimeProvider::addString(const QString &name,
     return addField(name, QJsonValue::String, description, QString(), getter);
 }
 
+bool RuntimeProvider::addObject(const QString &name,
+                                const QString &description,
+                                const std::function<QJsonValue()> &getter)
+{
+    FCT_IDENTIFICATION;
+
+    return addField(name, QJsonValue::Object, description, QString(), getter);
+}
+
 bool RuntimeProvider::addField(const QString &name,
                                QJsonValue::Type type,
                                const QString &description,
@@ -66,7 +75,8 @@ bool RuntimeProvider::addField(const QString &name,
         return false;
     }
 
-    const QString typeName = type == QJsonValue::Bool ? QStringLiteral("boolean")
+    const QString typeName = type == QJsonValue::Object ? QStringLiteral("object")
+                           : type == QJsonValue::Bool ? QStringLiteral("boolean")
                            : type == QJsonValue::Double ? QStringLiteral("number")
                                                        : QStringLiteral("string");
     QJsonObject metadata{{"type", typeName}, {"description", description}, {"nullable", true}};

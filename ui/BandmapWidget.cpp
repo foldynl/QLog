@@ -19,6 +19,7 @@
 #include <QFontMetrics>
 
 #include "BandmapWidget.h"
+#include "BandmapRuntimeProvider.h"
 #include "ui_BandmapWidget.h"
 #include "data/Data.h"
 #include "data/BandPlan.h"
@@ -343,6 +344,7 @@ BandmapWidget::BandmapWidget(const QString &widgetID,
     {
         vfoWidget = this;
         ui->clearSpotOlderSpin->setValue(LogParam::getBandmapAging(objectName()));
+        statusProvider = createBandmapRuntimeProvider(this);
     }
 
     setBand((widgetBand == Band()) ? BandPlan::freq2Band(ritFreq)
@@ -371,6 +373,13 @@ BandmapWidget::BandmapWidget(const QString &widgetID,
     updateTunedFrequency(VFO1, newContactFreq, ritFreq, xitFreq);
 
     ui->zoomSlider->setSliderPosition(zoom);
+}
+
+RuntimeProvider *BandmapWidget::getRuntimeProvider() const
+{
+    FCT_IDENTIFICATION;
+
+    return statusProvider;
 }
 
 void BandmapWidget::update()
@@ -525,7 +534,7 @@ void BandmapWidget::updateStations()
     spotAging();
 
     // do not show bandmap for submm bands
-    if ( rx_freq > 250000.0 || currentBand.start >= 300000.0 )
+    if ( !supportsSpotDisplay() )
     {
         clearAllCallsignFromScene();
         return;
