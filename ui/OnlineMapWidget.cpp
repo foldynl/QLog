@@ -6,9 +6,15 @@
 #include <QVector3D>
 #include <QtMath>
 #include <QFile>
+#include <QSqlDatabase>
+#include <QSqlError>
+#include <QSqlQuery>
+#include <QThread>
+#include <QUuid>
 #include "OnlineMapWidget.h"
 #include "core/debug.h"
 #include "data/Gridsquare.h"
+#include "data/GridStatus.h"
 #include "data/StationProfile.h"
 #include "data/AntProfile.h"
 #include "core/debug.h"
@@ -23,6 +29,78 @@
 
 MODULE_IDENTIFICATION("qlog.ui.onlinemapwidget");
 
+class OnlineMapWidget::GridStatusTask final : public QThread
+{
+public:
+    GridStatusTask(QObject *parent, const QString &path, const QString &band,
+                   int myDxcc, DxccConfirmationSources sources)
+        : QThread(parent), path(path), band(band), myDxcc(myDxcc), sources(sources)
+    {
+        FCT_IDENTIFICATION;
+    }
+
+    GridStatus grids;
+
+protected:
+    void run() override
+    {
+        FCT_IDENTIFICATION;
+
+        if ( isInterruptionRequested() )
+            return;
+
+        const QString connection = QStringLiteral("GridStatus-") + QUuid::createUuid().toString(QUuid::WithoutBraces);
+        {
+            QSqlDatabase database = QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"), connection);
+            database.setDatabaseName(path);
+            database.setConnectOptions(QStringLiteral("QSQLITE_OPEN_READONLY;QSQLITE_BUSY_TIMEOUT=100"));
+            if ( database.open() )
+                readGrids(database);
+            else
+                qCWarning(runtime) << "Cannot open the logbook for grid status:" << database.lastError();
+        }
+        QSqlDatabase::removeDatabase(connection);
+    }
+
+private:
+    void readGrids(const QSqlDatabase &database)
+    {
+        FCT_IDENTIFICATION;
+
+        const QString sql = QStringLiteral(
+            "SELECT gridsquare, MAX(CASE WHEN (%1) THEN 1 ELSE 0 END), vucc_grids "
+            "FROM contacts WHERE band = :band AND my_dxcc = :myDxcc "
+            "AND UPPER(COALESCE(prop_mode, '')) <> 'SAT' AND COALESCE(swl, 'N') <> 'Y' "
+            "AND (length(gridsquare) >= 4 OR COALESCE(vucc_grids, '') <> '') "
+            "GROUP BY gridsquare, vucc_grids")
+            .arg(DxccConfirmation::confirmationCondition(sources));
+
+        QSqlQuery query(database);
+        query.setForwardOnly(true);
+        if ( !query.prepare(sql) )
+        {
+            qCWarning(runtime) << "Cannot prepare grid status query:" << query.lastError();
+            return;
+        }
+
+        query.bindValue(QStringLiteral(":band"), band);
+        query.bindValue(QStringLiteral(":myDxcc"), myDxcc);
+        if ( !query.exec() )
+        {
+            qCWarning(runtime) << "Cannot execute grid status query:" << query.lastError();
+            return;
+        }
+
+        if ( !grids.read(query, this) && !isInterruptionRequested() )
+            qCWarning(runtime) << "Cannot read grid status:" << query.lastError();
+    }
+
+    const QString path;
+    const QString band;
+    const int myDxcc;
+    const DxccConfirmationSources sources;
+};
+
 OnlineMapWidget::OnlineMapWidget(QWidget *parent):
   QWebEngineView(parent),
   mapController(new MapPageController(QStringLiteral("onlinemap"), this)),
@@ -35,6 +113,7 @@ OnlineMapWidget::OnlineMapWidget(QWidget *parent):
 
     mapController->attach(this,
                           MapLayer::Grid
+                          | MapLayer::GridStatus
                           | MapLayer::Grayline
                           | MapLayer::Aurora
                           | MapLayer::Muf
@@ -62,6 +141,14 @@ OnlineMapWidget::OnlineMapWidget(QWidget *parent):
     {
         if ( key == QLatin1String("heardMeLayer") )
             emit heardMeLayerVisibilityChanged(visible);
+        else if ( key == QLatin1String("gridStatusLayer") )
+        {
+            gridStatusVisible = visible;
+            if ( visible )
+                refreshGridStatus();
+            else if ( gridStatusTask )
+                gridStatusTask->requestInterruption();
+        }
     });
 }
 
@@ -178,11 +265,11 @@ void OnlineMapWidget::setIBPBand(VFOID vfoid, double, double ritFreq, double)
 {
     FCT_IDENTIFICATION;
 
-    // Online map tracks the RX frequency only
+    // IBP tracks the rig's RX frequency. Grid status follows the New Contact band.
     if ( vfoid == VFO2 )
         return;
 
-    setCurrentBand(BandPlan::freq2Band(ritFreq).name);
+    mapController->setCurrentBand(BandPlan::freq2Band(ritFreq).name);
 }
 
 void OnlineMapWidget::setCurrentBand(const QString &band)
@@ -190,6 +277,71 @@ void OnlineMapWidget::setCurrentBand(const QString &band)
     FCT_IDENTIFICATION;
 
     mapController->setCurrentBand(band);
+
+    if ( gridStatusBand == band )
+        return;
+
+    gridStatusBand = band;
+    if ( gridStatusVisible )
+        mapController->clearGridLayers();
+    refreshGridStatus();
+}
+
+void OnlineMapWidget::refreshGridStatus()
+{
+    FCT_IDENTIFICATION;
+
+    if ( !gridStatusVisible )
+        return;
+
+    const int dxcc = StationProfilesManager::instance()->getCurProfile1().dxcc;
+    const DxccConfirmationSources sources = Data::instance()->dxccConfirmationSources();
+    if ( gridStatusDxcc != dxcc || gridStatusSources != sources )
+    {
+        gridStatusDxcc = dxcc;
+        gridStatusSources = sources;
+        mapController->clearGridLayers();
+    }
+
+    if ( gridStatusRefreshPending )
+        return;
+
+    // A pending refresh supersedes any result from the current query.
+    gridStatusRefreshPending = true;
+    if ( gridStatusTask )
+        gridStatusTask->requestInterruption();
+    else
+        QTimer::singleShot(0, this, &OnlineMapWidget::startGridStatusRefresh);
+}
+
+void OnlineMapWidget::startGridStatusRefresh()
+{
+    FCT_IDENTIFICATION;
+
+    gridStatusRefreshPending = false;
+    if ( !gridStatusVisible || gridStatusBand.isEmpty() || gridStatusDxcc <= 0 )
+        return;
+
+    const QSqlDatabase database = QSqlDatabase::database(QSqlDatabase::defaultConnection, false);
+    if ( !database.isOpen() )
+    {
+        mapController->clearGridLayers();
+        return;
+    }
+
+    GridStatusTask *task = new GridStatusTask(this, database.databaseName(), gridStatusBand,
+                                            gridStatusDxcc, gridStatusSources);
+    gridStatusTask = task;
+    connect(task, &QThread::finished, this, [this, task]()
+    {
+        gridStatusTask = nullptr;
+        if ( gridStatusRefreshPending )
+            startGridStatusRefresh();
+        else if ( gridStatusVisible )
+            mapController->setGridLayers(task->grids.confirmed, task->grids.worked);
+        task->deleteLater();
+    }, Qt::QueuedConnection);
+    task->start();
 }
 
 void OnlineMapWidget::antPositionChanged(double in_azimuth, double in_elevation)
@@ -246,6 +398,9 @@ void OnlineMapWidget::finishLoading()
 
     flyToMyQTH();
     auroraDataUpdate();
+
+    gridStatusVisible = LogParam::getMapLayerState(QStringLiteral("onlinemap"), QStringLiteral("gridStatusLayer"));
+    refreshGridStatus();
 }
 
 void OnlineMapWidget::chatCallsignTrigger(const QString &callsign)
@@ -408,6 +563,12 @@ void OnlineMapWidget::addHeardMeSpot(const HeardMeSpot &spot)
 OnlineMapWidget::~OnlineMapWidget()
 {
     FCT_IDENTIFICATION;
+
+    if ( gridStatusTask )
+    {
+        gridStatusTask->requestInterruption();
+        gridStatusTask->wait();
+    }
 }
 
 void OnlineMapWidget::assignPropConditions(PropConditions *conditions)

@@ -6,6 +6,7 @@
 #include <QPointer>
 #include "ui/MapPageController.h"
 #include "core/PropConditions.h"
+#include "data/Dxcc.h"
 #include "rig/Rig.h"
 #include "service/kstchat/KSTChat.h"
 #include "service/pskreporter/PSKReporter.h"
@@ -40,6 +41,7 @@ public slots:
     void auroraDataUpdate();
     void mufDataUpdate();
     void setCurrentBand(const QString &band);
+    void refreshGridStatus();
     void setIBPBand(VFOID, double, double, double);
     void setAntennaTarget(double azimuth);
     void antPositionChanged(double in_azimuth, double in_elevation);
@@ -62,8 +64,16 @@ protected slots:
     void IBPCallsignTrigger(const QString&, double);
 
 private:
+    class GridStatusTask;
+    void startGridStatusRefresh();
 
     QPointer<MapPageController> mapController;
+    GridStatusTask *gridStatusTask = nullptr;
+    QString gridStatusBand;
+    int gridStatusDxcc = 0;
+    DxccConfirmationSources gridStatusSources;
+    bool gridStatusVisible = false;
+    bool gridStatusRefreshPending = false;
     PropConditions *prop_cond;
     double lastSeenAzimuth, lastSeenElevation;
     bool isRotConnected;

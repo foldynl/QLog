@@ -106,6 +106,7 @@ public:
     static QString safeQueryString(const QUrlQuery &query);
     DxccStatus dxccStatus(int dxcc, const QString &band, const QString &mode);
     bool matchesDxccLogStatus(const DxSpot &spot, const DxccLogStatusCondition &condition);
+    DxccConfirmationSources dxccConfirmationSources();
     DxccConfirmationResult dxccConfirmationStatus(int dxcc,
                                                   const QString &band,
                                                   const QString &mode,
@@ -204,7 +205,6 @@ public slots:
     void clearDXCCStatusCache();
 
 private:
-    DxccConfirmationSources dxccConfirmationSources();
     void loadContests();
     void loadPropagationModes();
     void loadLegacyModes();

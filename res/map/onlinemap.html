@@ -243,6 +243,16 @@
       qlogLayerStateKeys.clear();
 
       layers.forEach(function(layerSpec) {
+        if (layerSpec.key === 'gridStatusLayer' && !gridStatusLayer) {
+          const pane = map.createPane('maidenheadFillPane');
+          pane.style.zIndex = 349;
+          pane.style.pointerEvents = 'none';
+          gridStatusLayer = new L.MaidenheadGrid({drawReference: false, pane: 'maidenheadFillPane'});
+          gridStatusLayer.on('remove', function() {
+            gridStatusLayer.setStatus([], []);
+          });
+        }
+
         const layer = mapLayerByKey(layerSpec.key);
         if (!layer)
           return;
@@ -802,10 +812,12 @@
     const maidenheadStatusPane = map.createPane('maidenheadStatusPane');
     maidenheadStatusPane.style.zIndex = 350;
     maidenheadStatusPane.style.pointerEvents = 'none';
+    var gridStatusLayer = null;
     var maidenheadConfWorked = new L.MaidenheadGrid().addTo(map);
 
     function setGridStatus(confirmed, worked) {
-      maidenheadConfWorked.setStatus(confirmed, worked);
+      if (!gridStatusLayer || map.hasLayer(gridStatusLayer))
+        (gridStatusLayer || maidenheadConfWorked).setStatus(confirmed, worked);
     }
 
     var grayline = L.terminator()

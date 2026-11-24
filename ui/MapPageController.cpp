@@ -499,6 +499,8 @@ QString MapPageController::generateLayerControlJS(MapLayer::Layers layers)
 
     appendOption(MapLayer::Grid, tr("Grid"), QStringLiteral("maidenheadConfWorked"));
 
+    appendOption(MapLayer::GridStatus, tr("Grid Status"), QStringLiteral("gridStatusLayer"));
+
     appendOption(MapLayer::Grayline, tr("Gray-Line"), QStringLiteral("grayline"));
 
     appendOption(MapLayer::HeardMe, tr("Heard Me"), QStringLiteral("heardMeLayer"));

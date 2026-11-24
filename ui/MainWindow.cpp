@@ -292,6 +292,8 @@ MainWindow::MainWindow(QWidget* parent) :
             ui->uploadStatusWidget, &UploadStatusWidget::setSnapshot);
     connect(ui->logbookWidget, &LogbookWidget::logbookUpdated,
             uploadStatusMonitor, &UploadStatusMonitor::requestRefresh);
+    connect(ui->logbookWidget, &LogbookWidget::logbookUpdated,
+            ui->onlineMapWidget, &OnlineMapWidget::refreshGridStatus);
     connect(this, &MainWindow::importedEntities, uploadStatusMonitor, &UploadStatusMonitor::requestRefresh);
     connect(this, &MainWindow::settingsChanged, uploadStatusMonitor, &UploadStatusMonitor::reloadConfiguration);
 
@@ -345,6 +347,8 @@ MainWindow::MainWindow(QWidget* parent) :
             ui->mapWidget, &MapWidget::stationProfileChanged);
     connect(StationProfilesManager::instance(), &StationProfilesManager::profileChanged,
             ui->onlineMapWidget, &OnlineMapWidget::flyToMyQTH);
+    connect(StationProfilesManager::instance(), &StationProfilesManager::profileChanged,
+            ui->onlineMapWidget, &OnlineMapWidget::refreshGridStatus);
     connect(StationProfilesManager::instance(), &StationProfilesManager::profileChanged,
             ui->chatWidget, &ChatWidget::reloadStationProfile);
     connect(StationProfilesManager::instance(), &StationProfilesManager::profileChanged,

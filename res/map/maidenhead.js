@@ -55,17 +55,27 @@
     getEvents: function () {
       const events = L.SVG.prototype.getEvents.call(this);
       // Rebase the renderer when its buffered geometry is replaced, including during a drag.
-      events.maidenheadviewchange = events.moveend;
+      const rebase = events.moveend;
+      events.maidenheadviewchange = event => {
+        if (event.renderer === this)
+          rebase.call(this);
+      };
       delete events.moveend;
       return events;
     }
   });
 
   L.MaidenheadGrid = L.LayerGroup.extend({
-    initialize: function () {
+    options: {
+      drawReference: true,
+      pane: 'maidenheadStatusPane'
+    },
+
+    initialize: function (options) {
+      L.Util.setOptions(this, options);
       this.reference = L.layerGroup();
       this.status = L.layerGroup();
-      this.renderer = new GridRenderer({pane: 'maidenheadStatusPane'});
+      this.renderer = new GridRenderer({pane: this.options.pane});
       this.confirmed = [];
       this.worked = [];
       this.coverage = null;
@@ -126,9 +136,10 @@
 
       this.status.clearLayers();
       this.reference.clearLayers();
-      this._map.fire('maidenheadviewchange');
+      this._map.fire('maidenheadviewchange', {renderer: this.renderer});
       this.redrawStatus();
-      this.redrawReference();
+      if (this.options.drawReference)
+        this.redrawReference();
     },
 
     redrawStatus: function () {

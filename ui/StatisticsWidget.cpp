@@ -4,7 +4,6 @@
 #include <QBarCategoryAxis>
 #include <QValueAxis>
 #include <QBarSeries>
-#include <QHash>
 #include <QSqlError>
 #include <QSqlQuery>
 #include <QDateTime>
@@ -18,6 +17,7 @@
 #include "core/debug.h"
 #include "models/SqlListModel.h"
 #include "data/Gridsquare.h"
+#include "data/GridStatus.h"
 #include "core/QSOFilterManager.h"
 
 MODULE_IDENTIFICATION("qlog.ui.statisticswidget");
@@ -645,32 +645,15 @@ bool StatisticsWidget::drawFilledGridsOnMap(QSqlQuery &query)
 
     mapController->drawPointsAndShortPathsBusy({}, {}, QString());
 
-    QHash<QString, bool> squares;
-    while ( query.next() )
+    GridStatus grids;
+    if ( !grids.read(query) )
     {
-        const Gridsquare grid = Gridsquare::mapDisplayGrid(query.value(0).toString());
-
-        if ( !grid.isValid() || grid.getGrid().size() < 4 )
-            continue;
-
-        bool &confirmed = squares[grid.getGrid().left(4)];
-        confirmed = confirmed || query.value(1).toInt() > 0;
-    }
-
-    const QSqlError error = query.lastError();
-    if ( !query.isActive() || error.isValid() )
-    {
-        qCWarning(runtime) << "Could not read worked and confirmed grids:" << error;
+        qCWarning(runtime) << "Could not read worked and confirmed grids:" << query.lastError();
         mapController->clearGridLayers();
         return false;
     }
 
-    QStringList confirmedGrids;
-    QStringList workedGrids;
-    for ( QHash<QString, bool>::const_iterator square = squares.constBegin(); square != squares.constEnd(); ++square )
-        (square.value() ? confirmedGrids : workedGrids) << square.key();
-
-    mapController->setGridLayers(confirmedGrids, workedGrids);
+    mapController->setGridLayers(grids.confirmed, grids.worked);
     return true;
 }
 

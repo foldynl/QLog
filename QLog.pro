@@ -147,6 +147,7 @@ SOURCES += \
         data/DxccLogStatusCondition.cpp \
         data/DxServerString.cpp \
         data/Gridsquare.cpp \
+        data/GridStatus.cpp \
         data/HostsPortString.cpp \
         data/MainLayoutProfile.cpp \
         data/QSOFieldEnums.cpp \
@@ -403,6 +404,7 @@ HEADERS += \
         data/DxccConfirmation.h \
         data/DxccLogStatusCondition.h \
         data/Gridsquare.h \
+        data/GridStatus.h \
         data/HeardMeSpot.h \
         data/HostsPortString.h \
         data/MainLayoutProfile.h \
