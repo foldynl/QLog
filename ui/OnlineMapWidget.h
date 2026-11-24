@@ -112,6 +112,7 @@ private:
     QString gridStatusBand;
     int gridStatusDxcc = 0;
     DxccConfirmationSources gridStatusSources;
+    bool gridStatusSatellite = false;
     bool gridStatusVisible = false;
     bool gridStatusRefreshPending = false;
     RuntimeProvider *heardMeProvider = nullptr;

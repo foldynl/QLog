@@ -38,8 +38,8 @@ class OnlineMapWidget::GridStatusTask final : public QThread
 {
 public:
     GridStatusTask(QObject *parent, const QString &path, const QString &band,
-                   int myDxcc, DxccConfirmationSources sources)
-        : QThread(parent), path(path), band(band), myDxcc(myDxcc), sources(sources)
+                   bool satellite, int myDxcc, DxccConfirmationSources sources)
+        : QThread(parent), path(path), band(band), satellite(satellite), myDxcc(myDxcc), sources(sources)
     {
         FCT_IDENTIFICATION;
     }
@@ -74,11 +74,13 @@ private:
 
         const QString sql = QStringLiteral(
             "SELECT gridsquare, MAX(CASE WHEN (%1) THEN 1 ELSE 0 END), vucc_grids "
-            "FROM contacts WHERE band = :band AND my_dxcc = :myDxcc "
-            "AND UPPER(COALESCE(prop_mode, '')) <> 'SAT' AND COALESCE(swl, 'N') <> 'Y' "
+            "FROM contacts WHERE my_dxcc = :myDxcc AND %2 "
+            "AND COALESCE(swl, 'N') <> 'Y' "
             "AND (length(gridsquare) >= 4 OR COALESCE(vucc_grids, '') <> '') "
             "GROUP BY gridsquare, vucc_grids")
-            .arg(DxccConfirmation::confirmationCondition(sources));
+            .arg(DxccConfirmation::confirmationCondition(sources),
+                 satellite ? QStringLiteral("UPPER(prop_mode) = 'SAT'")
+                           : QStringLiteral("band = :band AND UPPER(COALESCE(prop_mode, '')) <> 'SAT'"));
 
         QSqlQuery query(database);
         query.setForwardOnly(true);
@@ -88,7 +90,8 @@ private:
             return;
         }
 
-        query.bindValue(QStringLiteral(":band"), band);
+        if ( !satellite )
+            query.bindValue(QStringLiteral(":band"), band);
         query.bindValue(QStringLiteral(":myDxcc"), myDxcc);
         if ( !query.exec() )
         {
@@ -102,6 +105,7 @@ private:
 
     const QString path;
     const QString band;
+    const bool satellite;
     const int myDxcc;
     const DxccConfirmationSources sources;
 };
@@ -292,8 +296,10 @@ void OnlineMapWidget::setCurrentBand(const QString &band)
         return;
 
     gridStatusBand = band;
-    if ( gridStatusVisible )
-        mapController->clearGridLayers();
+    if ( !gridStatusVisible || gridStatusSatellite )
+        return;
+
+    mapController->clearGridLayers();
     refreshGridStatus();
 }
 
@@ -321,11 +327,14 @@ void OnlineMapWidget::refreshGridStatus()
         return;
 
     const int dxcc = StationProfilesManager::instance()->getCurProfile1().dxcc;
-    const DxccConfirmationSources sources = Data::instance()->dxccConfirmationSources();
-    if ( gridStatusDxcc != dxcc || gridStatusSources != sources )
+    Data *data = Data::instance();
+    const DxccConfirmationSources sources = data->dxccConfirmationSources();
+    const bool satellite = data->isSatelliteDxccContext();
+    if ( gridStatusDxcc != dxcc || gridStatusSources != sources || gridStatusSatellite != satellite )
     {
         gridStatusDxcc = dxcc;
         gridStatusSources = sources;
+        gridStatusSatellite = satellite;
         mapController->clearGridLayers();
     }
 
@@ -345,7 +354,7 @@ void OnlineMapWidget::startGridStatusRefresh()
     FCT_IDENTIFICATION;
 
     gridStatusRefreshPending = false;
-    if ( !gridStatusVisible || gridStatusBand.isEmpty() || gridStatusDxcc <= 0 )
+    if ( !gridStatusVisible || gridStatusDxcc <= 0 || (!gridStatusSatellite && gridStatusBand.isEmpty()) )
         return;
 
     const QSqlDatabase database = QSqlDatabase::database(QSqlDatabase::defaultConnection, false);
@@ -356,7 +365,7 @@ void OnlineMapWidget::startGridStatusRefresh()
     }
 
     GridStatusTask *task = new GridStatusTask(this, database.databaseName(), gridStatusBand,
-                                            gridStatusDxcc, gridStatusSources);
+                                            gridStatusSatellite, gridStatusDxcc, gridStatusSources);
     gridStatusTask = task;
     connect(task, &QThread::finished, this, [this, task]()
     {

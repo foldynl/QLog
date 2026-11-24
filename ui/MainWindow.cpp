@@ -483,6 +483,7 @@ MainWindow::MainWindow(RuntimeContext &runtimeContext, QWidget *parent) :
     connect(Data::instance(), &Data::satelliteDxccContextChanged, ui->alertsWidget, &AlertWidget::recalculateDxccStatus);
     connect(Data::instance(), &Data::satelliteDxccContextChanged, ui->chatWidget, &ChatWidget::recalculateDxccStatus);
     connect(Data::instance(), &Data::satelliteDxccContextChanged, ui->onlineMapWidget, &OnlineMapWidget::clearHeardMeSpots);
+    connect(Data::instance(), &Data::satelliteDxccContextChanged, ui->onlineMapWidget, &OnlineMapWidget::refreshGridStatus);
     connect(this, &MainWindow::altBackslash, Rig::instance(), &Rig::setPTT);
     connect(this, &MainWindow::manualMode, ui->newContactWidget, &NewContactWidget::setManualMode);
     connect(this, &MainWindow::contestStopped, ui->newContactWidget, &NewContactWidget::stopContest);
