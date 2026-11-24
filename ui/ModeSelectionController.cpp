@@ -134,7 +134,13 @@ void ModeSelectionController::applySubmodes(const QStringList &submodeList)
     else
         submodeCombo->setEnabled(true);
 
-    if ( selectFirstSubmode ) submodeCombo->setCurrentIndex(1);
+    if ( selectFirstSubmode )
+    {
+        // CW and RTTY are normally logged without a submode. Preselecting PCW
+        // or ASCI would mislabel ordinary QSOs.
+        const QString mode = modeCombo->currentText();
+        submodeCombo->setCurrentIndex((mode == "CW" || mode == "RTTY") ? 0 : 1);
+    }
 }
 
 QSqlRecord ModeSelectionController::currentRecord() const
