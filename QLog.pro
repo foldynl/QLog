@@ -258,6 +258,7 @@ SOURCES += \
         ui/ModeSelectionController.cpp \
         ui/NewContactWidget.cpp \
         ui/OnlineMapWidget.cpp \
+        ui/HeardMeRuntimeProvider.cpp \
         ui/PaperQSLDialog.cpp \
         ui/ProfileImageWidget.cpp \
         ui/QSLImportStatDialog.cpp \
@@ -536,6 +537,7 @@ HEADERS += \
         ui/ModeSelectionController.h \
         ui/NewContactWidget.h \
         ui/OnlineMapWidget.h \
+        ui/HeardMeRuntimeProvider.h \
         ui/PaperQSLDialog.h \
         ui/ProfileImageWidget.h \
         ui/QSLImportStatDialog.h \

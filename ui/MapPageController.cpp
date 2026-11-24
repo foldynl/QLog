@@ -405,14 +405,6 @@ void MapPageController::setCurrentBand(const QString &band)
                   .arg(jsonString(band)));
 }
 
-void MapPageController::setHeardMeMode(const QString &mode)
-{
-    FCT_IDENTIFICATION;
-
-    runJavaScript(QStringLiteral("setHeardMeMode(%1);")
-                  .arg(jsonString(mode)));
-}
-
 void MapPageController::addWsjtxSpot(const MapPoint &point,
                                      const QString &id,
                                      const QString &color,
@@ -437,31 +429,11 @@ void MapPageController::clearWsjtxSpots(const QString &id)
                   .arg(jsonString(id)));
 }
 
-void MapPageController::clearHeardMeSpots()
+void MapPageController::drawHeardMePoints(const QJsonArray &points)
 {
     FCT_IDENTIFICATION;
 
-    runJavaScript(QLatin1String("clearHeardMeSpots();"));
-}
-
-void MapPageController::addHeardMePoint(const MapPoint &point,
-                                        qint32 report,
-                                        const QString &band,
-                                        const QString &displayGroup,
-                                        const QString &color,
-                                        double opacity,
-                                        bool halo)
-{
-    FCT_IDENTIFICATION;
-
-    runJavaScript(QStringLiteral("addHeardMePoint(%1, %2, %3, %4, %5, %6, %7);")
-                  .arg(jsonObject(pointObject(point)))
-                  .arg(report)
-                  .arg(jsonString(band))
-                  .arg(jsonString(displayGroup))
-                  .arg(jsonString(color))
-                  .arg(opacity)
-                  .arg(halo ? QLatin1String("true") : QLatin1String("false")));
+    runJavaScript(QStringLiteral("drawHeardMePoints(%1);").arg(jsonArray(points)));
 }
 
 QString MapPageController::generateIbpDataJS()

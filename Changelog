@@ -11,6 +11,7 @@ TBC - 0.55.0
 - [NEW] CW and DXC Comments - Added new macros MYNOTES and COMMENTS
 - [NEW] Online Map - Added Grid Status layer (PR #1248 @ic8tem @foldynl)
 - [NEW] MCPBridge - Expose Band Map snapshots in live context
+- [NEW] MCPBridge - Expose Heard Me snapshots in live context
 - [CHANGED] - eQSL - Process uploads individually and preserve partial results
 - [CHANGED] - QSO Upload - Removed unnecessary Club Log dependency on LoTW
 - [CHANGED] - Club Log Realtime Upload - Disable realtime uploads after HTTP 403

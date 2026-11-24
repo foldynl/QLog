@@ -88,6 +88,7 @@ public:
 
     void attach(QWebEngineView *view,
                 MapLayer::Layers layers);
+    bool isLoaded() const { return pageLoaded; }
 
     void setDarkTheme(bool isDark);
     void setStaticMapTime(const QDateTime &dateTime);
@@ -119,7 +120,6 @@ public:
     void setAuroraData(const QList<MapHeatPoint> &points);
     void drawMuf(const QList<MapPoint> &points);
     void setCurrentBand(const QString &band);
-    void setHeardMeMode(const QString &mode);
 
     void addWsjtxSpot(const MapPoint &point,
                       const QString &id,
@@ -127,14 +127,7 @@ public:
                       const QString &textColor,
                       bool halo);
     void clearWsjtxSpots(const QString &id);
-    void clearHeardMeSpots();
-    void addHeardMePoint(const MapPoint &point,
-                         qint32 report,
-                         const QString &band,
-                         const QString &displayGroup,
-                         const QString &color,
-                         double opacity,
-                         bool halo);
+    void drawHeardMePoints(const QJsonArray &points);
 
 signals:
     void loaded();

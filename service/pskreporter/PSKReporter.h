@@ -30,7 +30,6 @@ public slots:
                         const QByteArray &payload);
 
 signals:
-    void subscriptionChanged();
     void heardMePointRequested(PskDecode decode,
                                PSKReporter::Direction direction);
 
@@ -39,7 +38,7 @@ private:
                              const QByteArray &payload);
 
     MqttClient *mqttClient;
-    QString subscriptionCallsign;
+    QString topicCallsign;
 };
 
 #endif // QLOG_SERVICE_PSKREPORTER_PSKREPORTER_H

@@ -1,6 +1,7 @@
 #include <QJsonArray>
 #include "BandmapRuntimeProvider.h"
 #include "BandmapWidget.h"
+#include "data/Data.h"
 #include "mcpbridge/RuntimeContext.h"
 #include "mcpbridge/RuntimeProvider.h"
 #include "core/debug.h"
@@ -24,23 +25,6 @@ static QString bandPlanModeName(BandPlan::BandPlanMode mode)
     case BandPlan::BAND_MODE_UNKNOWN: break;
     }
     return QString();
-}
-
-static QString dxccStatusName(DxccStatus status)
-{
-    FCT_IDENTIFICATION;
-
-    switch ( status )
-    {
-    case DxccStatus::NewEntity: return QStringLiteral("new_entity");
-    case DxccStatus::NewBand: return QStringLiteral("new_band");
-    case DxccStatus::NewMode: return QStringLiteral("new_mode");
-    case DxccStatus::NewBandMode: return QStringLiteral("new_band_and_mode");
-    case DxccStatus::NewSlot: return QStringLiteral("new_slot");
-    case DxccStatus::Worked: return QStringLiteral("worked");
-    case DxccStatus::Confirmed: return QStringLiteral("confirmed");
-    default: return QStringLiteral("unknown");
-    }
 }
 
 static QJsonObject entitySnapshot(const DxccEntity &entity)
@@ -80,7 +64,7 @@ static QJsonObject spotSnapshot(const DxSpot &spot)
     if ( !localMark )
     {
         entry.insert("spotter", spot.spotter);
-        entry.insert("dxcc_status", dxccStatusName(spot.status));
+        entry.insert("dxcc_status", Data::dxccStatusKey(spot.status));
         entry.insert("dxcc_status_satellite", spot.dxccStatusSatellite);
         entry.insert("contest_dupe_count", static_cast<double>(spot.dupeCount));
         if ( !spot.comment.isEmpty() )

@@ -902,6 +902,23 @@ QString Data::colorToHTMLColor(const QColor &in_color)
     return in_color.name(QColor::HexRgb);
 }
 
+QString Data::dxccStatusKey(DxccStatus status)
+{
+    FCT_IDENTIFICATION;
+
+    switch ( status )
+    {
+    case DxccStatus::NewEntity: return QStringLiteral("new_entity");
+    case DxccStatus::NewBand: return QStringLiteral("new_band");
+    case DxccStatus::NewMode: return QStringLiteral("new_mode");
+    case DxccStatus::NewBandMode: return QStringLiteral("new_band_and_mode");
+    case DxccStatus::NewSlot: return QStringLiteral("new_slot");
+    case DxccStatus::Worked: return QStringLiteral("worked");
+    case DxccStatus::Confirmed: return QStringLiteral("confirmed");
+    default: return QStringLiteral("unknown");
+    }
+}
+
 QString Data::statusToText(const DxccStatus &status) {
     FCT_IDENTIFICATION;
 

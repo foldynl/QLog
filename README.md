@@ -17,6 +17,8 @@ QLog is built with Qt and stores logbook data locally in SQLite. It has no adver
 - Worked and confirmed award tracking, including DXCC, WAS, WAZ, WPX, IOTA, POTA, SOTA and WWFF; see [Awards](https://github.com/foldynl/QLog/wiki/Awards) for the full scope
 - Basic contest logging with exchange fields, serial numbers, duplicate checks and Cabrillo export; contest scoring and multipliers are not calculated
 
+You can also explore your logbook with an AI assistant through [QLog-MCP](https://github.com/foldynl/QLog-MCP), an optional read-only companion server. Try asking how your CW activity has changed over the past six months. See the project README for setup instructions and more examples.
+
 ### Station operation
 
 - Rig control through [Hamlib](https://hamlib.github.io/), [OmniRig v1](https://www.dxatlas.com/omnirig/) and [v2](https://www.hb9ryz.ch/omnirig/) (Windows only), [TCI](https://eesdr.com/en/software-en/software-en) and [FLRig](http://www.w1hkj.com/flrig-help/supported_transceivers.html)

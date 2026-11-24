@@ -392,6 +392,11 @@ void RBNNetwork::processMatchingSpot(const char *line, int length)
     if ( !reportMatch.hasMatch() )
         return;
 
+    bool reportValid = false;
+    const qint32 snr = reportMatch.captured(1).toInt(&reportValid);
+    if ( !reportValid )
+        return;
+
     const QString lookupCallsign = stationCallsign(nodeCallsign);
     const QString modeGroup = (mode == BandPlan::MODE_GROUP_STRING_CW)
                               ? BandPlan::MODE_GROUP_STRING_CW
@@ -402,7 +407,10 @@ void RBNNetwork::processMatchingSpot(const char *line, int length)
     spot.callsign = nodeCallsign;
     spot.locator = locator;
     spot.frequency = frequency;
-    spot.report = reportMatch.captured(1).toInt();
+    spot.mode = mode;
+    spot.receiverDxcc = dxcc.dxcc;
+    spot.report = snr;
+    spot.hasSnr = true;
     spot.status = dxcc.dxcc
                   ? Data::instance()->currentDxccStatus(dxcc.dxcc, band.name, modeGroup)
                   : DxccStatus::UnknownStatus;

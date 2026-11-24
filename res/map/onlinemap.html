@@ -1430,7 +1430,6 @@
        currentMapBand = bandName || "";
        prevStationIndex = -1;
        updateBeacon();
-       refreshHeardMeLayer();
     }
 
     function IBPCallsignPressed(e) {
@@ -1529,29 +1528,15 @@
 
     var wsjtxStationsLayer = L.layerGroup();
 
-    const heardMeFadedOpacity = 0.5;
-    const heardMeSpots = new Map();
-    var currentHeardMeDisplayGroup = "PSK";
     var heardMeLayer = L.layerGroup();
-
-    function setHeardMeMode(mode) {
-        const normalizedMode = String(mode || '').trim().toUpperCase();
-        currentHeardMeDisplayGroup = normalizedMode === 'CW' || normalizedMode === 'RTTY'
-                                    ? normalizedMode : 'PSK';
-        refreshHeardMeLayer();
-    }
-
-    function isHeardMeSpotVisible(spot) {
-        return spot.band === currentMapBand
-            && spot.displayGroup === currentHeardMeDisplayGroup;
-    }
 
     function heardMeLabel(spot) {
         const label = document.createElement('span');
         const callsign = document.createElement('strong');
         callsign.textContent = spot.callsign;
         label.appendChild(callsign);
-        label.appendChild(document.createTextNode(` · ${spot.report} dB`));
+        if (Number.isInteger(spot.report))
+            label.appendChild(document.createTextNode(` · ${spot.report} dB`));
         return label;
     }
 
@@ -1599,86 +1584,13 @@
         heardMeLayer.addLayer(center);
     }
 
-    function refreshHeardMeLayer() {
+    function drawHeardMePoints(points) {
         heardMeLayer.clearLayers();
-
-        heardMeSpots.forEach(function(spot) {
-            if (!isHeardMeSpotVisible(spot))
-                return;
-
-            const ageOpacity = spot.faded ? heardMeFadedOpacity : 1.0;
+        points.forEach(function(spot) {
+            const ageOpacity = spot.faded ? 0.5 : 1.0;
             addHeardMeSpotMarkers(spot, spot.lng, ageOpacity);
             addHeardMeSpotMarkers(spot, wrappedLongitude(spot.lng), ageOpacity);
         });
-    }
-
-    function clearHeardMeSpotTimers(spot) {
-        clearTimeout(spot.fadeTimeoutId);
-        clearTimeout(spot.removeTimeoutId);
-    }
-
-    function clearHeardMeSpots() {
-        heardMeSpots.forEach(function(spot) {
-            clearHeardMeSpotTimers(spot);
-        });
-        heardMeSpots.clear();
-        heardMeLayer.clearLayers();
-    }
-
-    function addHeardMePoint(point, report, band, displayGroup, color, opacity, halo) {
-        const mapPoint = normalizePoint(point);
-        const callsign = String(mapPoint.label || '').trim().toUpperCase();
-        const spotBand = String(band || '');
-        const spotDisplayGroup = String(displayGroup || '').trim().toUpperCase();
-
-        if (!callsign || !spotBand || !spotDisplayGroup)
-            return;
-
-        const key = `${spotBand}\n${spotDisplayGroup}\n${callsign}`;
-        const previousSpot = heardMeSpots.get(key);
-        if (previousSpot)
-            clearHeardMeSpotTimers(previousSpot);
-
-        const pskReporterSpot = spotDisplayGroup === 'PSK';
-        const fadeAfterMs = (pskReporterSpot ? 30 : 5) * 60 * 1000;
-        const removeAfterMs = (pskReporterSpot ? 45 : 10) * 60 * 1000;
-
-        const spot = {
-            callsign: callsign,
-            report: report,
-            band: spotBand,
-            displayGroup: spotDisplayGroup,
-            color: color,
-            opacity: opacity,
-            halo: halo,
-            lat: mapPoint.lat,
-            lng: mapPoint.lng,
-            faded: false,
-            fadeTimeoutId: null,
-            removeTimeoutId: null
-        };
-
-        spot.fadeTimeoutId = setTimeout(function() {
-            if (heardMeSpots.get(key) !== spot)
-                return;
-
-            spot.faded = true;
-            if (isHeardMeSpotVisible(spot))
-                refreshHeardMeLayer();
-        }, fadeAfterMs);
-
-        spot.removeTimeoutId = setTimeout(function() {
-            if (heardMeSpots.get(key) !== spot)
-                return;
-
-            heardMeSpots.delete(key);
-            if (isHeardMeSpotVisible(spot))
-                refreshHeardMeLayer();
-        }, removeAfterMs);
-
-        heardMeSpots.set(key, spot);
-        if (isHeardMeSpotVisible(spot))
-            refreshHeardMeLayer();
     }
 
     // this function show WSJTX spots

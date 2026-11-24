@@ -31,24 +31,25 @@ void PSKReporter::setSubscription(const QString &callsign)
 
     qCDebug(function_parameters) << callsign;
 
-    const QString newCallsign = callsign.trimmed().toUpper();
+    QString newTopicCallsign = callsign.trimmed().toUpper();
+    // PSK Reporter encodes slashes as dots within a callsign segment of the MQTT topic.
+    newTopicCallsign.replace(QLatin1Char('/'), QLatin1Char('.'));
 
-    if ( subscriptionCallsign == newCallsign )
+    if ( topicCallsign == newTopicCallsign )
         return;
 
-    subscriptionCallsign = newCallsign;
+    topicCallsign = newTopicCallsign;
     QStringList topics;
 
-    if ( !subscriptionCallsign.isEmpty() )
+    if ( !topicCallsign.isEmpty() )
     {
-        topics << QStringLiteral("pskr/filter/v2/+/+/%1/+/#").arg(subscriptionCallsign);
+        topics << QStringLiteral("pskr/filter/v2/+/+/%1/+/#").arg(topicCallsign);
         // Uncomment together with the test operation in processMessage() to
         // receive stations heard by this callsign.
-        // topics << QStringLiteral("pskr/filter/v2/+/+/+/%1/#").arg(subscriptionCallsign);
+        // topics << QStringLiteral("pskr/filter/v2/+/+/+/%1/#").arg(topicCallsign);
     }
 
     mqttClient->setSubscriptions(topics);
-    emit subscriptionChanged();
 }
 
 void PSKReporter::mqttMessageReceived(const QString &topic,
@@ -58,7 +59,7 @@ void PSKReporter::mqttMessageReceived(const QString &topic,
 
     qCDebug(function_parameters) << topic << payload.size();
 
-    if ( subscriptionCallsign.isEmpty() )
+    if ( topicCallsign.isEmpty() )
         return;
 
     const QStringList topicParts = topic.split(QLatin1Char('/'));
@@ -68,11 +69,11 @@ void PSKReporter::mqttMessageReceived(const QString &topic,
         return;
     }
 
-    if ( topicParts.at(5).compare(subscriptionCallsign, Qt::CaseInsensitive) == 0 )
+    if ( topicParts.at(5).compare(topicCallsign, Qt::CaseInsensitive) == 0 )
     {
         processMessage(Direction::SentBy, topic, payload);
     }
-    else if ( topicParts.at(6).compare(subscriptionCallsign, Qt::CaseInsensitive) == 0 )
+    else if ( topicParts.at(6).compare(topicCallsign, Qt::CaseInsensitive) == 0 )
     {
         processMessage(Direction::ReceivedBy, topic, payload);
     }
@@ -106,7 +107,9 @@ void PSKReporter::processMessage(PSKReporter::Direction direction,
     decode.sequenceNumber = message.value(QStringLiteral("sq")).toVariant().toULongLong();
     decode.frequency = Hz2MHz(message.value(QStringLiteral("f")).toVariant().toULongLong());
     decode.mode = message.value(QStringLiteral("md")).toString();
-    decode.report = message.value(QStringLiteral("rp")).toInt();    
+    const QJsonValue report = message.value(QStringLiteral("rp"));
+    decode.report = report.toInt();
+    decode.hasSnr = report.isDouble() && report.toDouble() == decode.report;
     decode.timestamp = QDateTime::fromSecsSinceEpoch(message.value(QStringLiteral("t")).toVariant().toLongLong(),
 #if QT_VERSION >= QT_VERSION_CHECK(6, 9, 0)
                                                      QTimeZone::UTC);
@@ -148,12 +151,11 @@ void PSKReporter::processMessage(PSKReporter::Direction direction,
          || remoteCallsign.isEmpty() )
         return;
 
-    decode.dupeCount = Data::countDupe(remoteCallsign,
-                                       bandDecoded.name,
-                                       BandPlan::MODE_GROUP_STRING_DIGITAL);
-    decode.status = Data::instance()->currentDxccStatus(remoteDxcc,
-                                                        bandDecoded.name,
-                                                        BandPlan::MODE_GROUP_STRING_DIGITAL);
+    const QString &modeGroup = (decode.mode.compare(BandPlan::MODE_GROUP_STRING_CW, Qt::CaseInsensitive) == 0)
+                               ? BandPlan::MODE_GROUP_STRING_CW
+                               : BandPlan::MODE_GROUP_STRING_DIGITAL;
+    decode.dupeCount = Data::countDupe(remoteCallsign, bandDecoded.name, modeGroup);
+    decode.status = Data::instance()->currentDxccStatus(remoteDxcc, bandDecoded.name, modeGroup);
 
     qCDebug(runtime) << decode;
     emit heardMePointRequested(decode, direction);

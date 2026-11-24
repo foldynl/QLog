@@ -13,6 +13,7 @@ public:
     double frequency = 0.0;
     QString mode;
     qint32 report = 0;
+    bool hasSnr = false;
     QDateTime timestamp;
     QDateTime transmitterTimestamp;
     QString senderCallsign;
@@ -27,12 +28,13 @@ public:
 
     operator QString() const
     {
+        const QString reportText = hasSnr ? QString::number(report) : QStringLiteral("unavailable");
         return QStringLiteral("PskDecode: ")
                 + QStringLiteral("(")
                 + QStringLiteral("SequenceNumber: ")     + QString::number(sequenceNumber) + QStringLiteral("; ")
                 + QStringLiteral("Frequency: ")          + QString::number(frequency, 'f', 6) + QStringLiteral("; ")
                 + QStringLiteral("Mode: ")               + mode + QStringLiteral("; ")
-                + QStringLiteral("Report: ")             + QString::number(report) + QStringLiteral("; ")
+                + QStringLiteral("Report: ")             + reportText + QStringLiteral("; ")
                 + QStringLiteral("Timestamp: ")          + timestamp.toString() + QStringLiteral("; ")
                 + QStringLiteral("TransmitterTimestamp: ") + transmitterTimestamp.toString() + QStringLiteral("; ")
                 + QStringLiteral("SenderCallsign: ")     + senderCallsign + QStringLiteral("; ")

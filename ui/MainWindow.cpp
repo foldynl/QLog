@@ -47,6 +47,7 @@
 #include "data/RotProfile.h"
 #include "data/BandPlan.h"
 #include "ui/BandmapRuntimeProvider.h"
+#include "ui/HeardMeRuntimeProvider.h"
 #include "ui/DownloadQSLDialog.h"
 #include "ui/UploadQSODialog.h"
 #include "ui/component/UploadStatusWidget.h"
@@ -98,6 +99,7 @@ MainWindow::MainWindow(RuntimeContext &runtimeContext, QWidget *parent) :
 
     ui->setupUi(this);
     registerBandmapRuntimeProvider(runtimeContext, *ui->bandmapWidget);
+    registerHeardMeRuntimeProvider(runtimeContext, *ui->onlineMapWidget);
     ui->rigWidget->setConnectAction(ui->actionConnectRig);
     ui->rotatorWidget->setConnectAction(ui->actionConnectRotator);
     ui->cwconsoleWidget->setConnectAction(ui->actionConnectCWKeyer);
@@ -546,8 +548,9 @@ MainWindow::MainWindow(RuntimeContext &runtimeContext, QWidget *parent) :
     connect(ui->newContactWidget, &NewContactWidget::rigProfileChanged, this, &MainWindow::rigConnect);
     connect(ui->newContactWidget, &NewContactWidget::callsignChanged, ui->cwconsoleWidget, &CWConsoleWidget::stopRepeateButtons);
     connect(ui->newContactWidget, &NewContactWidget::contactReset, ui->cwconsoleWidget, &CWConsoleWidget::stopRepeateButtons);
-    const auto setHeardMeCallsign = [pskReporter, rbnNetwork](const QString &callsign)
+    const auto setHeardMeCallsign = [this, pskReporter, rbnNetwork](const QString &callsign)
     {
+        ui->onlineMapWidget->setHeardMeCallsign(callsign);
         pskReporter->setSubscription(callsign);
         rbnNetwork->setCallsign(callsign);
     };
@@ -597,7 +600,6 @@ MainWindow::MainWindow(RuntimeContext &runtimeContext, QWidget *parent) :
         setHeardMeCallsign(visible ? ui->newContactWidget->getMyCallsign()
                                    : QString());
     });
-    connect(pskReporter, &PSKReporter::subscriptionChanged, ui->onlineMapWidget, &OnlineMapWidget::clearHeardMeSpots);
     connect(pskReporter, &PSKReporter::heardMePointRequested, ui->onlineMapWidget, &OnlineMapWidget::addHeardMePoint);
     connect(rbnNetwork, &RBNNetwork::heardMeSpotReceived, ui->onlineMapWidget, &OnlineMapWidget::addHeardMeSpot);
 

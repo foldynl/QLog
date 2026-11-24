@@ -74,6 +74,7 @@ public:
                                          const QColor &baseColor = QColor());
     static void reloadQsoStatusColors();
     static QString colorToHTMLColor(const QColor&);
+    static QString dxccStatusKey(DxccStatus status);
     static QString statusToText(const DxccStatus &status);
     static QString satelliteDxccStatusToText(const DxccStatus &status);
     static QString removeAccents(const QString &input);

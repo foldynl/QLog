@@ -6,12 +6,17 @@
 #include <QVector3D>
 #include <QtMath>
 #include <QFile>
+#include <QJsonArray>
+#include <QJsonObject>
 #include <QSqlDatabase>
 #include <QSqlError>
 #include <QSqlQuery>
 #include <QThread>
 #include <QUuid>
+#include <QVector>
+#include <algorithm>
 #include "OnlineMapWidget.h"
+#include "HeardMeRuntimeProvider.h"
 #include "core/debug.h"
 #include "data/Gridsquare.h"
 #include "data/GridStatus.h"
@@ -110,6 +115,11 @@ OnlineMapWidget::OnlineMapWidget(QWidget *parent):
   isRotConnected(false)
 {
     FCT_IDENTIFICATION;
+
+    heardMeClock.start();
+    heardMeTimer.setSingleShot(true);
+    connect(&heardMeTimer, &QTimer::timeout, this, &OnlineMapWidget::refreshHeardMeMap);
+    heardMeProvider = createHeardMeRuntimeProvider(this);
 
     mapController->attach(this,
                           MapLayer::Grid
@@ -269,14 +279,14 @@ void OnlineMapWidget::setIBPBand(VFOID vfoid, double, double ritFreq, double)
     if ( vfoid == VFO2 )
         return;
 
-    mapController->setCurrentBand(BandPlan::freq2Band(ritFreq).name);
+    setMapBand(BandPlan::freq2Band(ritFreq).name);
 }
 
 void OnlineMapWidget::setCurrentBand(const QString &band)
 {
     FCT_IDENTIFICATION;
 
-    mapController->setCurrentBand(band);
+    setMapBand(band);
 
     if ( gridStatusBand == band )
         return;
@@ -285,6 +295,22 @@ void OnlineMapWidget::setCurrentBand(const QString &band)
     if ( gridStatusVisible )
         mapController->clearGridLayers();
     refreshGridStatus();
+}
+
+void OnlineMapWidget::setMapBand(const QString &band)
+{
+    FCT_IDENTIFICATION;
+
+    mapController->setCurrentBand(band);
+    if ( heardMeBand != band )
+    {
+        heardMeBand = band;
+        if ( !heardMeReports.isEmpty() )
+        {
+            heardMeDirty = true;
+            scheduleHeardMeRefresh(0);
+        }
+    }
 }
 
 void OnlineMapWidget::refreshGridStatus()
@@ -401,6 +427,12 @@ void OnlineMapWidget::finishLoading()
 
     gridStatusVisible = LogParam::getMapLayerState(QStringLiteral("onlinemap"), QStringLiteral("gridStatusLayer"));
     refreshGridStatus();
+
+    if ( !heardMeReports.isEmpty() )
+    {
+        heardMeDirty = true;
+        scheduleHeardMeRefresh(0);
+    }
 }
 
 void OnlineMapWidget::chatCallsignTrigger(const QString &callsign)
@@ -500,15 +532,50 @@ void OnlineMapWidget::clearHeardMeSpots()
 {
     FCT_IDENTIFICATION;
 
-    mapController->clearHeardMeSpots();
+    if ( !heardMeReports.isEmpty() && mapController->isLoaded() )
+        mapController->drawHeardMePoints(QJsonArray());
+    heardMeReports.clear();
+    heardMeTimer.stop();
+    heardMeDirty = false;
+}
+
+RuntimeProvider *OnlineMapWidget::getHeardMeRuntimeProvider() const
+{
+    FCT_IDENTIFICATION;
+
+    return heardMeProvider;
+}
+
+void OnlineMapWidget::setHeardMeCallsign(const QString &callsign)
+{
+    FCT_IDENTIFICATION;
+
+    const QString normalized = callsign.trimmed().toUpper();
+    if ( heardMeCallsign == normalized )
+        return;
+
+    heardMeCallsign = normalized;
+    clearHeardMeSpots();
 }
 
 void OnlineMapWidget::setHeardMeMode(const QString &mode)
 {
     FCT_IDENTIFICATION;
 
-    qCDebug(function_parameters) << mode;
-    mapController->setHeardMeMode(mode);
+    const QString normalized = mode.trimmed().toUpper();
+    const HeardMeSpot::DisplayGroup group =
+        normalized == QLatin1String("CW") ? HeardMeSpot::DisplayGroup::CW
+        : normalized == QLatin1String("RTTY") ? HeardMeSpot::DisplayGroup::RTTY
+                                              : HeardMeSpot::DisplayGroup::PskReporter;
+    if ( heardMeGroup != group )
+    {
+        heardMeGroup = group;
+        if ( !heardMeReports.isEmpty() )
+        {
+            heardMeDirty = true;
+            scheduleHeardMeRefresh(0);
+        }
+    }
 }
 
 void OnlineMapWidget::addHeardMePoint(const PskDecode &spot,
@@ -522,8 +589,19 @@ void OnlineMapWidget::addHeardMePoint(const PskDecode &spot,
                                   : spot.senderCallsign;
     heardMeSpot.locator = sentBy ? spot.receiverLocator
                                  : spot.senderLocator;
+    if ( sentBy )
+    {
+        heardMeSpot.transmitterLocator = spot.senderLocator;
+        if ( spot.transmitterTimestamp.isValid() && spot.transmitterTimestamp.toSecsSinceEpoch() > 0 )
+            heardMeSpot.transmittedAt = spot.transmitterTimestamp;
+    }
     heardMeSpot.frequency = spot.frequency;
+    heardMeSpot.mode = spot.mode;
+    heardMeSpot.receiverDxcc = sentBy ? spot.receiverDxcc : spot.senderDxcc;
+    if ( spot.timestamp.isValid() && spot.timestamp.toSecsSinceEpoch() > 0 )
+        heardMeSpot.reportedAt = spot.timestamp;
     heardMeSpot.report = spot.report;
+    heardMeSpot.hasSnr = spot.hasSnr;
     heardMeSpot.status = spot.status;
     heardMeSpot.dupeCount = spot.dupeCount;
 
@@ -534,30 +612,109 @@ void OnlineMapWidget::addHeardMeSpot(const HeardMeSpot &spot)
 {
     FCT_IDENTIFICATION;
 
-    const Gridsquare spotGrid = Gridsquare::mapDisplayGrid(spot.locator);
-    const Band bandDecoded = BandPlan::freq2Band(spot.frequency);
-    const bool pskReporterSpot = spot.displayGroup == HeardMeSpot::DisplayGroup::PskReporter;
-    const QString displayGroup = spot.displayGroup == HeardMeSpot::DisplayGroup::CW
-                                 ? QStringLiteral("CW")
-                                 : spot.displayGroup == HeardMeSpot::DisplayGroup::RTTY
-                                   ? QStringLiteral("RTTY")
-                                   : QStringLiteral("PSK");
+    if ( heardMeCallsign.isEmpty() )
+        return;
 
-    if ( spotGrid.isValid() && !bandDecoded.name.isEmpty() )
+    HeardMeSpot normalizedSpot = spot;
+    normalizedSpot.callsign = spot.callsign.trimmed().toUpper();
+    const Gridsquare grid = Gridsquare::mapDisplayGrid(spot.locator);
+    const QString band = BandPlan::freq2Band(spot.frequency).name;
+    if ( normalizedSpot.callsign.isEmpty() || !grid.isValid() || band.isEmpty() )
+        return;
+
+    const qint64 now = heardMeClock.elapsed();
+    const QString key = band + QLatin1Char('/') + QString::number(static_cast<int>(spot.displayGroup))
+                        + QLatin1Char('/') + normalizedSpot.callsign;
+    const QMap<QString, HeardMeReport>::const_iterator previous = heardMeReports.constFind(key);
+    // Replacing a report retains the original stacking order for overlapping markers.
+    const quint64 paintOrder = previous == heardMeReports.cend() ? ++nextHeardMePaintOrder : previous->paintOrder;
+    // Both reception sources deliver their DXCC status synchronously in this thread.
+    const int ownDxcc = spot.receiverDxcc > 0 ? StationProfilesManager::instance()->getCurProfile1().dxcc : 0;
+    const HeardMeReport report{normalizedSpot, band, MapCoordinate(grid.getLatitude(), grid.getLongitude()),
+                               Data::colorToHTMLColor(Data::statusToColor(spot.status, spot.dupeCount, QColor(Qt::white))),
+                               QDateTime::currentDateTimeUtc(), now, paintOrder,
+                               ownDxcc, Data::instance()->isSatelliteDxccContext()};
+    const bool markerChanged = previous == heardMeReports.cend()
+                               || previous->fadeAt() <= heardMePaintedAt
+                               || previous->spot.hasSnr != report.spot.hasSnr
+                               || previous->spot.report != report.spot.report
+                               || previous->coordinate.latitude != report.coordinate.latitude
+                               || previous->coordinate.longitude != report.coordinate.longitude
+                               || previous->color != report.color;
+    heardMeReports.insert(key, report);
+    if ( matchesHeardMeView(report) && markerChanged )
     {
-        const QColor background = Data::statusToColor(spot.status,
-                                                       spot.dupeCount,
-                                                       QColor(Qt::white));
-        mapController->addHeardMePoint(MapPoint(spot.callsign,
-                                                spotGrid.getLatitude(),
-                                                spotGrid.getLongitude()),
-                                       spot.report,
-                                       bandDecoded.name,
-                                       displayGroup,
-                                       Data::colorToHTMLColor(background),
-                                       0.8,
-                                       spot.report > (pskReporterSpot ? -15 : 15));
+        heardMeDirty = true;
+        scheduleHeardMeRefresh(250);
     }
+    else
+        scheduleHeardMeRefresh(static_cast<int>(report.expiresAt() - now));
+}
+
+void OnlineMapWidget::scheduleHeardMeRefresh(int delayMs)
+{
+    FCT_IDENTIFICATION;
+
+    if ( !heardMeTimer.isActive() || heardMeTimer.remainingTime() > delayMs )
+        heardMeTimer.start(delayMs);
+}
+
+void OnlineMapWidget::refreshHeardMeMap()
+{
+    FCT_IDENTIFICATION;
+
+    const qint64 now = heardMeClock.elapsed();
+    bool redraw = heardMeDirty;
+    heardMeDirty = false;
+    qint64 nextAt = 0;
+    for ( QMap<QString, HeardMeReport>::iterator it = heardMeReports.begin(); it != heardMeReports.end(); )
+    {
+        const HeardMeReport &report = it.value();
+        const bool visible = matchesHeardMeView(report);
+        const qint64 expiresAt = report.expiresAt();
+        if ( expiresAt <= now )
+        {
+            redraw = redraw || visible;
+            it = heardMeReports.erase(it);
+            continue;
+        }
+
+        const qint64 fadeAt = report.fadeAt();
+        if ( visible && fadeAt <= now && fadeAt > heardMePaintedAt )
+            redraw = true;
+        const qint64 changeAt = visible && fadeAt > now ? fadeAt : expiresAt;
+        nextAt = nextAt == 0 ? changeAt : qMin(nextAt, changeAt);
+        ++it;
+    }
+
+    if ( redraw && mapController->isLoaded() )
+    {
+        QVector<const HeardMeReport *> visibleReports;
+        for ( const HeardMeReport &report : qAsConst(heardMeReports) )
+            if ( matchesHeardMeView(report) )
+                visibleReports.append(&report);
+        std::sort(visibleReports.begin(), visibleReports.end(), [](const HeardMeReport *left, const HeardMeReport *right)
+        {
+            return left->paintOrder < right->paintOrder;
+        });
+
+        QJsonArray points;
+        for ( const HeardMeReport *report : qAsConst(visibleReports) )
+        {
+            const HeardMeSpot &spot = report->spot;
+            const bool psk = spot.displayGroup == HeardMeSpot::DisplayGroup::PskReporter;
+            points.append(QJsonObject{{"callsign", spot.callsign},
+                                     {"report", spot.hasSnr ? QJsonValue(spot.report) : QJsonValue()},
+                                     {"lat", report->coordinate.latitude}, {"lng", report->coordinate.longitude},
+                                     {"color", report->color}, {"opacity", 0.8}, {"faded", report->fadeAt() <= now},
+                                     {"halo", spot.hasSnr && spot.report > (psk ? -15 : 15)}});
+        }
+        mapController->drawHeardMePoints(points);
+        heardMePaintedAt = now;
+    }
+
+    if ( nextAt != 0 )
+        heardMeTimer.start(static_cast<int>(nextAt - now));
 }
 
 OnlineMapWidget::~OnlineMapWidget()
