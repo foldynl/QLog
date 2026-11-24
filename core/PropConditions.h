@@ -5,6 +5,7 @@
 #include <QDateTime>
 #include <QSet>
 #include <QTimer>
+#include "core/IBPBeacon.h"
 
 class QNetworkAccessManager;
 class QNetworkReply;
@@ -89,6 +90,7 @@ signals:
     void AIndexUpdated();
     void auroraMapUpdated();
     void mufMapUpdated();
+    void ibpBeaconsUpdated(const QList<IBPBeacon::Station> &beacons);
     void dxTrendFinalized(QHash<QString, QHash<QString, QHash<QString, int>>>);
 
 public slots:

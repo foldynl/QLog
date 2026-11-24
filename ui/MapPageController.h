@@ -10,6 +10,7 @@
 #include <QVariant>
 #include <QWebChannel>
 
+#include "core/IBPBeacon.h"
 #include "ui/MapLayer.h"
 
 class WebEnginePage;
@@ -119,6 +120,7 @@ public:
 
     void setAuroraData(const QList<MapHeatPoint> &points);
     void drawMuf(const QList<MapPoint> &points);
+    void setIbpBeacons(const QList<IBPBeacon::Station> &beacons);
     void setCurrentBand(const QString &band);
 
     void addWsjtxSpot(const MapPoint &point,
@@ -159,9 +161,8 @@ private:
     static QJsonArray stringArray(const QStringList &strings);
     static QJsonArray heatPointsArray(const QList<MapHeatPoint> &points);
     static QJsonArray ibpBandsArray();
-    static QJsonArray ibpBeaconsArray();
+    static QJsonArray ibpBeaconsArray(const QList<IBPBeacon::Station> &beacons);
 
-    QString generateIbpDataJS();
     QString generateLayerControlJS(MapLayer::Layers layers);
     void restoreLayerControlStates();
     void connectWebChannel();

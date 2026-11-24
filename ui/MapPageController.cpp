@@ -13,7 +13,6 @@
 #include <QtMath>
 
 #include "core/debug.h"
-#include "core/IBPBeacon.h"
 #include "core/LogParam.h"
 #include "ui/WebEnginePage.h"
 
@@ -142,11 +141,13 @@ QJsonArray MapPageController::ibpBandsArray()
     return array;
 }
 
-QJsonArray MapPageController::ibpBeaconsArray()
+QJsonArray MapPageController::ibpBeaconsArray(const QList<IBPBeacon::Station> &beacons)
 {
+    FCT_IDENTIFICATION;
+
     QJsonArray array;
 
-    for ( const IBPBeacon::Station &beacon : IBPBeacon::beacons() )
+    for ( const IBPBeacon::Station &beacon : beacons )
     {
         QJsonObject item;
         item.insert(QStringLiteral("callsign"), beacon.callsign);
@@ -166,7 +167,10 @@ MapPageController::MapPageController(const QString &configID,
       mainPage(new WebEnginePage(this)),
       pageLoaded(false)
 {
+    FCT_IDENTIFICATION;
+
     channel.registerObject("mapBridge", this);
+    setIbpBeacons(IBPBeacon::beacons());
 }
 
 MapPageController::~MapPageController()
@@ -436,13 +440,13 @@ void MapPageController::drawHeardMePoints(const QJsonArray &points)
     runJavaScript(QStringLiteral("drawHeardMePoints(%1);").arg(jsonArray(points)));
 }
 
-QString MapPageController::generateIbpDataJS()
+void MapPageController::setIbpBeacons(const QList<IBPBeacon::Station> &beacons)
 {
     FCT_IDENTIFICATION;
 
-    return QStringLiteral("configureIbpData(%1, %2);")
-           .arg(jsonArray(ibpBandsArray()),
-                jsonArray(ibpBeaconsArray()));
+    runJavaScript(QStringLiteral("configureIbpData(%1, %2);")
+                  .arg(jsonArray(ibpBandsArray()),
+                       jsonArray(ibpBeaconsArray(beacons))));
 }
 
 QString MapPageController::generateLayerControlJS(MapLayer::Layers layers)
@@ -596,7 +600,6 @@ void MapPageController::finishLoading(bool ok)
         return;
 
     pageLoaded = true;
-    postponedScripts.append(generateIbpDataJS());
     postponedScripts.append(generateLayerControlJS(mapLayers));
     postponedScripts.append(QStringLiteral("configureAntennaContextMenu(%1, %2, %3, %4);")
                             .arg(jsonString(tr("Target Antenna Here")),

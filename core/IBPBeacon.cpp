@@ -1,5 +1,7 @@
 #include "IBPBeacon.h"
 
+#include <QHash>
+
 #include "core/debug.h"
 
 MODULE_IDENTIFICATION("qlog.core.ibpbeacon");
@@ -43,4 +45,29 @@ const QList<IBPBeacon::Station> &IBPBeacon::beacons()
                                           << Station(QStringLiteral("YV5B"), 9.0964, -67.8239, false);
 
     return beacons;
+}
+
+QList<IBPBeacon::Station> IBPBeacon::beaconsWithStatus(const QByteArray &csv)
+{
+    FCT_IDENTIFICATION;
+
+    QHash<QString, bool> statuses;
+    // The timestamp occupies its own line. Callsigns and statuses are unquoted.
+    const QList<QByteArray> lines =  csv.split('\n');
+    for ( const QByteArray &line : lines )
+    {
+        const QList<QByteArray> fields = line.split(',');
+        if ( fields.size() < 2 )
+            continue;
+
+        const QByteArray status = fields.at(1).trimmed();
+        if ( status == "OK" || status == "OFF" )
+            statuses.insert(QString::fromLatin1(fields.at(0).trimmed()), status == "OK");
+    }
+
+    QList<Station> stations = beacons();
+    for ( Station &station : stations )
+        station.active = statuses.value(station.callsign, station.active);
+
+    return stations;
 }

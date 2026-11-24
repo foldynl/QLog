@@ -19,6 +19,7 @@
 #define AURORA_MAP "https://services.swpc.noaa.gov/json/ovation_aurora_latest.json"
 #define MUF_POINTS "https://prop.kc2g.com/api/stations.json?maxage=2700"
 #define DXC_TRENDS "https://api.ure.es/v2/heatmap"
+#define IBP_STATUS_URL "https://www.ncdxf.org/beacon/IBPStatus.csv"
 
 // the resend mechanism was implemented only because of a issue with prop.kc2g.com
 // This site has IPv4 and IPv6 DNS record, and if the notebook is IPv4 only, QT uses an IPv6
@@ -34,6 +35,10 @@
 #define DXTRENDS_UPDATE_INTERVAL (5 * 60)
 // in seconds
 #define DXTRENDS_TIMEOUT 60
+
+// in seconds
+#define IBP_STATUS_UPDATE_INTERVAL (60 * 60)
+#define IBP_STATUS_TIMEOUT 60
 
 static bool jsonToFiniteDouble(const QJsonValue &jsonValue, double &value)
 {
@@ -57,6 +62,16 @@ PropConditions::PropConditions(QObject *parent) : QObject(parent),
     connect(timer, &QTimer::timeout, this, &PropConditions::update);
     update();
     timer->start(BASE_UPDATE_INTERVAL * 1000);
+
+    QTimer *ibpTimer = new QTimer(this);
+    const auto updateIbpStatus = [this]()
+    {
+        QNetworkReply *reply = nam->get(prepareRequest(QUrl(IBP_STATUS_URL)));
+        QTimer::singleShot(IBP_STATUS_TIMEOUT * 1000, reply, &QNetworkReply::abort);
+    };
+    connect(ibpTimer, &QTimer::timeout, this, updateIbpStatus);
+    updateIbpStatus();
+    ibpTimer->start(IBP_STATUS_UPDATE_INTERVAL * 1000);
 
     QTimer *timerTrends = new QTimer(this);
     connect(timerTrends, &QTimer::timeout, this, &PropConditions::updateDxTrends);
@@ -95,11 +110,21 @@ void PropConditions::processReply(QNetworkReply* reply)
 {
     FCT_IDENTIFICATION;
 
+    const int replyStatusCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+    if ( reply->request().url() == QUrl(IBP_STATUS_URL) )
+    {
+        const QList<IBPBeacon::Station> beacons =
+            reply->error() == QNetworkReply::NoError && replyStatusCode >= 200 && replyStatusCode < 300
+            ? IBPBeacon::beaconsWithStatus(reply->readAll())
+            : IBPBeacon::beacons();
+        reply->deleteLater();
+        emit ibpBeaconsUpdated(beacons);
+        return;
+    }
+
     QByteArray data = reply->readAll();
 
     qCDebug(runtime) << data;
-
-    int replyStatusCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
 
     qCDebug(runtime) << reply->error()
                      << reply->attribute(QNetworkRequest::HttpStatusCodeAttribute)

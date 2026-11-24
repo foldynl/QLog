@@ -1,6 +1,7 @@
 #ifndef QLOG_CORE_IBPBEACON_H
 #define QLOG_CORE_IBPBEACON_H
 
+#include <QByteArray>
 #include <QList>
 #include <QString>
 
@@ -43,6 +44,7 @@ public:
 
     static const QList<Band> &bands();
     static const QList<Station> &beacons();
+    static QList<Station> beaconsWithStatus(const QByteArray &csv);
 };
 
 #endif // QLOG_CORE_IBPBEACON_H

@@ -732,5 +732,13 @@ void OnlineMapWidget::assignPropConditions(PropConditions *conditions)
 {
     FCT_IDENTIFICATION;
 
+    if ( prop_cond )
+        disconnect(prop_cond, &PropConditions::ibpBeaconsUpdated,
+                   mapController.data(), &MapPageController::setIbpBeacons);
+
     prop_cond = conditions;
+
+    if ( prop_cond )
+        connect(prop_cond, &PropConditions::ibpBeaconsUpdated,
+                mapController.data(), &MapPageController::setIbpBeacons);
 }
