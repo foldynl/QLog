@@ -740,6 +740,13 @@ void LotwQSLDownloader::get(const QList<QPair<QString, QString>> &params)
     const QString &username = getUsername();
     const QString &password = getPasswd();
 
+    // The credential store can deliver a pending cancellation while reading the password.
+    if ( aborted )
+    {
+        emit receiveQSLFailed(tr("QSL download canceled"), downloadStat);
+        return;
+    }
+
     QUrlQuery query;
     query.setQueryItems(params);
     query.addQueryItem("login", username.toUtf8().toPercentEncoding());

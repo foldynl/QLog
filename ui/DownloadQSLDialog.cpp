@@ -194,9 +194,9 @@ QStringList DownloadQSLDialog::selectedLotwCallsigns() const
     return stationCallsigns;
 }
 
-void DownloadQSLDialog::prepareDownload(GenericQSLDownloader *service,
-                                        const QString &serviceName,
-                                        const std::function<void()> &downloadSucceeded)
+QProgressDialog *DownloadQSLDialog::prepareDownload(GenericQSLDownloader *service,
+                                                    const QString &serviceName,
+                                                    const std::function<void()> &downloadSucceeded)
 {
     FCT_IDENTIFICATION;
 
@@ -204,6 +204,8 @@ void DownloadQSLDialog::prepareDownload(GenericQSLDownloader *service,
     progressDialog->setWindowTitle(tr("QSL Download Progress"));
     progressDialog->setWindowModality(Qt::WindowModal);
     progressDialog->setRange(0, 0);
+    // Each LoTW callsign can reach 100% before the download is finished.
+    progressDialog->setAutoReset(false);
     progressDialog->setAttribute(Qt::WA_DeleteOnClose, true);
     progressDialog->show();
     progressDialog->setLabelText(tr("Downloading from %1").arg(serviceName));
@@ -257,6 +259,8 @@ void DownloadQSLDialog::prepareDownload(GenericQSLDownloader *service,
         downloadQueue.clear();
         service->abortDownload();
     });
+
+    return progressDialog.data();
 }
 
 void DownloadQSLDialog::downloadQSLs()
@@ -296,14 +300,20 @@ void DownloadQSLDialog::downloadQSLs()
             const bool qslSinceActive = ui->lotwDateTypeCombo->currentIndex() == 0;
             const QStringList stationCallsigns = selectedLotwCallsigns();
             const QDate downloadStartedDate = QDateTime::currentDateTimeUtc().date();
-            prepareDownload(lotw, "LoTW", [] {});
+            const QString serviceName = QStringLiteral("LoTW");
+            const QPointer<QProgressDialog> progressDialog = prepareDownload(lotw, serviceName, [] {});
             connect(lotw, &LotwQSLDownloader::stationCallsignComplete, this,
-                    [qslSinceActive, downloadStartedDate](const QString &stationCallsign)
+                    [qslSinceActive, downloadStartedDate, progressDialog, serviceName](const QString &stationCallsign)
             {
                 LogParam::setDownloadQSLLoTWLastDate(
                             stationCallsign,
                             qslSinceActive,
                             downloadStartedDate);
+
+                if ( !progressDialog )
+                    return;
+                progressDialog->setRange(0, 0);
+                progressDialog->setLabelText(tr("Downloading from %1").arg(serviceName));
             });
             LogParam::setDownloadQSLServiceLastQSOQSL("lotw", qslSinceActive);
             lotw->receiveQSLs(ui->lotwDateEdit->date(),
