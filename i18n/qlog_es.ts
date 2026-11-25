@@ -1433,107 +1433,107 @@
         <translation> min(s)</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="208"/>
+        <location filename="../ui/BandmapWidget.cpp" line="209"/>
         <source>&lt;b&gt;%1&lt;/b&gt; de %2</source>
         <translation type="unfinished">&lt;b&gt;%1&lt;/b&gt; de %2</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="226"/>
+        <location filename="../ui/BandmapWidget.cpp" line="227"/>
         <source>My note (Band Map only)</source>
         <translation type="unfinished">Mi nota (solo en el mapa de bandas)</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="228"/>
+        <location filename="../ui/BandmapWidget.cpp" line="229"/>
         <source>My note (copy to My Notes)</source>
         <translation type="unfinished">Mi nota (copiar a Mis notas)</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="230"/>
+        <location filename="../ui/BandmapWidget.cpp" line="231"/>
         <source>My note (copy to Comment)</source>
         <translation type="unfinished">Mi nota (copiar a Comentario)</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="237"/>
+        <location filename="../ui/BandmapWidget.cpp" line="238"/>
         <source>Add a note</source>
         <translation type="unfinished">Añadir una nota</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1182"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1191"/>
         <source>Spot Note</source>
         <translation type="unfinished">Nota del anuncio DX</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1183"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1192"/>
         <source>The note was saved, but the default for new notes could not be saved.</source>
         <translation type="unfinished">Se guardó la nota, pero no se pudo guardar la opción predeterminada para las notas nuevas.</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1253"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1262"/>
         <source>Bandmap</source>
         <translation>Mapa de Banda</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1603"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1612"/>
         <source>Add note</source>
         <translation type="unfinished">Añadir nota</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1603"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1612"/>
         <source>Edit note</source>
         <translation type="unfinished">Editar nota</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1607"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1616"/>
         <source>Remove note</source>
         <translation type="unfinished">Eliminar nota</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1621"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1630"/>
         <source>Show Band</source>
         <translation>Mostrar Banda</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1639"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1648"/>
         <source>Center RX</source>
         <translation>Centrar RX</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1644"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1653"/>
         <source>Show Emergency Frequencies</source>
         <translation>Mostrar frecuencias de emergencia</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1649"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1658"/>
         <source>Show IBP Frequencies</source>
         <translation>Mostrar frecuencias IBP</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1654"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1663"/>
         <source>Show Guide</source>
         <translation>Mostrar guía</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1656"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1665"/>
         <source>Off</source>
         <translation>Desactivado</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1673"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1682"/>
         <source>No Guide</source>
         <translation>Sin guía</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1695"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1704"/>
         <source>Edit Guide</source>
         <translation type="unfinished">Editar guía</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1793"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1802"/>
         <source>SOS</source>
         <translation>SOS</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1817"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1826"/>
         <source>IBP</source>
         <translation>IBP</translation>
     </message>
@@ -2881,25 +2881,25 @@
 <context>
     <name>ClubLogUploader</name>
     <message>
-        <location filename="../service/clublog/ClubLog.cpp" line="312"/>
+        <location filename="../service/clublog/ClubLog.cpp" line="318"/>
         <source>Club Log denied access for callsign %1. Automatic QSO uploads have been turned off.&lt;br&gt;&lt;br&gt;Open Settings and check your Club Log email, password and callsign. Use an application password generated on the Club Log website. After correcting the settings, turn on Immediately Upload again.&lt;br&gt;&lt;br&gt;Club Log response: %2</source>
         <translation type="unfinished">Club Log ha denegado el acceso para el indicativo %1. Se ha desactivado la subida automática de QSO.&lt;br&gt;&lt;br&gt;Abra Configuración y compruebe su correo electrónico, contraseña e indicativo de Club Log. Utilice una contraseña de aplicación generada en el sitio web de Club Log. Tras corregir la configuración, vuelva a activar Subir inmediatamente.&lt;br&gt;&lt;br&gt;Respuesta de Club Log: %2</translation>
     </message>
     <message>
-        <location filename="../service/clublog/ClubLog.cpp" line="324"/>
+        <location filename="../service/clublog/ClubLog.cpp" line="330"/>
         <source>Clublog Operation for Callsign %1 failed.&lt;br&gt;%2</source>
         <translation>La Operación de Clublog para el indicativo %1 ha fallado.&lt;br&gt;%2</translation>
     </message>
     <message>
-        <location filename="../service/clublog/ClubLog.cpp" line="400"/>
-        <location filename="../service/clublog/ClubLog.cpp" line="407"/>
-        <location filename="../service/clublog/ClubLog.cpp" line="439"/>
+        <location filename="../service/clublog/ClubLog.cpp" line="406"/>
+        <location filename="../service/clublog/ClubLog.cpp" line="413"/>
+        <location filename="../service/clublog/ClubLog.cpp" line="445"/>
         <source>Cannot update Club Log upload status for QSO %1</source>
         <translation type="unfinished">No se puede actualizar el estado de subida a Club Log del QSO %1</translation>
     </message>
     <message>
-        <location filename="../service/clublog/ClubLog.cpp" line="488"/>
-        <location filename="../service/clublog/ClubLog.cpp" line="496"/>
+        <location filename="../service/clublog/ClubLog.cpp" line="494"/>
+        <location filename="../service/clublog/ClubLog.cpp" line="502"/>
         <source>Cannot read the original QSO for Club Log update</source>
         <translation type="unfinished">No se puede leer el QSO original para actualizarlo en Club Log</translation>
     </message>
@@ -5315,72 +5315,72 @@
 <context>
     <name>Data</name>
     <message>
-        <location filename="../data/Data.cpp" line="912"/>
+        <location filename="../data/Data.cpp" line="929"/>
         <source>New Entity</source>
         <translation>Nueva Entidad</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="914"/>
+        <location filename="../data/Data.cpp" line="931"/>
         <source>New Band</source>
         <translation>Nueva Banda</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="916"/>
+        <location filename="../data/Data.cpp" line="933"/>
         <source>New Mode</source>
         <translation>Nuevo Modo</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="918"/>
+        <location filename="../data/Data.cpp" line="935"/>
         <source>New Band&amp;Mode</source>
         <translation>Nueva Banda y Modo</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="920"/>
+        <location filename="../data/Data.cpp" line="937"/>
         <source>New Slot</source>
         <translation>Nuevo Slot</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="922"/>
+        <location filename="../data/Data.cpp" line="939"/>
         <source>Confirmed</source>
         <translation>Confirmado</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="924"/>
+        <location filename="../data/Data.cpp" line="941"/>
         <source>Worked</source>
         <translation>Trabajado</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="935"/>
+        <location filename="../data/Data.cpp" line="952"/>
         <source>New for Satellite DXCC</source>
         <translation>Nuevo para DXCC por satélite</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="937"/>
+        <location filename="../data/Data.cpp" line="954"/>
         <source>Satellite DXCC: Worked</source>
         <translation>DXCC por satélite: Trabajadas</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="939"/>
+        <location filename="../data/Data.cpp" line="956"/>
         <source>Satellite DXCC: Confirmed</source>
         <translation>DXCC por satélite: Confirmadas</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="962"/>
+        <location filename="../data/Data.cpp" line="979"/>
         <source>Hz</source>
         <translation>Hz</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="969"/>
+        <location filename="../data/Data.cpp" line="986"/>
         <source>kHz</source>
         <translation>kHz</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="976"/>
+        <location filename="../data/Data.cpp" line="993"/>
         <source>GHz</source>
         <translation>GHz</translation>
     </message>
     <message>
-        <location filename="../data/Data.cpp" line="981"/>
+        <location filename="../data/Data.cpp" line="998"/>
         <source>MHz</source>
         <translation>MHz</translation>
     </message>
@@ -7566,47 +7566,47 @@ Ejemplo: %3</translation>
 <context>
     <name>EQSLQSLDownloader</name>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="492"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="498"/>
         <source>QSL download canceled</source>
         <translation>Descarga de QSL cancelada</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="515"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="521"/>
         <source>Incorrect Password or QTHProfile Id</source>
         <translation>Contraseña o PerfilQTH Id incorrectos</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="534"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="540"/>
         <source>ADIF file not found in eQSL response</source>
         <translation>No se encontró el archivo ADIF en la respuesta de eQSL</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="550"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="556"/>
         <source>Incorrect Username or password</source>
         <translation>Nombre de usuario o contraseña incorrectos</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="586"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="592"/>
         <source>Unknown Error</source>
         <translation>Error Desconocido</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="606"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="612"/>
         <source>eQSL returned an invalid or incomplete ADIF response</source>
         <translation>eQSL devolvió una respuesta ADIF no válida o incompleta</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="620"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="626"/>
         <source>Cannot open temporary file: %1</source>
         <translation>No se puede abrir el archivo temporal: %1</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="629"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="635"/>
         <source>Cannot save eQSL response to temporary file: %1</source>
         <translation>No se puede guardar la respuesta de eQSL en el archivo temporal: %1</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="681"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="687"/>
         <source>Cannot save the image to file</source>
         <translation>No se puede guardar la imagen en el archivo</translation>
     </message>
@@ -7614,43 +7614,43 @@ Ejemplo: %3</translation>
 <context>
     <name>EQSLUploader</name>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="193"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="199"/>
         <source>eQSL username or password is missing</source>
         <translation type="unfinished">Falta el nombre de usuario o la contraseña de eQSL</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="277"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="283"/>
         <source>eQSL request failed (HTTP %1): %2</source>
         <translation type="unfinished">Error en la solicitud a eQSL (HTTP %1): %2</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="284"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="290"/>
         <source>%1 (%2 UTC)</source>
         <translation type="unfinished">%1 (%2 UTC)</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="289"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="295"/>
         <source>Unknown reply from eQSL</source>
         <translation type="unfinished">Respuesta desconocida de eQSL</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="290"/>
-        <location filename="../service/eqsl/Eqsl.cpp" line="297"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="296"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="303"/>
         <source>%1: %2</source>
         <translation type="unfinished">%1: %2</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="295"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="301"/>
         <source>eQSL did not accept the QSO</source>
         <translation type="unfinished">eQSL no ha aceptado el QSO</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="329"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="335"/>
         <source>Some QSOs were rejected by eQSL</source>
         <translation type="unfinished">eQSL ha rechazado algunos QSO</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="340"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="346"/>
         <source>eQSL: %1 added, %2 already present, %3 rejected, %4 not processed.</source>
         <translation type="unfinished">eQSL: %1 añadidos, %2 ya existentes, %3 rechazados, %4 sin procesar.</translation>
     </message>
@@ -10250,175 +10250,175 @@ Submodo: %2</translation>
 <context>
     <name>LogbookWidget</name>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="279"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1017"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1037"/>
+        <location filename="../ui/LogbookWidget.ui" line="276"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1015"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1035"/>
         <source>Delete</source>
         <translation>Eliminar</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="282"/>
+        <location filename="../ui/LogbookWidget.ui" line="279"/>
         <source>Logbook - Delete QSO</source>
         <translation>Libro de guardia - Eliminar QSO</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="318"/>
+        <location filename="../ui/LogbookWidget.ui" line="315"/>
         <source>Update from Callbook</source>
         <translation>Actualizar desde el callbook</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="353"/>
+        <location filename="../ui/LogbookWidget.ui" line="350"/>
         <source>Logbook - Edit Value</source>
         <translation>Libro de guardia - Editar Valor</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="377"/>
+        <location filename="../ui/LogbookWidget.ui" line="374"/>
         <source>Send DX Spot</source>
         <translatorcomment>Envía un Spot de DX</translatorcomment>
         <translation>Enviar anuncio DX</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="380"/>
+        <location filename="../ui/LogbookWidget.ui" line="377"/>
         <source>Logbook - Send DX Spot</source>
         <translation>Libro de guardia - Enviar anuncio DX</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="297"/>
+        <location filename="../ui/LogbookWidget.ui" line="294"/>
         <source>Upload to Clublog</source>
         <translation>Subir a Clublog</translation>
     </message>
     <message>
         <location filename="../ui/LogbookWidget.ui" line="194"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1511"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1557"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1509"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1555"/>
         <source>Filter parameters</source>
         <translation>Parámetros del filtro</translation>
     </message>
     <message>
+        <location filename="../ui/LogbookWidget.ui" line="303"/>
         <location filename="../ui/LogbookWidget.ui" line="306"/>
-        <location filename="../ui/LogbookWidget.ui" line="309"/>
         <source>Lookup on Web</source>
         <translation>Buscar en la Web</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="321"/>
+        <location filename="../ui/LogbookWidget.ui" line="318"/>
         <source>Add Missing Info</source>
         <translation>Agregar la información que falta</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="326"/>
+        <location filename="../ui/LogbookWidget.ui" line="323"/>
         <source>Mark QSL RCVD</source>
         <translation>Marcar QSL como recibida</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="331"/>
+        <location filename="../ui/LogbookWidget.ui" line="328"/>
         <source>Mark QSL Sent</source>
         <translation>Marcar QSL enviada</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="336"/>
+        <location filename="../ui/LogbookWidget.ui" line="333"/>
         <source>Mark QSL Requested</source>
         <translation>Marcar QSL solicitada</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="345"/>
+        <location filename="../ui/LogbookWidget.ui" line="342"/>
         <source>Filter Callsign</source>
         <translation>Filtrar Indicativo</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="350"/>
+        <location filename="../ui/LogbookWidget.ui" line="347"/>
         <source>Edit Value</source>
         <translation>Editar Valor</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="358"/>
+        <location filename="../ui/LogbookWidget.ui" line="355"/>
         <source>Column Visibility </source>
         <translation>Visibilidad de columnas</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="361"/>
+        <location filename="../ui/LogbookWidget.ui" line="358"/>
         <source>Which columns should be displayed</source>
         <translation>Qué columnas deben mostrarse</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="369"/>
+        <location filename="../ui/LogbookWidget.ui" line="366"/>
         <source>Export Selected</source>
         <translation>Exportar Seleccionados</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="372"/>
+        <location filename="../ui/LogbookWidget.ui" line="369"/>
         <source>Export selected QSOs</source>
         <translation>Exportar los QSOs seleccionados</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="388"/>
-        <location filename="../ui/LogbookWidget.cpp" line="681"/>
+        <location filename="../ui/LogbookWidget.ui" line="385"/>
+        <location filename="../ui/LogbookWidget.cpp" line="679"/>
         <source>Callsign</source>
         <translation>Indicativo</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="396"/>
-        <location filename="../ui/LogbookWidget.cpp" line="692"/>
+        <location filename="../ui/LogbookWidget.ui" line="393"/>
+        <location filename="../ui/LogbookWidget.cpp" line="690"/>
         <source>Gridsquare</source>
         <translation>Locator</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="404"/>
-        <location filename="../ui/LogbookWidget.cpp" line="700"/>
+        <location filename="../ui/LogbookWidget.ui" line="401"/>
+        <location filename="../ui/LogbookWidget.cpp" line="698"/>
         <source>POTA</source>
         <translation>POTA</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="412"/>
-        <location filename="../ui/LogbookWidget.cpp" line="708"/>
+        <location filename="../ui/LogbookWidget.ui" line="409"/>
+        <location filename="../ui/LogbookWidget.cpp" line="706"/>
         <source>SOTA</source>
         <translation>SOTA</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="420"/>
-        <location filename="../ui/LogbookWidget.cpp" line="716"/>
+        <location filename="../ui/LogbookWidget.ui" line="417"/>
+        <location filename="../ui/LogbookWidget.cpp" line="714"/>
         <source>WWFF</source>
         <translation>WWFF</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="428"/>
-        <location filename="../ui/LogbookWidget.cpp" line="724"/>
+        <location filename="../ui/LogbookWidget.ui" line="425"/>
+        <location filename="../ui/LogbookWidget.cpp" line="722"/>
         <source>SIG</source>
         <translation>SIG</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.ui" line="436"/>
-        <location filename="../ui/LogbookWidget.cpp" line="732"/>
+        <location filename="../ui/LogbookWidget.ui" line="433"/>
+        <location filename="../ui/LogbookWidget.cpp" line="730"/>
         <source>IOTA</source>
         <translation>IOTA</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1017"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1015"/>
         <source>Delete the selected contacts?</source>
         <translation>¿Eliminar los contactos seleccionados?</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1038"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1036"/>
         <source>Clublog&apos;s &lt;b&gt;Immediately Send&lt;/b&gt; supports only one-by-one deletion&lt;br&gt;&lt;br&gt;Do you want to continue despite the fact&lt;br&gt;that the DELETE operation will not be sent to Clublog?</source>
         <translation>La opción &lt;b&gt;Enviar inmediatamente&lt;/b&gt; de ClubLog solo permite eliminar contactos de uno en uno.&lt;br&gt;&lt;br&gt;¿Desea continuar aunque la eliminación&lt;br&gt;no se envíe a ClubLog?</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1056"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1054"/>
         <source>Deleting QSOs</source>
         <translation>Borrando QSOs</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1138"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1136"/>
         <source>Update</source>
         <translation>Actualizar</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1139"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1137"/>
         <source>By updating, all selected rows will be affected.&lt;br&gt;The value currently edited in the column will be applied to all selected rows.&lt;br&gt;&lt;br&gt;Do you want to edit them?</source>
         <translation>Al actualizar, todas las filas seleccionadas se verán afectadas.&lt;br&gt;El valor actualmente editado en la columna se aplicará a todas las filas seleccionadas.&lt;br&gt;&lt;br&gt;¿Desea editarlas?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/LogbookWidget.cpp" line="1189"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1187"/>
         <source>Count: %n</source>
         <translation>
             <numerusform>QSO: %n</numerusform>
@@ -10426,92 +10426,92 @@ Submodo: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1304"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1302"/>
         <source>Downloading eQSL Image</source>
         <translation>Descargando imagen de eQSL</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="415"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1057"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1304"/>
+        <location filename="../ui/LogbookWidget.cpp" line="413"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1055"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1302"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="303"/>
+        <location filename="../ui/LogbookWidget.cpp" line="301"/>
         <source>All Bands</source>
         <translation>Todas las bandas</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="311"/>
+        <location filename="../ui/LogbookWidget.cpp" line="309"/>
         <source>All Modes</source>
         <translation>Todos los modos</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="321"/>
+        <location filename="../ui/LogbookWidget.cpp" line="319"/>
         <source>All Countries</source>
         <translation>Todos los países</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="332"/>
+        <location filename="../ui/LogbookWidget.cpp" line="330"/>
         <source>No User Filter</source>
         <translation>Sin filtro de usuario</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="410"/>
+        <location filename="../ui/LogbookWidget.cpp" line="408"/>
         <source>QLog Warning</source>
         <translation>Alerta de QLog</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="410"/>
+        <location filename="../ui/LogbookWidget.cpp" line="408"/>
         <source>Each batch supports up to 100 QSOs.</source>
         <translation>Cada lote admite hasta 100 QSO.</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="414"/>
-        <location filename="../ui/LogbookWidget.cpp" line="418"/>
+        <location filename="../ui/LogbookWidget.cpp" line="412"/>
+        <location filename="../ui/LogbookWidget.cpp" line="416"/>
         <source>QSOs Update Progress</source>
         <translation>Actualización de QSOs Progreso</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="665"/>
-        <location filename="../ui/LogbookWidget.cpp" line="673"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1323"/>
+        <location filename="../ui/LogbookWidget.cpp" line="663"/>
+        <location filename="../ui/LogbookWidget.cpp" line="671"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1321"/>
         <source>QLog Error</source>
         <translation>Error de QLog</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="665"/>
+        <location filename="../ui/LogbookWidget.cpp" line="663"/>
         <source>Callbook login failed</source>
         <translation>Error al iniciar sesión en el callbook</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="673"/>
+        <location filename="../ui/LogbookWidget.cpp" line="671"/>
         <source>Callbook error: </source>
         <translation>Error del callbook: </translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="920"/>
+        <location filename="../ui/LogbookWidget.cpp" line="918"/>
         <source>All Clubs</source>
         <translation>Todos los clubes</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1061"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1059"/>
         <source>Delete QSOs Progress</source>
         <translation>Progreso de eliminación de QSO</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1305"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1303"/>
         <source>eQSL Image Download</source>
         <translation>Descarga de imagen eQSL</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1323"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1321"/>
         <source>eQSL Download Image failed: </source>
         <translation>La descarga de imagen de eQSL ha fallado: </translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1557"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1555"/>
         <source>Filter parameters (temporary values)</source>
         <translation>Parámetros del filtro (valores temporales)</translation>
     </message>
@@ -11026,7 +11026,7 @@ Submodo: %2</translation>
     </message>
     <message>
         <location filename="../ui/MainWindow.ui" line="129"/>
-        <location filename="../ui/MainWindow.cpp" line="2170"/>
+        <location filename="../ui/MainWindow.cpp" line="2179"/>
         <source>Contest</source>
         <translation>Concurso</translation>
     </message>
@@ -11067,8 +11067,8 @@ Submodo: %2</translation>
     </message>
     <message>
         <location filename="../ui/MainWindow.ui" line="230"/>
-        <location filename="../ui/MainWindow.cpp" line="231"/>
-        <location filename="../ui/MainWindow.cpp" line="2816"/>
+        <location filename="../ui/MainWindow.cpp" line="235"/>
+        <location filename="../ui/MainWindow.cpp" line="2825"/>
         <source>Check: %p%</source>
         <translation type="unfinished">Comprobación: %p%</translation>
     </message>
@@ -11313,179 +11313,179 @@ Submodo: %2</translation>
         <translation>Exportar Cabrillo</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="112"/>
+        <location filename="../ui/MainWindow.cpp" line="116"/>
         <source>Color Theme</source>
         <translation>Tema de color</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="135"/>
+        <location filename="../ui/MainWindow.cpp" line="139"/>
         <source>Not enabled for non-Fusion style</source>
         <translation>No habilitado para estilos que no sean Fusion</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="213"/>
+        <location filename="../ui/MainWindow.cpp" line="217"/>
         <source>Press to tune the alert</source>
         <translation>Presione para sintonizar la alerta</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="231"/>
-        <location filename="../ui/MainWindow.cpp" line="2823"/>
+        <location filename="../ui/MainWindow.cpp" line="235"/>
+        <location filename="../ui/MainWindow.cpp" line="2832"/>
         <source>Check finished</source>
         <translation type="unfinished">Comprobación finalizada</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="231"/>
-        <location filename="../ui/MainWindow.cpp" line="2822"/>
+        <location filename="../ui/MainWindow.cpp" line="235"/>
+        <location filename="../ui/MainWindow.cpp" line="2831"/>
         <source>Check failed</source>
         <translation type="unfinished">Error en la comprobación</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="231"/>
-        <location filename="../ui/MainWindow.cpp" line="2823"/>
+        <location filename="../ui/MainWindow.cpp" line="235"/>
+        <location filename="../ui/MainWindow.cpp" line="2832"/>
         <source>Check stopped</source>
         <translation type="unfinished">Comprobación detenida</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="424"/>
+        <location filename="../ui/MainWindow.cpp" line="432"/>
         <source>FLDigi</source>
         <translation>FLDigi</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="425"/>
+        <location filename="../ui/MainWindow.cpp" line="433"/>
         <source>FLDigi test message received.</source>
         <translation>Mensaje de prueba de FLDigi recibido.</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="433"/>
+        <location filename="../ui/MainWindow.cpp" line="441"/>
         <source>Startup ADI</source>
         <translation>ADI de inicio</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="624"/>
+        <location filename="../ui/MainWindow.cpp" line="633"/>
         <source>Clublog Immediately Upload Error</source>
         <translation>Error de carga inmediata de Clublog</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="866"/>
-        <location filename="../ui/MainWindow.cpp" line="879"/>
-        <location filename="../ui/MainWindow.cpp" line="889"/>
+        <location filename="../ui/MainWindow.cpp" line="875"/>
+        <location filename="../ui/MainWindow.cpp" line="888"/>
+        <location filename="../ui/MainWindow.cpp" line="898"/>
         <source>&lt;b&gt;Error Detail:&lt;/b&gt; </source>
         <translation>&lt;b&gt;Detalle del Error:&lt;/b&gt; </translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="913"/>
+        <location filename="../ui/MainWindow.cpp" line="922"/>
         <source>op: </source>
         <translation>Op: </translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1096"/>
+        <location filename="../ui/MainWindow.cpp" line="1105"/>
         <source>A New Version</source>
         <translation>Una nueva versión</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1097"/>
+        <location filename="../ui/MainWindow.cpp" line="1106"/>
         <source>A new version %1 is available.</source>
         <translation>Una nueva versión %1 está disponible.</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1101"/>
+        <location filename="../ui/MainWindow.cpp" line="1110"/>
         <source>Remind Me Later</source>
         <translation>Recordármelo más tarde</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1102"/>
+        <location filename="../ui/MainWindow.cpp" line="1111"/>
         <source>Download</source>
         <translation>Descargar</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1364"/>
-        <location filename="../ui/MainWindow.cpp" line="1412"/>
+        <location filename="../ui/MainWindow.cpp" line="1373"/>
+        <location filename="../ui/MainWindow.cpp" line="1421"/>
         <source>QLog Warning</source>
         <translation>Alerta de QLog</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1365"/>
+        <location filename="../ui/MainWindow.cpp" line="1374"/>
         <source>LoTW is not configured properly.&lt;p&gt;Please, use &lt;b&gt;Settings&lt;/b&gt; dialog to configure it.&lt;/p&gt;</source>
         <translation>LoTW no está configurado correctamente.&lt;p&gt;Use el diálogo &lt;b&gt;Configuración&lt;/b&gt; para configurarlo.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1386"/>
-        <location filename="../ui/MainWindow.cpp" line="1464"/>
+        <location filename="../ui/MainWindow.cpp" line="1395"/>
+        <location filename="../ui/MainWindow.cpp" line="1473"/>
         <source>QLog Error</source>
         <translation>Error de QLog</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1387"/>
+        <location filename="../ui/MainWindow.cpp" line="1396"/>
         <source>Cannot load local DXCC entities from the logbook: </source>
         <translation>No se pueden cargar las entidades DXCC locales desde el libro de guardia: </translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1401"/>
+        <location filename="../ui/MainWindow.cpp" line="1410"/>
         <source>Unknown DXCC Entity</source>
         <translation>Entidad DXCC desconocida</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1413"/>
+        <location filename="../ui/MainWindow.cpp" line="1422"/>
         <source>Cannot determine a local DXCC entity from logbook contacts.</source>
         <translation>No se puede determinar una entidad DXCC local a partir de los contactos del libro de guardia.</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1419"/>
+        <location filename="../ui/MainWindow.cpp" line="1428"/>
         <source>LoTW DXCC Credits</source>
         <translation>Créditos DXCC de LoTW</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1420"/>
+        <location filename="../ui/MainWindow.cpp" line="1429"/>
         <source>Select the local DXCC entity for which LoTW DXCC credits will be downloaded:</source>
         <translation>Seleccione la entidad DXCC local para la que se descargarán los créditos DXCC de LoTW:</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1431"/>
+        <location filename="../ui/MainWindow.cpp" line="1440"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1432"/>
+        <location filename="../ui/MainWindow.cpp" line="1441"/>
         <source>LoTW DXCC Credit Download</source>
         <translation>Descarga de créditos DXCC de LoTW</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1436"/>
+        <location filename="../ui/MainWindow.cpp" line="1445"/>
         <source>Downloading LoTW DXCC credits</source>
         <translation>Descargando créditos DXCC de LoTW</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1444"/>
+        <location filename="../ui/MainWindow.cpp" line="1453"/>
         <source>Processing LoTW DXCC credits</source>
         <translation>Procesando créditos DXCC de LoTW</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1456"/>
+        <location filename="../ui/MainWindow.cpp" line="1465"/>
         <source>LoTW DXCC Credit Import Summary</source>
         <translation>Resumen de importación de créditos DXCC de LoTW</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1464"/>
+        <location filename="../ui/MainWindow.cpp" line="1473"/>
         <source>LoTW DXCC credit import failed: </source>
         <translation>Error al importar créditos DXCC de LoTW: </translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1508"/>
-        <location filename="../ui/MainWindow.cpp" line="1523"/>
-        <location filename="../ui/MainWindow.cpp" line="1531"/>
-        <location filename="../ui/MainWindow.cpp" line="1536"/>
-        <location filename="../ui/MainWindow.cpp" line="1553"/>
-        <location filename="../ui/MainWindow.cpp" line="1568"/>
-        <location filename="../ui/MainWindow.cpp" line="1579"/>
-        <location filename="../ui/MainWindow.cpp" line="1597"/>
-        <location filename="../ui/MainWindow.cpp" line="1609"/>
-        <location filename="../ui/MainWindow.cpp" line="1615"/>
-        <location filename="../ui/MainWindow.cpp" line="1620"/>
+        <location filename="../ui/MainWindow.cpp" line="1517"/>
+        <location filename="../ui/MainWindow.cpp" line="1532"/>
+        <location filename="../ui/MainWindow.cpp" line="1540"/>
+        <location filename="../ui/MainWindow.cpp" line="1545"/>
+        <location filename="../ui/MainWindow.cpp" line="1562"/>
+        <location filename="../ui/MainWindow.cpp" line="1577"/>
+        <location filename="../ui/MainWindow.cpp" line="1588"/>
+        <location filename="../ui/MainWindow.cpp" line="1606"/>
+        <location filename="../ui/MainWindow.cpp" line="1618"/>
+        <location filename="../ui/MainWindow.cpp" line="1624"/>
+        <location filename="../ui/MainWindow.cpp" line="1629"/>
         <source>Pack Data &amp; Settings</source>
         <translation>Empaquetar datos y configuración</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1509"/>
+        <location filename="../ui/MainWindow.cpp" line="1518"/>
         <source>Data and settings cannot be packed because an import is unfinished.
 
 Restart QLog and complete password recovery or choose &quot;Stop Password Recovery&quot;.</source>
@@ -11494,40 +11494,40 @@ Restart QLog and complete password recovery or choose &quot;Stop Password Recove
 Reinicie QLog y complete la recuperación de contraseñas o elija &quot;Detener la recuperación de contraseñas&quot;.</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1524"/>
+        <location filename="../ui/MainWindow.cpp" line="1533"/>
         <source>Failed to encrypt credentials.</source>
         <translation>No se pudo cifrar las credenciales.</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1533"/>
-        <location filename="../ui/MainWindow.cpp" line="1538"/>
+        <location filename="../ui/MainWindow.cpp" line="1542"/>
+        <location filename="../ui/MainWindow.cpp" line="1547"/>
         <source>Database files (*.dbe);;All files (*)</source>
         <translation>Archivos de base de datos (*.dbe);;Todos los archivos (*)</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1554"/>
+        <location filename="../ui/MainWindow.cpp" line="1563"/>
         <source>The file %1 already exists. Replace it?</source>
         <translation>El archivo %1 ya existe. ¿Desea sustituirlo?</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1569"/>
+        <location filename="../ui/MainWindow.cpp" line="1578"/>
         <source>Cannot pack into %1 because it is the open logbook database. Choose another file.</source>
         <translation>No se puede comprimir en %1 porque es la base de datos del libro de guardia que está abierta. Elija otro archivo.</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1580"/>
+        <location filename="../ui/MainWindow.cpp" line="1589"/>
         <source>Cannot create a temporary database file for packing in %1:
 %2</source>
         <translation>No se puede crear un archivo temporal de base de datos para la compresión en %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1602"/>
+        <location filename="../ui/MainWindow.cpp" line="1611"/>
         <source>Compressing database...</source>
         <translation>Comprimiendo base de datos…</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1610"/>
+        <location filename="../ui/MainWindow.cpp" line="1619"/>
         <source>Database successfully dumped to
 %1
 Some credentials could not be removed.</source>
@@ -11536,21 +11536,21 @@ Some credentials could not be removed.</source>
 No se pudieron eliminar algunas credenciales.</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1616"/>
+        <location filename="../ui/MainWindow.cpp" line="1625"/>
         <source>Database successfully dumped to
 %1</source>
         <translation>Base de datos exportada con éxito a
 %1</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1630"/>
-        <location filename="../ui/MainWindow.cpp" line="1680"/>
-        <location filename="../ui/MainWindow.cpp" line="1708"/>
+        <location filename="../ui/MainWindow.cpp" line="1639"/>
+        <location filename="../ui/MainWindow.cpp" line="1689"/>
+        <location filename="../ui/MainWindow.cpp" line="1717"/>
         <source>Unpack Data &amp; Settings</source>
         <translation>Desempaquetar datos y configuración</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1631"/>
+        <location filename="../ui/MainWindow.cpp" line="1640"/>
         <source>Data and settings cannot be unpacked because an import is unfinished.
 
 Restart QLog and complete password recovery or choose &quot;Stop Password Recovery&quot;.</source>
@@ -11559,49 +11559,49 @@ Restart QLog and complete password recovery or choose &quot;Stop Password Recove
 Reinicie QLog y complete la recuperación de contraseñas o elija &quot;Detener la recuperación de contraseñas&quot;.</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1709"/>
+        <location filename="../ui/MainWindow.cpp" line="1718"/>
         <source>QLog could not be restarted. The prepared import was cancelled.</source>
         <translation>No se pudo reiniciar QLog. Se canceló la importación preparada.</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1710"/>
+        <location filename="../ui/MainWindow.cpp" line="1719"/>
         <source>QLog could not be restarted.
 %1</source>
         <translation>No se pudo reiniciar QLog.
 %1</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="1858"/>
+        <location filename="../ui/MainWindow.cpp" line="1867"/>
         <source>Classic</source>
         <translation>Clásico</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2095"/>
+        <location filename="../ui/MainWindow.cpp" line="2104"/>
         <source>Accept any received exchange. %1 is updated only when the received exchange is valid for this field.</source>
         <translation>Aceptar cualquier exchange recibido. %1 solo se actualiza si el exchange recibido es válido para este campo.</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2117"/>
+        <location filename="../ui/MainWindow.cpp" line="2126"/>
         <source>Standard Linking</source>
         <translation>Vinculación estándar</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2133"/>
+        <location filename="../ui/MainWindow.cpp" line="2142"/>
         <source>Flexible Linking</source>
         <translation>Vinculación flexible</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2171"/>
+        <location filename="../ui/MainWindow.cpp" line="2180"/>
         <source>Do you want to remove the Contest filter %1?</source>
         <translation>¿Desea eliminar el filtro Concurso %1?</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2202"/>
+        <location filename="../ui/MainWindow.cpp" line="2211"/>
         <source>Contest: </source>
         <translation>Concurso: </translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2481"/>
+        <location filename="../ui/MainWindow.cpp" line="2490"/>
         <source>Backup could not be completed. Check Settings → Backup.
 
 %1</source>
@@ -11610,17 +11610,17 @@ Reinicie QLog y complete la recuperación de contraseñas o elija &quot;Detener 
 %1</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2603"/>
+        <location filename="../ui/MainWindow.cpp" line="2612"/>
         <source>&lt;h1&gt;QLog %1&lt;/h1&gt;&lt;p&gt;&amp;copy; 2019 Thomas Gatzweiler DL2IC&lt;br/&gt;&amp;copy; 2021-2026 Ladislav Foldyna OK1MLG&lt;br/&gt;&amp;copy; 2025-2026 Michael Morgan AA5SH&lt;br/&gt;&amp;copy; 2025-2026 Kyle Boyle VE9KZ&lt;/p&gt;&lt;p&gt;Based on Qt %2&lt;br/&gt;%3&lt;br/&gt;%4&lt;br/&gt;%5&lt;/p&gt;&lt;p&gt;Icon by &lt;a href=&apos;http://www.iconshock.com&apos;&gt;Icon Shock&lt;/a&gt;&lt;br /&gt;Satellite images by &lt;a href=&apos;http://www.nasa.gov&apos;&gt;NASA&lt;/a&gt;&lt;br /&gt;ZoneDetect by &lt;a href=&apos;https://github.com/BertoldVdb/ZoneDetect&apos;&gt;Bertold Van den Bergh&lt;/a&gt;&lt;br /&gt;TimeZone Database by &lt;a href=&apos;https://github.com/evansiroky/timezone-boundary-builder&apos;&gt;Evan Siroky&lt;/a&gt;</source>
         <translation>&lt;h1&gt;QLog %1&lt;/h1&gt;&lt;p&gt;&amp;copy; 2019 Thomas Gatzweiler DL2IC&lt;br/&gt;&amp;copy; 2021-2026 Ladislav Foldyna OK1MLG&lt;br/&gt;&amp;copy; 2025-2026 Michael Morgan AA5SH&lt;br/&gt;&amp;copy; 2025-2026 Kyle Boyle VE9KZ&lt;/p&gt;&lt;p&gt;Basado en Qt %2&lt;br/&gt;%3&lt;br/&gt;%4&lt;br/&gt;%5&lt;/p&gt;&lt;p&gt;Iconos por &lt;a href=&apos;http://www.iconshock.com&apos;&gt;Icon Shock&lt;/a&gt;&lt;br /&gt;Imágenes satelitales por &lt;a href=&apos;http://www.nasa.gov&apos;&gt;NASA&lt;/a&gt;&lt;br /&gt;Detección de zonas por &lt;a href=&apos;https://github.com/BertoldVdb/ZoneDetect&apos;&gt;Bertold Van den Bergh&lt;/a&gt;&lt;br /&gt;Base de datos de zonas horarias por &lt;a href=&apos;https://github.com/evansiroky/timezone-boundary-builder&apos;&gt;Evan Siroky&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2634"/>
+        <location filename="../ui/MainWindow.cpp" line="2643"/>
         <source>About</source>
         <translation>Acerca de</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="2685"/>
+        <location filename="../ui/MainWindow.cpp" line="2694"/>
         <source>N/A</source>
         <translation>S/D</translation>
     </message>
@@ -11628,72 +11628,77 @@ Reinicie QLog y complete la recuperación de contraseñas o elija &quot;Detener 
 <context>
     <name>MapPageController</name>
     <message>
-        <location filename="../ui/MapPageController.cpp" line="514"/>
+        <location filename="../ui/MapPageController.cpp" line="470"/>
         <source>Aurora</source>
         <translation>Aurora</translation>
     </message>
     <message>
-        <location filename="../ui/MapPageController.cpp" line="516"/>
+        <location filename="../ui/MapPageController.cpp" line="472"/>
         <source>Beam</source>
         <translation>Haz Antena</translation>
     </message>
     <message>
-        <location filename="../ui/MapPageController.cpp" line="518"/>
+        <location filename="../ui/MapPageController.cpp" line="474"/>
         <source>Chat</source>
         <translation>Chat</translation>
     </message>
     <message>
-        <location filename="../ui/MapPageController.cpp" line="520"/>
+        <location filename="../ui/MapPageController.cpp" line="476"/>
         <source>Grid</source>
         <translation>Locator</translation>
     </message>
     <message>
-        <location filename="../ui/MapPageController.cpp" line="522"/>
+        <location filename="../ui/MapPageController.cpp" line="478"/>
+        <source>Grid Status</source>
+        <translation type="unfinished">Estado de los locators</translation>
+    </message>
+    <message>
+        <location filename="../ui/MapPageController.cpp" line="480"/>
         <source>Gray-Line</source>
         <translation>Línea Gris</translation>
     </message>
     <message>
-        <location filename="../ui/MapPageController.cpp" line="524"/>
+        <location filename="../ui/MapPageController.cpp" line="482"/>
         <source>Heard Me</source>
         <translation>Me escucharon</translation>
     </message>
     <message>
-        <location filename="../ui/MapPageController.cpp" line="526"/>
+        <location filename="../ui/MapPageController.cpp" line="484"/>
         <source>IBP</source>
         <translation>IBP</translation>
     </message>
     <message>
-        <location filename="../ui/MapPageController.cpp" line="528"/>
+        <location filename="../ui/MapPageController.cpp" line="486"/>
         <source>MUF</source>
         <translation>MUF</translation>
     </message>
     <message>
-        <location filename="../ui/MapPageController.cpp" line="530"/>
+        <location filename="../ui/MapPageController.cpp" line="488"/>
         <source>WSJTX - CQ</source>
         <translation>WSJTX - CQ</translation>
     </message>
     <message>
-        <location filename="../ui/MapPageController.cpp" line="532"/>
+        <location filename="../ui/MapPageController.cpp" line="490"/>
         <source>Path</source>
         <translation>Rutas</translation>
     </message>
     <message>
-        <location filename="../ui/MapPageController.cpp" line="648"/>
+        <location filename="../ui/MapPageController.cpp" line="605"/>
         <source>Target Antenna Here</source>
         <translation>Orientar aquí</translation>
     </message>
     <message>
-        <location filename="../ui/MapPageController.cpp" line="649"/>
+        <location filename="../ui/MapPageController.cpp" line="606"/>
         <source>QSO Short Path</source>
         <translation>QSO Trayecto corto</translation>
     </message>
     <message>
-        <location filename="../ui/MapPageController.cpp" line="650"/>
+        <location filename="../ui/MapPageController.cpp" line="607"/>
         <source>QSO Long Path</source>
         <translation>QSO Trayecto largo</translation>
     </message>
     <message>
-        <location filename="../ui/MapPageController.cpp" line="651"/>
+        <location filename="../ui/MapPageController.cpp" line="608"/>
         <source>Stop Antenna</source>
         <translation>Detener antena</translation>
     </message>
@@ -12457,9 +12462,9 @@ Puede dejar los campos vacíos y configurarlos más tarde en Configuración.</tr
         <location filename="../core/MembershipQE.cpp" line="346"/>
         <location filename="../ui/ExportDialog.cpp" line="214"/>
         <location filename="../ui/ImportDialog.cpp" line="344"/>
-        <location filename="../ui/MainWindow.cpp" line="864"/>
-        <location filename="../ui/MainWindow.cpp" line="877"/>
-        <location filename="../ui/MainWindow.cpp" line="887"/>
+        <location filename="../ui/MainWindow.cpp" line="873"/>
+        <location filename="../ui/MainWindow.cpp" line="886"/>
+        <location filename="../ui/MainWindow.cpp" line="896"/>
         <location filename="../ui/NewContactWidget.cpp" line="1740"/>
         <location filename="../ui/SettingsDialog.cpp" line="813"/>
         <location filename="../ui/SettingsDialog.cpp" line="838"/>
@@ -12512,7 +12517,7 @@ Puede dejar los campos vacíos y configurarlos más tarde en Configuración.</tr
         <location filename="../ui/AlertRuleDetail.cpp" line="327"/>
         <location filename="../ui/KSTChatWidget.cpp" line="312"/>
         <location filename="../ui/NewContactWidget.cpp" line="2023"/>
-        <location filename="../ui/QSOFilterDetail.cpp" line="497"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="501"/>
         <location filename="../ui/SettingsDialog.cpp" line="1003"/>
         <location filename="../ui/SettingsDialog.cpp" line="1012"/>
         <source>QLog Error</source>
@@ -12529,7 +12534,7 @@ Puede dejar los campos vacíos y configurarlos más tarde en Configuración.</tr
         <location filename="../ui/AlertRuleDetail.cpp" line="126"/>
         <location filename="../ui/AlertRuleDetail.cpp" line="133"/>
         <location filename="../ui/KSTHighlightRuleDetail.cpp" line="143"/>
-        <location filename="../ui/QSOFilterDetail.cpp" line="490"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="494"/>
         <source>QLog Info</source>
         <translation>Información de QLog</translation>
     </message>
@@ -12614,22 +12619,22 @@ Puede dejar los campos vacíos y configurarlos más tarde en Configuración.</tr
     </message>
     <message>
         <location filename="../ui/KSTHighlightRuleDetail.cpp" line="144"/>
-        <location filename="../ui/QSOFilterDetail.cpp" line="491"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="495"/>
         <source>Filter name is already exists.</source>
         <translation>El nombre del filtro ya existe.</translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="865"/>
+        <location filename="../ui/MainWindow.cpp" line="874"/>
         <source>&lt;b&gt;Rig Error:&lt;/b&gt; </source>
         <translation>&lt;b&gt;Error de la radio:&lt;/b&gt; </translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="878"/>
+        <location filename="../ui/MainWindow.cpp" line="887"/>
         <source>&lt;b&gt;Rotator Error:&lt;/b&gt; </source>
         <translation>&lt;b&gt;Error del Rotor:&lt;/b&gt; </translation>
     </message>
     <message>
-        <location filename="../ui/MainWindow.cpp" line="888"/>
+        <location filename="../ui/MainWindow.cpp" line="897"/>
         <source>&lt;b&gt;CW Keyer Error:&lt;/b&gt; </source>
         <translation>&lt;b&gt;Error del Manipulador:&lt;/b&gt; </translation>
     </message>
@@ -12736,7 +12741,7 @@ Puede dejar los campos vacíos y configurarlos más tarde en Configuración.</tr
         <translation>ITU no debe estar vacío</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.cpp" line="498"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="502"/>
         <source>Cannot update QSO Filter Conditions</source>
         <translation>No se pueden actualizar las condiciones del filtro QSO</translation>
     </message>
@@ -15710,23 +15715,23 @@ Esta semana y Este mes abarcan el período hasta hoy inclusive.</translation>
         <translation>Parámetros del filtro: %1</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.cpp" line="320"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="324"/>
         <source>All conditions must match</source>
         <translation>Deben cumplirse todas las condiciones</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.cpp" line="321"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="325"/>
         <source>Any condition must match</source>
         <translation>Debe cumplirse al menos una condición</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.cpp" line="426"/>
-        <location filename="../ui/QSOFilterDetail.cpp" line="452"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="430"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="456"/>
         <source>Blank</source>
         <translation>Vacío</translation>
     </message>
     <message>
-        <location filename="../ui/QSOFilterDetail.cpp" line="484"/>
+        <location filename="../ui/QSOFilterDetail.cpp" line="488"/>
         <source>Must not be empty</source>
         <translation>No debe estar vacío</translation>
     </message>
@@ -17193,7 +17198,7 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
     <message>
         <location filename="../ui/RigCWSettingsDialog.ui" line="9"/>
         <source>Keyer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Manipulador</translation>
     </message>
     <message>
         <location filename="../ui/RigCWSettingsDialog.ui" line="11"/>
@@ -17244,7 +17249,7 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
     <message>
         <location filename="../ui/RigCWSettingsDialog.ui" line="26"/>
         <source>Adjust the PTT timing to match the selected keyer.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ajuste la temporización del PTT según el manipulador seleccionado.</translation>
     </message>
     <message>
         <location filename="../ui/RigCWSettingsDialog.ui" line="27"/>
@@ -17307,7 +17312,7 @@ QScrollArea#cardScroll, QStackedWidget#pages { border: 0; background: transparen
     <message>
         <location filename="../ui/RigCWSettingsDialog.cpp" line="68"/>
         <source>PTT timing is not supported by this keyer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Este manipulador no admite la temporización del PTT</translation>
     </message>
 </context>
 <context>
@@ -17664,7 +17669,7 @@ Instale Hamlib o especifique la ruta manualmente.</translation>
 <context>
     <name>SettingsDialog</name>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="26"/>
+        <location filename="../ui/SettingsDialog.ui" line="20"/>
         <source>Settings</source>
         <translation>Configuración</translation>
     </message>
@@ -17674,132 +17679,127 @@ Instale Hamlib o especifique la ruta manualmente.</translation>
         <translation>Estación</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="55"/>
-        <source> Profiles</source>
-        <translation> Perfiles</translation>
-    </message>
-    <message>
-        <location filename="../ui/SettingsDialog.ui" line="182"/>
+        <location filename="../ui/SettingsDialog.ui" line="523"/>
         <source>World Wide Flora &amp; Fauna (Optional parameter)</source>
         <translation>World Wide Flora &amp; Fauna (Opcional)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="203"/>
+        <location filename="../ui/SettingsDialog.ui" line="460"/>
         <source>POTA</source>
         <translation>POTA</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="376"/>
+        <location filename="../ui/SettingsDialog.ui" line="530"/>
         <source>SIG</source>
         <translation>SIG</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="248"/>
+        <location filename="../ui/SettingsDialog.ui" line="196"/>
         <source>Station Gridsquare (Mandatory parameter)</source>
         <translation>Locator de la Estación (Obligatorio)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="348"/>
+        <location filename="../ui/SettingsDialog.ui" line="216"/>
         <source>Operator Name</source>
         <translation>Nombre del operador</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="64"/>
+        <location filename="../ui/SettingsDialog.ui" line="443"/>
         <source>SOTA</source>
         <translation>SOTA</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="261"/>
+        <location filename="../ui/SettingsDialog.ui" line="301"/>
         <source>QTH</source>
         <translation>QTH</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="305"/>
+        <location filename="../ui/SettingsDialog.ui" line="557"/>
         <source>SIG Information (Optional parameter)</source>
         <translation>Información de Grupo de Actividades Especiales (Opcional)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="282"/>
+        <location filename="../ui/SettingsDialog.ui" line="513"/>
         <source>WWFF</source>
         <translation>WWFF</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="168"/>
+        <location filename="../ui/SettingsDialog.ui" line="483"/>
         <source>IOTA  (Optional parameter)</source>
         <translation>IOTA (Opcional)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3777"/>
+        <location filename="../ui/SettingsDialog.ui" line="4348"/>
         <location filename="../ui/SettingsDialog.cpp" line="3873"/>
         <source>Callsign</source>
         <translation>Indicativo</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="78"/>
+        <location filename="../ui/SettingsDialog.ui" line="453"/>
         <source>SOTA (Optional parameter)</source>
         <translation>SOTA (Opcional)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="315"/>
+        <location filename="../ui/SettingsDialog.ui" line="127"/>
         <source>Profile name that is used as the alias for the Callsign, Gridsquare, Operator name, and QTH (required parameter) </source>
         <translation>Nombre de perfil que se utiliza como alias para Indicativo, Locator, Nombre del operador y QTH (obligatorio) </translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="295"/>
+        <location filename="../ui/SettingsDialog.ui" line="91"/>
         <source>List of all available Station Profiles</source>
         <translation>Listado de los Perfiles de Estación disponibles</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="369"/>
+        <location filename="../ui/SettingsDialog.ui" line="186"/>
         <source>Gridsquare</source>
         <translation>Locator</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="71"/>
+        <location filename="../ui/SettingsDialog.ui" line="473"/>
         <source>IOTA</source>
         <translation>IOTA</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="275"/>
-        <location filename="../ui/SettingsDialog.ui" line="472"/>
-        <location filename="../ui/SettingsDialog.ui" line="693"/>
-        <location filename="../ui/SettingsDialog.ui" line="1031"/>
-        <location filename="../ui/SettingsDialog.ui" line="1631"/>
-        <location filename="../ui/SettingsDialog.ui" line="2679"/>
-        <location filename="../ui/SettingsDialog.ui" line="3055"/>
+        <location filename="../ui/SettingsDialog.ui" line="117"/>
+        <location filename="../ui/SettingsDialog.ui" line="663"/>
+        <location filename="../ui/SettingsDialog.ui" line="941"/>
+        <location filename="../ui/SettingsDialog.ui" line="1414"/>
+        <location filename="../ui/SettingsDialog.ui" line="1938"/>
+        <location filename="../ui/SettingsDialog.ui" line="3084"/>
+        <location filename="../ui/SettingsDialog.ui" line="3608"/>
         <source>Profile Name</source>
         <translation>Nombre del perfil</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="355"/>
+        <location filename="../ui/SettingsDialog.ui" line="349"/>
         <source>VUCC</source>
         <translation>VUCC</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="85"/>
+        <location filename="../ui/SettingsDialog.ui" line="540"/>
         <source>SIG (Optional parameter).</source>
         <translation>Grupo de Actividades Especiales (Opcional) </translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="210"/>
+        <location filename="../ui/SettingsDialog.ui" line="359"/>
         <source>VUCC  Grids (Optional parameter). Ex. EN98,FM08,EM97,FM07</source>
         <translation>Locators VUCC (Opcional). Ej. EN98,FM08,EM97,FM07</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="234"/>
+        <location filename="../ui/SettingsDialog.ui" line="547"/>
         <source>SIG Info</source>
         <translation>SIG Info</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="392"/>
-        <location filename="../ui/SettingsDialog.ui" line="616"/>
-        <location filename="../ui/SettingsDialog.ui" line="963"/>
-        <location filename="../ui/SettingsDialog.ui" line="1009"/>
-        <location filename="../ui/SettingsDialog.ui" line="1585"/>
-        <location filename="../ui/SettingsDialog.ui" line="2634"/>
-        <location filename="../ui/SettingsDialog.ui" line="3026"/>
-        <location filename="../ui/SettingsDialog.ui" line="4040"/>
-        <location filename="../ui/SettingsDialog.ui" line="4183"/>
+        <location filename="../ui/SettingsDialog.ui" line="576"/>
+        <location filename="../ui/SettingsDialog.ui" line="828"/>
+        <location filename="../ui/SettingsDialog.ui" line="1336"/>
+        <location filename="../ui/SettingsDialog.ui" line="1826"/>
+        <location filename="../ui/SettingsDialog.ui" line="2987"/>
+        <location filename="../ui/SettingsDialog.ui" line="3530"/>
+        <location filename="../ui/SettingsDialog.ui" line="3856"/>
+        <location filename="../ui/SettingsDialog.ui" line="4611"/>
+        <location filename="../ui/SettingsDialog.ui" line="4762"/>
         <location filename="../ui/SettingsDialog.cpp" line="1029"/>
         <location filename="../ui/SettingsDialog.cpp" line="1237"/>
         <location filename="../ui/SettingsDialog.cpp" line="1379"/>
@@ -17818,1157 +17818,1249 @@ Instale Hamlib o especifique la ruta manualmente.</translation>
         <translation>Agregar</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="399"/>
-        <location filename="../ui/SettingsDialog.ui" line="623"/>
-        <location filename="../ui/SettingsDialog.ui" line="986"/>
-        <location filename="../ui/SettingsDialog.ui" line="1002"/>
-        <location filename="../ui/SettingsDialog.ui" line="1578"/>
-        <location filename="../ui/SettingsDialog.ui" line="2641"/>
-        <location filename="../ui/SettingsDialog.ui" line="3033"/>
-        <location filename="../ui/SettingsDialog.ui" line="4063"/>
+        <location filename="../ui/SettingsDialog.ui" line="587"/>
+        <location filename="../ui/SettingsDialog.ui" line="839"/>
+        <location filename="../ui/SettingsDialog.ui" line="1347"/>
+        <location filename="../ui/SettingsDialog.ui" line="1837"/>
+        <location filename="../ui/SettingsDialog.ui" line="2998"/>
+        <location filename="../ui/SettingsDialog.ui" line="3541"/>
+        <location filename="../ui/SettingsDialog.ui" line="3867"/>
+        <location filename="../ui/SettingsDialog.ui" line="4638"/>
         <source>Delete</source>
         <translation>Eliminar</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="175"/>
+        <location filename="../ui/SettingsDialog.ui" line="311"/>
         <source>QTH Name (Optional parameter)</source>
         <translation>Nombre de QTH (Opcional)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="196"/>
+        <location filename="../ui/SettingsDialog.ui" line="226"/>
         <source>Operator name (Optional parameter)</source>
         <translation>Nombre del operador (Opcional)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="328"/>
+        <location filename="../ui/SettingsDialog.ui" line="166"/>
         <source>Callsign (Mandatory parameter)</source>
         <translation>Indicativo (Obligatorio)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="106"/>
+        <location filename="../ui/SettingsDialog.ui" line="381"/>
         <source>ITU</source>
         <translation>ITU</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="129"/>
+        <location filename="../ui/SettingsDialog.ui" line="401"/>
         <source>CQZ</source>
         <translation>Zona CQ</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="383"/>
+        <location filename="../ui/SettingsDialog.ui" line="240"/>
         <source>Operator Callsign</source>
         <translation>Indicativo del operador</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="220"/>
+        <location filename="../ui/SettingsDialog.ui" line="281"/>
         <source>Country</source>
         <translation>País</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="362"/>
+        <location filename="../ui/SettingsDialog.ui" line="156"/>
         <source>Station Callsign</source>
         <translation>Indicativo de la estación</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="341"/>
+        <location filename="../ui/SettingsDialog.ui" line="250"/>
         <source>Callsign of operator (Optional parameter, if different from station callsign)</source>
         <translation>Indicativo del operador (parámetro opcional, si es diferente del indicativo de la estación)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="161"/>
+        <location filename="../ui/SettingsDialog.ui" line="325"/>
         <source>County</source>
         <translation>Condado</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="227"/>
+        <location filename="../ui/SettingsDialog.ui" line="335"/>
         <source>Station County Location (Optional parameter)</source>
         <translation>Ubicación del condado de la estación (parámetro opcional)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="408"/>
+        <location filename="../ui/SettingsDialog.ui" line="490"/>
         <source>DOK</source>
         <translation>DOK</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="435"/>
+        <location filename="../ui/SettingsDialog.ui" line="620"/>
         <source>Equipment</source>
         <translation>Equipo</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="448"/>
+        <location filename="../ui/SettingsDialog.ui" line="639"/>
         <source>Antennas</source>
         <translation>Antenas</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="454"/>
-        <location filename="../ui/SettingsDialog.ui" line="1557"/>
-        <location filename="../ui/SettingsDialog.ui" line="2628"/>
+        <location filename="../ui/SettingsDialog.ui" line="64"/>
+        <location filename="../ui/SettingsDialog.ui" line="645"/>
+        <location filename="../ui/SettingsDialog.ui" line="1872"/>
+        <location filename="../ui/SettingsDialog.ui" line="3033"/>
         <source>Profiles</source>
         <translation>Perfiles</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="486"/>
+        <location filename="../ui/SettingsDialog.ui" line="677"/>
         <location filename="../ui/SettingsDialog.cpp" line="203"/>
         <source>Description</source>
         <translation>Descripción</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="500"/>
+        <location filename="../ui/SettingsDialog.ui" line="691"/>
         <source>Azimuth Beamwidth </source>
         <translation>Apertura de Haz en Azimut </translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="507"/>
+        <location filename="../ui/SettingsDialog.ui" line="698"/>
         <source>Azimuth Offset</source>
         <translation>Compensación de Azimut</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="520"/>
+        <location filename="../ui/SettingsDialog.ui" line="711"/>
         <source>Valid range value is 0° - 100° (0° Unspecified)</source>
         <translation>El valor de rango válido es 0° - 100° (0° sin definir)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="523"/>
+        <location filename="../ui/SettingsDialog.ui" line="714"/>
         <source>Unspecified</source>
         <translation>Sin definir</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="526"/>
-        <location filename="../ui/SettingsDialog.ui" line="545"/>
-        <location filename="../ui/SettingsDialog.ui" line="3246"/>
-        <location filename="../ui/SettingsDialog.ui" line="3271"/>
-        <location filename="../ui/SettingsDialog.ui" line="3296"/>
-        <location filename="../ui/SettingsDialog.ui" line="3321"/>
+        <location filename="../ui/SettingsDialog.ui" line="717"/>
+        <location filename="../ui/SettingsDialog.ui" line="736"/>
+        <location filename="../ui/SettingsDialog.ui" line="3691"/>
+        <location filename="../ui/SettingsDialog.ui" line="3733"/>
+        <location filename="../ui/SettingsDialog.ui" line="3775"/>
+        <location filename="../ui/SettingsDialog.ui" line="3817"/>
         <source>°</source>
         <translation>°</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="636"/>
+        <location filename="../ui/SettingsDialog.ui" line="813"/>
         <source>List of all available Antennas</source>
         <translation>Lista de Antenas disponibles</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="663"/>
+        <location filename="../ui/SettingsDialog.ui" line="869"/>
         <source>CW Keyers</source>
         <translation>Manipuladores</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="669"/>
+        <location filename="../ui/SettingsDialog.ui" line="890"/>
         <source>Keyer Profiles</source>
         <translation>Perfiles de manipulador</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="976"/>
+        <location filename="../ui/SettingsDialog.ui" line="923"/>
         <source>List of all available CW Keyers</source>
         <translation>Lista de Manipuladores disponibles</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="710"/>
+        <location filename="../ui/SettingsDialog.ui" line="995"/>
+        <location filename="../ui/SettingsDialog.ui" line="2014"/>
+        <location filename="../ui/SettingsDialog.ui" line="3161"/>
         <source>Model</source>
         <translation>Modelo</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="720"/>
+        <location filename="../ui/SettingsDialog.ui" line="1050"/>
         <source>Keyer Mode</source>
         <translation>Modo del Manipulador</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="742"/>
+        <location filename="../ui/SettingsDialog.ui" line="1090"/>
         <source>Swap Paddles</source>
         <translation>Intercambiar paletas</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="756"/>
+        <location filename="../ui/SettingsDialog.ui" line="1097"/>
         <source>Paddle Only Sidetone</source>
         <translation>Tono local solo con paletas</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="763"/>
+        <location filename="../ui/SettingsDialog.ui" line="1070"/>
         <source>Sidetone Freq:</source>
         <translation>Frecuencia del tono local:</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="782"/>
+        <location filename="../ui/SettingsDialog.ui" line="1015"/>
         <source>Default Speed</source>
         <translation>Velocidad por defecto</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="795"/>
+        <location filename="../ui/SettingsDialog.ui" line="1031"/>
         <source>N/A</source>
         <translation>S/D</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="798"/>
+        <location filename="../ui/SettingsDialog.ui" line="1034"/>
         <source> WPM</source>
         <translation> PPM</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="842"/>
-        <location filename="../ui/SettingsDialog.ui" line="933"/>
-        <location filename="../ui/SettingsDialog.ui" line="2569"/>
-        <location filename="../ui/SettingsDialog.ui" line="2775"/>
-        <location filename="../ui/SettingsDialog.ui" line="2966"/>
+        <location filename="../ui/SettingsDialog.ui" line="1147"/>
+        <location filename="../ui/SettingsDialog.ui" line="1273"/>
+        <location filename="../ui/SettingsDialog.ui" line="2493"/>
+        <location filename="../ui/SettingsDialog.ui" line="3254"/>
+        <location filename="../ui/SettingsDialog.ui" line="3467"/>
         <source>Port</source>
         <translation>Puerto</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="849"/>
-        <location filename="../ui/SettingsDialog.ui" line="2189"/>
-        <location filename="../ui/SettingsDialog.ui" line="2782"/>
+        <location filename="../ui/SettingsDialog.ui" line="1157"/>
+        <location filename="../ui/SettingsDialog.ui" line="2150"/>
+        <location filename="../ui/SettingsDialog.ui" line="3264"/>
         <source>Use COMxx for Window or path to COM port under Unix-like OS</source>
         <translation>Utilice COMxx para Windows o la ruta al puerto COM en un sistema operativo tipo Unix</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="856"/>
-        <location filename="../ui/SettingsDialog.ui" line="2205"/>
-        <location filename="../ui/SettingsDialog.ui" line="2789"/>
+        <location filename="../ui/SettingsDialog.ui" line="1164"/>
+        <location filename="../ui/SettingsDialog.ui" line="2348"/>
+        <location filename="../ui/SettingsDialog.ui" line="3271"/>
         <source>Baudrate</source>
         <translation>Velocidad de Baudios</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="864"/>
-        <location filename="../ui/SettingsDialog.ui" line="2797"/>
+        <location filename="../ui/SettingsDialog.ui" line="1175"/>
+        <location filename="../ui/SettingsDialog.ui" line="3282"/>
         <source>115200</source>
         <translation>115200</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="869"/>
-        <location filename="../ui/SettingsDialog.ui" line="2229"/>
-        <location filename="../ui/SettingsDialog.ui" line="2802"/>
+        <location filename="../ui/SettingsDialog.ui" line="1180"/>
+        <location filename="../ui/SettingsDialog.ui" line="2270"/>
+        <location filename="../ui/SettingsDialog.ui" line="3287"/>
         <source>57600</source>
         <translation>57600</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="874"/>
-        <location filename="../ui/SettingsDialog.ui" line="2234"/>
-        <location filename="../ui/SettingsDialog.ui" line="2807"/>
+        <location filename="../ui/SettingsDialog.ui" line="1185"/>
+        <location filename="../ui/SettingsDialog.ui" line="2275"/>
+        <location filename="../ui/SettingsDialog.ui" line="3292"/>
         <source>38400</source>
         <translation>38400</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="879"/>
-        <location filename="../ui/SettingsDialog.ui" line="2239"/>
-        <location filename="../ui/SettingsDialog.ui" line="2812"/>
+        <location filename="../ui/SettingsDialog.ui" line="1190"/>
+        <location filename="../ui/SettingsDialog.ui" line="2280"/>
+        <location filename="../ui/SettingsDialog.ui" line="3297"/>
         <source>19200</source>
         <translation>19200</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="884"/>
-        <location filename="../ui/SettingsDialog.ui" line="2244"/>
-        <location filename="../ui/SettingsDialog.ui" line="2817"/>
+        <location filename="../ui/SettingsDialog.ui" line="1195"/>
+        <location filename="../ui/SettingsDialog.ui" line="2285"/>
+        <location filename="../ui/SettingsDialog.ui" line="3302"/>
         <source>9600</source>
         <translation>9600</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="889"/>
-        <location filename="../ui/SettingsDialog.ui" line="2249"/>
-        <location filename="../ui/SettingsDialog.ui" line="2822"/>
+        <location filename="../ui/SettingsDialog.ui" line="1200"/>
+        <location filename="../ui/SettingsDialog.ui" line="2290"/>
+        <location filename="../ui/SettingsDialog.ui" line="3307"/>
         <source>4800</source>
         <translation>4800</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="894"/>
-        <location filename="../ui/SettingsDialog.ui" line="2254"/>
-        <location filename="../ui/SettingsDialog.ui" line="2827"/>
+        <location filename="../ui/SettingsDialog.ui" line="1205"/>
+        <location filename="../ui/SettingsDialog.ui" line="2295"/>
+        <location filename="../ui/SettingsDialog.ui" line="3312"/>
         <source>2400</source>
         <translation>2400</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="899"/>
-        <location filename="../ui/SettingsDialog.ui" line="2832"/>
+        <location filename="../ui/SettingsDialog.ui" line="1210"/>
+        <location filename="../ui/SettingsDialog.ui" line="3317"/>
         <source>1200</source>
         <translation>1200</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="923"/>
-        <location filename="../ui/SettingsDialog.ui" line="2554"/>
-        <location filename="../ui/SettingsDialog.ui" line="2951"/>
+        <location filename="../ui/SettingsDialog.ui" line="1260"/>
+        <location filename="../ui/SettingsDialog.ui" line="2480"/>
+        <location filename="../ui/SettingsDialog.ui" line="3454"/>
         <source>Host Name</source>
         <translation>Nombre del Host</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="940"/>
+        <location filename="../ui/SettingsDialog.ui" line="1283"/>
         <source>HamLib does not support to change a destination port.</source>
         <translation>HamLib no admite cambiar un puerto de destino.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="996"/>
+        <location filename="../ui/SettingsDialog.ui" line="1363"/>
         <source>CW Shortcut Profiles</source>
         <translation>Perfiles de Atajos de CW</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1522"/>
-        <location filename="../ui/SettingsDialog.ui" line="3016"/>
+        <location filename="../ui/SettingsDialog.ui" line="1396"/>
+        <location filename="../ui/SettingsDialog.ui" line="3590"/>
         <source>List of all available CW Shortcuts Profiles</source>
         <translation>Listado de los Perfiles de Atajos disponibles</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1053"/>
+        <location filename="../ui/SettingsDialog.ui" line="1448"/>
         <source>F1</source>
         <translation>F1</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1078"/>
-        <location filename="../ui/SettingsDialog.ui" line="1156"/>
-        <location filename="../ui/SettingsDialog.ui" line="1369"/>
-        <location filename="../ui/SettingsDialog.ui" line="1402"/>
-        <location filename="../ui/SettingsDialog.ui" line="1435"/>
-        <location filename="../ui/SettingsDialog.ui" line="1468"/>
-        <location filename="../ui/SettingsDialog.ui" line="1501"/>
-        <location filename="../ui/SettingsDialog.ui" line="3105"/>
-        <location filename="../ui/SettingsDialog.ui" line="3153"/>
-        <location filename="../ui/SettingsDialog.ui" line="3189"/>
-        <location filename="../ui/SettingsDialog.ui" line="3225"/>
+        <location filename="../ui/SettingsDialog.ui" line="1461"/>
+        <location filename="../ui/SettingsDialog.ui" line="1517"/>
+        <location filename="../ui/SettingsDialog.ui" line="1564"/>
+        <location filename="../ui/SettingsDialog.ui" line="1611"/>
+        <location filename="../ui/SettingsDialog.ui" line="1658"/>
+        <location filename="../ui/SettingsDialog.ui" line="1705"/>
+        <location filename="../ui/SettingsDialog.ui" line="1752"/>
+        <location filename="../ui/SettingsDialog.ui" line="3666"/>
+        <location filename="../ui/SettingsDialog.ui" line="3714"/>
+        <location filename="../ui/SettingsDialog.ui" line="3756"/>
+        <location filename="../ui/SettingsDialog.ui" line="3798"/>
         <source>Short Desciption of the Button (up to 7 chars)</source>
         <translation>Breve descripción del Botón (hasta 7 caracteres)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1137"/>
+        <location filename="../ui/SettingsDialog.ui" line="1510"/>
         <source>F2</source>
         <translation>F2</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1356"/>
+        <location filename="../ui/SettingsDialog.ui" line="1557"/>
         <source>F3</source>
         <translation>F3</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1389"/>
+        <location filename="../ui/SettingsDialog.ui" line="1604"/>
         <source>F4</source>
         <translation>F4</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1422"/>
+        <location filename="../ui/SettingsDialog.ui" line="1651"/>
         <source>F5</source>
         <translation>F5</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1455"/>
+        <location filename="../ui/SettingsDialog.ui" line="1698"/>
         <source>F6</source>
         <translation>F6</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1488"/>
+        <location filename="../ui/SettingsDialog.ui" line="1745"/>
         <source>F7</source>
         <translation>F7</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1536"/>
+        <location filename="../ui/SettingsDialog.ui" line="1854"/>
         <source>Rigs</source>
         <translation>Radios</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2608"/>
-        <location filename="../ui/SettingsDialog.ui" line="2654"/>
+        <location filename="../ui/SettingsDialog.ui" line="1905"/>
+        <location filename="../ui/SettingsDialog.ui" line="3066"/>
         <source>List of all available Rigs</source>
         <translation>Lista de radios disponibles</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1648"/>
-        <location filename="../ui/SettingsDialog.ui" line="2696"/>
+        <location filename="../ui/SettingsDialog.ui" line="1994"/>
+        <location filename="../ui/SettingsDialog.ui" line="3138"/>
         <source>Interface</source>
         <translation>Interface</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1672"/>
-        <location filename="../ui/SettingsDialog.ui" line="1684"/>
-        <location filename="../ui/SettingsDialog.ui" line="1713"/>
+        <location filename="../ui/SettingsDialog.ui" line="2579"/>
+        <location filename="../ui/SettingsDialog.ui" line="2600"/>
+        <location filename="../ui/SettingsDialog.ui" line="2629"/>
         <source>Minimum and maximum TX frequencies. Specific ranges are derived from allowed Band in the Setting.</source>
         <translation>Frecuencias de TX mínima y máxima. Los rangos específicos se derivan de la banda permitida en Configuración.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1675"/>
-        <source>TX Range</source>
-        <translation>Rango TX</translation>
-    </message>
-    <message>
-        <location filename="../ui/SettingsDialog.ui" line="1703"/>
+        <location filename="../ui/SettingsDialog.ui" line="2613"/>
         <source>-</source>
         <translation>-</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1728"/>
+        <location filename="../ui/SettingsDialog.ui" line="2644"/>
         <source>Offsets</source>
         <translation>Compensaciones</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1743"/>
+        <location filename="../ui/SettingsDialog.ui" line="2665"/>
         <source>Enter manually RIT or Transverter Offset</source>
         <translation>Ingrese manualmente RIT o Transverter Offset</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1687"/>
-        <location filename="../ui/SettingsDialog.ui" line="1716"/>
-        <location filename="../ui/SettingsDialog.ui" line="1749"/>
-        <location filename="../ui/SettingsDialog.ui" line="1796"/>
+        <location filename="../ui/SettingsDialog.ui" line="2603"/>
+        <location filename="../ui/SettingsDialog.ui" line="2632"/>
+        <location filename="../ui/SettingsDialog.ui" line="2671"/>
+        <location filename="../ui/SettingsDialog.ui" line="2702"/>
         <source> MHz</source>
         <translation> MHz</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1790"/>
+        <location filename="../ui/SettingsDialog.ui" line="2696"/>
         <source>Enter manually XIT or Transverter offset</source>
         <translation>Ingrese manualmente XIT o Transverter Offset</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1793"/>
+        <location filename="../ui/SettingsDialog.ui" line="2699"/>
         <source>TX: </source>
         <translation>TX: </translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1814"/>
+        <location filename="../ui/SettingsDialog.ui" line="2720"/>
         <source>Default PWR</source>
         <translation>Potencia por defecto</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1821"/>
+        <location filename="../ui/SettingsDialog.ui" line="2733"/>
         <source>Enter default PWR (ex. when Rig is disconnected)</source>
         <translation>Ingresar la potencia por defecto (ej. cuando la radio está desconectada)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1824"/>
-        <location filename="../ui/SettingsDialog.ui" line="3243"/>
-        <location filename="../ui/SettingsDialog.ui" line="3268"/>
-        <location filename="../ui/SettingsDialog.ui" line="3293"/>
-        <location filename="../ui/SettingsDialog.ui" line="3318"/>
+        <location filename="../ui/SettingsDialog.ui" line="2736"/>
+        <location filename="../ui/SettingsDialog.ui" line="3688"/>
+        <location filename="../ui/SettingsDialog.ui" line="3730"/>
+        <location filename="../ui/SettingsDialog.ui" line="3772"/>
+        <location filename="../ui/SettingsDialog.ui" line="3814"/>
         <source>Blank</source>
         <translation>Vacío</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1827"/>
+        <location filename="../ui/SettingsDialog.ui" line="2739"/>
         <source> W</source>
         <translation> W</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1843"/>
+        <location filename="../ui/SettingsDialog.ui" line="2935"/>
         <source>Assigned CW Keyer</source>
         <translation>Manipulador Asignado</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1882"/>
-        <source>Rig Features</source>
-        <translation>Características de la radio</translation>
-    </message>
-    <message>
-        <location filename="../ui/SettingsDialog.ui" line="1897"/>
+        <location filename="../ui/SettingsDialog.ui" line="2829"/>
         <source>Mode</source>
         <translation>Modo</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1907"/>
+        <location filename="../ui/SettingsDialog.ui" line="2856"/>
         <source>VFO</source>
         <translation>VFO</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1917"/>
+        <location filename="../ui/SettingsDialog.ui" line="2914"/>
         <source>Freq</source>
         <translation>Frecuencia</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1934"/>
+        <location filename="../ui/SettingsDialog.ui" line="2886"/>
         <source>QSY Wiping</source>
         <translation>Limpieza de QSY</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1941"/>
+        <location filename="../ui/SettingsDialog.ui" line="2839"/>
         <source>Power</source>
         <translation>Potencia</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1951"/>
+        <location filename="../ui/SettingsDialog.ui" line="2893"/>
         <source>PTT State</source>
         <translation>Estado del PTT</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1969"/>
+        <location filename="../ui/SettingsDialog.ui" line="2866"/>
         <source>TX Offset (XIT)</source>
         <translation>Comp. TX (XIT)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1976"/>
+        <location filename="../ui/SettingsDialog.ui" line="2876"/>
         <source>RX Offset (RIT)</source>
         <translation>Comp. RX (RIT)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1997"/>
+        <location filename="../ui/SettingsDialog.ui" line="2900"/>
         <source>CW Keyer Speed</source>
         <translation>Vel. Manipulador</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2004"/>
+        <location filename="../ui/SettingsDialog.ui" line="2907"/>
         <source>CW Speed Sync</source>
         <translation>Sinc. de Velocidad CW</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2032"/>
+        <location filename="../ui/SettingsDialog.ui" line="2766"/>
         <location filename="../ui/SettingsDialog.cpp" line="2915"/>
         <source>Start rigctld daemon to share rig with other applications (e.g. WSJT-X)</source>
         <translation>Iniciar el demonio rigctld para compartir la radio con otras aplicaciones (p. ej., WSJT-X)</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2035"/>
-        <source>Share Rig via port</source>
-        <translation>Compartir radio mediante puerto</translation>
-    </message>
-    <message>
-        <location filename="../ui/SettingsDialog.ui" line="2055"/>
+        <location filename="../ui/SettingsDialog.ui" line="2792"/>
         <source>Advanced...</source>
         <translation>Avanzado…</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2108"/>
+        <location filename="../ui/SettingsDialog.ui" line="2059"/>
         <source>Poll Interval</source>
         <translation>Tiempo de Consulta</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2121"/>
+        <location filename="../ui/SettingsDialog.ui" line="2075"/>
         <source> ms</source>
         <translation> ms</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2077"/>
-        <location filename="../ui/SettingsDialog.ui" line="2723"/>
+        <location filename="../ui/SettingsDialog.ui" line="2040"/>
+        <location filename="../ui/SettingsDialog.ui" line="3187"/>
         <source>Port Type</source>
         <translation>Tipo de puerto</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2455"/>
-        <location filename="../ui/SettingsDialog.ui" line="2840"/>
+        <location filename="../ui/SettingsDialog.ui" line="2203"/>
+        <location filename="../ui/SettingsDialog.ui" line="3354"/>
         <source>Data Bits</source>
         <translation>Bits de datos</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2319"/>
-        <location filename="../ui/SettingsDialog.ui" line="2847"/>
+        <location filename="../ui/SettingsDialog.ui" line="2414"/>
+        <location filename="../ui/SettingsDialog.ui" line="3325"/>
         <source>Flow Control</source>
         <translation>Control de flujo</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2344"/>
-        <location filename="../ui/SettingsDialog.ui" line="2917"/>
+        <location filename="../ui/SettingsDialog.ui" line="2160"/>
+        <location filename="../ui/SettingsDialog.ui" line="3341"/>
         <source>Parity</source>
         <translation>Paridad</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2474"/>
-        <location filename="../ui/SettingsDialog.ui" line="2860"/>
+        <location filename="../ui/SettingsDialog.ui" line="2220"/>
+        <location filename="../ui/SettingsDialog.ui" line="3365"/>
         <source>8</source>
         <translation>8</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2479"/>
-        <location filename="../ui/SettingsDialog.ui" line="2865"/>
+        <location filename="../ui/SettingsDialog.ui" line="2225"/>
+        <location filename="../ui/SettingsDialog.ui" line="3370"/>
         <source>7</source>
         <translation>7</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2484"/>
-        <location filename="../ui/SettingsDialog.ui" line="2870"/>
+        <location filename="../ui/SettingsDialog.ui" line="2230"/>
+        <location filename="../ui/SettingsDialog.ui" line="3375"/>
         <source>6</source>
         <translation>6</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2489"/>
-        <location filename="../ui/SettingsDialog.ui" line="2875"/>
+        <location filename="../ui/SettingsDialog.ui" line="2235"/>
+        <location filename="../ui/SettingsDialog.ui" line="3380"/>
         <source>5</source>
         <translation>5</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2497"/>
-        <location filename="../ui/SettingsDialog.ui" line="2883"/>
+        <location filename="../ui/SettingsDialog.ui" line="2388"/>
+        <location filename="../ui/SettingsDialog.ui" line="3388"/>
         <source>Stop Bits</source>
         <translation>Bits de parada</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2517"/>
-        <location filename="../ui/SettingsDialog.ui" line="2894"/>
+        <location filename="../ui/SettingsDialog.ui" line="2190"/>
+        <location filename="../ui/SettingsDialog.ui" line="3399"/>
         <source>1</source>
         <translation>1</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2522"/>
-        <location filename="../ui/SettingsDialog.ui" line="2899"/>
+        <location filename="../ui/SettingsDialog.ui" line="2195"/>
+        <location filename="../ui/SettingsDialog.ui" line="3404"/>
         <source>2</source>
         <translation>2</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2369"/>
+        <location filename="../ui/SettingsDialog.ui" line="2134"/>
         <source>PTT Type</source>
         <translatorcomment>Tipo de PTT</translatorcomment>
         <translation>Tipo de PTT</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2384"/>
+        <location filename="../ui/SettingsDialog.ui" line="2173"/>
         <source>PTT Port</source>
         <translatorcomment>Puerto para el PTT</translatorcomment>
         <translation>PTT Puerto</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2018"/>
+        <location filename="../ui/SettingsDialog.ui" line="2849"/>
         <source>DX Spots to Rig</source>
         <translation>Enviar anuncios DX a la radio</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="561"/>
+        <location filename="../ui/SettingsDialog.ui" line="752"/>
         <source>Assigned Rotator</source>
         <translation>Rotor asignado</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="568"/>
+        <location filename="../ui/SettingsDialog.ui" line="759"/>
         <source>Rotator profile selected and connected automatically when this antenna profile becomes active. An Activity Rotator Override takes priority. Select None to leave the current rotator profile and connection unchanged.</source>
         <translation>El perfil del rotor se selecciona y conecta automáticamente al activar este perfil de antena. La configuración del rotor de la Actividad tiene prioridad. Seleccione Ninguno para mantener sin cambios el perfil del rotor actual y su conexión.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="581"/>
+        <location filename="../ui/SettingsDialog.ui" line="772"/>
         <source>Auto-Select on Bands</source>
         <translation>Selección automática por banda</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1983"/>
+        <location filename="../ui/SettingsDialog.ui" line="2822"/>
         <source>Split</source>
         <translation>Split</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2267"/>
-        <source>CIV Addr</source>
-        <translation>CIV Addr</translation>
-    </message>
-    <message>
-        <location filename="../ui/SettingsDialog.ui" line="2286"/>
+        <location filename="../ui/SettingsDialog.ui" line="2327"/>
         <source>Auto</source>
         <translation>Automático</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2414"/>
+        <location filename="../ui/SettingsDialog.ui" line="2439"/>
         <source>RTS</source>
         <translation>RTS</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2445"/>
+        <location filename="../ui/SettingsDialog.ui" line="2401"/>
         <source>DTR</source>
         <translation>DTR</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2622"/>
+        <location filename="../ui/SettingsDialog.ui" line="3012"/>
         <source>Rotators</source>
         <translation>Rotores</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2731"/>
+        <location filename="../ui/SettingsDialog.ui" line="3198"/>
         <location filename="../ui/SettingsDialog.cpp" line="459"/>
         <source>Serial</source>
         <translation>Serie</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2736"/>
-        <location filename="../ui/SettingsDialog.ui" line="4614"/>
+        <location filename="../ui/SettingsDialog.ui" line="3203"/>
+        <location filename="../ui/SettingsDialog.ui" line="5219"/>
         <location filename="../ui/SettingsDialog.cpp" line="460"/>
         <source>Network</source>
         <translation>Red</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3004"/>
+        <location filename="../ui/SettingsDialog.ui" line="3557"/>
         <source>User Buttons Profiles</source>
         <translation>Perfiles de Botones de Usuario</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3080"/>
+        <location filename="../ui/SettingsDialog.ui" line="3653"/>
         <source>Button 1</source>
         <translation>Botón 1</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3134"/>
+        <location filename="../ui/SettingsDialog.ui" line="3707"/>
         <source>Button 2</source>
         <translation>Botón 2</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3176"/>
+        <location filename="../ui/SettingsDialog.ui" line="3749"/>
         <source>Button 3</source>
         <translation>Botón 3</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3212"/>
+        <location filename="../ui/SettingsDialog.ui" line="3791"/>
         <source>Button 4</source>
         <translation>Botón 4</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3364"/>
+        <location filename="../ui/SettingsDialog.ui" line="3901"/>
         <source>Callbook</source>
         <translation>Callbook</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3370"/>
+        <location filename="../ui/SettingsDialog.ui" line="4019"/>
         <source>Query Order</source>
         <translation>Orden de consulta</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3376"/>
+        <location filename="../ui/SettingsDialog.ui" line="4030"/>
         <source>Primary</source>
         <translation>Primario</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3388"/>
+        <location filename="../ui/SettingsDialog.ui" line="4050"/>
         <source>Secondary</source>
         <translation>Secundario</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3403"/>
+        <location filename="../ui/SettingsDialog.ui" line="3909"/>
         <location filename="../ui/SettingsDialog.cpp" line="651"/>
         <location filename="../ui/SettingsDialog.cpp" line="2725"/>
         <source>HamQTH</source>
         <translation>HamQTH</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3409"/>
-        <location filename="../ui/SettingsDialog.ui" line="3449"/>
-        <location filename="../ui/SettingsDialog.ui" line="3730"/>
-        <location filename="../ui/SettingsDialog.ui" line="3853"/>
-        <location filename="../ui/SettingsDialog.ui" line="4393"/>
+        <location filename="../ui/SettingsDialog.ui" line="3918"/>
+        <location filename="../ui/SettingsDialog.ui" line="3967"/>
+        <location filename="../ui/SettingsDialog.ui" line="4301"/>
+        <location filename="../ui/SettingsDialog.ui" line="4424"/>
+        <location filename="../ui/SettingsDialog.ui" line="4992"/>
         <source>Username</source>
         <translation>Nombre de Usuario</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3423"/>
-        <location filename="../ui/SettingsDialog.ui" line="3463"/>
-        <location filename="../ui/SettingsDialog.ui" line="3673"/>
-        <location filename="../ui/SettingsDialog.ui" line="3740"/>
-        <location filename="../ui/SettingsDialog.ui" line="3863"/>
-        <location filename="../ui/SettingsDialog.ui" line="4403"/>
+        <location filename="../ui/SettingsDialog.ui" line="3935"/>
+        <location filename="../ui/SettingsDialog.ui" line="3984"/>
+        <location filename="../ui/SettingsDialog.ui" line="4244"/>
+        <location filename="../ui/SettingsDialog.ui" line="4311"/>
+        <location filename="../ui/SettingsDialog.ui" line="4434"/>
+        <location filename="../ui/SettingsDialog.ui" line="5002"/>
         <source>Password</source>
         <translation>Contraseña</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3443"/>
-        <location filename="../ui/SettingsDialog.ui" line="3952"/>
+        <location filename="../ui/SettingsDialog.ui" line="3958"/>
+        <location filename="../ui/SettingsDialog.ui" line="4523"/>
         <location filename="../ui/SettingsDialog.cpp" line="652"/>
         <location filename="../ui/SettingsDialog.cpp" line="2718"/>
         <source>QRZ.com</source>
         <translation>QRZ.com</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3500"/>
+        <location filename="../ui/SettingsDialog.ui" line="4068"/>
         <source>QSL Manager</source>
         <translation>QSL Manager</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3506"/>
+        <location filename="../ui/SettingsDialog.ui" line="4084"/>
         <source>Source</source>
         <translation>Fuente</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3516"/>
+        <location filename="../ui/SettingsDialog.ui" line="4074"/>
         <source>Automatically finds a QSL manager for an empty QSL Via field. Existing values are never replaced.</source>
         <translation>Busca automáticamente un QSL Manager cuando el campo QSL Via está vacío. Los valores existentes nunca se reemplazan.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3529"/>
+        <location filename="../ui/SettingsDialog.ui" line="1477"/>
+        <location filename="../ui/SettingsDialog.ui" line="1527"/>
+        <location filename="../ui/SettingsDialog.ui" line="1574"/>
+        <location filename="../ui/SettingsDialog.ui" line="1621"/>
+        <location filename="../ui/SettingsDialog.ui" line="1668"/>
+        <location filename="../ui/SettingsDialog.ui" line="1715"/>
+        <location filename="../ui/SettingsDialog.ui" line="1762"/>
+        <source>&lt;DXCALL&gt; = DX Callsign
+                           &lt;NAME&gt; = DX Operator Name
+                           &lt;RST&gt; = Report 599
+                           &lt;RSTN&gt; = Report 5NN
+                           &lt;GREETING&gt; = Greenting GM/GA/GE
+                           &lt;QTH&gt; = QTH
+                           &lt;MYCALL&gt; = My Callsign
+                           &lt;MYNAME&gt; = My Name
+                           &lt;MYQTH&gt; = My QTH
+                           &lt;MYLOCATOR&gt; = My Gridsquare
+                           &lt;MYGRID&gt; = My Gridsquare
+                           &lt;MYSIG&gt; = My SIG
+                           &lt;MYSIGINFO&gt; = My SIG Information
+                           &lt;MYIOTA&gt; = My IOTA
+                           &lt;MYSOTA&gt; = MY SOTA
+                           &lt;MYWWFT&gt; = My WWFT
+                           &lt;MYVUCC&gt; = MY VUCC
+                           &lt;MYPWR&gt; = My Power in W
+                           &lt;EXCHSTR&gt; = Contest Exchange Message
+                           &lt;EXCHNR&gt; = Contest Exchange Serial Number
+                           &lt;EXCHNRN&gt; = Contest Exchange Serial Number (9→N, 0→T)
+                           &lt;+&gt; = Speed +5 WPM (&lt;++&gt; = +10 WPM, etc.)
+                           &lt;-&gt; = Speed -5 WPM (&lt;--&gt; = -10 WPM, etc.)
+                           </source>
+        <translation type="unfinished">&lt;DXCALL&gt; = Indicativo DX
+                           &lt;NAME&gt; = Nombre del operador DX
+                           &lt;RST&gt; = Reporte 599
+                           &lt;RSTN&gt; = Reporte 5NN
+                           &lt;GREETING&gt; = Saludo GM/GA/GE
+                           &lt;QTH&gt; = QTH
+                           &lt;MYCALL&gt; = Mi indicativo
+                           &lt;MYNAME&gt; = Mi nombre
+                           &lt;MYQTH&gt; = Mi QTH
+                           &lt;MYLOCATOR&gt; = Mi locator
+                           &lt;MYGRID&gt; = Mi locator
+                           &lt;MYSIG&gt; = Mi SIG
+                           &lt;MYSIGINFO&gt; = Información de mi SIG
+                           &lt;MYIOTA&gt; = Mi IOTA
+                           &lt;MYSOTA&gt; = Mi SOTA
+                           &lt;MYWWFT&gt; = Mi WWFT
+                           &lt;MYVUCC&gt; = Mi VUCC
+                           &lt;MYPWR&gt; = Mi potencia en W
+                           &lt;EXCHSTR&gt; = Mensaje de intercambio del concurso
+                           &lt;EXCHNR&gt; = Número de serie del intercambio del concurso
+                           &lt;EXCHNRN&gt; = Número de serie del intercambio del concurso (9→N, 0→T)
+                           &lt;+&gt; = Velocidad +5 WPM (&lt;++&gt; = +10 WPM, etc.)
+                           &lt;-&gt; = Velocidad -5 WPM (&lt;--&gt; = -10 WPM, etc.)
+                           </translation>
+    </message>
+    <message>
+        <location filename="../ui/SettingsDialog.ui" line="1792"/>
+        <location filename="../ui/SettingsDialog.ui" line="3639"/>
+        <source>Label</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/SettingsDialog.ui" line="1799"/>
+        <source>CW Message</source>
+        <translation type="unfinished">Mensaje de CW</translation>
+    </message>
+    <message>
+        <location filename="../ui/SettingsDialog.ui" line="2308"/>
+        <source>CI-V</source>
+        <translation type="unfinished">CI-V</translation>
+    </message>
+    <message>
+        <location filename="../ui/SettingsDialog.ui" line="2417"/>
+        <location filename="../ui/SettingsDialog.ui" line="3328"/>
+        <source>Flow</source>
+        <translation type="unfinished">Control de flujo</translation>
+    </message>
+    <message>
+        <location filename="../ui/SettingsDialog.ui" line="2582"/>
+        <source>Rig TX Range</source>
+        <translation type="unfinished">Rango de frecuencias de TX del transceptor</translation>
+    </message>
+    <message>
+        <location filename="../ui/SettingsDialog.ui" line="2769"/>
+        <source>Share Rig</source>
+        <translation type="unfinished">Compartir transceptor</translation>
+    </message>
+    <message>
+        <location filename="../ui/SettingsDialog.ui" line="2776"/>
+        <source>Shared Rig Port</source>
+        <translation type="unfinished">Puerto del transceptor compartido</translation>
+    </message>
+    <message>
+        <location filename="../ui/SettingsDialog.ui" line="2869"/>
+        <source>XIT</source>
+        <translation type="unfinished">XIT</translation>
+    </message>
+    <message>
+        <location filename="../ui/SettingsDialog.ui" line="2879"/>
+        <source>RIT</source>
+        <translation type="unfinished">RIT</translation>
+    </message>
+    <message>
+        <location filename="../ui/SettingsDialog.ui" line="3646"/>
+        <source>Azimuth</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/SettingsDialog.ui" line="4097"/>
         <source>Web Lookup Button</source>
         <translation>Botón de búsqueda en la Web</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3535"/>
+        <location filename="../ui/SettingsDialog.ui" line="4103"/>
         <source>URL</source>
         <translation>URL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3544"/>
+        <location filename="../ui/SettingsDialog.ui" line="4112"/>
         <source>Specify the URL to use for quick search. The &lt;DXCALL&gt; macro will be replaced by the current callsign</source>
         <translation>Especifique la URL que se utilizará para la búsqueda rápida. La macro &lt;DXCALL&gt; será reemplazada por el indicativo actual</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3551"/>
+        <location filename="../ui/SettingsDialog.ui" line="4122"/>
         <source>Test URL with your Callsign</source>
         <translation>Probar la URL con su Indicativo</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3554"/>
+        <location filename="../ui/SettingsDialog.ui" line="4125"/>
         <source>Test</source>
         <translation>Probar</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3580"/>
+        <location filename="../ui/SettingsDialog.ui" line="4151"/>
         <source>Clubs</source>
         <translation>Clubs</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3586"/>
+        <location filename="../ui/SettingsDialog.ui" line="4157"/>
         <source>Active Lists</source>
         <translation>Listas activas</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3612"/>
+        <location filename="../ui/SettingsDialog.ui" line="4183"/>
         <source>Sync &amp;&amp; QSL</source>
         <translation>Sincronización y QSL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3641"/>
+        <location filename="../ui/SettingsDialog.ui" line="4212"/>
         <source>ClubLog</source>
         <translation>ClubLog</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3663"/>
+        <location filename="../ui/SettingsDialog.ui" line="4234"/>
         <source>E-Mail</source>
         <translation>Correo electrónico</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3697"/>
+        <location filename="../ui/SettingsDialog.ui" line="4268"/>
         <source>QSOs are uploaded immediately</source>
         <translation>Los QSOs serán subidos inmediatamente</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4127"/>
+        <location filename="../ui/SettingsDialog.ui" line="4706"/>
         <source>Startup ADI</source>
         <translation>ADI de inicio</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4133"/>
+        <location filename="../ui/SettingsDialog.ui" line="4712"/>
         <source>Configured ADI/ADIF files are checked only at startup. A newly added file starts at its current end, so only later appended QSOs are loaded. This is not a live watcher; if many new QSOs are found, loading stops and the standard Import should be used.</source>
         <translation>Los archivos ADI/ADIF configurados se comprueban solo al iniciar. Un archivo recién agregado comienza en su final actual, por lo que solo se cargan los QSO agregados posteriormente. No es una supervisión en vivo; si se encuentran muchos QSO nuevos, la carga se detiene y debe usarse la importación estándar.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4190"/>
+        <location filename="../ui/SettingsDialog.ui" line="4786"/>
         <source>Removing a file also forgets its recovery position.</source>
         <translation>Al eliminar un archivo también se olvida su posición de recuperación.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4193"/>
+        <location filename="../ui/SettingsDialog.ui" line="4789"/>
         <source>Remove</source>
         <translation>Quitar</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4215"/>
+        <location filename="../ui/SettingsDialog.ui" line="4814"/>
         <source>Used when a file row has Missing QSL Sent set to Custom. Explicit ADIF values are kept.</source>
         <translation>Se usa cuando una fila de archivo tiene QSL Sent faltante establecido en Personalizado. Los valores ADIF explícitos se conservan.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4218"/>
+        <location filename="../ui/SettingsDialog.ui" line="4817"/>
         <source>Custom QSL Sent Defaults</source>
         <translation>Valores predeterminados personalizados de QSL Sent</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4224"/>
+        <location filename="../ui/SettingsDialog.ui" line="4823"/>
         <source>Paper QSL</source>
         <translation>QSL en papel</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4245"/>
+        <location filename="../ui/SettingsDialog.ui" line="4844"/>
         <source>DCL</source>
         <translation>DCL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4469"/>
+        <location filename="../ui/SettingsDialog.ui" line="5068"/>
         <source>Select the &lt;b&gt;Bandmap Guide&lt;/b&gt; profile shown as visual frequency hints. It does not affect mode identification.</source>
         <translation>Seleccione el perfil &lt;b&gt;Guía del Mapa de Banda&lt;/b&gt; mostrado como ayuda visual de frecuencia. No afecta a la identificación del modo.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4514"/>
+        <location filename="../ui/SettingsDialog.ui" line="5113"/>
         <source>Manage</source>
         <translation>Administrar</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4542"/>
+        <location filename="../ui/SettingsDialog.ui" line="5141"/>
         <source>Double-click cells to edit start/end frequency, enabled state, or SAT mode. Band names are fixed; new bands cannot be added here.</source>
         <translation>Doble clic en celdas para editar la frecuencia inicial/final, el estado habilitado o el modo SAT. Los nombres de banda son fijos; no se pueden agregar nuevas bandas aquí.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4786"/>
+        <location filename="../ui/SettingsDialog.ui" line="5413"/>
         <source>ADIF UDP Port</source>
         <translation>ADIF UDP Port</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4799"/>
+        <location filename="../ui/SettingsDialog.ui" line="5426"/>
         <source>Port where QLog listens for incoming ADIF records from FLDigi</source>
         <translation>Puerto en el que QLog recibe registros ADIF de FLDigi</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5148"/>
+        <location filename="../ui/SettingsDialog.ui" line="5778"/>
         <source>DXCC Entity Flags</source>
         <translation>Banderas de entidades DXCC</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5155"/>
+        <location filename="../ui/SettingsDialog.ui" line="5785"/>
         <source>Show DXCC entity flags</source>
         <translation>Mostrar banderas de entidades DXCC</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5158"/>
+        <location filename="../ui/SettingsDialog.ui" line="5788"/>
         <source>Show</source>
         <translation>Mostrar</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5176"/>
+        <location filename="../ui/SettingsDialog.ui" line="5806"/>
         <source>QSO DXCC Status Colors</source>
         <translation>Colores de estado DXCC del QSO</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5188"/>
+        <location filename="../ui/SettingsDialog.ui" line="5830"/>
         <source>Used for DX spots, Bandmap, WSJT-X and QSO status hints. Confirmed has no highlight by default. Click a color cell to choose a color or set No color.</source>
         <translation>Se usa para anuncios DX, Mapa de Bandas, WSJT-X y ayudas de estado de QSO. Confirmado no tiene resaltado por defecto. Haga clic en una celda de color para elegir un color o establecer Sin color.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5238"/>
+        <location filename="../ui/SettingsDialog.ui" line="5886"/>
         <source>Restore Defaults</source>
         <translation>Restaurar valores predeterminados</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5261"/>
+        <location filename="../ui/SettingsDialog.ui" line="5909"/>
         <source>Shortcuts</source>
         <translation>Atajos</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5303"/>
+        <location filename="../ui/SettingsDialog.ui" line="5951"/>
         <source>Backup</source>
         <translation>Copia de seguridad</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5309"/>
+        <location filename="../ui/SettingsDialog.ui" line="5957"/>
         <source>QLog automatically backs up your QSOs in ADX format every seven days at startup, and before an upgrade. ADX preserves accented characters. These backups contain QSOs, not all QLog settings.</source>
         <translation>QLog crea automáticamente copias de seguridad de sus QSO en formato ADX cada siete días al iniciar y antes de una actualización. ADX conserva los caracteres acentuados. Estas copias contienen los QSO, no todos los ajustes de QLog.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5319"/>
+        <location filename="../ui/SettingsDialog.ui" line="5967"/>
         <source>Changes take effect at the next startup.</source>
         <translation>Los cambios se aplicarán la próxima vez que se inicie el programa.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5322"/>
+        <location filename="../ui/SettingsDialog.ui" line="5970"/>
         <source>Keep an additional copy in another folder</source>
         <translation>Guardar una copia adicional en otra carpeta</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5334"/>
+        <location filename="../ui/SettingsDialog.ui" line="5982"/>
         <source>Folder</source>
         <translation>Carpeta</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5374"/>
+        <location filename="../ui/SettingsDialog.ui" line="6022"/>
         <source>Copies to keep</source>
         <translation>Copias a conservar</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5408"/>
+        <location filename="../ui/SettingsDialog.ui" line="6056"/>
         <location filename="../ui/SettingsDialog.cpp" line="3184"/>
         <source>No successful backup yet.</source>
         <translation>Todavía no se ha realizado ninguna copia de seguridad correctamente.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5431"/>
+        <location filename="../ui/SettingsDialog.ui" line="6079"/>
         <source>Backup could not be completed.</source>
         <translation>No se pudo completar la copia de seguridad.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5449"/>
+        <location filename="../ui/SettingsDialog.ui" line="6097"/>
         <source>Open Copy Folder</source>
         <translation>Abrir carpeta de copias</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5459"/>
+        <location filename="../ui/SettingsDialog.ui" line="6107"/>
         <source>Open Internal Backup Folder</source>
         <translation>Abrir carpeta de copias de seguridad internas</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5485"/>
+        <location filename="../ui/SettingsDialog.ui" line="6133"/>
         <source>Danger Zone</source>
         <translation>Zona de peligro</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5504"/>
+        <location filename="../ui/SettingsDialog.ui" line="6152"/>
         <source>&lt;b&gt;⚠ This is a danger zone. Proceed with caution, as actions performed here cannot be undone and may have a significant impact on your log.&lt;/b&gt;</source>
         <translation>&lt;b&gt;⚠ Esta es una zona de peligro. Proceda con precaución, ya que las acciones realizadas no se pueden deshacer y pueden tener un impacto significativo en su libro de guardia.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5539"/>
+        <location filename="../ui/SettingsDialog.ui" line="6187"/>
         <source>Delete All QSOs</source>
         <translation>Eliminar todos los QSOs</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5568"/>
+        <location filename="../ui/SettingsDialog.ui" line="6220"/>
         <source>Delete All Passwords from the Secure Store</source>
         <translation>Eliminar todas las contraseñas del almacén seguro</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3687"/>
+        <location filename="../ui/SettingsDialog.ui" line="4258"/>
         <source>Immediately Upload</source>
         <translation>Subir Inmediatamente</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1873"/>
+        <location filename="../ui/SettingsDialog.ui" line="2958"/>
         <source>Output Setup</source>
         <translation type="unfinished">Configuración de salida</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3708"/>
-        <location filename="../ui/SettingsDialog.ui" line="4231"/>
-        <location filename="../ui/SettingsDialog.ui" line="4315"/>
+        <location filename="../ui/SettingsDialog.ui" line="4279"/>
+        <location filename="../ui/SettingsDialog.ui" line="4830"/>
+        <location filename="../ui/SettingsDialog.ui" line="4914"/>
         <source>eQSL</source>
         <translation>eQSL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3755"/>
+        <location filename="../ui/SettingsDialog.ui" line="4326"/>
         <source>HRDLog</source>
         <translation>HRDLog</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3787"/>
-        <location filename="../ui/SettingsDialog.ui" line="3797"/>
+        <location filename="../ui/SettingsDialog.ui" line="4358"/>
+        <location filename="../ui/SettingsDialog.ui" line="4368"/>
         <source>It is not a password. It is the upload code received via email after the registration to HRDLOG..net</source>
         <translation>No es la contraseña. Es el código de carga recibido por correo electrónico después del registro en HRDLOG.net</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3790"/>
+        <location filename="../ui/SettingsDialog.ui" line="4361"/>
         <source>Upload Code</source>
         <translation>Código de Carga</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3807"/>
-        <location filename="../ui/SettingsDialog.ui" line="3820"/>
+        <location filename="../ui/SettingsDialog.ui" line="4378"/>
+        <location filename="../ui/SettingsDialog.ui" line="4391"/>
         <source>If it is enabled and Rig is connected then QLog periodically sends On-Air messages to HRDLog</source>
         <translation>Si está habilitado y la radio está conectada, QLog envía periódicamente mensajes al aire a HRDLog</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3810"/>
+        <location filename="../ui/SettingsDialog.ui" line="4381"/>
         <source>Send On-Air</source>
         <translation>Enviar Al Aire</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3831"/>
-        <location filename="../ui/SettingsDialog.ui" line="4238"/>
-        <location filename="../ui/SettingsDialog.ui" line="4301"/>
+        <location filename="../ui/SettingsDialog.ui" line="4402"/>
+        <location filename="../ui/SettingsDialog.ui" line="4837"/>
+        <location filename="../ui/SettingsDialog.ui" line="4900"/>
         <source>LoTW</source>
         <translation>LoTW</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3877"/>
+        <location filename="../ui/SettingsDialog.ui" line="4448"/>
         <source>TQSL Path</source>
         <translation>Ruta de TQSL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3896"/>
-        <location filename="../ui/SettingsDialog.ui" line="5359"/>
+        <location filename="../ui/SettingsDialog.ui" line="4467"/>
+        <location filename="../ui/SettingsDialog.ui" line="6007"/>
         <source>Browse</source>
         <translation>Navegar</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3906"/>
+        <location filename="../ui/SettingsDialog.ui" line="4477"/>
         <source>Auto-detect TQSL path</source>
         <translation>Detectar automáticamente la ruta de TQSL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3909"/>
+        <location filename="../ui/SettingsDialog.ui" line="4480"/>
         <source>Auto-Detect</source>
         <translation>Detección automática</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3918"/>
+        <location filename="../ui/SettingsDialog.ui" line="4489"/>
         <source>TQSL Version</source>
         <translation>Versión de TQSL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3944"/>
+        <location filename="../ui/SettingsDialog.ui" line="4515"/>
         <source>Using an internal TQSL instance</source>
         <translation>Usando una instancia interna de TQSL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4268"/>
+        <location filename="../ui/SettingsDialog.ui" line="4867"/>
         <source>Others</source>
         <translation>Otros</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4286"/>
+        <location filename="../ui/SettingsDialog.ui" line="4885"/>
         <source>Status Confirmed By</source>
         <translation>Confirmado por</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4308"/>
+        <location filename="../ui/SettingsDialog.ui" line="4907"/>
         <source>Paper</source>
         <translation>Papel</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4358"/>
+        <location filename="../ui/SettingsDialog.ui" line="4957"/>
         <source>Chat</source>
         <translation>Chat</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4430"/>
+        <location filename="../ui/SettingsDialog.ui" line="5029"/>
         <source>&lt;b&gt;Security Notice:&lt;/b&gt; QLog stores all passwords in the Secure Storage. Unfortunately, ON4KST uses a protocol where this password is sent over an unsecured channel as plaintext.&lt;/p&gt;&lt;p&gt;Please exercise caution when choosing your password for this service, as your password is sent over an unsecured channel in plaintext form.&lt;/p&gt;</source>
         <translation>&lt;b&gt;Aviso de seguridad:&lt;/b&gt; QLog almacena todas las contraseñas en el almacenamiento seguro. Desafortunadamente, ON4KST utiliza un protocolo en el que esta contraseña se envía a través de un canal no seguro como texto sin formato.&lt;/p&gt;&lt;p&gt;Tenga cuidado al elegir su contraseña para este servicio, ya que la contraseña se envía en texto sin cifrar.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4458"/>
+        <location filename="../ui/SettingsDialog.ui" line="5057"/>
         <source>Bands</source>
         <translation>Bandas</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4575"/>
+        <location filename="../ui/SettingsDialog.ui" line="5174"/>
         <source>Modes</source>
         <translation>Modos</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4581"/>
+        <location filename="../ui/SettingsDialog.ui" line="5180"/>
         <source>The &apos;&gt;&apos; character is interpreted as a marker for the initial cursor position in the Report column. &lt;br/&gt;Ex.: &apos;5&gt;9&apos; means the cursor will be positioned on the second character</source>
         <translation>El carácter &quot;&gt;&quot; se interpreta como un marcador de la posición inicial del cursor en la columna Report.&lt;br/&gt;Ej.: &quot;5&gt;9&quot; significa que el cursor se colocará en el segundo carácter</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4754"/>
+        <location filename="../ui/SettingsDialog.ui" line="5383"/>
         <source>Color CQ Spots</source>
         <translation>Colorear los anuncios CQ</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4767"/>
+        <location filename="../ui/SettingsDialog.ui" line="5380"/>
         <source>Enable/Disable sending color-coded status indicators back to WSJT-X for each callsign calling CQ</source>
         <translation>Habilitar/deshabilitar el envío de indicadores de estado codificados por color de vuelta a WSJT-X para cada indicativo que llama CQ</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4915"/>
+        <location filename="../ui/SettingsDialog.ui" line="5544"/>
         <source>Rig Status</source>
         <translation>Estado de la radio</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4949"/>
+        <location filename="../ui/SettingsDialog.ui" line="5579"/>
         <source>GUI</source>
         <translation>GUI</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5060"/>
+        <location filename="../ui/SettingsDialog.ui" line="5690"/>
         <source>Time Format</source>
         <translation>Formato de tiempo</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5069"/>
+        <location filename="../ui/SettingsDialog.ui" line="5699"/>
         <source>24-hour</source>
         <translation>24 horas</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5079"/>
+        <location filename="../ui/SettingsDialog.ui" line="5709"/>
         <source>AM/PM</source>
         <translation>AM/PM</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5104"/>
+        <location filename="../ui/SettingsDialog.ui" line="5734"/>
         <source>Unit System</source>
         <translation>Sistema de unidades</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5113"/>
+        <location filename="../ui/SettingsDialog.ui" line="5743"/>
         <source>Metric</source>
         <translation>Métrico</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5123"/>
+        <location filename="../ui/SettingsDialog.ui" line="5753"/>
         <source>Imperial</source>
         <translation>Imperial</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4957"/>
+        <location filename="../ui/SettingsDialog.ui" line="5587"/>
         <source>Date Format</source>
         <translation>Formato de fecha</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4966"/>
+        <location filename="../ui/SettingsDialog.ui" line="5596"/>
         <source>System</source>
         <translation>Sistema</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4976"/>
+        <location filename="../ui/SettingsDialog.ui" line="5606"/>
         <location filename="../ui/SettingsDialog.cpp" line="3396"/>
         <location filename="../ui/SettingsDialog.cpp" line="3699"/>
         <location filename="../ui/SettingsDialog.cpp" line="3715"/>
@@ -18976,241 +19068,184 @@ Instale Hamlib o especifique la ruta manualmente.</translation>
         <translation>Personalizado</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="5035"/>
+        <location filename="../ui/SettingsDialog.ui" line="5665"/>
         <source>&lt;a href=&quot;https://doc.qt.io/qt-6/qdate.html#fromString&quot;&gt;Time Format Documentation&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;https://doc.qt.io/qt-6/qdate.html#fromString&quot;&gt;Documentación del formato de hora&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4280"/>
+        <location filename="../ui/SettingsDialog.ui" line="4879"/>
         <location filename="../ui/SettingsDialog.cpp" line="548"/>
         <source>DXCC</source>
         <translation>DXCC</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3480"/>
+        <location filename="../ui/SettingsDialog.ui" line="4004"/>
         <source>&lt;b&gt;Notice:&lt;/b&gt; At least a QRZ XML Subscription is recommended to access detailed information. Without a subscription, you will obtain limited data from QRZ, such as missing grid and other fields.</source>
         <translation>&lt;b&gt;Aviso:&lt;/b&gt; Se recomienda al menos una Suscripción QRZ XML para acceder a información detallada. Sin una suscripción, obtendrá datos limitados de QRZ; pueden faltar el locator y otros campos.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3974"/>
+        <location filename="../ui/SettingsDialog.ui" line="4545"/>
         <source>Default API Key</source>
         <translation>Clave API predeterminada</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4004"/>
+        <location filename="../ui/SettingsDialog.ui" line="4575"/>
         <source>Callsign-specific API Keys</source>
         <translation>Claves API específicas para indicativo</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4076"/>
+        <location filename="../ui/SettingsDialog.ui" line="4655"/>
         <source>Wavelog</source>
         <translation>Wavelog</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4112"/>
+        <location filename="../ui/SettingsDialog.ui" line="4691"/>
         <location filename="../ui/SettingsDialog.cpp" line="3873"/>
         <source>API Key</source>
         <translation>Clave API</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4098"/>
+        <location filename="../ui/SettingsDialog.ui" line="4677"/>
         <source>Endpoint</source>
         <translation>Punto final</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4620"/>
+        <location filename="../ui/SettingsDialog.ui" line="5236"/>
         <source>Wsjtx</source>
         <translation>WSJT-X</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4626"/>
+        <location filename="../ui/SettingsDialog.ui" line="5254"/>
         <source>Raw UDP Forward</source>
         <translation>Reenvío UDP sin procesar</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4633"/>
+        <location filename="../ui/SettingsDialog.ui" line="5261"/>
         <source>&lt;p&gt;List of IP addresses to which QLog forwards raw UDP WSJT-X packets.&lt;/p&gt;The IP addresses are separated by a space and have the form IP:PORT</source>
         <translation>&lt;p&gt;Lista de direcciones IP a las que QLog reenvía paquetes UDP WSJT-X sin procesar.&lt;/p&gt;Las direcciones IP están separadas por un espacio y tienen el formato IP:PUERTO</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4636"/>
-        <location filename="../ui/SettingsDialog.ui" line="4857"/>
-        <location filename="../ui/SettingsDialog.ui" line="4874"/>
-        <location filename="../ui/SettingsDialog.ui" line="4891"/>
-        <location filename="../ui/SettingsDialog.ui" line="4908"/>
-        <location filename="../ui/SettingsDialog.ui" line="4925"/>
+        <location filename="../ui/SettingsDialog.ui" line="5264"/>
+        <location filename="../ui/SettingsDialog.ui" line="5486"/>
+        <location filename="../ui/SettingsDialog.ui" line="5503"/>
+        <location filename="../ui/SettingsDialog.ui" line="5520"/>
+        <location filename="../ui/SettingsDialog.ui" line="5537"/>
+        <location filename="../ui/SettingsDialog.ui" line="5554"/>
         <source>ex. 192.168.1.1:1234 192.168.2.1:1234</source>
         <translation>ej. 192.168.1.1:1234 192.168.2.1:1234</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4643"/>
+        <location filename="../ui/SettingsDialog.ui" line="5271"/>
         <source>Port </source>
         <translation>Puerto</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4656"/>
+        <location filename="../ui/SettingsDialog.ui" line="5284"/>
         <source>Port where QLog listens an incoming traffic from WSJT-X</source>
         <translation>Puerto donde QLog escucha el tráfico entrante de WSJT-X</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4672"/>
+        <location filename="../ui/SettingsDialog.ui" line="5367"/>
         <source>Join Multicast</source>
         <translation>Unirse a Multidifusión</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4738"/>
+        <location filename="../ui/SettingsDialog.ui" line="5364"/>
         <source>Enable/Disable Multicast option for WSJTX</source>
         <translation>Activar/desactivar la opción de multidifusión para WSJTX</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4725"/>
+        <location filename="../ui/SettingsDialog.ui" line="5300"/>
         <source>Multicast Address</source>
         <translation>Dirección de multidifusión</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="1096"/>
-        <location filename="../ui/SettingsDialog.ui" line="1168"/>
-        <location filename="../ui/SettingsDialog.ui" line="1198"/>
-        <location filename="../ui/SettingsDialog.ui" line="1228"/>
-        <location filename="../ui/SettingsDialog.ui" line="1258"/>
-        <location filename="../ui/SettingsDialog.ui" line="1288"/>
-        <location filename="../ui/SettingsDialog.ui" line="1318"/>
-        <source>&lt;DXCALL&gt; = DX Callsign
-&lt;NAME&gt; = DX Operator Name
-&lt;RST&gt; = Report 599
-&lt;RSTN&gt; = Report 5NN
-&lt;GREETING&gt; = Greenting GM/GA/GE
-&lt;QTH&gt; = QTH
-&lt;MYCALL&gt; = My Callsign
-&lt;MYNAME&gt; = My Name
-&lt;MYQTH&gt; = My QTH
-&lt;MYLOCATOR&gt; = My Gridsquare
-&lt;MYGRID&gt; = My Gridsquare
-&lt;MYSIG&gt; = My SIG
-&lt;MYSIGINFO&gt; = My SIG Information
-&lt;MYIOTA&gt; = My IOTA
-&lt;MYSOTA&gt; = MY SOTA
-&lt;MYWWFT&gt; = My WWFT
-&lt;MYVUCC&gt; = MY VUCC
-&lt;MYPWR&gt; = My Power in W
-&lt;EXCHSTR&gt; = Contest Exchange Message
-&lt;EXCHNR&gt; = Contest Exchange Serial Number
-&lt;EXCHNRN&gt; = Contest Exchange Serial Number (9→N, 0→T)
-&lt;+&gt; = Speed +5 WPM (&lt;++&gt; = +10 WPM, etc.)
-&lt;-&gt; = Speed -5 WPM (&lt;--&gt; = -10 WPM, etc.)
-</source>
-        <translation>&lt;DXCALL&gt; = Indicativo DX
-&lt;NAME&gt; = Nombre del operador DX
-&lt;RST&gt; = Reporte 599
-&lt;RSTN&gt; = Reporte 5NN
-&lt;GREETING&gt; = Saludo GM/GA/GE
-&lt;QTH&gt; = QTH
-&lt;MYCALL&gt; = Mi indicativo
-&lt;MYNAME&gt; = Mi Nombre
-&lt;MYQTH&gt; = Mi QTH
-&lt;MYLOCATOR&gt; = Mi locator
-&lt;MYGRID&gt; = Mi locator
-&lt;MYSIG&gt; = Mi SIG
-&lt;MYSIGINFO&gt; = Mi SIG info
-&lt;MYIOTA&gt; = Mi IOTA
-&lt;MYSOTA&gt; = Mi SOTA
-&lt;MYWWFT&gt; = Mi WWFT
-&lt;MYVUCC&gt; = Mi VUCC
-&lt;MYPWR&gt; = Mi Potencia en W
-&lt;EXCHSTR&gt; = Mensaje de intercambio del Concurso
-&lt;EXCHNR&gt; = Número de serie de intercambio del Concurso
-&lt;EXCHNRN&gt; = Número de serie de intercambio de Concursos (9→N, 0→T) 
-&lt;+&gt; = Velocidad +5 WPM (&lt;++&gt; = +10 WPM, etc.)
-&lt;-&gt; = Velocidad -5 WPM (&lt;--&gt; = -10 WPM, etc.)
-</translation>
-    </message>
-    <message>
-        <location filename="../ui/SettingsDialog.ui" line="1746"/>
+        <location filename="../ui/SettingsDialog.ui" line="2668"/>
         <source>RX: </source>
         <translation>RX: </translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="2176"/>
+        <location filename="../ui/SettingsDialog.ui" line="2243"/>
         <source>Rig Port</source>
         <translation>Puerto de la radio</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="3886"/>
+        <location filename="../ui/SettingsDialog.ui" line="4457"/>
         <source>Leave empty for auto-detection</source>
         <translation>Dejar vacío para detección automática</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4687"/>
+        <location filename="../ui/SettingsDialog.ui" line="5315"/>
         <source>Specify Multicast Address. &lt;br&gt;On some Linux systems it may be necessary to enable multicast on the loop-back network interface.</source>
         <translation>Especifique la dirección de multidifusión. &lt;br&gt;En algunos sistemas Linux, puede ser necesario habilitar la multidifusión en la interfaz de red de bucle invertido.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4694"/>
+        <location filename="../ui/SettingsDialog.ui" line="5322"/>
         <source>TTL</source>
         <translation>TTL</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4707"/>
+        <location filename="../ui/SettingsDialog.ui" line="5335"/>
         <source>Time-To-Live determines the range&lt;br&gt; over which a multicast packet is propagated in your intranet. </source>
         <translation>Time-To-Live determina el rango&lt;br&gt; sobre el cual se propaga un paquete de multidifusión en su intranet.</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4818"/>
+        <location filename="../ui/SettingsDialog.ui" line="5447"/>
         <source>Notifications</source>
         <translation>Notificaciones</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4824"/>
+        <location filename="../ui/SettingsDialog.ui" line="5453"/>
         <source>LogID</source>
         <translation>LogID</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4834"/>
+        <location filename="../ui/SettingsDialog.ui" line="5463"/>
         <source>&lt;p&gt;Assigned LogID to the current log.&lt;/p&gt;The LogID is sent in the Network Nofitication messages as a unique instance identified.&lt;p&gt; The ID is generated automatically and cannot be changed&lt;/&gt;</source>
         <translation>&lt;p&gt;LogID asignado al libro de guardia actual.&lt;/p&gt;El LogID se envía en los mensajes de notificación de red como una instancia única identificada.&lt;p&gt;El ID se genera automáticamente y no se puede cambiar&lt;/&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4847"/>
+        <location filename="../ui/SettingsDialog.ui" line="5476"/>
         <source>DX Spots</source>
         <translation>Anuncios DX</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4854"/>
+        <location filename="../ui/SettingsDialog.ui" line="5483"/>
         <source>&lt;p&gt; List of IP addresses to which QLog sends  UDP notification packets with DX Cluster Spots.&lt;/p&gt;The IP addresses are separated by a space and have the form IP:PORT</source>
         <translation>&lt;p&gt; Lista de direcciones IP a las que QLog envía paquetes de notificación UDP con anuncios DX del clúster.&lt;/p&gt; Las direcciones IP están separadas por un espacio y tienen la forma IP:PUERTO</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4864"/>
+        <location filename="../ui/SettingsDialog.ui" line="5493"/>
         <source>Spot Alerts</source>
         <translation>Alertas de anuncios DX</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4871"/>
+        <location filename="../ui/SettingsDialog.ui" line="5500"/>
         <source>&lt;p&gt; List of IP addresses to which QLog sends  UDP notification packets about user Spot Alerts.&lt;/p&gt;The IP addresses are separated by a space and have the form IP:PORT</source>
         <translation>&lt;p&gt; Lista de direcciones IP a las que QLog envía paquetes de notificación UDP sobre alertas de anuncios DX del usuario.&lt;/p&gt; Las direcciones IP están separadas por un espacio y tienen el formato IP:PUERTO</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4881"/>
+        <location filename="../ui/SettingsDialog.ui" line="5510"/>
         <source>QSO Changes </source>
         <translation>Cambios de QSO</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4888"/>
+        <location filename="../ui/SettingsDialog.ui" line="5517"/>
         <source>&lt;p&gt; List of IP addresses to which QLog sends  UDP notification packets about a new/updated/deleted QSO in the log.&lt;/p&gt;The IP addresses are separated by a space and have the form IP:PORT</source>
         <translation>&lt;p&gt; Lista de direcciones IP a las que QLog envía paquetes de notificación UDP sobre un QSO nuevo/actualizado/eliminado en el libro de guardia.&lt;/p&gt;Las direcciones IP están separadas por un espacio y tienen el formato IP:PUERTO</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4898"/>
+        <location filename="../ui/SettingsDialog.ui" line="5527"/>
         <source>Wsjtx CQ Spots</source>
         <translation>Anuncios CQ de Wsjtx</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4905"/>
+        <location filename="../ui/SettingsDialog.ui" line="5534"/>
         <source>&lt;p&gt; List of IP addresses to which QLog sends  UDP notification packets with WSJTX CQ Spots.&lt;/p&gt;The IP addresses are separated by a space and have the form IP:PORT</source>
         <translation>&lt;p&gt; Lista de direcciones IP a las que QLog envía paquetes de notificación UDP con Anuncios de CQ de WSJTX.&lt;/p&gt;Separe las direcciones con espacios y use el formato IP:PUERTO</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4922"/>
+        <location filename="../ui/SettingsDialog.ui" line="5551"/>
         <source>&lt;p&gt; List of IP addresses to which QLog sends UDP notification packets when Rig State changes.&lt;/p&gt;The IP addresses are separated by a space and have the form IP:PORT</source>
         <translation>&lt;p&gt;Lista de direcciones IP a las que QLog envía paquetes de notificación UDP cuando cambia el estado de la radio.&lt;/p&gt;Separe las direcciones con espacios y use el formato IP:PUERTO</translation>
     </message>
@@ -19330,7 +19365,7 @@ Instale Hamlib o especifique la ruta manualmente.</translation>
         <translation>CWDaemon</translation>
     </message>
     <message>
-        <location filename="../ui/SettingsDialog.ui" line="4780"/>
+        <location filename="../ui/SettingsDialog.ui" line="5395"/>
         <location filename="../ui/SettingsDialog.cpp" line="664"/>
         <source>FLDigi</source>
         <translation>FLDigi</translation>
@@ -19574,7 +19609,7 @@ Instale Hamlib o especifique la ruta manualmente.</translation>
     <message>
         <location filename="../ui/SettingsDialog.cpp" line="1023"/>
         <source>The stored PTT timing is not supported by the assigned keyer. Adjust it in CW Settings before saving the rig profile.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">El manipulador asignado no admite la temporización del PTT guardada. Ajústela en la configuración de CW antes de guardar el perfil del transceptor.</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.cpp" line="1822"/>
@@ -19882,7 +19917,7 @@ Instale TQSL o especifique la ruta manualmente.</translation>
     <name>StatisticsWidget</name>
     <message>
         <location filename="../ui/StatisticsWidget.ui" line="14"/>
-        <location filename="../ui/StatisticsWidget.cpp" line="620"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="629"/>
         <source>Statistics</source>
         <translation>Estadísticas</translation>
     </message>
@@ -19953,7 +19988,7 @@ Instale TQSL o especifique la ruta manualmente.</translation>
     </message>
     <message>
         <location filename="../ui/StatisticsWidget.ui" line="197"/>
-        <location filename="../ui/StatisticsWidget.cpp" line="708"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="695"/>
         <source>Band</source>
         <translation>Banda</translation>
     </message>
@@ -19978,151 +20013,151 @@ Instale TQSL o especifique la ruta manualmente.</translation>
         <translation>Papel</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="703"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="690"/>
         <source>Year</source>
         <translation>Año</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="704"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="691"/>
         <source>Month</source>
         <translation>Mes</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="705"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="692"/>
         <source>Day in Week</source>
         <translation>Día de la semana</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="706"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="693"/>
         <source>Hour</source>
         <translation>Hora</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="707"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="694"/>
         <source>Mode</source>
         <translation>Modo</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="709"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="696"/>
         <source>Continent</source>
         <translation>Continente</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="710"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="697"/>
         <source>Propagation Mode</source>
         <translation>Modo de propagación</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="717"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="704"/>
         <source>Confirmed / Not Confirmed</source>
         <translation>Confirmado / No Confirmado</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="724"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="711"/>
         <source>Countries</source>
         <translation>Países</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="725"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="712"/>
         <source>Big Gridsquares</source>
         <translation>Locators de 4 caracteres</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="734"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="721"/>
         <source>Distance</source>
         <translation>Distancia</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="735"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="722"/>
         <source>Operator Callsign</source>
         <translation>Indicativo del operador</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="742"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="729"/>
         <source>QSOs</source>
         <translation>QSOs</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="743"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="730"/>
         <source>Confirmed/Worked Grids</source>
         <translation>Locators confirmados/trabajados</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="744"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="731"/>
         <source>ODX</source>
         <translation>ODX</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="144"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="146"/>
         <source>Sun</source>
         <translation>Dom</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="145"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="147"/>
         <source>Mon</source>
         <translation>Lun</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="146"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="148"/>
         <source>Tue</source>
         <translation>Mar</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="147"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="149"/>
         <source>Wed</source>
         <translation>Mie</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="148"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="150"/>
         <source>Thu</source>
         <translation>Jue</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="149"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="151"/>
         <source>Fri</source>
         <translation>Vie</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="150"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="152"/>
         <source>Sat</source>
         <translation>Sáb</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="182"/>
-        <location filename="../ui/StatisticsWidget.cpp" line="186"/>
-        <location filename="../ui/StatisticsWidget.cpp" line="193"/>
-        <location filename="../ui/StatisticsWidget.cpp" line="198"/>
-        <location filename="../ui/StatisticsWidget.cpp" line="302"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="184"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="188"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="195"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="200"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="304"/>
         <source>Not specified</source>
         <translation>No Especificado</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="240"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="242"/>
         <source>Confirmed </source>
         <translation>Confirmado </translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="241"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="243"/>
         <source>Not Confirmed </source>
         <translation>No Confirmado </translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="440"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="447"/>
         <source>No User Filter</source>
         <translation>Sin filtro de usuario</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="620"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="629"/>
         <source>Over 50000 QSOs. Display them?</source>
         <translation>Más de 50.000 QSO. ¿Mostrarlo?</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="631"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="639"/>
         <source>Rendering QSOs...</source>
         <translation>Renderizando los QSO…</translation>
     </message>
     <message>
-        <location filename="../ui/StatisticsWidget.cpp" line="763"/>
+        <location filename="../ui/StatisticsWidget.cpp" line="750"/>
         <source>All</source>
         <translation>Todos</translation>
     </message>
