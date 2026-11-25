@@ -223,7 +223,8 @@ Protocol 1 uses UTF-8 JSON objects, each terminated by a newline. Example:
 
 Supported methods: `system.get_info`, `runtime.list_sources`, `runtime.get_schema`,
 `runtime.get_context`. `system.get_info` returns `protocol`, `application`, and
-`version`. `runtime.list_sources` returns source names and descriptions without
+`version`. It also returns `source_options: true` when context requests can carry
+options. `runtime.list_sources` returns source names and descriptions without
 running getters. These two methods accept only absent or empty `params`.
 
 Schema and context accept optional `params: {"sources": ["sensor", "rig"]}`.
@@ -235,6 +236,13 @@ Schema returns only selected fields, with `source` identifying their provider;
 context returns only their `values` and `issues`. Selection occurs in Context
 before dispatching requests to owner threads. An unselected provider is not
 queued, read or awaited.
+
+A context request can supply `params.options`, an object keyed by explicitly
+selected source names. A source can register an option validator with
+`RuntimeContext::addProvider()`. The validator reads only the supplied object
+and runs in the context thread before any provider is queued. Each selected
+provider receives its own validated options in its owner thread. Omitted
+options give the provider an empty object.
 
 IDs are strings or integers within
 [-9007199254740991, 9007199254740991]; use strings for larger identifiers.

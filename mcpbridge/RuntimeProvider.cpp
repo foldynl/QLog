@@ -49,11 +49,34 @@ bool RuntimeProvider::addObject(const QString &name,
     return addField(name, QJsonValue::Object, description, QString(), getter);
 }
 
+bool RuntimeProvider::addObject(const QString &name,
+                                const QString &description,
+                                const OptionsGetter &getter)
+{
+    FCT_IDENTIFICATION;
+
+    return addField(name, QJsonValue::Object, description, QString(), getter);
+}
+
 bool RuntimeProvider::addField(const QString &name,
                                QJsonValue::Type type,
                                const QString &description,
                                const QString &unit,
                                const std::function<QJsonValue()> &getter)
+{
+    FCT_IDENTIFICATION;
+
+    OptionsGetter withOptions;
+    if ( getter )
+        withOptions = [getter](const QJsonObject &) { return getter(); };
+    return addField(name, type, description, unit, withOptions);
+}
+
+bool RuntimeProvider::addField(const QString &name,
+                               QJsonValue::Type type,
+                               const QString &description,
+                               const QString &unit,
+                               const OptionsGetter &getter)
 {
     FCT_IDENTIFICATION;
     qCDebug(function_parameters) << name << unit;
@@ -103,7 +126,7 @@ void RuntimeProvider::freeze()
     frozen = true;
 }
 
-void RuntimeProvider::collect(quint64 collectionId)
+void RuntimeProvider::collect(quint64 collectionId, const QJsonObject &options)
 {
     FCT_IDENTIFICATION;
     qCDebug(function_parameters) << collectionId;
@@ -111,7 +134,7 @@ void RuntimeProvider::collect(quint64 collectionId)
     if ( QThread::currentThread() != thread() )
     {
         if ( !QMetaObject::invokeMethod(this, "collect", Qt::QueuedConnection,
-                                       Q_ARG(quint64, collectionId)) )
+                                       Q_ARG(quint64, collectionId), Q_ARG(QJsonObject, options)) )
             qCWarning(runtime) << "Cannot queue runtime snapshot";
         return;
     }
@@ -125,7 +148,7 @@ void RuntimeProvider::collect(quint64 collectionId)
         QJsonValue value;
         try
         {
-            value = field.getter();
+            value = field.getter(options);
         }
         catch ( ... )
         {

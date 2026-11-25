@@ -11,6 +11,31 @@
 
 MODULE_IDENTIFICATION("qlog.ui.heardmeruntimeprovider");
 
+static constexpr int MAX_SNAPSHOT_REPORTS = 100;
+
+static bool validateHeardMeOptions(const QJsonObject &options)
+{
+    FCT_IDENTIFICATION;
+
+    if ( options.isEmpty() )
+        return false;
+
+    for ( QJsonObject::const_iterator option = options.constBegin(); option != options.constEnd(); ++option )
+    {
+        const QJsonValue value = option.value();
+        if ( option.key() == "band" && !value.toString().trimmed().isEmpty() )
+            continue;
+        if ( option.key() == "limit" )
+        {
+            const int limit = value.toInt();
+            if ( limit >= 1 && limit <= MAX_SNAPSHOT_REPORTS && value.toDouble() == limit )
+                continue;
+        }
+        return false;
+    }
+    return true;
+}
+
 static QString displayGroupName(HeardMeSpot::DisplayGroup group)
 {
     FCT_IDENTIFICATION;
@@ -45,21 +70,23 @@ RuntimeProvider *createHeardMeRuntimeProvider(OnlineMapWidget *owner)
 {
     FCT_IDENTIFICATION;
 
-    static constexpr int MAX_SNAPSHOT_REPORTS = 100;
-    const auto snapshot = [owner]() -> QJsonValue
+    const RuntimeProvider::OptionsGetter snapshot = [owner](const QJsonObject &options) -> QJsonValue
     {
         const OnlineMapWidget &map = *owner;
         const QDateTime capturedAt = QDateTime::currentDateTimeUtc();
         const qint64 now = map.heardMeClock.elapsed();
+        const QString band = options.value("band").toString().trimmed();
+        const int limit = options.value("limit").toInt(MAX_SNAPSHOT_REPORTS);
         QVector<const OnlineMapWidget::HeardMeReport *> reports;
         reports.reserve(map.heardMeReports.size());
         for ( const OnlineMapWidget::HeardMeReport &report : map.heardMeReports )
         {
-            if ( report.expiresAt() > now )
+            if ( report.expiresAt() > now
+                 && (band.isEmpty() || report.band.compare(band, Qt::CaseInsensitive) == 0) )
                 reports.append(&report);
         }
-        const int count = qMin(static_cast<int>(reports.size()), MAX_SNAPSHOT_REPORTS);
-        if ( count > 1 )
+        const int count = qMin(static_cast<int>(reports.size()), limit);
+        if ( reports.size() > 1 )
         {
             std::partial_sort(reports.begin(), reports.begin() + count, reports.end(),
                               [](const OnlineMapWidget::HeardMeReport *left,
@@ -118,17 +145,17 @@ RuntimeProvider *createHeardMeRuntimeProvider(OnlineMapWidget *owner)
                                        "layer_enabled is the layer setting. monitored_callsign is the "
                                        "transmitting callsign QLog is monitoring, or null when none. "
                                        "map_band and map_display_group describe the map's current selection "
-                                       "only. Reports cover all retained bands and display groups. QLog "
+                                       "only. Reports cover all retained bands and display groups by default. QLog "
                                        "keeps the latest report per receiver, band and display group for "
                                        "%1 minutes for PSK Reporter and %2 minutes for RBN after receipt. "
                                        "Different PSK Reporter modes such as FT8 and FT4 can replace each other "
                                        "for the same receiver and band. New RBN reports are collected only for "
                                        "the selected CW or RTTY mode. QLog retains reports with a valid receiver "
-                                       "locator. reports returns up to %3 entries in total across all bands "
-                                       "and display groups, most recently received first. truncated is true "
-                                       "when additional retained reports were omitted, so a band or mode can "
-                                       "be underrepresented or missing from the returned reports. "
-                                       "An empty list means QLog currently holds no reports.\n"
+                                       "locator. Use the heard_me selection on qlog.get_live_context to set "
+                                       "a band and/or a limit. QLog filters the retained reports by band "
+                                       "before taking up to %3 entries, most recently received first. "
+                                       "truncated is true when the limit omitted matching reports. "
+                                       "An empty list means QLog currently holds no matching reports.\n"
                                        "receiver_callsign is the receiving station or RBN node. "
                                        "receiver_locator is its reported or catalog Maidenhead locator. "
                                        "receiver_dxcc is its numeric ADIF entity code when known. "
@@ -176,7 +203,8 @@ void registerHeardMeRuntimeProvider(RuntimeContext &context, OnlineMapWidget &ma
                               QStringLiteral("Current PSK Reporter and RBN reception reports already held "
                                              "by QLog's Heard Me layer. Use for who heard the monitored "
                                              "callsign, on which bands, and for receiver DXCC status, signal "
-                                             "reports and approximate distance or azimuth when available."),
-                              map.getHeardMeRuntimeProvider()) )
+                                             "reports and approximate distance or azimuth when available. "
+                                             "Use the heard_me selection for a specific band or the latest few reports."),
+                              map.getHeardMeRuntimeProvider(), validateHeardMeOptions) )
         qCWarning(runtime) << "Cannot register Heard Me runtime provider";
 }

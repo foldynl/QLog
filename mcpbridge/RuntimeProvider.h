@@ -12,6 +12,8 @@ class RuntimeProvider : public QObject
     Q_OBJECT
 
 public:
+    using OptionsGetter = std::function<QJsonValue(const QJsonObject &)>;
+
     // Construct in the owner's thread; parent ownership keeps their affinities together.
     explicit RuntimeProvider(QObject *owner);
 
@@ -29,12 +31,15 @@ public:
     bool addObject(const QString &name,
                    const QString &description,
                    const std::function<QJsonValue()> &getter);
+    bool addObject(const QString &name,
+                   const QString &description,
+                   const OptionsGetter &getter);
 
     // Metadata access is synchronized; registration freezes field definitions.
     QJsonObject schema() const;
 
 public slots:
-    void collect(quint64 collectionId);
+    void collect(quint64 collectionId, const QJsonObject &options = QJsonObject());
 
 signals:
     void snapshotReady(quint64 collectionId, QJsonObject values);
@@ -46,7 +51,7 @@ private:
     {
         QString name;
         QJsonValue::Type type;
-        std::function<QJsonValue()> getter;
+        OptionsGetter getter;
     };
 
     bool addField(const QString &name,
@@ -54,6 +59,11 @@ private:
                   const QString &description,
                   const QString &unit,
                   const std::function<QJsonValue()> &getter);
+    bool addField(const QString &name,
+                  QJsonValue::Type type,
+                  const QString &description,
+                  const QString &unit,
+                  const OptionsGetter &getter);
     void freeze();
 
     QJsonObject fields;

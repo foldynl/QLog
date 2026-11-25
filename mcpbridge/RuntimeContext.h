@@ -7,6 +7,7 @@
 #include <QSet>
 #include <QStringList>
 #include <QTimer>
+#include <functional>
 
 class RuntimeProvider;
 class RuntimeProviderRequest;
@@ -16,18 +17,24 @@ class RuntimeContext : public QObject
     Q_OBJECT
 
 public:
+    using OptionsValidator = std::function<bool(const QJsonObject &)>;
+
     explicit RuntimeContext(QObject *parent = nullptr);
 
     // Register while the provider is alive, after assigning its final thread.
     // Registration and metadata access belong to this context's thread.
-    bool addProvider(const QString &source, const QString &description, RuntimeProvider *provider);
+    // An optional validator runs in the context thread and only inspects request options.
+    bool addProvider(const QString &source, const QString &description, RuntimeProvider *provider,
+                      const OptionsValidator &validateOptions = OptionsValidator());
     QJsonObject sources() const;
     bool hasSource(const QString &source) const;
+    bool validateSourceOptions(const QStringList &sources, const QJsonObject &sourceOptions) const;
     QJsonObject schema(const QStringList &sources = QStringList()) const;
 
 public slots:
     // Empty selection preserves the all-provider behavior; callers validate names with hasSource().
-    void collect(quint64 requestId, int timeoutMs = 1000, const QStringList &sources = QStringList());
+    void collect(quint64 requestId, int timeoutMs = 1000, const QStringList &sources = QStringList(),
+                 const QJsonObject &sourceOptions = QJsonObject());
 
 signals:
     void contextReady(quint64 requestId, QJsonObject context);
@@ -42,6 +49,7 @@ private:
         QString description;
         RuntimeProviderRequest *request;
         QJsonObject fields;
+        OptionsValidator validateOptions;
         quint64 pendingCollection = 0;
     };
 

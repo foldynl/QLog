@@ -285,11 +285,13 @@ void RuntimeServer::dispatch(QLocalSocket *client, const QByteArray &message)
 
     QStringList sources;
     const QJsonObject parameters = params.toObject();
-    const bool acceptsSources = method == "runtime.get_schema" || method == "runtime.get_context";
+    const bool collectsContext = method == "runtime.get_context";
+    const bool acceptsSources = method == "runtime.get_schema" || collectsContext;
 
     for ( auto parameter = parameters.constBegin(); parameter != parameters.constEnd(); ++parameter )
     {
-        if ( !acceptsSources || parameter.key() != "sources" )
+        if ( !(acceptsSources && parameter.key() == "sources")
+             && !(collectsContext && parameter.key() == "options") )
         {
             sendError(client, id, QStringLiteral("invalid_params"), tr("Unknown method parameter"));
             return;
@@ -315,19 +317,29 @@ void RuntimeServer::dispatch(QLocalSocket *client, const QByteArray &message)
         }
     }
 
+    const QJsonValue options = parameters.value("options");
+    const QJsonObject sourceOptions = options.toObject();
+    if ( !options.isUndefined()
+         && (!options.isObject() || !context.validateSourceOptions(sources, sourceOptions)) )
+    {
+        sendError(client, id, QStringLiteral("invalid_params"), tr("Invalid runtime source options"));
+        return;
+    }
+
     qCDebug(function_parameters) << method.left(128);
 
     if ( method == "system.get_info" )
     {
         const QJsonObject info{{"protocol", 1}, {"application", "QLog"},
-                               {"version", QCoreApplication::applicationVersion()}};
+                               {"version", QCoreApplication::applicationVersion()},
+                               {"source_options", true}};
         sendReply(client, QJsonObject{{"id", id}, {"result", info}});
     }
     else if ( method == "runtime.list_sources" )
         sendReply(client, QJsonObject{{"id", id}, {"result", context.sources()}});
     else if ( method == "runtime.get_schema" )
         sendReply(client, QJsonObject{{"id", id}, {"result", context.schema(sources)}});
-    else if ( method == "runtime.get_context" )
+    else if ( collectsContext )
     {
         const quint64 requestId = ++nextRequestId;
         PendingRequest pending;
@@ -335,7 +347,7 @@ void RuntimeServer::dispatch(QLocalSocket *client, const QByteArray &message)
         pending.id = id;
         // Empty/busy collections may reply synchronously, so register before collecting.
         requests.insert(requestId, pending);
-        context.collect(requestId, 1000, sources);
+        context.collect(requestId, 1000, sources, sourceOptions);
     }
     else
         sendError(client, id, QStringLiteral("method_not_found"), tr("Unknown runtime method"));

@@ -18,7 +18,7 @@ public:
     }
 
 signals:
-    void collectRequested(quint64 collectionId);
+    void collectRequested(quint64 collectionId, const QJsonObject &options);
 };
 
 RuntimeContext::RuntimeContext(QObject *parent) :
@@ -33,7 +33,8 @@ RuntimeContext::RuntimeContext(QObject *parent) :
 
 bool RuntimeContext::addProvider(const QString &source,
                                  const QString &description,
-                                 RuntimeProvider *provider)
+                                 RuntimeProvider *provider,
+                                 const OptionsValidator &validateOptions)
 {
     FCT_IDENTIFICATION;
     qCDebug(function_parameters) << source;
@@ -79,6 +80,7 @@ bool RuntimeContext::addProvider(const QString &source,
     entry.description = description;
     entry.request = new RuntimeProviderRequest(this);
     entry.fields = fields;
+    entry.validateOptions = validateOptions;
 
     connect(entry.request, &RuntimeProviderRequest::collectRequested,
             provider, &RuntimeProvider::collect, Qt::QueuedConnection);
@@ -130,6 +132,26 @@ bool RuntimeContext::hasSource(const QString &source) const
     return false;
 }
 
+bool RuntimeContext::validateSourceOptions(const QStringList &sources,
+                                           const QJsonObject &sourceOptions) const
+{
+    FCT_IDENTIFICATION;
+    Q_ASSERT(QThread::currentThread() == thread());
+
+    int validated = 0;
+    for ( const Provider &provider : providers )
+    {
+        const QJsonValue options = sourceOptions.value(provider.source);
+        if ( options.isUndefined() )
+            continue;
+        if ( !sources.contains(provider.source) || !options.isObject()
+             || !provider.validateOptions || !provider.validateOptions(options.toObject()) )
+            return false;
+        ++validated;
+    }
+    return validated == sourceOptions.size();
+}
+
 QJsonObject RuntimeContext::schema(const QStringList &sources) const
 {
     FCT_IDENTIFICATION;
@@ -153,7 +175,8 @@ QJsonObject RuntimeContext::schema(const QStringList &sources) const
     return QJsonObject{{"fields", fields}};
 }
 
-void RuntimeContext::collect(quint64 requestId, int timeoutMs, const QStringList &sources)
+void RuntimeContext::collect(quint64 requestId, int timeoutMs, const QStringList &sources,
+                             const QJsonObject &sourceOptions)
 {
     FCT_IDENTIFICATION;
     qCDebug(function_parameters) << requestId << timeoutMs << sources;
@@ -162,7 +185,8 @@ void RuntimeContext::collect(quint64 requestId, int timeoutMs, const QStringList
     {
         if ( !QMetaObject::invokeMethod(this, "collect", Qt::QueuedConnection,
                                        Q_ARG(quint64, requestId), Q_ARG(int, timeoutMs),
-                                       Q_ARG(QStringList, sources)) )
+                                       Q_ARG(QStringList, sources),
+                                       Q_ARG(QJsonObject, sourceOptions)) )
             qCWarning(runtime) << "Cannot queue runtime context collection";
         return;
     }
@@ -206,7 +230,8 @@ void RuntimeContext::collect(quint64 requestId, int timeoutMs, const QStringList
 
         provider->pendingCollection = activeCollection;
         pendingProviders.insert(provider.key());
-        emit provider->request->collectRequested(activeCollection);
+        emit provider->request->collectRequested(activeCollection,
+                                                sourceOptions.value(provider->source).toObject());
     }
 
     if ( pendingProviders.isEmpty() )
