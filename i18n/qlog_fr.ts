@@ -17603,22 +17603,27 @@ Veuillez installer Hamlib ou spécifier le chemin manuellement.</translation>
         <translation type="unfinished">Les paramètres doivent être un objet</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="294"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="296"/>
         <source>Unknown method parameter</source>
         <translation type="unfinished">Paramètre de méthode inconnu</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="304"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="306"/>
         <source>Sources must be a non-empty array of names</source>
         <translation type="unfinished">Les sources doivent être un tableau non vide de noms</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="311"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="313"/>
         <source>Unknown or invalid runtime source</source>
         <translation type="unfinished">Source d’exécution inconnue ou non valide</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="341"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="325"/>
+        <source>Invalid runtime source options</source>
+        <translation type="unfinished">Options non valides pour les sources d’exécution</translation>
+    </message>
+    <message>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="353"/>
         <source>Unknown runtime method</source>
         <translation type="unfinished">Méthode d’exécution inconnue</translation>
     </message>
@@ -17994,7 +17999,7 @@ Veuillez installer Hamlib ou spécifier le chemin manuellement.</translation>
                            &lt;MYWWFT&gt; = Mon WWFF
                            &lt;MYVUCC&gt; = Mon VUCC
                            &lt;MYPWR&gt; = Ma puissance en W
-                           &lt;EXCHSTR&gt; = Message d'échange en concours
+                           &lt;EXCHSTR&gt; = Message d&apos;échange en concours
                            &lt;EXCHNR&gt; = Numéro de série en concours
                            &lt;EXCHNRN&gt; = Numéro de série en concours (9→N, 0→T)
                            &lt;+&gt; = Vitesse +5 MPM (&lt;++&gt; = +10 MPM, etc.)
@@ -18026,17 +18031,17 @@ Veuillez installer Hamlib ou spécifier le chemin manuellement.</translation>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="2582"/>
         <source>Rig TX Range</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Plage de fréquences TX du poste</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="2769"/>
         <source>Share Rig</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Partager le poste</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="2776"/>
         <source>Shared Rig Port</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Port de partage du poste</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="2869"/>

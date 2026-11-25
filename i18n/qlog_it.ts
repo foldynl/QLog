@@ -17613,22 +17613,27 @@ Installare Hamlib o specificare manualmente il percorso.</translation>
         <translation type="unfinished">I parametri devono essere un oggetto</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="294"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="296"/>
         <source>Unknown method parameter</source>
         <translation type="unfinished">Parametro del metodo sconosciuto</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="304"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="306"/>
         <source>Sources must be a non-empty array of names</source>
         <translation type="unfinished">Le sorgenti devono essere un array non vuoto di nomi</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="311"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="313"/>
         <source>Unknown or invalid runtime source</source>
         <translation type="unfinished">Sorgente runtime sconosciuta o non valida</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="341"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="325"/>
+        <source>Invalid runtime source options</source>
+        <translation type="unfinished">Opzioni della sorgente runtime non valide</translation>
+    </message>
+    <message>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="353"/>
         <source>Unknown runtime method</source>
         <translation type="unfinished">Metodo runtime sconosciuto</translation>
     </message>
@@ -18540,7 +18545,7 @@ Installare Hamlib o specificare manualmente il percorso.</translation>
                            &lt;-&gt; = Speed -5 WPM (&lt;--&gt; = -10 WPM, etc.)
                            </source>
         <translation type="unfinished">&lt;DXCALL&gt; = Nominativo DX
-                           &lt;NAME&gt; = Nome dell'operatore DX
+                           &lt;NAME&gt; = Nome dell&apos;operatore DX
                            &lt;RST&gt; = Rapporto 599
                            &lt;RSTN&gt; = Rapporto 5NN
                            &lt;GREETING&gt; = Saluto GM/GA/GE

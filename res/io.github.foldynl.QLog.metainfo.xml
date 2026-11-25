@@ -10,37 +10,175 @@
     <name>Ladislav Foldyna</name>
   </developer>
   <summary>Amateur radio logbook</summary>
+  <summary xml:lang="zh_CN">业余无线电通联日志</summary>
+  <summary xml:lang="it">Log di stazione per radioamatori</summary>
+  <summary xml:lang="es">Libro de guardia para radioaficionados</summary>
+  <summary xml:lang="fr">Carnet de trafic pour radioamateurs</summary>
+  <summary xml:lang="de">Logbuch für den Amateurfunk</summary>
+  <summary xml:lang="cs">Radioamatérský staniční deník</summary>
   <description>
     <p>
       QLog is an Amateur Radio logging application for Linux, Windows. It is based on the Qt framework and uses SQLite as database backend.
       QLog aims to be as simple as possible, but to provide everything the operator expects from the log to be. This log is not currently focused on contests.
     </p>
+    <p xml:lang="zh_CN">QLog 是一款适用于 Linux 和 Windows 的业余无线电通联日志软件，基于 Qt 框架开发，使用 SQLite 数据库。QLog 力求简单易用，同时提供电台操作员所需的各项日志功能。目前，这款软件并不侧重于竞赛通联。</p>
+    <p xml:lang="it">QLog è un’applicazione per la gestione del log di stazione, disponibile per Linux e Windows. Si basa sul framework Qt e usa SQLite come database. L’obiettivo è offrire tutte le funzioni che un radioamatore si aspetta dal proprio log, mantenendo l’applicazione il più semplice possibile da usare. Al momento QLog non è pensato specificamente per i contest.</p>
+    <p xml:lang="es">QLog es una aplicación para radioaficionados que permite llevar el libro de guardia en Linux y Windows. Está desarrollada con Qt y utiliza SQLite como base de datos. QLog busca ser lo más sencillo posible sin dejar de ofrecer todo lo que un operador espera de su libro de guardia. Por ahora, la aplicación no está orientada a los concursos.</p>
+    <p xml:lang="fr">QLog est un carnet de trafic pour radioamateurs, disponible sous Linux et Windows. Il repose sur le framework Qt et utilise SQLite comme moteur de base de données. QLog se veut aussi simple que possible, tout en offrant toutes les fonctions qu’un radioamateur attend de son carnet de trafic. Pour l’instant, il n’est pas conçu en priorité pour les concours.</p>
+    <p xml:lang="de">QLog ist ein Amateurfunk-Logbuch für Linux und Windows. Es basiert auf dem Qt-Framework und nutzt SQLite als Datenbank. QLog soll möglichst einfach zu bedienen sein und zugleich alles bieten, was Funkamateure von einem Logbuch erwarten. Der Schwerpunkt liegt derzeit nicht auf Contests.</p>
+    <p xml:lang="cs">QLog je radioamatérský staniční deník pro Linux a Windows. Je postavený na Qt a data ukládá do databáze SQLite. Cílem je co nejjednodušší ovládání a zároveň vše, co radioamatér od staničního deníku očekává. Na závodní provoz se QLog zatím nezaměřuje.</p>
     <p>Features:</p>
+    <p xml:lang="zh_CN">功能与特点：</p>
+    <p xml:lang="it">Funzionalità:</p>
+    <p xml:lang="es">Funciones:</p>
+    <p xml:lang="fr">Fonctionnalités :</p>
+    <p xml:lang="de">Funktionen:</p>
+    <p xml:lang="cs">Funkce:</p>
     <ul>
       <li>Customizable GUI</li>
+      <li xml:lang="zh_CN">可自定义的图形界面</li>
+      <li xml:lang="it">Interfaccia grafica personalizzabile</li>
+      <li xml:lang="es">Interfaz gráfica personalizable</li>
+      <li xml:lang="fr">Interface graphique personnalisable</li>
+      <li xml:lang="de">Anpassbare Benutzeroberfläche</li>
+      <li xml:lang="cs">Přizpůsobitelné grafické rozhraní</li>
       <li>Rig control via Hamlib, TCI, FLRig</li>
+      <li xml:lang="zh_CN">通过 Hamlib、TCI 或 FLRig 控制收发信机</li>
+      <li xml:lang="it">Controllo del ricetrasmettitore tramite Hamlib, TCI o FLRig</li>
+      <li xml:lang="es">Control del transceptor mediante Hamlib, TCI o FLRig</li>
+      <li xml:lang="fr">Pilotage de l’émetteur-récepteur via Hamlib, TCI ou FLRig</li>
+      <li xml:lang="de">Transceiver-Steuerung über Hamlib, TCI und FLRig</li>
+      <li xml:lang="cs">Ovládání transceiveru přes Hamlib, TCI nebo FLRig</li>
       <li>Rotator control via Hamlib</li>
+      <li xml:lang="zh_CN">通过 Hamlib 控制天线旋转器</li>
+      <li xml:lang="it">Controllo del rotore d’antenna tramite Hamlib</li>
+      <li xml:lang="es">Control del rotor de antena mediante Hamlib</li>
+      <li xml:lang="fr">Pilotage du rotor d’antenne via Hamlib</li>
+      <li xml:lang="de">Steuerung von Antennenrotoren über Hamlib</li>
+      <li xml:lang="cs">Ovládání anténního rotátoru přes Hamlib</li>
       <li>HamQTH and QRZ.com callbook integration</li>
+      <li xml:lang="zh_CN">集成 HamQTH 和 QRZ.com 呼号查询</li>
+      <li xml:lang="it">Integrazione con i callbook di HamQTH e QRZ.com</li>
+      <li xml:lang="es">Integración con los directorios de indicativos de HamQTH y QRZ.com</li>
+      <li xml:lang="fr">Intégration des annuaires d’indicatifs HamQTH et QRZ.com</li>
+      <li xml:lang="de">Anbindung an die Rufzeichendatenbanken HamQTH und QRZ.com</li>
+      <li xml:lang="cs">Propojení s databázemi volacích značek HamQTH a QRZ.com</li>
       <li>DX cluster integration</li>
+      <li xml:lang="zh_CN">接入 DX 集群（DX Cluster）</li>
+      <li xml:lang="it">Integrazione con i cluster DX</li>
+      <li xml:lang="es">Integración con clústeres DX</li>
+      <li xml:lang="fr">Intégration des clusters DX</li>
+      <li xml:lang="de">Anbindung an DX-Cluster</li>
+      <li xml:lang="cs">Propojení s DX clusterem</li>
       <li>LoTW, eQSL, QRZ.com, Clublog, HRDLog.net, ON4KST Chat, Cloudlog/Wavelog integration (eQSL includes QSL pictures download)</li>
+      <li xml:lang="zh_CN">集成 LoTW、eQSL、QRZ.com、Clublog、HRDLog.net、ON4KST Chat 和 Cloudlog/Wavelog，支持从 eQSL 下载 QSL 卡片图片</li>
+      <li xml:lang="it">Integrazione con LoTW, eQSL, QRZ.com, Clublog, HRDLog.net, ON4KST Chat e Cloudlog/Wavelog (con eQSL è possibile scaricare anche le immagini delle cartoline QSL)</li>
+      <li xml:lang="es">Integración con LoTW, eQSL, QRZ.com, Clublog, HRDLog.net, ON4KST Chat y Cloudlog/Wavelog (eQSL permite descargar imágenes de las tarjetas QSL)</li>
+      <li xml:lang="fr">Intégration de LoTW, eQSL, QRZ.com, Clublog, HRDLog.net, ON4KST Chat et Cloudlog/Wavelog, avec téléchargement des cartes QSL sous forme d’images depuis eQSL</li>
+      <li xml:lang="de">Anbindung an LoTW, eQSL, QRZ.com, Clublog, HRDLog.net, ON4KST Chat und Cloudlog/Wavelog (bei eQSL lassen sich auch QSL-Karten als Bilddateien herunterladen)</li>
+      <li xml:lang="cs">Propojení se službami LoTW, eQSL, QRZ.com, Clublog, HRDLog.net, ON4KST Chat a Cloudlog/Wavelog (z eQSL lze stahovat i obrázky QSL lístků)</li>
       <li>Secure Password Storage for all services with password or security token</li>
+      <li xml:lang="zh_CN">安全保存各项服务所用的密码或安全令牌</li>
+      <li xml:lang="it">Memorizzazione sicura delle credenziali per tutti i servizi che usano una password o un token di sicurezza</li>
+      <li xml:lang="es">Almacenamiento seguro de credenciales para todos los servicios que usan contraseñas o tokens de seguridad</li>
+      <li xml:lang="fr">Stockage sécurisé des mots de passe et des jetons de sécurité pour tous les services qui les utilisent</li>
+      <li xml:lang="de">Sichere Speicherung der Zugangsdaten für alle Dienste mit Passwort oder Sicherheitstoken</li>
+      <li xml:lang="cs">Bezpečné ukládání hesel a bezpečnostních tokenů pro všechny služby, které je používají</li>
       <li>Online and Offline map</li>
+      <li xml:lang="zh_CN">在线和离线地图</li>
+      <li xml:lang="it">Mappa consultabile online e offline</li>
+      <li xml:lang="es">Mapa con y sin conexión</li>
+      <li xml:lang="fr">Carte accessible en ligne et hors ligne</li>
+      <li xml:lang="de">Karte für die Online- und Offline-Nutzung</li>
+      <li xml:lang="cs">Mapa v online i offline režimu</li>
       <li>Club Member lookup</li>
+      <li xml:lang="zh_CN">俱乐部会员查询</li>
+      <li xml:lang="it">Ricerca dei soci dei radioclub</li>
+      <li xml:lang="es">Consulta de socios de radioclubes</li>
+      <li xml:lang="fr">Recherche de membres de clubs</li>
+      <li xml:lang="de">Suche nach Clubmitgliedern</li>
+      <li xml:lang="cs">Vyhledávání členů radioamatérských klubů</li>
       <li>CW Keyer Support - CWDaemon, FLDigi (all supported modes), Morse Over CAT, WinKey v1 or v2</li>
+      <li xml:lang="zh_CN">支持 CW 键控：CWDaemon、FLDigi（其支持的所有模式）、通过 CAT 发送莫尔斯电码，以及 WinKey v1 或 v2</li>
+      <li xml:lang="it">Supporto per keyer CW: CWDaemon, FLDigi (in tutti i modi supportati), Morse via CAT e WinKey v1 o v2</li>
+      <li xml:lang="es">Compatibilidad con la manipulación de CW: CWDaemon, FLDigi (en todos los modos que admite), Morse por CAT y WinKey (v1 o v2)</li>
+      <li xml:lang="fr">Prise en charge de la manipulation en CW : CWDaemon, FLDigi (dans tous les modes qu’il prend en charge), Morse via CAT et WinKey (v1 ou v2)</li>
+      <li xml:lang="de">Keyer-Unterstützung für CW: CWDaemon, FLDigi (alle unterstützten Betriebsarten), Morsetastung über CAT und WinKey v1 oder v2</li>
+      <li xml:lang="cs">Podpora klíčování CW: CWDaemon, FLDigi (všechny podporované druhy provozu), Morse Over CAT a WinKey (verze 1 nebo 2)</li>
       <li>Bandmap</li>
+      <li xml:lang="zh_CN">波段图</li>
+      <li xml:lang="it">Bandmap</li>
+      <li xml:lang="es">Mapa de banda</li>
+      <li xml:lang="fr">Carte de bande (bandmap)</li>
+      <li xml:lang="de">Bandmap</li>
+      <li xml:lang="cs">Mapa pásma</li>
       <li>CW Console</li>
+      <li xml:lang="zh_CN">CW 控制台</li>
+      <li xml:lang="it">Console CW</li>
+      <li xml:lang="es">Consola de CW</li>
+      <li xml:lang="fr">Console CW</li>
+      <li xml:lang="de">CW-Konsole</li>
+      <li xml:lang="cs">Konzole CW</li>
       <li>WSJT-X integration</li>
+      <li xml:lang="zh_CN">集成 WSJT-X</li>
+      <li xml:lang="it">Integrazione con WSJT-X</li>
+      <li xml:lang="es">Integración con WSJT-X</li>
+      <li xml:lang="fr">Intégration de WSJT-X</li>
+      <li xml:lang="de">Anbindung an WSJT-X</li>
+      <li xml:lang="cs">Propojení s WSJT-X</li>
       <li>Station Location Profile support</li>
+      <li xml:lang="zh_CN">支持保存电台位置配置</li>
+      <li xml:lang="it">Supporto per i profili di ubicazione della stazione</li>
+      <li xml:lang="es">Perfiles de ubicación de la estación</li>
+      <li xml:lang="fr">Gestion des profils de localisation de la station</li>
+      <li xml:lang="de">Profile für Stationsstandorte</li>
+      <li xml:lang="cs">Podpora profilů vysílacích stanovišť</li>
       <li>Various station statistics</li>
+      <li xml:lang="zh_CN">多种电台统计数据</li>
+      <li xml:lang="it">Varie statistiche di stazione</li>
+      <li xml:lang="es">Diversas estadísticas de la estación</li>
+      <li xml:lang="fr">Diverses statistiques sur la station</li>
+      <li xml:lang="de">Verschiedene Stationsstatistiken</li>
+      <li xml:lang="cs">Různé statistiky provozu stanice</li>
       <li>Basic Awards support</li>
+      <li xml:lang="zh_CN">支持基本的通联奖状功能</li>
+      <li xml:lang="it">Supporto di base per i diplomi</li>
+      <li xml:lang="es">Seguimiento básico de diplomas</li>
+      <li xml:lang="fr">Fonctions de base pour le suivi des diplômes</li>
+      <li xml:lang="de">Grundfunktionen für Amateurfunkdiplome</li>
+      <li xml:lang="cs">Základní podpora radioamatérských diplomů</li>
       <li>Custom QSO Filters</li>
+      <li xml:lang="zh_CN">自定义通联（QSO）筛选条件</li>
+      <li xml:lang="it">Filtri personalizzati per i QSO</li>
+      <li xml:lang="es">Filtros personalizados de QSO</li>
+      <li xml:lang="fr">Filtres de QSO personnalisables</li>
+      <li xml:lang="de">Benutzerdefinierte QSO-Filter</li>
+      <li xml:lang="cs">Vlastní filtry QSO</li>
       <li>NO ads, NO user tracking, NO hidden telemetry - simply free and open-source</li>
+      <li xml:lang="zh_CN">免费开源，无广告，不跟踪用户，不暗中收集遥测数据</li>
+      <li xml:lang="it">Software libero e open source, senza pubblicità, tracciamento degli utenti o telemetria nascosta</li>
+      <li xml:lang="es">Software libre y de código abierto, sin anuncios, sin rastreo de usuarios y sin telemetría oculta</li>
+      <li xml:lang="fr">Sans publicité, sans suivi des utilisateurs ni télémétrie cachée : un logiciel libre et gratuit, tout simplement</li>
+      <li xml:lang="de">Keine Werbung, kein Nutzertracking, keine versteckte Telemetrie – einfach freie und quelloffene Software</li>
+      <li xml:lang="cs">Bez reklam, bez sledování uživatelů a bez skryté telemetrie – svobodný software s otevřeným zdrojovým kódem</li>
       <li>SQLite backend</li>
+      <li xml:lang="zh_CN">使用 SQLite 存储数据</li>
+      <li xml:lang="it">Database SQLite</li>
+      <li xml:lang="es">Base de datos SQLite</li>
+      <li xml:lang="fr">Moteur de base de données SQLite</li>
+      <li xml:lang="de">SQLite als Datenbank</li>
+      <li xml:lang="cs">Databáze SQLite</li>
     </ul>
   </description>
   <screenshots>
     <screenshot type="default">
       <caption>The QLog main window</caption>
+      <caption xml:lang="zh_CN">QLog 主窗口</caption>
+      <caption xml:lang="it">Finestra principale di QLog</caption>
+      <caption xml:lang="es">Ventana principal de QLog</caption>
+      <caption xml:lang="fr">Fenêtre principale de QLog</caption>
+      <caption xml:lang="de">Hauptfenster von QLog</caption>
+      <caption xml:lang="cs">Hlavní okno aplikace QLog</caption>
       <image type="source">https://foldynl.github.io/QLog/screens/qlog_main.png</image>
     </screenshot>
   </screenshots>

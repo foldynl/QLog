@@ -17591,22 +17591,27 @@ Please install Hamlib or specify the path manually.</source>
         <translation type="unfinished">参数必须为对象</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="294"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="296"/>
         <source>Unknown method parameter</source>
         <translation type="unfinished">未知的方法参数</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="304"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="306"/>
         <source>Sources must be a non-empty array of names</source>
         <translation type="unfinished">来源必须为非空的名称数组</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="311"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="313"/>
         <source>Unknown or invalid runtime source</source>
         <translation type="unfinished">未知或无效的运行时来源</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="341"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="325"/>
+        <source>Invalid runtime source options</source>
+        <translation type="unfinished">运行时来源选项无效</translation>
+    </message>
+    <message>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="353"/>
         <source>Unknown runtime method</source>
         <translation type="unfinished">未知的运行时方法</translation>
     </message>

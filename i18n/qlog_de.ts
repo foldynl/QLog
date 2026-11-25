@@ -17615,22 +17615,27 @@ Bitte installieren Sie Hamlib oder geben Sie den Pfad manuell an.</translation>
         <translation type="unfinished">Parameter müssen als Objekt vorliegen</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="294"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="296"/>
         <source>Unknown method parameter</source>
         <translation type="unfinished">Unbekannter Methodenparameter</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="304"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="306"/>
         <source>Sources must be a non-empty array of names</source>
         <translation type="unfinished">Quellen müssen als nicht leeres Array von Namen vorliegen</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="311"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="313"/>
         <source>Unknown or invalid runtime source</source>
         <translation type="unfinished">Unbekannte oder ungültige Laufzeitquelle</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="341"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="325"/>
+        <source>Invalid runtime source options</source>
+        <translation type="unfinished">Ungültige Optionen für die Laufzeitquelle</translation>
+    </message>
+    <message>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="353"/>
         <source>Unknown runtime method</source>
         <translation type="unfinished">Unbekannte Laufzeitmethode</translation>
     </message>

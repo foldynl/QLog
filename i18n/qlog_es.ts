@@ -1326,7 +1326,7 @@
     <message>
         <location filename="../ui/BandmapSpotNoteDialog.ui" line="132"/>
         <source>The spot is no longer available. You can copy your note before closing.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">El anuncio DX ya no está disponible. Puede copiar su nota antes de cerrar.</translation>
     </message>
     <message>
         <location filename="../ui/BandmapSpotNoteDialog.ui" line="147"/>
@@ -1382,7 +1382,7 @@
     <message>
         <location filename="../ui/BandmapSpotNoteDialog.cpp" line="34"/>
         <source>Spot Note — %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nota del anuncio DX — %1</translation>
     </message>
 </context>
 <context>
@@ -7225,7 +7225,7 @@ Ejemplo: %3</translation>
     <message>
         <location filename="../ui/DxWidget.ui" line="657"/>
         <source>Copy the DX Cluster comment into the new QSO when tuning a spot.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Copiar el comentario del clúster DX en el nuevo QSO al sintonizar la frecuencia de un anuncio DX.</translation>
     </message>
     <message>
         <location filename="../ui/DxWidget.ui" line="666"/>
@@ -17646,22 +17646,27 @@ Instale Hamlib o especifique la ruta manualmente.</translation>
         <translation>Los parámetros deben ser un objeto</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="294"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="296"/>
         <source>Unknown method parameter</source>
         <translation>Parámetro de método desconocido</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="304"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="306"/>
         <source>Sources must be a non-empty array of names</source>
         <translation>Las fuentes deben ser un array no vacío de nombres</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="311"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="313"/>
         <source>Unknown or invalid runtime source</source>
         <translation>Fuente en tiempo de ejecución desconocida o no válida</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="341"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="325"/>
+        <source>Invalid runtime source options</source>
+        <translation type="unfinished">Opciones no válidas para las fuentes en tiempo de ejecución</translation>
+    </message>
+    <message>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="353"/>
         <source>Unknown runtime method</source>
         <translation>Método en tiempo de ejecución desconocido</translation>
     </message>

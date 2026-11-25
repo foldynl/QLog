@@ -17628,22 +17628,27 @@ Nainstalujte prosím Hamlib nebo zadejte cestu ručně.</translation>
         <translation type="unfinished">Parametry musí být objekt</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="294"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="296"/>
         <source>Unknown method parameter</source>
         <translation type="unfinished">Neznámý parametr metody</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="304"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="306"/>
         <source>Sources must be a non-empty array of names</source>
         <translation type="unfinished">Zdroje musí být neprázdné pole názvů</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="311"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="313"/>
         <source>Unknown or invalid runtime source</source>
         <translation type="unfinished">Neznámý nebo neplatný běhový zdroj</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="341"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="325"/>
+        <source>Invalid runtime source options</source>
+        <translation type="unfinished">Neplatné parametry zdrojů dostupných za běhu</translation>
+    </message>
+    <message>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="353"/>
         <source>Unknown runtime method</source>
         <translation type="unfinished">Neznámá běhová metoda</translation>
     </message>
@@ -19589,12 +19594,12 @@ Nainstalujte prosím Hamlib nebo zadejte cestu ručně.</translation>
     <message>
         <location filename="../ui/SettingsDialog.cpp" line="1023"/>
         <source>The stored PTT timing is not supported by the assigned keyer. Adjust it in CW Settings before saving the rig profile.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Přiřazený klíč nepodporuje uložené časování PTT. Před uložením profilu transceiveru je upravte v nastavení CW.</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.cpp" line="1822"/>
         <source>The PTT timing of rig profile %1 is not supported by this keyer. Adjust or disable its timing before changing the CW keyer profile.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tento klíč nepodporuje časování PTT nastavené v profilu transceiveru %1. Před změnou profilu CW klíče toto časování upravte nebo vypněte.</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.cpp" line="2419"/>
