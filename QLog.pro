@@ -475,6 +475,7 @@ HEADERS += \
         service/GenericCallbook.h \
         service/GenericQSLDownloader.h \
         service/GenericQSOUploader.h \
+        service/NetworkReplyError.h \
         service/QSLManager.h \
         service/QSLManagerSource.h \
         service/cloudlog/Cloudlog.h \

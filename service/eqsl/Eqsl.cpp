@@ -14,6 +14,7 @@
 #include "logformat/AdiFormat.h"
 #include "core/LogParam.h"
 #include "data/Data.h"
+#include "service/NetworkReplyError.h"
 
 MODULE_IDENTIFICATION("qlog.service.eqsl.eqsl");
 
@@ -479,7 +480,7 @@ void EQSLQSLDownloader::processReply(QNetworkReply *reply)
     /* always process one requests per class */
     currentReply = nullptr;
 
-    int replyStatusCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+    const int replyStatusCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
 
     if ( reply->error() != QNetworkReply::NoError
          || replyStatusCode < 200
@@ -491,8 +492,9 @@ void EQSLQSLDownloader::processReply(QNetworkReply *reply)
 
         if ( reply->error() != QNetworkReply::OperationCanceledError )
         {
-            emit receiveQSLFailed(reply->errorString());
-            emit QSLImageError(reply->errorString());
+            const QString error = formatNetworkReplyError(reply, replyStatusCode);
+            emit receiveQSLFailed(error);
+            emit QSLImageError(error);
         }
         else
             emit receiveQSLFailed(tr("QSL download canceled"));

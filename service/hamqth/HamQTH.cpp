@@ -9,6 +9,7 @@
 #include "core/debug.h"
 #include "core/CredentialStore.h"
 #include "core/LogParam.h"
+#include "service/NetworkReplyError.h"
 
 MODULE_IDENTIFICATION("qlog.service.hamqth.hamqth");
 
@@ -168,15 +169,15 @@ void HamQTHCallbook::processReply(QNetworkReply* reply)
     /* always process one requests per class */
     currentReply = nullptr;
 
-    int replyStatusCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+    const int replyStatusCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
 
     if ( reply->error() != QNetworkReply::NoError
          || replyStatusCode < 200
          || replyStatusCode >= 300)
     {
-        qCDebug(runtime) << "HamQTH error" << reply->errorString();
-        qCDebug(runtime) << "HTTP Status Code" << replyStatusCode;
-        emit lookupError(reply->errorString());
+        const QString error = formatNetworkReplyError(reply, replyStatusCode);
+        qCDebug(runtime) << "HamQTH error" << error;
+        emit lookupError(error);
         reply->deleteLater();
         return;
     }

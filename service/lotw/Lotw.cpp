@@ -2,7 +2,6 @@
 #include <QUrlQuery>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
-#include <QMetaEnum>
 #include <QSqlDatabase>
 #include <QSqlQuery>
 #include <QSqlError>
@@ -21,6 +20,7 @@
 #include "core/CredentialStore.h"
 #include "core/LogParam.h"
 #include "data/Data.h"
+#include "service/NetworkReplyError.h"
 
 MODULE_IDENTIFICATION("qlog.service.lotw.lotw");
 
@@ -44,24 +44,6 @@ static QString lotwPlainResponseSummary(const QByteArray &data)
         return QObject::tr("LoTW returned a non-ADIF response");
 
     return text.left(500);
-}
-
-static QString lotwDownloadError(const QNetworkReply *reply, int statusCode)
-{
-    FCT_IDENTIFICATION;
-
-    // Qt can embed the full request URL, including credentials, in errorString().
-    QString reason;
-    if ( statusCode < 200 || statusCode >= 300 )
-        reason = reply->attribute(QNetworkRequest::HttpReasonPhraseAttribute).toString();
-    if ( reason.isEmpty() && reply->error() != QNetworkReply::NoError )
-        reason = QString::fromLatin1(QMetaEnum::fromType<QNetworkReply::NetworkError>().valueToKey(reply->error()));
-
-    if ( statusCode > 0 )
-        return reason.isEmpty() ? QObject::tr("HTTP %1").arg(statusCode)
-                                : QObject::tr("HTTP %1: %2").arg(QString::number(statusCode), reason);
-    return reason.isEmpty() ? QObject::tr("Missing HTTP status code")
-                            : QObject::tr("Network error: %1").arg(reason);
 }
 
 const QString LotwBase::SECURE_STORAGE_KEY = "LoTW";
@@ -585,7 +567,7 @@ void LotwQSLDownloader::processReply(QNetworkReply *reply)
          || replyStatusCode < 200
          || replyStatusCode >= 300 )
     {
-        const QString error = lotwDownloadError(reply, replyStatusCode);
+        const QString error = formatNetworkReplyError(reply, replyStatusCode);
         qCInfo(runtime) << "LoTW QSL download error" << error;
 
         if ( reply->error() == QNetworkReply::OperationCanceledError )
@@ -950,7 +932,7 @@ void LotwDXCCCreditDownloader::processReply(QNetworkReply *reply)
          || replyStatusCode < 200
          || replyStatusCode >= 300 )
     {
-        const QString error = lotwDownloadError(reply, replyStatusCode);
+        const QString error = formatNetworkReplyError(reply, replyStatusCode);
         qCInfo(runtime) << "LoTW DXCC credit download error" << error;
         if ( reply->error() != QNetworkReply::OperationCanceledError )
             fail(error);
