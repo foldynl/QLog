@@ -10,7 +10,7 @@ from xml.parsers import expat
 from xml.sax.saxutils import escape
 
 from catalog import Message, PROTECTED, validate_text_forms
-from localize import COMMON_INSTRUCTIONS, Memory
+from localize import COMMON_INSTRUCTIONS, JSON_RESPONSE_INSTRUCTION, Memory
 
 
 DESKTOP = 'res/qlog.desktop'
@@ -33,14 +33,18 @@ METADATA_NAMES = PROTECTED + ('Linux', 'Windows', 'Qt', 'SQLite', 'CWDaemon', 'H
 
 
 class MetadataMemory(Memory):
-    instructions = COMMON_INSTRUCTIONS + """Write for people browsing a Linux application menu
+    instructions = (COMMON_INSTRUCTIONS + JSON_RESPONSE_INSTRUCTION
+                    + """Write for people browsing a Linux application menu
 or software center. Match the field's purpose: a concise desktop Comment or AppStream
 summary, natural descriptive paragraphs, clear feature list items and screenshot captions.
 Use the existing_metadata examples as references for local phrasing and terminology.
-Adapt conjunctions, punctuation and sentence structure naturally. Return one plain text
-value per field, with literal characters for the writer to escape. For desktop Keywords
-follow the field's list and escape syntax. Return an empty terms array.
-"""
+At stage translate, use natural punctuation and sentence structure. Return one plain
+text value per field, with literal characters for the writer to escape. For desktop
+Keywords follow the field's list and escape syntax.
+At stage review, approve the proposal as written or mark a specific problem with
+needs_review=true and explain it in reason. Return an empty forms array for each review
+decision. Return an empty terms array in both stages.
+""")
     format = 'metadata'
 
     def __init__(self, groups, previous, language, glossary):
@@ -172,6 +176,8 @@ def read_metainfo(raw):
         publication_key = '/'.join(parents[:2]) if path[1] == 'description' else key
         group = groups.setdefault(key, TranslationGroup(publication_key))
         language = attributes.get('xml:lang', '').replace('-', '_')
+        if language == 'zh':
+            language = 'zh_CN'
         current = (key, path, group, language, parser.CurrentByteIndex, parser.CurrentLineNumber, [])
         has_inline_markup = False
 
@@ -214,7 +220,9 @@ def insert_translation(path, insertion, language, target):
         value = encode_keywords(target) if name == 'Keywords' else encode_desktop_value(target)
         line = f'{name}[{language}]={value}'
     else:
-        line = f'<{name} xml:lang="{language}">{escape(target)}</{name}>'
+        # Both POSIX-locale and BCP 47 AppStream readers can match the language-only tag.
+        xml_language = 'zh' if language == 'zh_CN' else language.replace('_', '-')
+        line = f'<{name} xml:lang="{xml_language}">{escape(target)}</{name}>'
     return offset, prefix + line.encode('utf-8')
 
 

@@ -70,6 +70,11 @@ class MetadataTests(unittest.TestCase):
                             'Keep track of your radio contacts with an electronic logbook.':
                             'Gardez une trace de vos contacts radio dans un carnet de trafic électronique.',
                             'Station profiles': 'Profils de station', 'Radio control': 'Commande de la radio'}
+        elif prompt['language'] == 'Simplified Chinese (Mainland China)':
+            translations = {'Amateur radio logbook': '业余无线电通联日志',
+                            'Ham;Radio;Log;': '业余无线电;日志;',
+                            'Keep track of your radio contacts with an electronic logbook.': '用电子日志记录无线电通联。',
+                            'Station profiles': '电台配置', 'Radio control': '电台控制'}
         else:
             translations = {'Amateur radio logbook': 'Radioamatérský deník',
                             'Ham;Radio;Log;': 'amatérské rádio;deník;',
@@ -84,10 +89,10 @@ class MetadataTests(unittest.TestCase):
         if not shutil.which('desktop-file-validate') or not shutil.which('appstreamcli'):
             self.skipTest('Linux metadata validators unavailable')
 
-    def run_metadata(self, baseline=None, provider=None):
+    def run_metadata(self, baseline=None, provider=None, languages=('cs', 'fr')):
         self.require_validators()
         with contextlib.redirect_stdout(io.StringIO()):
-            return tool.run_metadata(self.root, baseline, provider or self.provider, languages=['cs', 'fr'])
+            return tool.run_metadata(self.root, baseline, provider or self.provider, languages=languages)
 
     def test_initial_run_and_rerun_preserve_existing_text_and_release_notes(self):
         self.run_metadata()
@@ -103,6 +108,42 @@ class MetadataTests(unittest.TestCase):
         self.assertEqual(len(self.stages), 4)
         self.assertEqual(self.desktop.read_bytes(), desktop)
         self.assertEqual(self.metainfo.read_bytes(), metainfo)
+
+    def test_chinese_locale_matches_each_format_and_is_recognized_on_rerun(self):
+        self.run_metadata(languages=['zh_CN'])
+        desktop, metainfo = self.desktop.read_bytes(), self.metainfo.read_bytes()
+        self.assertIn('Comment[zh_CN]=业余无线电通联日志'.encode(), desktop)
+        self.assertIn('Keywords[zh_CN]=业余无线电;日志;'.encode(), desktop)
+        self.assertIn('<summary xml:lang="zh">业余无线电通联日志</summary>'.encode(), metainfo)
+        self.assertNotIn(b'xml:lang="zh_CN"', metainfo)
+        self.assertNotIn(b'xml:lang="zh-CN"', metainfo)
+
+        for tag in (b'xml:lang="zh"', b'xml:lang="zh-CN"', b'xml:lang="zh_CN"'):
+            with self.subTest(tag=tag):
+                existing = metainfo.replace(b'xml:lang="zh"', tag)
+                self.metainfo.write_bytes(existing)
+                report = self.run_metadata(languages=['zh_CN'])
+                self.assertEqual(report['model_requests'], 0)
+                self.assertEqual(self.desktop.read_bytes(), desktop)
+                self.assertEqual(self.metainfo.read_bytes(), existing)
+
+    def test_metadata_approval_keeps_the_validated_translation(self):
+        def provider(prompt):
+            response = self.provider(prompt)
+            if prompt['stage'] == 'review':
+                for row in response['translations']:
+                    if row['forms'] == ['Profily stanovišť']:
+                        row['forms'] = ['Profily jsou stanoviště']
+                    elif prompt['language'] == 'French':
+                        row['forms'] = []
+            return response
+
+        report = self.run_metadata(provider=provider)
+        metainfo = self.metainfo.read_bytes()
+        self.assertIn('<li xml:lang="cs">Profily stanovišť</li>'.encode(), metainfo)
+        self.assertNotIn('Profily jsou stanoviště'.encode(), metainfo)
+        self.assertEqual(report['status'], 'complete')
+        self.assertEqual(report['model_requests'], 4)
 
     def test_both_stages_receive_only_existing_metadata_examples_for_the_target_language(self):
         self.desktop.write_bytes(DESKTOP.replace(b'Comment=Amateur radio logbook',
@@ -165,7 +206,7 @@ class MetadataTests(unittest.TestCase):
         self.assertEqual(report['status'], 'complete')
         self.assertIn('Keywords[cs]=amatérské rádio;deník;'.encode(), self.desktop.read_bytes())
 
-    def test_appstream_review_rejects_product_name_changes_and_forbidden_characters(self):
+    def test_appstream_translation_rejects_product_name_changes_and_forbidden_characters(self):
         self.metainfo.write_bytes(METAINFO.replace(b'<li>Radio control</li>', b'<li>Hamlib radio control</li>'))
 
         def provider(prompt):
@@ -173,9 +214,7 @@ class MetadataTests(unittest.TestCase):
             response = self.provider({**prompt, 'messages': ordinary})
             for row in prompt['messages']:
                 if row not in ordinary:
-                    target = 'Hamlib' if prompt['stage'] == 'translate' else 'HamLib'
-                    if prompt['stage'] == 'review' and prompt['language'] == 'French':
-                        target = 'Hamlib\x00'
+                    target = 'Hamlib\x00' if prompt['language'] == 'French' else 'HamLib'
                     response['translations'].append({'id': row['id'], 'forms': [target], 'reason': '', 'needs_review': False})
             return response
 
@@ -240,7 +279,7 @@ class MetadataTests(unittest.TestCase):
         def uncertain_feature(prompt):
             response = self.provider(prompt)
             for row in response['translations']:
-                if prompt['language'] == 'Czech' and row['forms'] == ['Profily stanovišť']:
+                if prompt['stage'] == 'review' and row['forms'] == ['Profily stanovišť']:
                     row.update(needs_review=True, forms=[], reason='Uncertain terminology')
             return response
 
@@ -248,6 +287,7 @@ class MetadataTests(unittest.TestCase):
         metainfo = self.metainfo.read_bytes()
         description = metainfo.split(b'<description>', 1)[1].split(b'</description>', 1)[0]
         self.assertEqual(report['status'], 'needs_review')
+        self.assertEqual([issue['reason'] for issue in report['needs_review']], ['Uncertain terminology'])
         self.assertNotIn(b'xml:lang="cs"', description)
         self.assertIn(b'<summary xml:lang="cs">', metainfo)
         self.assertIn(b'<li xml:lang="fr">', description)

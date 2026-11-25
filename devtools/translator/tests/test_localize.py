@@ -66,6 +66,12 @@ class LocalizationTests(unittest.TestCase):
         prompt = localize.make_prompt(rows, localize.Memory([]), 'cs', 24000)
         self.assertEqual(len({row['context'] for row in prompt['messages']}), 30)
 
+    def test_short_qt_messages_share_a_batch_with_a_tight_budget(self):
+        rows = catalog.read_ts(ts(message('First station label') + message('Second station label'),
+                                  context='Station'), 'cs')
+        batches = list(localize.make_batches(rows, localize.Memory([]), 'cs', 5240))
+        self.assertEqual(batches, [rows])
+
     def test_large_batches_review_longer_native_translations_without_translating_again(self):
         rows = catalog.read_ts(ts(''.join(message(
             f'Choose how the application should reconnect after the connection has been interrupted in setup {index}')

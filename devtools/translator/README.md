@@ -18,8 +18,11 @@ AppStream summary and application description, and screenshot captions. It
 uses existing translations in the same language from both metadata files as
 examples during translation and review. A French desktop comment can guide the
 French software-center summary. Both stages use plain-text metadata rules and
-check protected names and desktop keyword syntax. Existing translations keep
-their text. New translations of the AppStream description
+check protected names and desktop keyword syntax. Review approves the validated
+translation or reports a specific problem for manual review. Existing translations keep
+their text. AppStream uses `zh` for the Simplified Chinese translation because
+both AppStream 0.x and 1.x can select this language fallback. Desktop keys use
+`zh_CN`. New translations of the AppStream description
 are written only when all its paragraphs and list items are ready for the
 language. Incomplete groups of existing paragraphs or list items, and new
 translations that require inline XML markup, are flagged for manual review.

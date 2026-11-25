@@ -45,11 +45,12 @@ no requests. Mark only unresolved messages needs_review=true, with a specific
 reason and optionally empty forms. Use the evidence already supplied; do not
 guess or reject clear messages because another message lacks context.
 At stage review independently check proposals against source meaning, native
-ham-radio usage, idiomatic language and consistency. Correct or flag problems.
-Return only JSON conforming to the response schema.
-"""
+ham-radio usage, idiomatic language and consistency."""
 
-INSTRUCTIONS = COMMON_INSTRUCTIONS + """Use concise Qt UI language. Inspect functions,
+JSON_RESPONSE_INSTRUCTION = '\nReturn only JSON conforming to the response schema.\n'
+
+INSTRUCTIONS = (COMMON_INSTRUCTIONS + ' Correct or flag problems.' + JSON_RESPONSE_INSTRUCTION
+                + """Use concise Qt UI language. Inspect functions,
 widgets or callers as needed. Prefer approved examples of the same usage over
 learned terms and drafts. For ambiguous usage, flag a plausible draft for Qt Linguist.
 Preserve placeholders and repetitions, all Qt plural forms in language-specific
@@ -60,7 +61,7 @@ indentation and markup extent exact. Keep SQL/code literal.
 Return at most eight shared technical/ham-radio terms relevant here. Keep meanings
 stable, short and in English; target forms may inflect in sentences.
 Each term's message_ids names at most four supplied messages supporting that meaning.
-"""
+""")
 
 SCHEMA = {
     'type': 'object', 'additionalProperties': False,
@@ -498,6 +499,8 @@ def _request_stage(messages, memory, language, sources, provider, budget, stage,
         errors = []
         for message in pending:
             row = rows.get(message.id)
+            if row is not None and stage == 'review' and memory.format == 'metadata':
+                row['forms'] = [] if row['needs_review'] else proposals[message.id]['forms']
             if row is not None and (not row['needs_review'] or row['forms']):
                 try:
                     memory.validate_translation(message, row['forms'], language)
@@ -620,6 +623,8 @@ class Codex:
             shape = deepcopy(SCHEMA)
             if wire.get('format') == 'metadata':
                 shape['properties']['terms']['maxItems'] = 0
+                if wire.get('stage') == 'review':
+                    shape['properties']['translations']['items']['properties']['forms']['maxItems'] = 0
             if identities:
                 shape['properties']['translations']['items']['properties']['id']['enum'] = list(originals)
                 shape['properties']['translations']['maxItems'] = len(identities)
