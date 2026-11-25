@@ -244,6 +244,16 @@ and runs in the context thread before any provider is queued. Each selected
 provider receives its own validated options in its owner thread. Omitted
 options give the provider an empty object.
 
+Band Map options are `dxcc_status` (one or more exact QLog DXCC status keys)
+and `limit` (1–100, default five). Supply either or both under
+`params.options.bandmap` with `bandmap` in `params.sources`. QLog selects cluster
+spots in the main Band Map's displayed band. It matches any supplied status,
+then selects the latest stored times. Equal stored times sort by lower frequency first.
+`spotted_at` is serialized to seconds.
+Only callsign, frequency, spot time, origin, DXCC status and its satellite flag
+are returned for the selected spots. `truncated` indicates omitted matches.
+An ordinary Band Map snapshot returns detailed entries in frequency order.
+
 IDs are strings or integers within
 [-9007199254740991, 9007199254740991]; use strings for larger identifiers.
 Replies contain `{"id":...,"result":...}` or
