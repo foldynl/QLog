@@ -176,22 +176,18 @@ public:
      *********************/
     static bool getDownloadQSLServiceState(const QString& name);
     static void setDownloadQSLServiceState(const QString& name, bool state);
-    static QDate getDownloadQSLServiceLastDate(const QString& name);
     static void setDownloadQSLServiceLastDate(const QString& name, const QDate &date);
     static bool getDownloadQSLServiceLastQSOQSL(const QString& name);
     static void setDownloadQSLServiceLastQSOQSL(const QString& name, bool state);
-    static QDate getDownloadQSLLoTWLastDate(const QString &call, bool qslSince);
-    static void setDownloadQSLLoTWLastDate(const QString &call, bool qslSince, const QDate &date);
+    static QDate getDownloadQSLLoTWLastDate(const QString &username, const QString &call, bool qslSince);
+    static void setDownloadQSLLoTWLastDate(const QString &username, const QString &call,
+                                          bool qslSince, const QDate &date);
     static bool hasDownloadQSLLoTWLastCall();
     static QString getDownloadQSLLoTWLastCall();
     static void setDownloadQSLLoTWLastCall(const QString &call);
-    static QDate getDownloadQSLeQSLLastDate(const QString &username,
-                                            const QString &profile,
-                                            bool qslSince);
-    static void setDownloadQSLeQSLLastDate(const QString &username,
-                                           const QString &profile,
-                                           bool qslSince,
-                                           const QDate &date);
+    static QDate getDownloadQSLeQSLStartDate(const QString &username, const QString &profile, bool qslSince);
+    static void setDownloadQSLeQSLStartDate(const QString &username, const QString &profile,
+                                           bool qslSince, const QDate &date);
     static QString getDownloadQSLeQSLLastProfile();
     static void setDownloadQSLeQSLLastProfile(const QString &profile);
 

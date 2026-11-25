@@ -16,7 +16,8 @@ MODULE_IDENTIFICATION("qlog.ui.downloadqsldialog");
 
 DownloadQSLDialog::DownloadQSLDialog(QWidget *parent)
     : QDialog(parent),
-      ui(new Ui::DownloadQSLDialog)
+      ui(new Ui::DownloadQSLDialog),
+      lotwUsername(LotwBase::getUsername())
 {
     FCT_IDENTIFICATION;
 
@@ -66,7 +67,7 @@ DownloadQSLDialog::DownloadQSLDialog(QWidget *parent)
             this, [this] { loadEqslDate(); });
 
     // Enable options based on the configuration
-    if ( LotwBase::getUsername().isEmpty() )
+    if ( lotwUsername.isEmpty() )
     {
         ui->lotwGroupBox->setChecked(false);
         ui->lotwGroupBox->setEnabled(false);
@@ -136,11 +137,11 @@ void DownloadQSLDialog::loadLotwDate()
 
     if ( !stationCallsigns.isEmpty() )
     {
-        lastDate = LogParam::getDownloadQSLLoTWLastDate(stationCallsigns.first(), qslSince);
+        lastDate = LogParam::getDownloadQSLLoTWLastDate(lotwUsername, stationCallsigns.first(), qslSince);
 
         for ( int i = 1; i < stationCallsigns.size(); i++ )
             lastDate = qMin(lastDate,
-                            LogParam::getDownloadQSLLoTWLastDate(stationCallsigns.at(i), qslSince));
+                            LogParam::getDownloadQSLLoTWLastDate(lotwUsername, stationCallsigns.at(i), qslSince));
     }
 
     ui->lotwDateEdit->setDate(lastDate);
@@ -151,7 +152,7 @@ void DownloadQSLDialog::loadEqslDate()
     FCT_IDENTIFICATION;
 
     ui->eqslDateEdit->setDate(
-                LogParam::getDownloadQSLeQSLLastDate(
+                LogParam::getDownloadQSLeQSLStartDate(
                     EQSLBase::getUsername(),
                     ui->eqslQTHProfileEdit->text(),
                     ui->eqslDateTypeCombo->currentIndex() == 0));
@@ -278,34 +279,36 @@ void DownloadQSLDialog::downloadQSLs()
             const bool qslSinceActive = ui->eqslDateTypeCombo->currentIndex() == 0;
             const QString username = EQSLBase::getUsername();
             const QString qthProfile = ui->eqslQTHProfileEdit->text();
-            const QDate downloadStartedDate = QDateTime::currentDateTimeUtc().date();
+            const QDate startDate = ui->eqslDateEdit->date();
+            const QDate nextStartDate = qslSinceActive ? QDateTime::currentDateTimeUtc().date() : startDate;
             prepareDownload(eqsl, "eQSL",
-                            [username, qthProfile, qslSinceActive, downloadStartedDate]
+                            [username, qthProfile, qslSinceActive, nextStartDate]
             {
-                LogParam::setDownloadQSLeQSLLastDate(
+                LogParam::setDownloadQSLeQSLStartDate(
                             username,
                             qthProfile,
                             qslSinceActive,
-                            downloadStartedDate);
+                            nextStartDate);
             });
             LogParam::setDownloadQSLeQSLLastProfile(qthProfile);
             LogParam::setDownloadQSLServiceLastQSOQSL("eqsl", qslSinceActive);
-            eqsl->receiveQSL(ui->eqslDateEdit->date(), !qslSinceActive, qthProfile);
+            eqsl->receiveQSL(startDate, !qslSinceActive, qthProfile);
         });
 
     if ( ui->lotwGroupBox->isChecked() )
         downloadQueue.enqueue([=]()
         {
-            LotwQSLDownloader* lotw = new LotwQSLDownloader(this);
+            LotwQSLDownloader *lotw = new LotwQSLDownloader(lotwUsername, this);
             const bool qslSinceActive = ui->lotwDateTypeCombo->currentIndex() == 0;
             const QStringList stationCallsigns = selectedLotwCallsigns();
             const QDate downloadStartedDate = QDateTime::currentDateTimeUtc().date();
             const QString serviceName = QStringLiteral("LoTW");
             const QPointer<QProgressDialog> progressDialog = prepareDownload(lotw, serviceName, [] {});
             connect(lotw, &LotwQSLDownloader::stationCallsignComplete, this,
-                    [qslSinceActive, downloadStartedDate, progressDialog, serviceName](const QString &stationCallsign)
+                    [this, qslSinceActive, downloadStartedDate, progressDialog, serviceName](const QString &stationCallsign)
             {
                 LogParam::setDownloadQSLLoTWLastDate(
+                            lotwUsername,
                             stationCallsign,
                             qslSinceActive,
                             downloadStartedDate);

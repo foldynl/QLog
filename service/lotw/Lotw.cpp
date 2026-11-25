@@ -439,9 +439,10 @@ void LotwUploader::abortRequest()
     process->deleteLater();
 }
 
-LotwQSLDownloader::LotwQSLDownloader(QObject *parent) :
+LotwQSLDownloader::LotwQSLDownloader(const QString &username, QObject *parent) :
     GenericQSLDownloader(parent),
     LotwBase(),
+    downloadUsername(username),
     currentReply(nullptr),
     qsoSince(false),
     continueOnCallsignError(false),
@@ -737,8 +738,7 @@ void LotwQSLDownloader::get(const QList<QPair<QString, QString>> &params)
 {
     FCT_IDENTIFICATION;
 
-    const QString &username = getUsername();
-    const QString &password = getPasswd();
+    const QString password = getPassword(SECURE_STORAGE_KEY, downloadUsername);
 
     // The credential store can deliver a pending cancellation while reading the password.
     if ( aborted )
@@ -749,7 +749,7 @@ void LotwQSLDownloader::get(const QList<QPair<QString, QString>> &params)
 
     QUrlQuery query;
     query.setQueryItems(params);
-    query.addQueryItem("login", username.toUtf8().toPercentEncoding());
+    query.addQueryItem("login", downloadUsername.toUtf8().toPercentEncoding());
     query.addQueryItem("password", password.toUtf8().toPercentEncoding());
 
     QUrl url(ADIF_API);

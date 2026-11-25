@@ -33,6 +33,7 @@ private:
     QStringList selectedLotwCallsigns() const;
 
     Ui::DownloadQSLDialog *ui;
+    const QString lotwUsername;
     LogLocale locale;
     QHash<QString, QSLMergeStat> downloadStat;
     QQueue<std::function<void()>> downloadQueue;

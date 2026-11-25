@@ -14,6 +14,7 @@
 
 #include "core/Migration.h"
 #include "core/LogDatabase.h"
+#include "core/LogParam.h"
 
 class MigrationSqlTest_FriendAccessor
 {
@@ -45,6 +46,8 @@ private slots:
     void missingMigrationSqlFails();
     void clubLogStationChanges_data();
     void clubLogStationChanges();
+    void eqslDownloadDatesPreserveOnlyCompatibleScopes();
+    void lotwDownloadDatesAreScopedByAccount();
 
 private:
     QScopedPointer<QTemporaryDir> tempDir;
@@ -591,6 +594,82 @@ void MigrationSqlTest::clubLogStationChanges()
     QVERIFY(query.exec("SELECT clublog_qso_upload_status FROM contacts WHERE id=1"));
     QVERIFY(query.next());
     QCOMPARE(query.value(0).toString(), expectedStatus);
+}
+
+void MigrationSqlTest::eqslDownloadDatesPreserveOnlyCompatibleScopes()
+{
+    createDatabase(6);
+    if ( QTest::currentTestFailed() )
+        return;
+    LogParam::clearCache();
+
+    const QDate fullHistory(1900, 1, 1);
+    const QDate legacyDate(2026, 6, 1);
+    const QDate receivedSince(2026, 10, 1);
+    const QDate nextReceivedSince(2026, 11, 1);
+    const QDate qsoSince(2025, 1, 1);
+    const QString account = QStringLiteral("OK1ABC");
+    const QString profile = QStringLiteral("Home");
+
+    LogParam::setDownloadQSLServiceLastDate("eqsl", legacyDate);
+    LogParam::setDownloadQSLeQSLLastProfile(profile);
+    LogParam::setDownloadQSLServiceLastQSOQSL("eqsl", true);
+    QSqlQuery query;
+    QVERIFY(query.exec("INSERT INTO log_param VALUES "
+                       "('downloadqsl/eqsl/lastdate/qso/4f4b31414243/486f6d65', '2026-10-15'), "
+                       "('downloadqsl/eqsl/lastdate/qsl/4f4b31414243/486f6d65', '2026-10-01')"));
+
+    QCOMPARE(LogParam::getDownloadQSLeQSLStartDate(account, profile, false), fullHistory);
+    QCOMPARE(LogParam::getDownloadQSLeQSLStartDate(account, profile, true), receivedSince);
+    QCOMPARE(LogParam::getDownloadQSLeQSLStartDate("OK2ABC", profile, true), fullHistory);
+    QCOMPARE(LogParam::getDownloadQSLeQSLStartDate(account, "home", true), fullHistory);
+
+    QVERIFY(query.exec("INSERT INTO log_param VALUES "
+                       "('downloadqsl/eqsl/lastdate/legacyscope', 'downloadqsl/eqsl/lastdate/qsl/4f4b31414243/all'), "
+                       "('downloadqsl/eqsl/lastdate/qsl/4f4b31414243/all', '2026-06-01')"));
+    QCOMPARE(LogParam::getDownloadQSLeQSLStartDate(account, QString(), true), fullHistory);
+    QCOMPARE(LogParam::getDownloadQSLeQSLStartDate(account, QString(), false), fullHistory);
+
+    LogParam::setDownloadQSLeQSLStartDate(account, profile, false, qsoSince);
+    LogParam::setDownloadQSLeQSLStartDate(account, QString(), true, nextReceivedSince);
+    LogParam::clearCache();
+    QCOMPARE(LogParam::getDownloadQSLeQSLStartDate(account, QString(), true), nextReceivedSince);
+    QCOMPARE(LogParam::getDownloadQSLeQSLStartDate(account, profile, false), qsoSince);
+    QCOMPARE(LogParam::getDownloadQSLeQSLStartDate(account, profile, true), receivedSince);
+    QCOMPARE(LogParam::getDownloadQSLeQSLStartDate(account, "home", false), fullHistory);
+    QCOMPARE(LogParam::getDownloadQSLeQSLStartDate("OK2ABC", profile, false), fullHistory);
+}
+
+void MigrationSqlTest::lotwDownloadDatesAreScopedByAccount()
+{
+    createDatabase(6);
+    if ( QTest::currentTestFailed() )
+        return;
+    LogParam::clearCache();
+
+    const QDate fullHistory(1900, 1, 1);
+    const QDate firstAccountDate(2026, 10, 1);
+    const QDate secondAccountDate(2026, 10, 20);
+    const QString call = QStringLiteral("OK1ABC/P");
+    LogParam::setDownloadQSLServiceLastDate("lotw", QDate(2026, 6, 1));
+    LogParam::setDownloadQSLServiceLastQSOQSL("lotw", true);
+    LogParam::setDownloadQSLLoTWLastCall(call);
+    QCOMPARE(LogParam::getDownloadQSLLoTWLastDate("account-a", call, true), fullHistory);
+
+    QSqlQuery query;
+    QVERIFY(query.exec("INSERT INTO log_param VALUES "
+                       "('downloadqsl/lotw/lastdate/qsl/4f4b314142432f50', '2026-10-15')"));
+
+    QCOMPARE(LogParam::getDownloadQSLLoTWLastDate("account-a", call, true), fullHistory);
+    QCOMPARE(LogParam::getDownloadQSLLoTWLastDate("Account-A", call, true), fullHistory);
+    LogParam::setDownloadQSLLoTWLastDate("account-a", call, true, firstAccountDate);
+    QCOMPARE(LogParam::getDownloadQSLLoTWLastDate("Account-A", call, true), fullHistory);
+    LogParam::setDownloadQSLLoTWLastDate("Account-A", call, true, secondAccountDate);
+    LogParam::clearCache();
+    QCOMPARE(LogParam::getDownloadQSLLoTWLastDate("account-a", "ok1abc/p", true), firstAccountDate);
+    QCOMPARE(LogParam::getDownloadQSLLoTWLastDate("Account-A", call, true), secondAccountDate);
+    QCOMPARE(LogParam::getDownloadQSLLoTWLastDate("account-a", call, false), fullHistory);
+    QCOMPARE(LogParam::getDownloadQSLLoTWLastDate("account-a", "OK1ABC", true), fullHistory);
 }
 
 QTEST_MAIN(MigrationSqlTest)

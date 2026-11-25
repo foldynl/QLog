@@ -631,11 +631,6 @@ void LogParam::setDownloadQSLServiceState(const QString &name, bool state)
     setParam("downloadqsl/" + name + "/enabled", state);
 }
 
-QDate LogParam::getDownloadQSLServiceLastDate(const QString &name)
-{
-    return getParam("downloadqsl/" + name + "/lastdate", QDate(1900, 1, 1)).toDate();
-}
-
 void LogParam::setDownloadQSLServiceLastDate(const QString &name, const QDate &date)
 {
     setParam("downloadqsl/" + name + "/lastdate", date);
@@ -651,44 +646,39 @@ void LogParam::setDownloadQSLServiceLastQSOQSL(const QString &name, bool state)
     setParam("downloadqsl/" + name + "/qsoqsl", state);
 }
 
-static QString downloadQSLLoTWLastDateKey(const QString &call, bool qslSince)
+static QString downloadQSLLoTWLastDateKey(const QString &username, const QString &call, bool qslSince)
 {
+    FCT_IDENTIFICATION;
+
     const QByteArray normalizedCall = call.trimmed().toUpper().toUtf8();
 
-    return QStringLiteral("downloadqsl/lotw/lastdate/%1/%2")
+    return QStringLiteral("downloadqsl/lotw/lastdate/%1/%2/%3")
             .arg(qslSince ? QStringLiteral("qsl") : QStringLiteral("qso"),
+                 QString::fromLatin1(username.toUtf8().toHex()),
                  QString::fromLatin1(normalizedCall.toHex()));
 }
 
-QDate LogParam::getDownloadQSLLoTWLastDate(const QString &call, bool qslSince)
+QDate LogParam::getDownloadQSLLoTWLastDate(const QString &username, const QString &call, bool qslSince)
 {
-    if ( call.trimmed().isEmpty() )
+    FCT_IDENTIFICATION;
+
+    if ( username.isEmpty() || call.trimmed().isEmpty() )
         return QDate(1900, 1, 1);
 
-    const QString key = downloadQSLLoTWLastDateKey(call, qslSince);
-    const QVariant value = getParam(key);
-    if ( value.isValid() )
-        return value.toDate();
-
-    const QString legacyCall = getDownloadQSLLoTWLastCall().trimmed().toUpper();
-    if ( !legacyCall.isEmpty()
-         && legacyCall == call.trimmed().toUpper()
-         && qslSince == getDownloadQSLServiceLastQSOQSL("lotw") )
-    {
-        const QDate legacyDate = getDownloadQSLServiceLastDate("lotw");
-        setParam(key, legacyDate);
-        return legacyDate;
-    }
-
-    return QDate(1900, 1, 1);
+    // Earlier dates have no account identity and could skip records for this account.
+    const QDate date = getParam(downloadQSLLoTWLastDateKey(username, call, qslSince)).toDate();
+    return date.isValid() ? date : QDate(1900, 1, 1);
 }
 
-void LogParam::setDownloadQSLLoTWLastDate(const QString &call, bool qslSince, const QDate &date)
+void LogParam::setDownloadQSLLoTWLastDate(const QString &username, const QString &call,
+                                         bool qslSince, const QDate &date)
 {
-    if ( call.trimmed().isEmpty() )
+    FCT_IDENTIFICATION;
+
+    if ( username.isEmpty() || call.trimmed().isEmpty() || !date.isValid() )
         return;
 
-    setParam(downloadQSLLoTWLastDateKey(call, qslSince), date);
+    setParam(downloadQSLLoTWLastDateKey(username, call, qslSince), date);
 }
 
 bool LogParam::hasDownloadQSLLoTWLastCall()
@@ -708,71 +698,54 @@ void LogParam::setDownloadQSLLoTWLastCall(const QString &call)
     setParam("downloadqsl/lotw/lastmycallsign", call.isNull() ? QString("") : call);
 }
 
-static QString downloadQSLeQSLLastDateKey(const QString &username,
-                                          const QString &profile,
-                                          bool qslSince)
+static QString downloadQSLeQSLStartDateKey(const QString &username, const QString &profile, const QString &dateType)
 {
+    FCT_IDENTIFICATION;
+
     const QByteArray normalizedUsername = username.trimmed().toUpper().toUtf8();
     const QByteArray normalizedProfile = profile.trimmed().toUtf8();
     const QString profileScope = normalizedProfile.isEmpty()
             ? QStringLiteral("all")
             : QString::fromLatin1(normalizedProfile.toHex());
 
-    return QStringLiteral("downloadqsl/eqsl/lastdate/%1/%2/%3")
-            .arg(qslSince ? QStringLiteral("qsl") : QStringLiteral("qso"),
-                 QString::fromLatin1(normalizedUsername.toHex()),
-                 profileScope);
+    return QStringLiteral("downloadqsl/eqsl/%1/%2/%3")
+            .arg(dateType, QString::fromLatin1(normalizedUsername.toHex()), profileScope);
 }
 
-QDate LogParam::getDownloadQSLeQSLLastDate(const QString &username,
-                                           const QString &profile,
-                                           bool qslSince)
+QDate LogParam::getDownloadQSLeQSLStartDate(const QString &username, const QString &profile, bool qslSince)
 {
+    FCT_IDENTIFICATION;
+
     if ( username.trimmed().isEmpty() )
         return QDate(1900, 1, 1);
 
-    const QString key = downloadQSLeQSLLastDateKey(username, profile, qslSince);
-    const QVariant value = getParam(key);
-    if ( value.isValid() )
-        return value.toDate();
+    const QString dateType = qslSince ? QStringLiteral("receivedsince") : QStringLiteral("qsosince");
+    const QDate date = getParam(downloadQSLeQSLStartDateKey(username, profile, dateType)).toDate();
+    if ( date.isValid() )
+        return date;
 
-    const QVariant legacyDate = getParam("downloadqsl/eqsl/lastdate");
-    if ( !legacyDate.isValid() )
-        return QDate(1900, 1, 1);
-
-    // Older versions stored only one eQSL date. Bind it once to the current
-    // account and the last selected profile/query type so another scope cannot
-    // inherit it later.
-    const QString migrationKey = QStringLiteral("downloadqsl/eqsl/lastdate/legacyscope");
-    QVariant legacyScope = getParam(migrationKey);
-
-    if ( !legacyScope.isValid()
-         && profile.trimmed() == getDownloadQSLeQSLLastProfile().trimmed()
-         && qslSince == getDownloadQSLServiceLastQSOQSL("eqsl") )
+    if ( qslSince )
     {
-        if ( setParam(migrationKey, key) )
-        {
-            setParam(key, legacyDate);
-            return legacyDate.toDate();
-        }
-        return QDate(1900, 1, 1);
+        const QString oldKey = downloadQSLeQSLStartDateKey(username, profile, QStringLiteral("lastdate/qsl"));
+        const QDate oldDate = getParam(oldKey).toDate();
+        // The scope marker identifies a date that may have been copied without knowing its original account.
+        if ( oldDate.isValid() && getParam("downloadqsl/eqsl/lastdate/legacyscope").toString() != oldKey )
+            return oldDate;
     }
-
-    if ( legacyScope.toString() == key )
-        return legacyDate.toDate();
 
     return QDate(1900, 1, 1);
 }
 
-void LogParam::setDownloadQSLeQSLLastDate(const QString &username,
-                                          const QString &profile,
-                                          bool qslSince,
-                                          const QDate &date)
+void LogParam::setDownloadQSLeQSLStartDate(const QString &username, const QString &profile,
+                                          bool qslSince, const QDate &date)
 {
-    if ( username.trimmed().isEmpty() )
+    FCT_IDENTIFICATION;
+
+    if ( username.trimmed().isEmpty() || !date.isValid() )
         return;
 
-    setParam(downloadQSLeQSLLastDateKey(username, profile, qslSince), date);
+    const QString dateType = qslSince ? QStringLiteral("receivedsince") : QStringLiteral("qsosince");
+    setParam(downloadQSLeQSLStartDateKey(username, profile, dateType), date);
 }
 
 QString LogParam::getDownloadQSLeQSLLastProfile()

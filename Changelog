@@ -19,6 +19,7 @@ TBC - 0.55.0
 - [CHANGED] - Import QSO - Changed QSL Sent Status default value from Disabled to Queued (issue #1240)
 - [CHANGED] - Settings - Reworked Dialog Layout
 - [CHANGED] - IBP - Refresh beacon status hourly
+- [CHANGED] - eQSL and LoTW download dates for QSO Since
 - Fixed Halt Button when F2-F7 are used (issue #1228)
 - Fixed Upload QSO dependencies overriding No status
 - Fixed Club Log callsign for station profile filter
