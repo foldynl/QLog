@@ -194,12 +194,10 @@ def technical_signature(text):
             text.count('\n'), Counter(tokens))
 
 
-def validate_forms(source, numerus, forms, language):
-    expected = LANGUAGES[language][1] if numerus else 1
+def validate_text_forms(source, forms, language, expected, protected=PROTECTED):
     if not isinstance(forms, (list, tuple)) or len(forms) != expected:
         raise ValueError(f'Expected {expected} translation forms')
-    signature = technical_signature(source)
-    names = [name for name in PROTECTED if re.search(r'(?<!\w)' + re.escape(name) + r'(?!\w)', source)]
+    names = [name for name in protected if re.search(r'(?<!\w)' + re.escape(name) + r'(?!\w)', source)]
     # Chinese prose can adjoin ASCII technical names without spaces.
     word_characters = '[A-Za-z0-9_]' if language == 'zh_CN' else r'\w'
     for target in forms:
@@ -207,12 +205,17 @@ def validate_forms(source, numerus, forms, language):
             raise ValueError('Empty or invalid translation form')
         if re.search(r'[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]', target):
             raise ValueError('Translation contains characters forbidden in XML')
-        if technical_signature(target) != signature:
-            raise ValueError('Formatting, literals, placeholders, fields or mnemonics changed')
         for name in names:
             pattern = '(?<!' + word_characters + ')' + re.escape(name) + '(?!' + word_characters + ')'
             if len(re.findall(pattern, target)) != len(re.findall(pattern, source)):
                 raise ValueError('Protected name changed: ' + name)
+
+
+def validate_forms(source, numerus, forms, language):
+    validate_text_forms(source, forms, language, LANGUAGES[language][1] if numerus else 1)
+    signature = technical_signature(source)
+    if any(technical_signature(target) != signature for target in forms):
+        raise ValueError('Formatting, literals, placeholders, fields or mnemonics changed')
 
 
 def patch_ts(raw, replacements, language):

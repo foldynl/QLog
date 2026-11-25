@@ -88,21 +88,45 @@ class LocalizationTests(unittest.TestCase):
         self.assertEqual(len(reviewed), len(rows))
         self.assertTrue(all(not row['needs_review'] for row in result.values()))
 
-    def test_conflicting_new_terms_isolate_affected_rows_and_do_not_abort_other_translations(self):
-        rows = catalog.read_ts(ts(message('Worked today') + message('Worked yesterday') + message('Confirmed')), 'cs')
-        decisions = [{'source': 'Worked', 'meaning': 'QSO status', 'target': target, 'message_ids': [row.id]}
-                     for row, target in zip(rows, ['Pracováno', 'Spojeno'])]
+    def test_newly_disputed_terms_get_one_focused_review_with_approved_examples(self):
+        messages = catalog.read_ts(ts(message('Rig input') + message('Rig output') + message('Other'), 'fr'), 'fr')
+        known = catalog.read_ts(ts(message('Rig controls', 'Commandes du poste', ''), 'fr'), 'fr')
+        memory = localize.Memory(known)
+        term = {'source': 'Rig', 'meaning': 'transceiver', 'target': 'émetteur-récepteur'}
+        memory.add_terms([term])
+        calls = []
         def provider(prompt):
-            return response(rows, ['Pracováno'], terms=decisions)
-        warnings = []
-        with tempfile.TemporaryDirectory() as root:
-            result, terms = localize.translate_batch(rows, localize.Memory([]), 'cs',
-                localize.Sources(root, []), provider, localize.DEFAULT_BUDGET, warnings=warnings)
-        self.assertTrue(result[rows[0].id]['needs_review'])
-        self.assertTrue(result[rows[1].id]['needs_review'])
-        self.assertFalse(result[rows[2].id]['needs_review'])
+            batch = [m for m in messages if any(r['id'] == m.id for r in prompt['messages'])]
+            calls.append([m.source for m in batch])
+            if len(calls) == 3:
+                self.assertEqual(calls[-1], ['Rig input', 'Rig output'])
+                self.assertEqual(prompt['examples'][0]['forms'], ['Commandes du poste'])
+                self.assertEqual(set(prompt['proposed_terminology'][0]['alternatives']),
+                                 {'poste', 'émetteur-récepteur'})
+            decisions = [] if prompt['stage'] == 'translate' else [
+                {**term, 'target': 'poste', 'message_ids': [m.id for m in batch if 'Rig' in m.source]}]
+            result = response(batch, ['Entrée du poste'], terms=decisions)
+            if len(calls) == 3:
+                result['translations'][1].update(needs_review=True, reason='Could refer to a station or a transceiver')
+            return result
+        rows, learned = localize.translate_batch(messages, memory, 'fr', None, provider, 16000)
+        self.assertEqual(len(calls), 3)
+        self.assertEqual([rows[m.id]['needs_review'] for m in messages], [False, True, False])
+        self.assertFalse(learned)
+
+    def test_contextual_variants_in_the_initial_proposal_use_the_normal_review(self):
+        messages = catalog.read_ts(ts(message('Rig input') + message('Rig data'), 'fr'), 'fr')
+        calls = []
+        def provider(prompt):
+            calls.append(prompt['stage'])
+            if prompt['stage'] == 'review':
+                self.assertTrue(all(set(t['alternatives']) == {'poste', 'station'} for t in prompt['proposed_terminology']))
+            return response(messages, terms=[{'source': 'Rig', 'meaning': 'transceiver', 'target': variant,
+                                'message_ids': [m.id]} for m, variant in zip(messages, ('poste', 'station'))])
+        rows, terms = localize.translate_batch(messages, localize.Memory([]), 'fr', None, provider, 16000)
+        self.assertEqual(calls, ['translate', 'review'])
+        self.assertFalse(any(row['needs_review'] for row in rows.values()))
         self.assertEqual(terms, [])
-        self.assertTrue(warnings)
 
     def test_source_requests_read_current_uncommitted_code_then_review_translation(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -266,7 +290,7 @@ class LocalizationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 localize.validate_response(value, [row], 'cs')
 
-    def test_terms_are_shared_by_meaning_and_conflicts_are_blocked(self):
+    def test_learned_term_is_a_hint_and_a_reviewed_variant_is_usable(self):
         row = catalog.read_ts(ts(message('New Mode'), 'de'), 'de')[0]
         memory = localize.Memory([])
         memory.add_terms([{'source': 'Mode', 'meaning': 'radio emission mode', 'target': 'Betriebsart'}])
@@ -277,7 +301,8 @@ class LocalizationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             rows, terms = localize.translate_batch([row], memory, 'de',
                                                    localize.Sources(Path(root), []), provider, 12000)
-        self.assertTrue(rows[row.id]['needs_review'])
+        self.assertFalse(rows[row.id]['needs_review'])
+        self.assertEqual(terms, [])
 
     def test_mandatory_glossary_is_not_silently_truncated(self):
         labels = ['Band', 'Mode', 'Rig', 'Keyer', 'Locator', 'Award', 'Worked', 'Confirmed', 'Operator']
@@ -306,6 +331,18 @@ class LocalizationTests(unittest.TestCase):
         row = catalog.read_ts(ts(message('Mode'), 'de', 'New'), 'de')[0]
         examples = localize.Memory(known).examples([row])
         self.assertEqual({entry['forms'][0] for entry in examples}, {'Modus', 'Betriebsart'})
+
+    def test_focused_examples_cover_both_terms_and_prioritize_an_approved_correction(self):
+        body = ''.join(message(f'Rig input {n}', 'Entree radio') for n in range(12))
+        known = catalog.read_ts(ts(body + message('Rig input port', 'Port du poste', '')
+                                   + message('Key speed', 'Vitesse de manipulation', ''), 'fr'), 'fr')
+        memory = localize.Memory([])
+        for item in known:
+            memory.add(item, item.forms, reviewed=not item.approved)
+        pending = catalog.read_ts(ts(message('Rig input status') + message('Key speed setting'), 'fr'), 'fr')
+        examples = memory.examples(pending, {'Rig', 'Key'})
+        self.assertEqual({entry['forms'][0] for entry in examples[:2]}, {'Port du poste', 'Vitesse de manipulation'})
+        self.assertTrue(all(entry['origin'] == 'approved' for entry in examples[:2]))
 
     def test_large_message_is_not_rejected_just_because_previous_batch_is_nonempty(self):
         rows = catalog.read_ts(ts(message('Short') + message('Long ' + 'x' * 9000)), 'cs')

@@ -1,5 +1,40 @@
 # QLog release localization
 
+## Linux desktop and AppStream metadata
+
+```bash
+python3 devtools/translator/qlog_localize.py --metadata
+python3 devtools/translator/qlog_localize.py --metadata --language cs --from v0.54.2
+```
+
+This mode requires Python 3.10+, Git, Codex CLI, `desktop-file-validate`, and
+`appstreamcli`. It uses the same language selection, glossary, model and review
+options as the Qt workflow. The inputs and outputs are `res/qlog.desktop` and
+`res/io.github.foldynl.QLog.metainfo.xml`. No Qt tooling or TS catalogs are
+required.
+
+The tool fills missing translations of the desktop comment and search terms, the
+AppStream summary and application description, and screenshot captions. It
+uses existing translations in the same language from both metadata files as
+examples during translation and review. A French desktop comment can guide the
+French software-center summary. Both stages use plain-text metadata rules and
+check protected names and desktop keyword syntax. Existing translations keep
+their text. New translations of the AppStream description
+are written only when all its paragraphs and list items are ready for the
+language. Incomplete groups of existing paragraphs or list items, and new
+translations that require inline XML markup, are flagged for manual review.
+The optional `--from` reference
+reports existing translations whose English text changed. Release notes are
+managed separately by the release script.
+
+Review the Git diff before including the translations in a release. The output
+contains active language variants. Candidates are validated and written after
+each language, so an interruption does not discard completed languages.
+The default report is `build/qlog-localize-metadata-report.json`. Packaging uses
+the resulting metadata files directly.
+
+## Qt application catalogs
+
 Translate only new or changed source texts since a previous QLog release into
 Czech, German, French, Spanish, Italian and Simplified Chinese (`zh_CN`). The tool uses the current working
 tree, including uncommitted source changes, and writes directly to `i18n/`.
@@ -85,8 +120,8 @@ markup text regions. Qt placeholders can change order within a text region but
 cannot move across markup or line boundaries. Checks also cover plural counts,
 underscore identifiers, dotted technical names, SQL example lines, known product
 names and ampersands. Ordinary prose punctuation may follow native usage.
-There is one formatting repair request per stage; unresolved rows are reported
-without being written, while valid rows can continue.
+Each stage can request one formatting repair. A proposal that still fails the
+checks leaves the catalog entry empty.
 Source lookups allow at most two rounds per translation or review group, with up
 to eight requests per round. A repeated lookup that adds no evidence also ends
 the lookup phase. The next request must return translations or mark only the
@@ -96,8 +131,19 @@ remain unresolved and do not trigger a separate review request.
 Invalid optional terminology evidence is discarded and recorded as a warning;
 it does not abort or retry otherwise valid translations. Translation IDs and
 formatting still require strict validation.
-Conflicting terminology decisions leave only their supporting translations for
-manual review; unrelated valid translations can still be written.
+The normal review sees competing terms alongside relevant catalog examples.
+Approved translations with matching usage take priority over earlier suggestions.
+A new disagreement first discovered during review triggers at most one further
+review pass for the affected sentences. Different wording can be appropriate in
+different contexts. The reviewed sentences become examples, and only consistent
+terminology is shared as a preference.
+
+When meaning remains uncertain, the tool prints the language, context, source
+and reason. Open that entry in Qt Linguist. A technically valid proposal is
+saved as an unfinished draft and counted separately in `drafts_for_review`.
+An unusable proposal leaves the entry empty. Once you correct and approve a
+draft in Linguist, the next normal run reads the approved wording from the
+catalog and gives it priority in similar contexts.
 
 `lrelease` verifies that Qt can load and compile the TS structure. It does not
 prove linguistic quality or recognize every embedded command/name. Local
@@ -150,7 +196,7 @@ report records the number of Codex requests, but not token usage.
 
 Timestamped progress output shows the language, stage, pending message count,
 prompt size in bytes, request duration, source lookups, formatting repairs and
-successful catalog writes. Capture it when investigating a run:
+successful catalog writes and entries that need attention in Qt Linguist. Capture it when investigating a run:
 
 ```bash
 python3 devtools/translator/qlog_localize.py --from v0.53.0 --language cs \
@@ -170,12 +216,12 @@ python3 devtools/translator/qlog_localize.py --from v0.53.0 --language cs \
 - `--glossary FILE`: optional mandatory labels, for example
   `{"cs": {"Worked": "Pracováno"}, "de": {"Mode": "Betriebsart"}}`.
   Sentence translations may inflect terminology; standalone labels are checked.
-- `--report FILE`: override `build/qlog-localize-report.json`.
+- `--report FILE`: override the default output report for the selected mode.
 
 The report records selected languages, model request counts, excluded backlog,
 preserved new drafts, written/reused counts, unresolved proposals, lookup and
-terminology warnings, and failures. Unresolved items are
-not written; resolve them manually or improve source comments before rerunning.
+terminology warnings, and failures. Open unresolved Qt entries in Linguist to
+check the suggested wording or supply a missing translation.
 The report describes this invocation, not cumulative translation history.
 Its final status is `needs_review` if any messages remain unresolved; `complete`
 means there are no unresolved messages in this invocation.

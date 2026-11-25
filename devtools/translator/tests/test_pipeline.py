@@ -121,6 +121,54 @@ with contextlib.redirect_stdout(sys.stderr):
                 tool.run(self.root, 'release', self.provider, languages=['unknown'])
         update.assert_not_called()
 
+    def test_linguist_drafts_and_approved_corrections_across_runs(self):
+        self.seed(message('Share Rig') + message('Rig %1') + message('Other'))
+        def uncertain(prompt):
+            rows = []
+            for item in prompt['messages']:
+                source = item['source']
+                rows.append({'id': item['id'], 'forms': ['Partager le poste' if source == 'Share Rig' else 'Autre'],
+                             'needs_review': source != 'Other', 'reason': 'Check radio usage' if source != 'Other' else ''})
+            return {'translations': rows, 'terms': [], 'source_requests': []}
+
+        path = self.root / 'i18n/qlog_fr.ts'
+        with patch('qlog_localize.update_catalogs'):
+            first = tool.run(self.root, 'release', uncertain, languages=['fr'])
+            by_source = {m.source: m for m in catalog.read_ts(path.read_bytes(), 'fr')}
+            draft = by_source['Share Rig']
+            self.assertEqual((draft.forms, draft.state), (('Partager le poste',), 'unfinished'))
+            self.assertEqual(by_source['Rig %1'].forms, ('',))
+            self.assertEqual((first['translated'], first['drafts_for_review'], first['status']), (1, 1, 'needs_review'))
+            saved = json.loads((self.root / 'devtools/translator/memory.json').read_text())
+            self.assertEqual(set(saved['languages']['fr']['reviewed']), {by_source['Other'].id})
+            self.seed(message('Share Rig', 'Partager la station', '') + message('Other', 'Autre')
+                      + message('Share Rig profile'))
+            def following(prompt):
+                best = prompt['examples'][0]
+                self.assertEqual((best['source'], best['forms'], best['origin']),
+                                 ('Share Rig', ['Partager la station'], 'approved'))
+                rows = [{'id': row['id'], 'forms': ['Partager le profil de la station'],
+                         'needs_review': False, 'reason': ''} for row in prompt['messages']]
+                return {'translations': rows, 'terms': [], 'source_requests': []}
+            second = tool.run(self.root, 'release', following, languages=['fr'])
+            self.assertEqual((second['translated'], second['model_requests']), (1, 2))
+
+    def test_cleared_reviewed_wording_can_return_only_as_an_unverified_draft(self):
+        self.seed(message('New %1'))
+        path = self.root / 'devtools/translator/memory.json'
+        def uncertain(prompt):
+            result = self.provider(prompt)
+            for row in result['translations']:
+                row.update(needs_review=True, reason='Two meanings remain possible')
+            return result
+        with patch('qlog_localize.update_catalogs'):
+            tool.run(self.root, 'release', self.provider, languages=['cs'])
+            self.assertTrue(json.loads(path.read_text())['languages']['cs']['reviewed'])
+            self.seed(message('New %1'))
+            report = tool.run(self.root, 'release', uncertain, languages=['cs'])
+        self.assertEqual(report['drafts_for_review'], 1)
+        self.assertEqual(json.loads(path.read_text())['languages']['cs']['reviewed'], {})
+
     def test_chinese_translates_new_messages_and_reuses_terminology_on_rerun(self):
         def updated(*args):
             (self.root / 'i18n/qlog_zh_CN.ts').write_bytes(ts(
