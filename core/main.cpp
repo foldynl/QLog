@@ -763,7 +763,8 @@ int main(int argc, char* argv[])
 
         MainWindow w(runtimeContext);
         RuntimeServer runtimeServer(runtimeContext);
-        runtimeServer.listen();
+        // AppGuard holds the single-instance lock for this endpoint.
+        runtimeServer.listen(QString(), RuntimeServer::EndpointOwnership::EXCLUSIVE);
 
         QIcon icon(":/res/qlog.png");
 

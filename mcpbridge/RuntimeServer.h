@@ -21,11 +21,19 @@ class RuntimeServer : public QObject
     Q_OBJECT
 
 public:
+    enum class EndpointOwnership
+    {
+        UNVERIFIED,
+        EXCLUSIVE
+    };
+
     // Construct in the context's thread; the context owns the server.
     explicit RuntimeServer(RuntimeContext &context);
     ~RuntimeServer();
     // Empty selects the fixed endpoint; named endpoints are used by isolated tests.
-    bool listen(const QString &name = QString());
+    // Exclusive ownership enables stale socket recovery on macOS.
+    bool listen(const QString &name = QString(),
+                EndpointOwnership ownership = EndpointOwnership::UNVERIFIED);
 
 private:
     static QString defaultEndpoint();

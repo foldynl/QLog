@@ -259,11 +259,11 @@ if a request exceeds 64 KiB including its newline, or queued output would exceed
 `values`/`issues` structure described below.
 Adding fields or providers requires no transport changes.
 
-On Linux, startup recovers a socket left by a crash only when a connection probe
-is refused and the endpoint is a socket. Live endpoints, ordinary files and
-symlinks are not removed; other listen failures are logged. Other platforms do
-not automatically remove endpoints: connection refusal can also indicate a full
-live listener backlog on some Unix systems.
+On Linux and macOS, crash recovery checks that a connection probe is refused and
+that the endpoint is a socket owned by the current user. macOS also requires
+exclusive endpoint ownership, established at startup by QLog's single-instance
+guard. A full listen backlog can cause a refusal on macOS. Failed listen attempts
+are logged.
 
 ## Consume a collection inside QLog
 
@@ -412,9 +412,9 @@ registry is used. If QLog rejects a selection, MCP asks the caller to refresh
 The LLM learns field meanings from the runtime schema. The server instructions
 route current-state questions to `qlog.get_live_context`; historical contacts use
 the QSO tools. Refresh schema when QLog restarts or its providers change, and
-read live context again for updated values. If QLog is not running, report that
-plainly in the operator's language. A failed read leaves current state unknown;
-do not silently substitute an earlier reading.
+read live context again for updated values. Explain connection failures in the
+operator's language. A failed read leaves current state unknown. Use a prior
+reading only when the operator asks for the last known state.
 
 ### Add a new operation later
 

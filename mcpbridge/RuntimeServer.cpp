@@ -15,7 +15,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QStandardPaths>
-#ifdef Q_OS_LINUX
+#if defined(Q_OS_LINUX) || defined(Q_OS_MACOS)
 #include <sys/stat.h>
 #endif
 #ifdef Q_OS_UNIX
@@ -117,7 +117,7 @@ bool RuntimeServer::isPrivateDirectory(const QFileInfo &info)
 }
 #endif
 
-bool RuntimeServer::listen(const QString &name)
+bool RuntimeServer::listen(const QString &name, EndpointOwnership ownership)
 {
     FCT_IDENTIFICATION;
     qCDebug(function_parameters) << name;
@@ -129,9 +129,15 @@ bool RuntimeServer::listen(const QString &name)
 
     // Unix keeps Qt's default bind behavior: access options can replace an existing endpoint.
     bool listening = server->listen(endpoint);
-#ifdef Q_OS_LINUX
-    // Other Unix systems can refuse connections even when a live listener's backlog is full.
-    if ( !listening && server->serverError() == QAbstractSocket::AddressInUseError )
+#if defined(Q_OS_LINUX) || defined(Q_OS_MACOS)
+#ifdef Q_OS_MACOS
+    // A full macOS listen backlog can also produce a refusal. Require an exclusive owner.
+    const bool canRecover = ownership == EndpointOwnership::EXCLUSIVE;
+#else
+    Q_UNUSED(ownership);
+    const bool canRecover = true;
+#endif
+    if ( !listening && canRecover && server->serverError() == QAbstractSocket::AddressInUseError )
     {
         QLocalSocket probe;
         probe.connectToServer(endpoint);
@@ -147,6 +153,8 @@ bool RuntimeServer::listen(const QString &name)
                 listening = server->listen(endpoint);
         }
     }
+#else
+    Q_UNUSED(ownership);
 #endif
     if ( !listening )
     {

@@ -636,8 +636,8 @@ void RuntimeServerTest::listenFailurePreservesExistingServer()
 
 void RuntimeServerTest::staleEndpointIsRecovered()
 {
-#ifndef Q_OS_LINUX
-    QSKIP("Automatic stale socket recovery is Linux-specific");
+#if !defined(Q_OS_LINUX) && !defined(Q_OS_MACOS)
+    QSKIP("Automatic stale socket recovery is supported on Linux and macOS");
 #else
     QTemporaryDir directory;
     QVERIFY(directory.isValid());
@@ -651,7 +651,14 @@ void RuntimeServerTest::staleEndpointIsRecovered()
     QVERIFY(QFile::exists(endpoint));
     RuntimeContext context;
     RuntimeServer server(context);
+#ifdef Q_OS_MACOS
+    QTest::ignoreMessage(QtWarningMsg, QRegularExpression(".*Cannot listen on runtime endpoint.*"));
+    QVERIFY(!server.listen(endpoint));
+    QVERIFY(QFile::exists(endpoint));
+    QVERIFY(server.listen(endpoint, RuntimeServer::EndpointOwnership::EXCLUSIVE));
+#else
     QVERIFY(server.listen(endpoint));
+#endif
     QLocalSocket client;
     client.connectToServer(endpoint);
     QVERIFY(client.waitForConnected(1000));
@@ -670,7 +677,7 @@ void RuntimeServerTest::listeningEndpointIsPreserved()
     RuntimeContext context;
     RuntimeServer other(context);
     QTest::ignoreMessage(QtWarningMsg, QRegularExpression(".*Cannot listen on runtime endpoint.*"));
-    QVERIFY(!other.listen(fixture.endpoint));
+    QVERIFY(!other.listen(fixture.endpoint, RuntimeServer::EndpointOwnership::EXCLUSIVE));
     QLocalSocket client;
     client.connectToServer(fixture.endpoint);
     QVERIFY(client.waitForConnected(1000));
@@ -695,7 +702,7 @@ void RuntimeServerTest::regularFileIsPreserved()
     RuntimeContext context;
     RuntimeServer server(context);
     QTest::ignoreMessage(QtWarningMsg, QRegularExpression(".*Cannot listen on runtime endpoint.*"));
-    QVERIFY(!server.listen(endpoint));
+    QVERIFY(!server.listen(endpoint, RuntimeServer::EndpointOwnership::EXCLUSIVE));
     QVERIFY(file.open(QIODevice::ReadOnly));
     QCOMPARE(file.readAll(), QByteArray("keep"));
 #endif
