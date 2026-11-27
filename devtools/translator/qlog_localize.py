@@ -284,6 +284,12 @@ def _run_locked(root, baseline, provider, lupdate, budget, glossary, report_path
                 rows, terms = translate_batch(pending, memory, language, sources, model_request, budget,
                                               warnings=report['warnings'])
                 commit_batch(rows, terms)
+        executable = os.path.abspath(lrelease) if os.path.dirname(lrelease) else str(lrelease)
+        progress('Compiling selected QLog catalogs with lrelease')
+        result = subprocess.run([executable, *(str(root / f'i18n/qlog_{language}.ts') for language in languages)],
+                                cwd=root)
+        if result.returncode:
+            raise ValueError(f'lrelease failed with exit status {result.returncode}; translations remain in TS')
         report['status'] = 'needs_review' if report['needs_review'] else 'complete'
     except BaseException as error:
         report['status'] = 'interrupted' if isinstance(error, KeyboardInterrupt) else 'failed'
@@ -362,7 +368,7 @@ def main(argv=None):
     parser.add_argument('--from', dest='baseline', help='Previous release tag or commit; optional in metadata mode')
     parser.add_argument('--language', action='append', choices=LANGUAGES, help='Translate only this language; repeat to select several. Default: all supported languages')
     parser.add_argument('--lupdate', default='lupdate', help='lupdate executable from your Qt kit')
-    parser.add_argument('--lrelease', default='lrelease', help='lrelease executable from your Qt kit; validates TS before writing')
+    parser.add_argument('--lrelease', default='lrelease', help='lrelease executable from your Qt kit; validates TS and generates QM files')
     parser.add_argument('--model', help='Optional Codex model override; otherwise use your configured model')
     parser.add_argument('--timeout', type=int, default=600, help='Timeout per Codex request in seconds')
     parser.add_argument('--prompt-budget', type=int, default=DEFAULT_BUDGET, help='Maximum input JSON size in UTF-8 bytes')
