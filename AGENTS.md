@@ -58,6 +58,17 @@ For structural codebase exploration, use the installed `codebase-memory` skill.
 - Do not update user documentation, the wiki, release notes, or changelogs for an ordinary code change unless the user explicitly requests documentation work.
 - Separate verified facts from inference. Do not present a suspected cause, platform behavior, or hardware behavior as confirmed without evidence that actually covers it.
 
+## Codebase Exploration
+
+- Use the installed `codebase-memory` skill and its MCP tools for initial structural discovery and navigation. Use `rg` directly for literals, configuration, SQL, and `.ui` content.
+- Treat MCP results as potentially incomplete. Missing search results do not establish the absence of an implementation or dependency.
+- For structural exploration with MCP, check all evidence paths in one `check_index_coverage` call. Include the relevant scopes for absence or exhaustive claims. Read reported uncovered or stale source directly before relying on the results. A clean result means the index recorded no gap.
+- If MCP or its index is unavailable, continue with direct source inspection and `rg`. State any remaining verification gaps.
+- Before modifying code, read complete affected functions and related declarations. Inspect relevant callers, base and derived classes, and Qt signal/slot connections; read entire files when necessary to understand the behavior and lifecycle.
+- Verify material conclusions about references, dependencies, and change impact through direct source inspection and `rg`, especially absence or completeness claims and indirect Qt connections. Do not rely solely on MCP for code reviews, architectural analysis, or regression analysis.
+- Expand the investigation when concrete indirect dependencies or side effects are found. This does not authorize changes beyond the requested scope.
+- Prefer correctness and sufficient evidence over token savings. Scale investigation depth to the scope and risk of the change, and state unresolved coverage or verification limits.
+
 ## Architecture Overview
 
 ### Database
