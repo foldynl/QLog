@@ -88,8 +88,8 @@ private:
     int pendingCwMode;
     QSettings cwSettings;
     QString currVFO;
-    unsigned int currRIT;
-    unsigned int currXIT;
+    double currRIT;
+    double currXIT;
     bool currPTT;
     bool currSplitEnabled;
     bool futureSplit;

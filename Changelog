@@ -28,6 +28,7 @@ TBC - 0.55.0
 - Fixed Remove redundant keyword from desktop file (PR #1249 @hamarituc)
 - Fixed Statistics - worked and confirmed grid rendering
 - Fixed Translate strings from desktop and metainfo files (issue #770)
+- Fixed manual frequency offsets in OmniRig v1 and v2
 - Improved eQSL matching by resolving ambiguous QSOs within the same UTC minute
 
 2026/11/06 - 0.54.2

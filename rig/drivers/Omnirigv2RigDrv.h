@@ -83,8 +83,8 @@ private:
 private:
     unsigned int currFreq;
     unsigned int currTxFreq;
-    unsigned int currRIT;
-    unsigned int currXIT;
+    double       currRIT;
+    double       currXIT;
     bool         currPTT;
     bool         currSplitEnabled;
     QString      currModeID;

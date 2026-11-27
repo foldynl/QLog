@@ -75,8 +75,8 @@ OmnirigV2RigDrv::OmnirigV2RigDrv(const RigProfile &profile,
     : GenericRigDrv(profile, parent),
       currFreq(0),
       currTxFreq(0),
-      currRIT(0),
-      currXIT(0),
+      currRIT(0.0),
+      currXIT(0.0),
       currPTT(false),
       currSplitEnabled(false),
       currModeID(),
@@ -283,6 +283,9 @@ bool OmnirigV2RigDrv::open()
         qCDebug(runtime) << "Cannot get Rig Instance, hr =" << QString::number(hr, 16);
         return false;
     }
+
+    currRIT = MHz2Hz(rigProfile.ritOffset);
+    currXIT = MHz2Hz(rigProfile.xitOffset);
 
     __rigTypeChange(rigProfile.model);
 
@@ -969,9 +972,9 @@ void OmnirigV2RigDrv::checkRITChange(int params, bool force)
 
         long off = 0;
         rig->get_RitOffset(&off);
-        unsigned int rit = (inParams & OmnirigV2::PM_RITON)
-                               ? static_cast<unsigned int>(off)
-                               : 0;
+        const double rit = (inParams & OmnirigV2::PM_RITON)
+                               ? static_cast<double>(off)
+                               : 0.0;
 
         qCDebug(runtime) << "Rig RIT: "<< rit;
         qCDebug(runtime) << "Object RIT: "<< currRIT;
@@ -1054,7 +1057,9 @@ double OmnirigV2RigDrv::getRITFreq()
 
 void OmnirigV2RigDrv::setRITFreq(double rit)
 {
-    currRIT = static_cast<unsigned int>(rit);
+    FCT_IDENTIFICATION;
+
+    currRIT = rit;
 }
 
 double OmnirigV2RigDrv::getXITFreq()
@@ -1064,7 +1069,9 @@ double OmnirigV2RigDrv::getXITFreq()
 
 void OmnirigV2RigDrv::setXITFreq(double xit)
 {
-    currXIT = static_cast<unsigned int>(xit);
+    FCT_IDENTIFICATION;
+
+    currXIT = xit;
 }
 
 void OmnirigV2RigDrv::emitDisconnect()

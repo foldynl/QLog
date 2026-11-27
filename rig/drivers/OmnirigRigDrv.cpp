@@ -76,8 +76,8 @@ OmnirigRigDrv::OmnirigRigDrv(const RigProfile &profile,
       currTxFreq(0),
       lastCwMode(0),
       pendingCwMode(0),
-      currRIT(0),
-      currXIT(0),
+      currRIT(0.0),
+      currXIT(0.0),
       currPTT(false),
       currSplitEnabled(false),
       futureSplit(false),
@@ -278,6 +278,9 @@ bool OmnirigRigDrv::open()
         qCDebug(runtime) << "Cannot get Rig Instance, hr =" << QString::number(hr, 16);
         return false;
     }
+
+    currRIT = MHz2Hz(rigProfile.ritOffset);
+    currXIT = MHz2Hz(rigProfile.xitOffset);
 
     __rigTypeChange(rigProfile.model);
 
@@ -1067,9 +1070,9 @@ void OmnirigRigDrv::checkRITChange(int params, bool force)
 
         long off = 0;
         rig->get_RitOffset(&off);
-        unsigned int rit = (inParams & OmnirigV1::PM_RITON)
-                               ? static_cast<unsigned int>(off)
-                               : 0;
+        const double rit = (inParams & OmnirigV1::PM_RITON)
+                               ? static_cast<double>(off)
+                               : 0.0;
 
         qCDebug(runtime) << "Rig RIT: "<< rit;
         qCDebug(runtime) << "Object RIT: "<< currRIT;
