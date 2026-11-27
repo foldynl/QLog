@@ -6292,62 +6292,63 @@ Example:
         <translation>Moje značka</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="32"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="33"/>
         <source>All Log Callsigns</source>
         <translation>Všechny značky</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="39"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="40"/>
         <source>&amp;Download</source>
         <translation>&amp;Stáhnout</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="73"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="74"/>
         <source>LoTW is not configured properly.&lt;p&gt; Please, use &lt;b&gt;Settings&lt;/b&gt; dialog to configure it.&lt;/p&gt;</source>
         <translation>LoTW není správně nastaven.&lt;p&gt; Prosím, použijte dialog &lt;b&gt;Nastavení&lt;/b&gt; pro konfiguraci služby.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="80"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="81"/>
         <source>eQSL is not configured properly.&lt;p&gt; Please, use &lt;b&gt;Settings&lt;/b&gt; dialog to configure it.&lt;/p&gt;</source>
         <translation>eQSL není správně nastaven.&lt;p&gt; Prosím, použijte dialog &lt;b&gt;Nastavení&lt;/b&gt; pro konfiguraci služby.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="203"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="204"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="204"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="205"/>
         <source>QSL Download Progress</source>
         <translation>Průběh stahování QSL</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="209"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="212"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="319"/>
         <source>Downloading from %1</source>
         <translation>Stahování z %1</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="217"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="220"/>
         <source>Processing %1 QSLs</source>
         <translation>Zpracovávám %1 QSL</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="246"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="249"/>
         <source>QLog Error</source>
         <translation>Chyba QLog</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="246"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="249"/>
         <source>%1 update failed: </source>
         <translation>Aktualizace %1 selhala: </translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="316"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="329"/>
         <source>QLog Information</source>
         <translation>Informace QLog</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="316"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="329"/>
         <source>No service selected</source>
         <translation>Není vybrána žádná služba</translation>
     </message>
@@ -7546,47 +7547,47 @@ Příklad: %3</translation>
 <context>
     <name>EQSLQSLDownloader</name>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="498"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="500"/>
         <source>QSL download canceled</source>
         <translation type="unfinished">Stahování QSL zrušeno</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="521"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="523"/>
         <source>Incorrect Password or QTHProfile Id</source>
         <translation>Chybné heslo nebo QTHProfile Id</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="540"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="542"/>
         <source>ADIF file not found in eQSL response</source>
         <translation>ADIF nenalezen v odpovědi z eQSL</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="556"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="558"/>
         <source>Incorrect Username or password</source>
         <translation>Chybé uživatelské jméno nebo heslo</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="592"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="594"/>
         <source>Unknown Error</source>
         <translation>Neznámá chyba</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="612"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="614"/>
         <source>eQSL returned an invalid or incomplete ADIF response</source>
         <translation type="unfinished">eQSL vrátilo neplatnou nebo neúplnou odpověď ve formátu ADIF</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="626"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="628"/>
         <source>Cannot open temporary file: %1</source>
         <translation type="unfinished">Nelze otevřít dočasný soubor: %1</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="635"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="637"/>
         <source>Cannot save eQSL response to temporary file: %1</source>
         <translation type="unfinished">Nelze uložit odpověď eQSL do dočasného souboru: %1</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="687"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="689"/>
         <source>Cannot save the image to file</source>
         <translation>Nelze uložit obrázek do souboru</translation>
     </message>
@@ -7594,43 +7595,43 @@ Příklad: %3</translation>
 <context>
     <name>EQSLUploader</name>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="199"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="200"/>
         <source>eQSL username or password is missing</source>
         <translation type="unfinished">Chybí uživatelské jméno nebo heslo pro eQSL</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="283"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="284"/>
         <source>eQSL request failed (HTTP %1): %2</source>
         <translation type="unfinished">Požadavek na eQSL selhal (HTTP %1): %2</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="290"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="291"/>
         <source>%1 (%2 UTC)</source>
         <translation type="unfinished">%1 (%2 UTC)</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="295"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="296"/>
         <source>Unknown reply from eQSL</source>
         <translation type="unfinished">Neznámá odpověď od eQSL</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="296"/>
-        <location filename="../service/eqsl/Eqsl.cpp" line="303"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="297"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="304"/>
         <source>%1: %2</source>
         <translation type="unfinished">%1: %2</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="301"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="302"/>
         <source>eQSL did not accept the QSO</source>
         <translation type="unfinished">Služba eQSL nepřijala QSO</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="335"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="336"/>
         <source>Some QSOs were rejected by eQSL</source>
         <translation type="unfinished">Některá QSO byla službou eQSL odmítnuta</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="346"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="347"/>
         <source>eQSL: %1 added, %2 already present, %3 rejected, %4 not processed.</source>
         <translation type="unfinished">eQSL: přidáno %1, již existuje %2, odmítnuto %3, nezpracováno %4.</translation>
     </message>
@@ -8201,7 +8202,7 @@ Toto heslo bude později potřeba pro jejich obnovení.</translation>
 <context>
     <name>HamQTHCallbook</name>
     <message>
-        <location filename="../service/hamqth/HamQTH.cpp" line="79"/>
+        <location filename="../service/hamqth/HamQTH.cpp" line="80"/>
         <source>HamQTH</source>
         <translation>HamQTH</translation>
     </message>
@@ -10497,29 +10498,29 @@ Submode: %2</source>
 <context>
     <name>LotwDXCCCreditDownloader</name>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="823"/>
+        <location filename="../service/lotw/Lotw.cpp" line="831"/>
         <source>Cannot open test LoTW DXCC credit file</source>
         <translation>Nelze otevřít testovací soubor LoTW DXCC kreditů</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="839"/>
-        <location filename="../service/lotw/Lotw.cpp" line="962"/>
+        <location filename="../service/lotw/Lotw.cpp" line="847"/>
+        <location filename="../service/lotw/Lotw.cpp" line="970"/>
         <source>Incomplete LoTW DXCC credit response</source>
         <translation>Neúplná odpověď LoTW DXCC kreditů</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="846"/>
-        <location filename="../service/lotw/Lotw.cpp" line="970"/>
+        <location filename="../service/lotw/Lotw.cpp" line="854"/>
+        <location filename="../service/lotw/Lotw.cpp" line="978"/>
         <source>Cannot open temporary file</source>
         <translation>Nelze otevřít dočasný soubor</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="884"/>
+        <location filename="../service/lotw/Lotw.cpp" line="892"/>
         <source>LoTW is not configured properly</source>
         <translation>LoTW není správně nakonfigurováno</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="950"/>
+        <location filename="../service/lotw/Lotw.cpp" line="958"/>
         <source>Incorrect login or password</source>
         <translation>Nesprávné přihlašovací jméno nebo heslo</translation>
     </message>
@@ -10527,48 +10528,49 @@ Submode: %2</source>
 <context>
     <name>LotwQSLDownloader</name>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="476"/>
+        <location filename="../service/lotw/Lotw.cpp" line="478"/>
         <source>No station callsigns found in the log</source>
         <translation>V logu nebyly nalezeny žádné volací značky stanic</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="575"/>
-        <location filename="../service/lotw/Lotw.cpp" line="728"/>
+        <location filename="../service/lotw/Lotw.cpp" line="577"/>
+        <location filename="../service/lotw/Lotw.cpp" line="730"/>
+        <location filename="../service/lotw/Lotw.cpp" line="746"/>
         <source>QSL download canceled</source>
         <translation type="unfinished">Stahování QSL zrušeno</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="606"/>
+        <location filename="../service/lotw/Lotw.cpp" line="608"/>
         <source>LoTW returned a non-ADIF response</source>
         <translation>LoTW vrátilo odpověď mimo ADIF</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="615"/>
+        <location filename="../service/lotw/Lotw.cpp" line="617"/>
         <source>LoTW returned an incomplete response</source>
         <translation>LoTW vrátilo neúplnou odpověď</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="618"/>
+        <location filename="../service/lotw/Lotw.cpp" line="620"/>
         <source>Incomplete LoTW response</source>
         <translation>Neúplná odpověď LoTW</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="631"/>
+        <location filename="../service/lotw/Lotw.cpp" line="633"/>
         <source>Cannot open temporary file</source>
         <translation>Nelze otevřít dočasný soubor</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="637"/>
+        <location filename="../service/lotw/Lotw.cpp" line="639"/>
         <source>Cannot write LoTW response to temporary file</source>
         <translation>Nelze zapsat odpověď LoTW do dočasného souboru</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="698"/>
+        <location filename="../service/lotw/Lotw.cpp" line="700"/>
         <source>Station Callsign:</source>
         <translation>Značka logující stanice:</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="600"/>
+        <location filename="../service/lotw/Lotw.cpp" line="602"/>
         <source>Incorrect login or password</source>
         <translation>Nesprávné přihlašovací jméno nebo heslo</translation>
     </message>
@@ -10576,73 +10578,73 @@ Submode: %2</source>
 <context>
     <name>LotwUploader</name>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="338"/>
+        <location filename="../service/lotw/Lotw.cpp" line="339"/>
         <source>Upload cancelled by user</source>
         <translation>Nahrání přerušeno uživatelem</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="342"/>
+        <location filename="../service/lotw/Lotw.cpp" line="343"/>
         <source>Upload rejected by LoTW</source>
         <translation>Nahrání odmítnuto LoTW</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="346"/>
+        <location filename="../service/lotw/Lotw.cpp" line="347"/>
         <source>Unexpected response from TQSL server</source>
         <translation>Neočekávaná odpověď z TQSL</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="350"/>
+        <location filename="../service/lotw/Lotw.cpp" line="351"/>
         <source>TQSL utility error</source>
         <translation>Chyba TQSL</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="354"/>
+        <location filename="../service/lotw/Lotw.cpp" line="355"/>
         <source>TQSLlib error</source>
         <translation>Chyba TQSLLib</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="358"/>
+        <location filename="../service/lotw/Lotw.cpp" line="359"/>
         <source>Unable to open input file</source>
         <translation>Nelze otevřít vstupní soubor</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="362"/>
+        <location filename="../service/lotw/Lotw.cpp" line="363"/>
         <source>Unable to open output file</source>
         <translation>Nelze otevřít výstupní soubor</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="366"/>
+        <location filename="../service/lotw/Lotw.cpp" line="367"/>
         <source>All QSOs were duplicates or out of date range</source>
         <translation>Všechna QSO byla duplicitní nebo mimo časový rozsah</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="370"/>
+        <location filename="../service/lotw/Lotw.cpp" line="371"/>
         <source>Some QSOs were duplicates or out of date range</source>
         <translation>Nekterá QSO byla duplicitní nebo mimo časový rozsah</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="374"/>
+        <location filename="../service/lotw/Lotw.cpp" line="375"/>
         <source>Command syntax error</source>
         <translation>Chybný příkaz</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="378"/>
+        <location filename="../service/lotw/Lotw.cpp" line="379"/>
         <source>LoTW Connection error (no network or LoTW is unreachable)</source>
         <translation>Chyba připojení k LoTW</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="382"/>
-        <location filename="../service/lotw/Lotw.cpp" line="402"/>
+        <location filename="../service/lotw/Lotw.cpp" line="383"/>
+        <location filename="../service/lotw/Lotw.cpp" line="403"/>
         <source>Unexpected Error from TQSL</source>
         <translation>Neočekávaná chyba TQSL</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="395"/>
+        <location filename="../service/lotw/Lotw.cpp" line="396"/>
         <source>TQSL not found</source>
         <translation>Nenalezen TQSL</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="399"/>
+        <location filename="../service/lotw/Lotw.cpp" line="400"/>
         <source>TQSL crashed</source>
         <translation>TQSL neočekávaně skončil</translation>
     </message>
@@ -12168,12 +12170,12 @@ Restartujte QLog a dokončete obnovu hesel nebo zvolte &quot;Zastavit obnovu hes
         <translation>Chyba inicializace</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/OmnirigRigDrv.cpp" line="1181"/>
+        <location filename="../rig/drivers/OmnirigRigDrv.cpp" line="1184"/>
         <source>Rig status changed</source>
         <translation>Změna stavu Rigu</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/OmnirigRigDrv.cpp" line="1182"/>
+        <location filename="../rig/drivers/OmnirigRigDrv.cpp" line="1185"/>
         <source>Rig is not connected</source>
         <translation>Rig není připojen</translation>
     </message>
@@ -12209,12 +12211,12 @@ Restartujte QLog a dokončete obnovu hesel nebo zvolte &quot;Zastavit obnovu hes
         <translation>Chyba inicializace</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/Omnirigv2RigDrv.cpp" line="1080"/>
+        <location filename="../rig/drivers/Omnirigv2RigDrv.cpp" line="1087"/>
         <source>Rig status changed</source>
         <translation>Změna stavu Rigu</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/Omnirigv2RigDrv.cpp" line="1081"/>
+        <location filename="../rig/drivers/Omnirigv2RigDrv.cpp" line="1088"/>
         <source>Rig is not connected</source>
         <translation>Rig není připojen</translation>
     </message>
@@ -13755,7 +13757,7 @@ Import je dokončen. Pro opakování čištění restartujte aplikaci.</translat
         <translation>Neplatný soubor průvodce: chybí název</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="43"/>
+        <location filename="../service/lotw/Lotw.cpp" line="44"/>
         <source>LoTW returned a non-ADIF response</source>
         <translation>LoTW vrátilo odpověď mimo ADIF</translation>
     </message>
@@ -13821,6 +13823,26 @@ Import je dokončen. Pro opakování čištění restartujte aplikaci.</translat
         <location filename="../validationEngine/QSOValidationContext.cpp" line="196"/>
         <source>Cannot read the modes and submodes.</source>
         <translation type="unfinished">Nelze načíst druhy a poddruhy provozu.</translation>
+    </message>
+    <message>
+        <location filename="../service/NetworkReplyError.h" line="17"/>
+        <source>HTTP %1</source>
+        <translation type="unfinished">HTTP %1</translation>
+    </message>
+    <message>
+        <location filename="../service/NetworkReplyError.h" line="18"/>
+        <source>HTTP %1: %2</source>
+        <translation type="unfinished">HTTP %1: %2</translation>
+    </message>
+    <message>
+        <location filename="../service/NetworkReplyError.h" line="19"/>
+        <source>Missing HTTP status code</source>
+        <translation type="unfinished">Chybí stavový kód HTTP</translation>
+    </message>
+    <message>
+        <location filename="../service/NetworkReplyError.h" line="20"/>
+        <source>Network error: %1</source>
+        <translation type="unfinished">Chyba sítě: %1</translation>
     </message>
 </context>
 <context>
@@ -17603,52 +17625,52 @@ Nainstalujte prosím Hamlib nebo zadejte cestu ručně.</translation>
 <context>
     <name>RuntimeServer</name>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="239"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="247"/>
         <source>Invalid JSON request</source>
         <translation type="unfinished">Neplatný požadavek JSON</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="256"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="264"/>
         <source>Invalid request identifier</source>
         <translation type="unfinished">Neplatný identifikátor požadavku</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="264"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="272"/>
         <source>Unknown request property</source>
         <translation type="unfinished">Neznámá vlastnost požadavku</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="273"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="281"/>
         <source>Invalid request method</source>
         <translation type="unfinished">Neplatná metoda požadavku</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="282"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="290"/>
         <source>Parameters must be an object</source>
         <translation type="unfinished">Parametry musí být objekt</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="296"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="304"/>
         <source>Unknown method parameter</source>
         <translation type="unfinished">Neznámý parametr metody</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="306"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="314"/>
         <source>Sources must be a non-empty array of names</source>
         <translation type="unfinished">Zdroje musí být neprázdné pole názvů</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="313"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="321"/>
         <source>Unknown or invalid runtime source</source>
         <translation type="unfinished">Neznámý nebo neplatný běhový zdroj</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="325"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="333"/>
         <source>Invalid runtime source options</source>
         <translation type="unfinished">Neplatné parametry zdrojů dostupných za běhu</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="353"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="361"/>
         <source>Unknown runtime method</source>
         <translation type="unfinished">Neznámá běhová metoda</translation>
     </message>
@@ -18559,7 +18581,7 @@ Nainstalujte prosím Hamlib nebo zadejte cestu ručně.</translation>
         <location filename="../ui/SettingsDialog.ui" line="1792"/>
         <location filename="../ui/SettingsDialog.ui" line="3639"/>
         <source>Label</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Štítek</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="1799"/>
@@ -18605,7 +18627,7 @@ Nainstalujte prosím Hamlib nebo zadejte cestu ručně.</translation>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="3646"/>
         <source>Azimuth</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Azimut</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="4097"/>

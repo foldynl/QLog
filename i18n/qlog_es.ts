@@ -6310,62 +6310,63 @@ Ejemplo:
         <translation>Mi indicativo</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="32"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="33"/>
         <source>All Log Callsigns</source>
         <translation>Todos los indicativos</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="39"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="40"/>
         <source>&amp;Download</source>
         <translation>&amp;Descargar</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="73"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="74"/>
         <source>LoTW is not configured properly.&lt;p&gt; Please, use &lt;b&gt;Settings&lt;/b&gt; dialog to configure it.&lt;/p&gt;</source>
         <translation>LoTW no está configurado apropiadamente.&lt;p&gt; Por favor usar &lt;b&gt;Configuración&lt;/b&gt; para configurarlo.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="80"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="81"/>
         <source>eQSL is not configured properly.&lt;p&gt; Please, use &lt;b&gt;Settings&lt;/b&gt; dialog to configure it.&lt;/p&gt;</source>
         <translation>eQSL no está configurado apropiadamente.&lt;p&gt; Por favor usar &lt;b&gt;Configuración&lt;/b&gt; para configurarlo.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="203"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="204"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="204"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="205"/>
         <source>QSL Download Progress</source>
         <translation>Progreso de la descarga de QSL</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="209"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="212"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="319"/>
         <source>Downloading from %1</source>
         <translation>Descargando desde %1</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="217"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="220"/>
         <source>Processing %1 QSLs</source>
         <translation>Procesando %1 QSLs</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="246"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="249"/>
         <source>QLog Error</source>
         <translation>Error de QLog</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="246"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="249"/>
         <source>%1 update failed: </source>
         <translation>Error al actualizar %1: </translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="316"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="329"/>
         <source>QLog Information</source>
         <translation>Información de QLog</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="316"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="329"/>
         <source>No service selected</source>
         <translation>No se ha seleccionado ningún servicio</translation>
     </message>
@@ -7566,47 +7567,47 @@ Ejemplo: %3</translation>
 <context>
     <name>EQSLQSLDownloader</name>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="498"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="500"/>
         <source>QSL download canceled</source>
         <translation>Descarga de QSL cancelada</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="521"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="523"/>
         <source>Incorrect Password or QTHProfile Id</source>
         <translation>Contraseña o PerfilQTH Id incorrectos</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="540"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="542"/>
         <source>ADIF file not found in eQSL response</source>
         <translation>No se encontró el archivo ADIF en la respuesta de eQSL</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="556"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="558"/>
         <source>Incorrect Username or password</source>
         <translation>Nombre de usuario o contraseña incorrectos</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="592"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="594"/>
         <source>Unknown Error</source>
         <translation>Error Desconocido</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="612"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="614"/>
         <source>eQSL returned an invalid or incomplete ADIF response</source>
         <translation>eQSL devolvió una respuesta ADIF no válida o incompleta</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="626"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="628"/>
         <source>Cannot open temporary file: %1</source>
         <translation>No se puede abrir el archivo temporal: %1</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="635"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="637"/>
         <source>Cannot save eQSL response to temporary file: %1</source>
         <translation>No se puede guardar la respuesta de eQSL en el archivo temporal: %1</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="687"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="689"/>
         <source>Cannot save the image to file</source>
         <translation>No se puede guardar la imagen en el archivo</translation>
     </message>
@@ -7614,43 +7615,43 @@ Ejemplo: %3</translation>
 <context>
     <name>EQSLUploader</name>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="199"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="200"/>
         <source>eQSL username or password is missing</source>
         <translation type="unfinished">Falta el nombre de usuario o la contraseña de eQSL</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="283"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="284"/>
         <source>eQSL request failed (HTTP %1): %2</source>
         <translation type="unfinished">Error en la solicitud a eQSL (HTTP %1): %2</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="290"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="291"/>
         <source>%1 (%2 UTC)</source>
         <translation type="unfinished">%1 (%2 UTC)</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="295"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="296"/>
         <source>Unknown reply from eQSL</source>
         <translation type="unfinished">Respuesta desconocida de eQSL</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="296"/>
-        <location filename="../service/eqsl/Eqsl.cpp" line="303"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="297"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="304"/>
         <source>%1: %2</source>
         <translation type="unfinished">%1: %2</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="301"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="302"/>
         <source>eQSL did not accept the QSO</source>
         <translation type="unfinished">eQSL no ha aceptado el QSO</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="335"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="336"/>
         <source>Some QSOs were rejected by eQSL</source>
         <translation type="unfinished">eQSL ha rechazado algunos QSO</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="346"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="347"/>
         <source>eQSL: %1 added, %2 already present, %3 rejected, %4 not processed.</source>
         <translation type="unfinished">eQSL: %1 añadidos, %2 ya existentes, %3 rechazados, %4 sin procesar.</translation>
     </message>
@@ -8221,7 +8222,7 @@ Esta contraseña será necesaria más adelante para restaurarlas.</translation>
 <context>
     <name>HamQTHCallbook</name>
     <message>
-        <location filename="../service/hamqth/HamQTH.cpp" line="79"/>
+        <location filename="../service/hamqth/HamQTH.cpp" line="80"/>
         <source>HamQTH</source>
         <translation>HamQTH</translation>
     </message>
@@ -10519,29 +10520,29 @@ Submodo: %2</translation>
 <context>
     <name>LotwDXCCCreditDownloader</name>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="823"/>
+        <location filename="../service/lotw/Lotw.cpp" line="831"/>
         <source>Cannot open test LoTW DXCC credit file</source>
         <translation>No se puede abrir el archivo de prueba de créditos DXCC de LoTW</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="839"/>
-        <location filename="../service/lotw/Lotw.cpp" line="962"/>
+        <location filename="../service/lotw/Lotw.cpp" line="847"/>
+        <location filename="../service/lotw/Lotw.cpp" line="970"/>
         <source>Incomplete LoTW DXCC credit response</source>
         <translation>Respuesta incompleta de créditos DXCC de LoTW</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="846"/>
-        <location filename="../service/lotw/Lotw.cpp" line="970"/>
+        <location filename="../service/lotw/Lotw.cpp" line="854"/>
+        <location filename="../service/lotw/Lotw.cpp" line="978"/>
         <source>Cannot open temporary file</source>
         <translation>No se puede abrir el archivo temporal</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="884"/>
+        <location filename="../service/lotw/Lotw.cpp" line="892"/>
         <source>LoTW is not configured properly</source>
         <translation>LoTW no está configurado correctamente</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="950"/>
+        <location filename="../service/lotw/Lotw.cpp" line="958"/>
         <source>Incorrect login or password</source>
         <translation>Usuario o contraseña incorrectos</translation>
     </message>
@@ -10549,48 +10550,49 @@ Submodo: %2</translation>
 <context>
     <name>LotwQSLDownloader</name>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="476"/>
+        <location filename="../service/lotw/Lotw.cpp" line="478"/>
         <source>No station callsigns found in the log</source>
         <translation>No se encontraron indicativos de estación en el libro de guardia</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="575"/>
-        <location filename="../service/lotw/Lotw.cpp" line="728"/>
+        <location filename="../service/lotw/Lotw.cpp" line="577"/>
+        <location filename="../service/lotw/Lotw.cpp" line="730"/>
+        <location filename="../service/lotw/Lotw.cpp" line="746"/>
         <source>QSL download canceled</source>
         <translation>Descarga de QSL cancelada</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="606"/>
+        <location filename="../service/lotw/Lotw.cpp" line="608"/>
         <source>LoTW returned a non-ADIF response</source>
         <translation>LoTW devolvió una respuesta no ADIF</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="615"/>
+        <location filename="../service/lotw/Lotw.cpp" line="617"/>
         <source>LoTW returned an incomplete response</source>
         <translation>LoTW devolvió una respuesta incompleta</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="618"/>
+        <location filename="../service/lotw/Lotw.cpp" line="620"/>
         <source>Incomplete LoTW response</source>
         <translation>Respuesta de LoTW incompleta</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="631"/>
+        <location filename="../service/lotw/Lotw.cpp" line="633"/>
         <source>Cannot open temporary file</source>
         <translation>No se puede abrir el archivo temporal</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="637"/>
+        <location filename="../service/lotw/Lotw.cpp" line="639"/>
         <source>Cannot write LoTW response to temporary file</source>
         <translation>No se puede escribir la respuesta de LoTW en el archivo temporal</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="698"/>
+        <location filename="../service/lotw/Lotw.cpp" line="700"/>
         <source>Station Callsign:</source>
         <translation>Indicativo de la estación:</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="600"/>
+        <location filename="../service/lotw/Lotw.cpp" line="602"/>
         <source>Incorrect login or password</source>
         <translation>Usuario o contraseña incorrectos</translation>
     </message>
@@ -10598,73 +10600,73 @@ Submodo: %2</translation>
 <context>
     <name>LotwUploader</name>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="338"/>
+        <location filename="../service/lotw/Lotw.cpp" line="339"/>
         <source>Upload cancelled by user</source>
         <translation>Carga cancelada por el usuario</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="342"/>
+        <location filename="../service/lotw/Lotw.cpp" line="343"/>
         <source>Upload rejected by LoTW</source>
         <translation>Carga rechazada por LoTW</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="346"/>
+        <location filename="../service/lotw/Lotw.cpp" line="347"/>
         <source>Unexpected response from TQSL server</source>
         <translation>Respuesta inesperada del servidor TQSL</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="350"/>
+        <location filename="../service/lotw/Lotw.cpp" line="351"/>
         <source>TQSL utility error</source>
         <translation>Error de TQSL</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="354"/>
+        <location filename="../service/lotw/Lotw.cpp" line="355"/>
         <source>TQSLlib error</source>
         <translation>Error de TQSLlib</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="358"/>
+        <location filename="../service/lotw/Lotw.cpp" line="359"/>
         <source>Unable to open input file</source>
         <translation>No se puede abrir el archivo de entrante</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="362"/>
+        <location filename="../service/lotw/Lotw.cpp" line="363"/>
         <source>Unable to open output file</source>
         <translation>No se puede abrir el archivo saliente</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="366"/>
+        <location filename="../service/lotw/Lotw.cpp" line="367"/>
         <source>All QSOs were duplicates or out of date range</source>
         <translation>Todos los QSOs estaban duplicados o fuera de rango</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="370"/>
+        <location filename="../service/lotw/Lotw.cpp" line="371"/>
         <source>Some QSOs were duplicates or out of date range</source>
         <translation>Algunos QSOs estaban duplicados o fuera de rango</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="374"/>
+        <location filename="../service/lotw/Lotw.cpp" line="375"/>
         <source>Command syntax error</source>
         <translation>Error de sintaxis</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="378"/>
+        <location filename="../service/lotw/Lotw.cpp" line="379"/>
         <source>LoTW Connection error (no network or LoTW is unreachable)</source>
         <translation>Error de conexión a LoTW (no hay red o LoTW es inaccesible)</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="382"/>
-        <location filename="../service/lotw/Lotw.cpp" line="402"/>
+        <location filename="../service/lotw/Lotw.cpp" line="383"/>
+        <location filename="../service/lotw/Lotw.cpp" line="403"/>
         <source>Unexpected Error from TQSL</source>
         <translation>Error inesperado de TQSL</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="395"/>
+        <location filename="../service/lotw/Lotw.cpp" line="396"/>
         <source>TQSL not found</source>
         <translation>TQSL no encontrado</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="399"/>
+        <location filename="../service/lotw/Lotw.cpp" line="400"/>
         <source>TQSL crashed</source>
         <translation>TQSL falló</translation>
     </message>
@@ -12191,12 +12193,12 @@ Reinicie QLog y complete la recuperación de contraseñas o elija &quot;Detener 
         <translation>Error al Inicializar</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/OmnirigRigDrv.cpp" line="1181"/>
+        <location filename="../rig/drivers/OmnirigRigDrv.cpp" line="1184"/>
         <source>Rig status changed</source>
         <translation>El estado de la radio ha cambiado</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/OmnirigRigDrv.cpp" line="1182"/>
+        <location filename="../rig/drivers/OmnirigRigDrv.cpp" line="1185"/>
         <source>Rig is not connected</source>
         <translation>La radio no está conectada</translation>
     </message>
@@ -12232,12 +12234,12 @@ Reinicie QLog y complete la recuperación de contraseñas o elija &quot;Detener 
         <translation>Error al Inicializar</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/Omnirigv2RigDrv.cpp" line="1080"/>
+        <location filename="../rig/drivers/Omnirigv2RigDrv.cpp" line="1087"/>
         <source>Rig status changed</source>
         <translation>El estado de la radio ha cambiado</translation>
     </message>
     <message>
-        <location filename="../rig/drivers/Omnirigv2RigDrv.cpp" line="1081"/>
+        <location filename="../rig/drivers/Omnirigv2RigDrv.cpp" line="1088"/>
         <source>Rig is not connected</source>
         <translation>La radio no está conectada</translation>
     </message>
@@ -13775,7 +13777,7 @@ La importación está completa. Reinicie para volver a intentar la limpieza.</tr
         <translation>Archivo de guía no válido: falta el título</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="43"/>
+        <location filename="../service/lotw/Lotw.cpp" line="44"/>
         <source>LoTW returned a non-ADIF response</source>
         <translation>LoTW devolvió una respuesta no ADIF</translation>
     </message>
@@ -13841,6 +13843,26 @@ La importación está completa. Reinicie para volver a intentar la limpieza.</tr
         <location filename="../validationEngine/QSOValidationContext.cpp" line="196"/>
         <source>Cannot read the modes and submodes.</source>
         <translation type="unfinished">No se pueden leer los modos y submodos.</translation>
+    </message>
+    <message>
+        <location filename="../service/NetworkReplyError.h" line="17"/>
+        <source>HTTP %1</source>
+        <translation type="unfinished">HTTP %1</translation>
+    </message>
+    <message>
+        <location filename="../service/NetworkReplyError.h" line="18"/>
+        <source>HTTP %1: %2</source>
+        <translation type="unfinished">HTTP %1: %2</translation>
+    </message>
+    <message>
+        <location filename="../service/NetworkReplyError.h" line="19"/>
+        <source>Missing HTTP status code</source>
+        <translation type="unfinished">Falta el código de estado HTTP</translation>
+    </message>
+    <message>
+        <location filename="../service/NetworkReplyError.h" line="20"/>
+        <source>Network error: %1</source>
+        <translation type="unfinished">Error de red: %1</translation>
     </message>
 </context>
 <context>
@@ -17621,52 +17643,52 @@ Instale Hamlib o especifique la ruta manualmente.</translation>
 <context>
     <name>RuntimeServer</name>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="239"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="247"/>
         <source>Invalid JSON request</source>
         <translation>Solicitud JSON no válida</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="256"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="264"/>
         <source>Invalid request identifier</source>
         <translation>Identificador de solicitud no válido</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="264"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="272"/>
         <source>Unknown request property</source>
         <translation>Propiedad de solicitud desconocida</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="273"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="281"/>
         <source>Invalid request method</source>
         <translation>Método de solicitud no válido</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="282"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="290"/>
         <source>Parameters must be an object</source>
         <translation>Los parámetros deben ser un objeto</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="296"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="304"/>
         <source>Unknown method parameter</source>
         <translation>Parámetro de método desconocido</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="306"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="314"/>
         <source>Sources must be a non-empty array of names</source>
         <translation>Las fuentes deben ser un array no vacío de nombres</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="313"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="321"/>
         <source>Unknown or invalid runtime source</source>
         <translation>Fuente en tiempo de ejecución desconocida o no válida</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="325"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="333"/>
         <source>Invalid runtime source options</source>
         <translation type="unfinished">Opciones no válidas para las fuentes en tiempo de ejecución</translation>
     </message>
     <message>
-        <location filename="../mcpbridge/RuntimeServer.cpp" line="353"/>
+        <location filename="../mcpbridge/RuntimeServer.cpp" line="361"/>
         <source>Unknown runtime method</source>
         <translation>Método en tiempo de ejecución desconocido</translation>
     </message>
@@ -18608,7 +18630,7 @@ Instale Hamlib o especifique la ruta manualmente.</translation>
         <location filename="../ui/SettingsDialog.ui" line="1792"/>
         <location filename="../ui/SettingsDialog.ui" line="3639"/>
         <source>Label</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Etiqueta</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="1799"/>
@@ -18654,7 +18676,7 @@ Instale Hamlib o especifique la ruta manualmente.</translation>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="3646"/>
         <source>Azimuth</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Azimut</translation>
     </message>
     <message>
         <location filename="../ui/SettingsDialog.ui" line="4097"/>
