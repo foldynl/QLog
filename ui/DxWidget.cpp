@@ -21,6 +21,7 @@
 #include <netinet/tcp.h>
 #endif
 #include <QMenu>
+#include <QHash>
 #include <QMutex>
 #include <QMutexLocker>
 
@@ -2381,11 +2382,17 @@ void DxWidget::potaRefFromComment(DxSpot &spot) const
          || flagA2Code == "wales")
         flagA2Code = "GB";
 
-    QRegularExpression potaCountryRE(QString("(?:^|\\s)(%0)-(\\d{1,5})(?:\\s|@|$)").arg(flagA2Code),
-                                     QRegularExpression::CaseInsensitiveOption);
+    static QHash<QString, QRegularExpression> countryExpressions;
+    QHash<QString, QRegularExpression>::iterator countryExpression = countryExpressions.find(flagA2Code);
+    if ( countryExpression == countryExpressions.end() )
+    {
+        countryExpression = countryExpressions.insert(flagA2Code,
+                                                      QRegularExpression(QStringLiteral("(?:^|\\s)(%0)-(\\d{1,5})(?:\\s|@|$)").arg(flagA2Code),
+                                                      QRegularExpression::CaseInsensitiveOption));
+    }
 
     spot.potaRef = refFromComment(spot.comment, spot.containsPOTA,
-                                  potaCountryRE, QStringLiteral("POTA_alternative"), 4);
+                                  countryExpression.value(), QStringLiteral("POTA_alternative"), 4);
     if ( !spot.containsPOTA )
     {
         Callsign dxSpotCallsign(spot.callsign);
@@ -2427,10 +2434,17 @@ void DxWidget::iotaRefFromComment(DxSpot &spot) const
     if ( spot.dxcc.cont.isEmpty() )
         return;
 
-    QRegularExpression iotaRegEx(QString("(?:^|\\s)(%0)[- ]?(\\d{1,3})(?:\\s|$)").arg(spot.dxcc.cont),
-                                 QRegularExpression::CaseInsensitiveOption);
+    static QHash<QString, QRegularExpression> continentExpressions;
+    QHash<QString, QRegularExpression>::iterator continentExpression = continentExpressions.find(spot.dxcc.cont);
+    if ( continentExpression == continentExpressions.end() )
+    {
+        continentExpression = continentExpressions.insert(spot.dxcc.cont,
+                                                          QRegularExpression(QStringLiteral("(?:^|\\s)(%0)[- ]?(\\d{1,3})(?:\\s|$)").arg(spot.dxcc.cont),
+                                                          QRegularExpression::CaseInsensitiveOption));
+    }
+
     spot.iotaRef = refFromComment(spot.comment, spot.containsIOTA,
-                                  iotaRegEx, QStringLiteral("IOTA"), 3);
+                                  continentExpression.value(), QStringLiteral("IOTA"), 3);
 }
 
 void DxWidget::splitFreqFromComment(DxSpot &spot) const
