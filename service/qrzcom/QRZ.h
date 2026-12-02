@@ -42,23 +42,19 @@ public:
     const static QString CALLBOOK_NAME;
 
     explicit QRZCallbook(QObject *parent = nullptr);
-    virtual ~QRZCallbook();
 
     QString getDisplayName() override;
 
 public slots:
     virtual void queryCallsign(const QString &callsign) override;
-    virtual void abortQuery() override;
 
 protected:
     virtual void processReply(QNetworkReply* reply) override;
 
 private:
     QString sessionId;
-    QString queuedCallsign;
     bool incorrectLogin;
     QString lastSeenPassword;
-    QNetworkReply *currentReply;
     const QString API_URL = "https://xmldata.qrz.com/xml/current/";
 
     void authenticate();

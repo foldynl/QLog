@@ -24,27 +24,27 @@ void CallbookManager::queryCallsign(const QString &callsign)
 
     qCDebug(function_parameters) << callsign;
 
-    if ( queryCache.contains(callsign) )
+    if ( currentQueryCallsign == callsign
+         && ((primaryCallbook && primaryCallbook->hasPendingQuery())
+             || (secondaryCallbook && secondaryCallbook->hasPendingQuery())) )
+        return;
+
+    if ( !currentQueryCallsign.isEmpty() )
+        abortQuery();
+
+    if ( const CallbookResponseData *cached = queryCache.object(callsign) )
     {
-        emit callsignResult(CallbookResponseData(*queryCache.object(callsign)));
+        emit callsignResult(*cached);
         return;
     }
 
-    // create an empty object in cache
-    // if there is the second query for the same call immediately after
-    // the first query, then it returns a result of empty object
-    queryCache.insert(callsign, new CallbookResponseData);
-
-    if ( !primaryCallbook.isNull() )
+    if ( !callsign.isEmpty() && !primaryCallbook.isNull() )
     {
         currentQueryCallsign = callsign;
         primaryCallbook->queryCallsign(currentQueryCallsign);
     }
     else
-    {
-        queryCache.remove(callsign);
         emit callsignNotFound(callsign);
-    }
 }
 
 bool CallbookManager::isActive()
@@ -81,8 +81,18 @@ GenericCallbook *CallbookManager::createCallbook(const QString &callbookID)
 
 void CallbookManager::initCallbooks()
 {
-    primaryCallbook.clear();
-    secondaryCallbook.clear();
+    FCT_IDENTIFICATION;
+
+    for ( GenericCallbook *callbook : {primaryCallbook.data(), secondaryCallbook.data()} )
+    {
+        if ( !callbook )
+            continue;
+
+        disconnect(callbook, nullptr, this, nullptr);
+        callbook->abortQuery();
+        callbook->deleteLater();
+    }
+
     primaryCallbookAuthSuccess = false;
     secondaryCallbookAuthSuccess = false;
 
@@ -102,10 +112,16 @@ void CallbookManager::initCallbooks()
         });
         connect(primaryCallbook, &GenericCallbook::lookupError, this, [this](const QString &error)
         {
-            emit lookupError(primaryCallbook->getDisplayName()
+            const QPointer<GenericCallbook> callbook = primaryCallbook;
+            const QString callsign = currentQueryCallsign;
+            if ( callsign.isEmpty() )
+                return;
+
+            emit lookupError(callbook->getDisplayName()
                              + " - " + error
                              + ((!secondaryCallbook.isNull()) ? tr("<p>The secondary callbook will be used</p>") : ""));
-            primaryCallbookCallsignNotFound(currentQueryCallsign);
+            if ( callbook && callbook == primaryCallbook && !callbook->hasPendingQuery() )
+                primaryCallbookCallsignNotFound(callsign);
         });
         primaryCallbookAuthSuccess = true;
     }
@@ -120,8 +136,14 @@ void CallbookManager::initCallbooks()
         });
         connect(secondaryCallbook, &GenericCallbook::lookupError, this, [this](const QString &error)
         {
-            emit lookupError(secondaryCallbook->getDisplayName() + " - " + error);
-            secondaryCallbookCallsignNotFound(currentQueryCallsign);
+            const QPointer<GenericCallbook> callbook = secondaryCallbook;
+            const QString callsign = currentQueryCallsign;
+            if ( callsign.isEmpty() )
+                return;
+
+            emit lookupError(callbook->getDisplayName() + " - " + error);
+            if ( callbook && callbook == secondaryCallbook && !callbook->hasPendingQuery() )
+                secondaryCallbookCallsignNotFound(callsign);
         });
         secondaryCallbookAuthSuccess = true;
     }
@@ -131,7 +153,7 @@ void CallbookManager::abortQuery()
 {
     FCT_IDENTIFICATION;
 
-    queryCache.remove(currentQueryCallsign);
+    currentQueryCallsign.clear();
     if ( ! primaryCallbook.isNull() ) primaryCallbook->abortQuery();
     if ( ! secondaryCallbook.isNull() ) secondaryCallbook->abortQuery();
 }
@@ -142,12 +164,12 @@ void CallbookManager::primaryCallbookCallsignNotFound(const QString &notFoundCal
 
     qCDebug(function_parameters) << notFoundCallsign;
 
-    queryCache.remove(notFoundCallsign);
-
-    if ( notFoundCallsign != currentQueryCallsign ) return ;
+    if ( currentQueryCallsign.isEmpty() || notFoundCallsign != currentQueryCallsign )
+        return;
 
     if ( secondaryCallbook.isNull() )
     {
+        currentQueryCallsign.clear();
         emit callsignNotFound(notFoundCallsign);
         return;
     }
@@ -163,12 +185,12 @@ void CallbookManager::secondaryCallbookCallsignNotFound(const QString &notFoundC
 
     qCDebug(function_parameters) << notFoundCallsign;
 
-    queryCache.remove(notFoundCallsign);
-
-    if ( notFoundCallsign != currentQueryCallsign ) return ;
+    if ( currentQueryCallsign.isEmpty() || notFoundCallsign != currentQueryCallsign )
+        return;
 
     qCDebug(runtime) << "Callsign not found - secondary ";
 
+    currentQueryCallsign.clear();
     emit callsignNotFound(notFoundCallsign);
 }
 
@@ -176,13 +198,15 @@ void CallbookManager::processCallsignResult(const CallbookResponseData &data)
 {
     FCT_IDENTIFICATION;
 
-    CallbookResponseData *cacheData = new CallbookResponseData;
-    *cacheData = data;
-    queryCache.insert(data.call, cacheData);
+    if ( currentQueryCallsign.isEmpty() || data.call.isEmpty() )
+        return;
+
+    queryCache.insert(data.call, new CallbookResponseData(data));
 
     // Callbook returned queried callsign
     if ( data.call == currentQueryCallsign )
     {
+        currentQueryCallsign.clear();
         emit callsignResult(data);
         return;
     }
@@ -217,10 +241,8 @@ void CallbookManager::processCallsignResult(const CallbookResponseData &data)
         newData.nick = data.nick;
         newData.image_url = data.image_url;
 
-        CallbookResponseData *cdata = new CallbookResponseData;
-        *cdata = newData;
-
-        queryCache.insert(currentQueryCallsign, cdata);
+        queryCache.insert(newData.call, new CallbookResponseData(newData));
+        currentQueryCallsign.clear();
         emit callsignResult(newData);
     }
 }

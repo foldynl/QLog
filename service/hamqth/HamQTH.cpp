@@ -3,6 +3,7 @@
 #include <QUrlQuery>
 #include <QNetworkRequest>
 #include <QNetworkReply>
+#include <QPointer>
 #include <QtXml>
 #include <QDebug>
 #include "HamQTH.h"
@@ -61,17 +62,11 @@ void HamQTHBase::registerCredentials()
 
 HamQTHCallbook::HamQTHCallbook(QObject* parent) :
     GenericCallbook(parent),
-    HamQTHBase(),
-    currentReply(nullptr)
+    HamQTHBase()
 {
     FCT_IDENTIFICATION;
 
     incorrectLogin = false;
-}
-
-HamQTHCallbook::~HamQTHCallbook()
-{
-    if ( currentReply ) currentReply->abort();
 }
 
 QString HamQTHCallbook::getDisplayName()
@@ -112,30 +107,24 @@ void HamQTHCallbook::queryCallsign(const QString &callsign)
     queuedCallsign = QString();
 }
 
-void HamQTHCallbook::abortQuery()
-{
-    FCT_IDENTIFICATION;
-
-    if ( currentReply )
-    {
-        currentReply->abort();
-        //currentReply->deleteLater(); // pointer is deleted later in processReply
-        currentReply = nullptr;
-    }
-}
-
 void HamQTHCallbook::authenticate()
 {
     FCT_IDENTIFICATION;
 
     const QString &username = getUsername();
+    const QPointer<HamQTHCallbook> callbook(this);
     const QString &password = getPasswd();
+
+    // The credential store can process cancellation or a newer lookup while reading.
+    if ( !callbook || queuedCallsign.isEmpty() || currentReply )
+        return;
 
     if ( incorrectLogin && password == lastSeenPassword)
     {
         /* User already knows that login failed */
-        emit callsignNotFound(queuedCallsign);
-        queuedCallsign = QString();
+        const QString callsign = queuedCallsign;
+        queuedCallsign.clear();
+        emit callsignNotFound(callsign);
         return;
     }
 
@@ -157,8 +146,10 @@ void HamQTHCallbook::authenticate()
     }
     else
     {
-        emit callsignNotFound(queuedCallsign);
+        const QString callsign = queuedCallsign;
+        queuedCallsign.clear();
         qCDebug(runtime) << "Empty username or password";
+        emit callsignNotFound(callsign);
     }
 }
 
@@ -166,19 +157,16 @@ void HamQTHCallbook::processReply(QNetworkReply* reply)
 {
     FCT_IDENTIFICATION;
 
-    /* always process one requests per class */
-    currentReply = nullptr;
-
     const int replyStatusCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
 
     if ( reply->error() != QNetworkReply::NoError
          || replyStatusCode < 200
          || replyStatusCode >= 300)
     {
+        queuedCallsign.clear();
         const QString error = formatNetworkReplyError(reply, replyStatusCode);
         qCDebug(runtime) << "HamQTH error" << error;
         emit lookupError(error);
-        reply->deleteLater();
         return;
     }
 
@@ -204,7 +192,10 @@ void HamQTHCallbook::processReply(QNetworkReply* reply)
             if ( errorString == "Wrong user name or password" )
             {
                 incorrectLogin = true;
+                const QPointer<HamQTHCallbook> callbook(this);
                 emit loginFailed();
+                if ( !callbook )
+                    return;
             }
             else if ( errorString == "Callsign not found" )
             {
@@ -257,11 +248,8 @@ void HamQTHCallbook::processReply(QNetworkReply* reply)
         if ( !resposeData.image_url.contains("https")) resposeData.image_url.replace("http", "https");
     }
 
-    reply->deleteLater();
-
     if ( !resposeData.call.isEmpty() )
         emit callsignResult(resposeData);
-
-    if (!queuedCallsign.isEmpty())
+    else if ( !queuedCallsign.isEmpty() )
         queryCallsign(queuedCallsign);
 }

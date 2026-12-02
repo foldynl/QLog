@@ -3,6 +3,7 @@
 #include <QUrlQuery>
 #include <QNetworkRequest>
 #include <QNetworkReply>
+#include <QPointer>
 #include <QtXml>
 #include <QDebug>
 #include "QRZ.h"
@@ -115,15 +116,9 @@ QRZCallbook::QRZCallbook(QObject* parent) :
     GenericCallbook(parent),
     QRZBase(),
     incorrectLogin(false),
-    lastSeenPassword(QString()),
-    currentReply(nullptr)
+    lastSeenPassword(QString())
 {
     FCT_IDENTIFICATION;
-}
-
-QRZCallbook::~QRZCallbook()
-{
-    if ( currentReply ) currentReply->abort();
 }
 
 QString QRZCallbook::getDisplayName()
@@ -176,30 +171,24 @@ void QRZCallbook::queryCallsign(const QString &callsign)
     queuedCallsign = QString();
 }
 
-void QRZCallbook::abortQuery()
-{
-    FCT_IDENTIFICATION;
-
-    if ( currentReply )
-    {
-        currentReply->abort();
-        //currentReply->deleteLater(); // pointer is deleted later in processReply
-        currentReply = nullptr;
-    }
-}
-
 void QRZCallbook::authenticate()
 {
     FCT_IDENTIFICATION;
 
     const QString &username = getUsername();
+    const QPointer<QRZCallbook> callbook(this);
     const QString &password = getPasswd(username);
+
+    // The credential store can process cancellation or a newer lookup while reading.
+    if ( !callbook || queuedCallsign.isEmpty() || currentReply )
+        return;
 
     if ( incorrectLogin && password == lastSeenPassword)
     {
         /* User already knows that login failed */
-        emit callsignNotFound(queuedCallsign);
-        queuedCallsign = QString();
+        const QString callsign = queuedCallsign;
+        queuedCallsign.clear();
+        emit callsignNotFound(callsign);
         return;
     }
 
@@ -224,8 +213,10 @@ void QRZCallbook::authenticate()
     }
     else
     {
-        emit callsignNotFound(queuedCallsign);
+        const QString callsign = queuedCallsign;
+        queuedCallsign.clear();
         qCDebug(runtime) << "Empty username or password";
+        emit callsignNotFound(callsign);
     }
 }
 
@@ -233,24 +224,19 @@ void QRZCallbook::processReply(QNetworkReply* reply)
 {
     FCT_IDENTIFICATION;
 
-    /* always process one requests per class */
-    currentReply = nullptr;
-
     int replyStatusCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
 
     if ( reply->error() != QNetworkReply::NoError
          || replyStatusCode < 200
          || replyStatusCode >= 300)
     {
+        queuedCallsign.clear();
         qCDebug(runtime) << "QRZ.com error URL " << reply->request().url().toString();
         qCDebug(runtime) << "QRZ.com error" << reply->errorString();
         qCDebug(runtime) << "HTTP Status Code" << replyStatusCode;
 
         if ( reply->error() != QNetworkReply::OperationCanceledError )
-        {
             emit lookupError(reply->errorString());
-            reply->deleteLater();
-        }
         return;
     }
 
@@ -289,12 +275,14 @@ void QRZCallbook::processReply(QNetworkReply* reply)
             {
                 queuedCallsign = QString();
                 QString errorString = xml.readElementText();
+                const QPointer<QRZCallbook> callbook(this);
 
                 if ( errorString.contains("Username/password incorrect"))
                 {
                     incorrectLogin = true;
                     emit loginFailed();
-                    emit lookupError(errorString);
+                    if ( callbook )
+                        emit lookupError(errorString);
                     return;
                 }
                 else if ( errorString.contains("Not found:") )
@@ -308,6 +296,9 @@ void QRZCallbook::processReply(QNetworkReply* reply)
                     qInfo() << "QRZ Error - " << errorString;
                     emit lookupError(errorString);
                 }
+
+                if ( !callbook )
+                    return;
 
                 // do not call return here, we need to obtain Key from error message (if present)
             }
@@ -377,14 +368,9 @@ void QRZCallbook::processReply(QNetworkReply* reply)
 
         if (!resposeData.call.isEmpty())
             emit callsignResult(resposeData);
-
-        if (!queuedCallsign.isEmpty())
+        else if ( !queuedCallsign.isEmpty() )
             queryCallsign(queuedCallsign);
     }
-
-    else
-
-    reply->deleteLater();
 }
 
 /* https://www.qrz.com/docs/logbook/QRZLogbookAPI.html */

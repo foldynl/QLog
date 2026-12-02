@@ -44,7 +44,6 @@ class GenericCallbook : public QObject
     Q_OBJECT
 public:
     explicit GenericCallbook(QObject *parent = nullptr);
-    virtual ~GenericCallbook() {nam->deleteLater();};
 
     const static QString SECURE_STORAGE_KEY;
     const static QString CALLBOOK_NAME;
@@ -54,11 +53,14 @@ public:
                                          bool replaceMacro = true);
 
     virtual QString getDisplayName() = 0;
+    bool hasPendingQuery() const { return currentReply != nullptr; }
 
 protected:
     QNetworkAccessManager* getNetworkAccessManager() {return nam;};
     virtual void processReply(QNetworkReply *reply) = 0;
     QString decodeHtmlEntities(const QString &text);
+    QString queuedCallsign;
+    QNetworkReply *currentReply = nullptr;
 
 signals:
     void callsignResult(CallbookResponseData);
@@ -68,7 +70,7 @@ signals:
 
 public slots:
     virtual void queryCallsign(const QString &callsign) = 0;
-    virtual void abortQuery() = 0;
+    void abortQuery();
 
 private:
     QNetworkAccessManager* nam;

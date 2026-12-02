@@ -33,13 +33,11 @@ public:
     const static QString CALLBOOK_NAME;
 
     explicit HamQTHCallbook(QObject *parent = nullptr);
-    virtual ~HamQTHCallbook();
 
     QString getDisplayName() override;
 
 public slots:
     virtual void queryCallsign(const QString &callsign) override;
-    virtual void abortQuery() override;
 
 protected:
     void processReply(QNetworkReply* reply) override;
@@ -47,10 +45,8 @@ protected:
 private:
     const QString API_URL = "https://www.hamqth.com/xml.php";
     QString sessionId;
-    QString queuedCallsign;
     bool incorrectLogin;
     QString lastSeenPassword;
-    QNetworkReply *currentReply;
 
     void authenticate();
 };
