@@ -1080,11 +1080,7 @@ void Data::invalidateDXCCStatusCache(const QSqlRecord &record)
 {
     FCT_IDENTIFICATION;
 
-    const int dxcc = record.value("dxcc").toInt();
-    const int myDXCC = StationProfilesManager::instance()->getCurProfile1().dxcc;
-    dxccStatusCache.invalidate(dxcc, myDXCC);
-    dxccConfirmation.invalidate(dxcc, myDXCC);
-    satelliteDxccStatusCache.remove(QPair<int, int>(dxcc, myDXCC));
+    invalidateSetOfDXCCStatusCache({record.value("dxcc").toUInt()});
 }
 
 void Data::setSatelliteDxccContext(bool satellite)
@@ -1100,13 +1096,39 @@ void Data::invalidateSetOfDXCCStatusCache(const QSet<uint> &entities)
 {
     FCT_IDENTIFICATION;
 
-    int myDXCC = StationProfilesManager::instance()->getCurProfile1().dxcc;
+    if ( entities.isEmpty() )
+        return;
 
-    for ( uint entity : entities )
+    invalidateTerrestrialDXCCStatusCaches(entities);
+    invalidateSatelliteDXCCStatusCache(entities);
+}
+
+void Data::invalidateQSLDXCCStatusCache(const QSet<uint> &entities, const QString &propMode)
+{
+    FCT_IDENTIFICATION;
+
+    if ( propMode.compare(QLatin1String("SAT"), Qt::CaseInsensitive) == 0 )
+        invalidateSatelliteDXCCStatusCache(entities);
+    else
+        invalidateTerrestrialDXCCStatusCaches(entities);
+}
+
+void Data::invalidateTerrestrialDXCCStatusCaches(const QSet<uint> &entities)
+{
+    FCT_IDENTIFICATION;
+
+    dxccStatusCache.invalidateByFirstKey(entities);
+    dxccConfirmation.invalidate(entities);
+}
+
+void Data::invalidateSatelliteDXCCStatusCache(const QSet<uint> &entities)
+{
+    FCT_IDENTIFICATION;
+
+    for ( const QPair<int, int> &key : satelliteDxccStatusCache.keys() )
     {
-        dxccStatusCache.invalidate(entity, myDXCC);
-        dxccConfirmation.invalidate(entity, myDXCC);
-        satelliteDxccStatusCache.remove(QPair<int, int>(entity, myDXCC));
+        if ( entities.contains(static_cast<uint>(key.first)) )
+            satelliteDxccStatusCache.remove(key);
     }
 }
 

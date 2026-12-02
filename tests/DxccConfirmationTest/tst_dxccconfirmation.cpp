@@ -4,6 +4,8 @@
 #include <QSqlError>
 #include <QSqlQuery>
 
+#include "core/LogParam.h"
+#include "data/Data.h"
 #include "data/DxccConfirmation.h"
 #include "data/DxccLogStatusCondition.h"
 #include "data/DxSpot.h"
@@ -20,6 +22,8 @@ private slots:
     void contextsAndSources();
     void satelliteIsExcluded();
     void cacheInvalidation();
+    void qslCacheInvalidation_data();
+    void qslCacheInvalidation();
     void normalizesFtxMode();
     void ftxAndDigitalShareCache();
     void retainsClusterWorkingSet();
@@ -50,10 +54,18 @@ void DxccConfirmationTest::initTestCase()
         "dxcc INTEGER, my_dxcc INTEGER, band TEXT, mode TEXT, prop_mode TEXT, "
         "qsl_rcvd TEXT, lotw_qsl_rcvd TEXT, eqsl_qsl_rcvd TEXT)")));
     QVERIFY(query.exec(QStringLiteral("CREATE INDEX contacts_dxcc_idx ON contacts(dxcc)")));
-    QVERIFY(query.exec(QStringLiteral("CREATE TABLE modes (name TEXT PRIMARY KEY, dxcc TEXT)")));
+    QVERIFY(query.exec(QStringLiteral("CREATE TABLE modes (name TEXT PRIMARY KEY, dxcc TEXT, submodes TEXT)")));
     QVERIFY(query.exec(QStringLiteral(
         "INSERT INTO modes(name, dxcc) VALUES "
         "('FT8', 'DIGITAL'), ('FT4', 'DIGITAL'), ('CW', 'CW'), ('SSB', 'PHONE')")));
+    QVERIFY(query.exec(QStringLiteral("CREATE TABLE log_param (name TEXT PRIMARY KEY, value TEXT)")));
+    QVERIFY(LogParam::setDxccConfirmedByLotwState(true));
+    QVERIFY(query.exec(QStringLiteral(
+        "CREATE TABLE station_profiles ("
+        "profile_name TEXT PRIMARY KEY, selected INTEGER, callsign TEXT, locator TEXT, "
+        "operator_name TEXT, qth_name TEXT, iota TEXT, sota TEXT, sig TEXT, sig_info TEXT, "
+        "vucc TEXT, pota TEXT, ituz INTEGER, cqz INTEGER, dxcc INTEGER, country TEXT, "
+        "county TEXT, operator_callsign TEXT, darc_dok TEXT, wwff TEXT)")));
 }
 
 void DxccConfirmationTest::cleanupTestCase()
@@ -126,18 +138,29 @@ void DxccConfirmationTest::cacheInvalidation()
     DxccConfirmation confirmation;
     const DxccConfirmationSources sources = DxccConfirmationSource::LotwConfirmation;
 
-    QCOMPARE(confirmation.status(300, 1, QString(), QString(), AlertDxccContext::Anywhere, sources),
+    const QList<int> ownDxccs{0, 1, 2};
+    for ( int ownDxcc : ownDxccs )
+        QCOMPARE(confirmation.status(300, ownDxcc, QString(), QString(), AlertDxccContext::Anywhere, sources),
+                 DxccConfirmationResult::NotConfirmed);
+    QCOMPARE(confirmation.status(301, 1, QString(), QString(), AlertDxccContext::Anywhere, sources),
              DxccConfirmationResult::NotConfirmed);
 
     insertContact(300, 1, QStringLiteral("20m"), QStringLiteral("FT8"), QString(),
+                  QStringLiteral("N"), QStringLiteral("Y"), QStringLiteral("N"));
+    insertContact(300, 2, QStringLiteral("40m"), QStringLiteral("CW"), QString(),
+                  QStringLiteral("N"), QStringLiteral("Y"), QStringLiteral("N"));
+    insertContact(301, 1, QStringLiteral("20m"), QStringLiteral("FT8"), QString(),
                   QStringLiteral("N"), QStringLiteral("Y"), QStringLiteral("N"));
 
     QCOMPARE(confirmation.status(300, 1, QString(), QString(), AlertDxccContext::Anywhere, sources),
              DxccConfirmationResult::NotConfirmed);
 
-    confirmation.invalidate(300, 1);
-    QCOMPARE(confirmation.status(300, 1, QString(), QString(), AlertDxccContext::Anywhere, sources),
-             DxccConfirmationResult::Confirmed);
+    confirmation.invalidate({300});
+    for ( int ownDxcc : ownDxccs )
+        QCOMPARE(confirmation.status(300, ownDxcc, QString(), QString(), AlertDxccContext::Anywhere, sources),
+                 DxccConfirmationResult::Confirmed);
+    QCOMPARE(confirmation.status(301, 1, QString(), QString(), AlertDxccContext::Anywhere, sources),
+             DxccConfirmationResult::NotConfirmed);
 
     QSqlQuery query;
     QVERIFY(query.exec(QStringLiteral("DELETE FROM contacts WHERE dxcc = 300")));
@@ -147,6 +170,50 @@ void DxccConfirmationTest::cacheInvalidation()
     confirmation.clear();
     QCOMPARE(confirmation.status(300, 1, QString(), QString(), AlertDxccContext::Anywhere, sources),
              DxccConfirmationResult::NotConfirmed);
+}
+
+void DxccConfirmationTest::qslCacheInvalidation_data()
+{
+    QTest::addColumn<QString>("propMode");
+    QTest::addColumn<bool>("satellite");
+
+    QTest::newRow("terrestrial") << QString() << false;
+    QTest::newRow("satellite") << QStringLiteral("sAt") << true;
+}
+
+void DxccConfirmationTest::qslCacheInvalidation()
+{
+    QFETCH(QString, propMode);
+    QFETCH(bool, satellite);
+
+    const uint dxcc = 300;
+    const QString band = QStringLiteral("20m");
+    const QString mode = BandPlan::MODE_GROUP_STRING_DIGITAL;
+    const QString notReceived = QStringLiteral("N");
+    insertContact(dxcc, 1, band, QStringLiteral("FT8"), QString(),
+                  notReceived, notReceived, notReceived);
+    insertContact(dxcc, 1, QStringLiteral("2m"), QStringLiteral("CW"), QStringLiteral("sAt"),
+                  notReceived, notReceived, notReceived);
+
+    Data data;
+    data.setSatelliteDxccContext(!satellite);
+    QCOMPARE(data.dxccStatus(dxcc, band, mode), DxccStatus::Worked);
+    QCOMPARE(data.dxccConfirmationStatus(dxcc, band, mode, AlertDxccContext::Anywhere),
+             DxccConfirmationResult::NotConfirmed);
+    QCOMPARE(data.satelliteDxccStatus(dxcc), DxccStatus::Worked);
+
+    // Change both stored results so the untouched cache can be identified by its old value.
+    QSqlQuery query;
+    QVERIFY2(query.exec(QStringLiteral("UPDATE contacts SET lotw_qsl_rcvd = 'Y'")),
+             qPrintable(query.lastError().text()));
+    data.invalidateQSLDXCCStatusCache({dxcc}, propMode);
+
+    QCOMPARE(data.dxccStatus(dxcc, band, mode),
+             satellite ? DxccStatus::Worked : DxccStatus::Confirmed);
+    QCOMPARE(data.dxccConfirmationStatus(dxcc, band, mode, AlertDxccContext::Anywhere),
+             satellite ? DxccConfirmationResult::NotConfirmed : DxccConfirmationResult::Confirmed);
+    QCOMPARE(data.satelliteDxccStatus(dxcc),
+             satellite ? DxccStatus::Confirmed : DxccStatus::Worked);
 }
 
 void DxccConfirmationTest::normalizesFtxMode()
@@ -172,7 +239,7 @@ void DxccConfirmationTest::ftxAndDigitalShareCache()
     QCOMPARE(confirmation.status(400, 1, QString(), BandPlan::MODE_GROUP_STRING_DIGITAL,
                                  AlertDxccContext::Mode, sources),
              DxccConfirmationResult::Confirmed);
-    confirmation.invalidate(400, 1);
+    confirmation.invalidate({400});
     QCOMPARE(confirmation.status(400, 1, QString(), BandPlan::MODE_GROUP_STRING_DIGITAL,
                                  AlertDxccContext::Mode, sources),
              DxccConfirmationResult::NotConfirmed);
@@ -193,7 +260,7 @@ void DxccConfirmationTest::retainsClusterWorkingSet()
     QCOMPARE(confirmation.status(1, 1, QString(), QString(),
                                  AlertDxccContext::Anywhere, sources),
              DxccConfirmationResult::NotConfirmed);
-    confirmation.invalidate(1, 1);
+    confirmation.invalidate({1});
     QCOMPARE(confirmation.status(1, 1, QString(), QString(),
                                  AlertDxccContext::Anywhere, sources),
              DxccConfirmationResult::Confirmed);

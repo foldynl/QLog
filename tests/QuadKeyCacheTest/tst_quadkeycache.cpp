@@ -18,7 +18,7 @@ private slots:
     void initTestCase();
     void insertAndRetrieve();
     void containsCheck();
-    void invalidateByPair();
+    void invalidateByFirstKey();
     void evictionFollowsCapacity();
 };
 
@@ -57,21 +57,20 @@ void QuadKeyCacheTest::containsCheck()
     QVERIFY(!cache.contains(4, 40, QStringLiteral("D"), QStringLiteral("delta")));
 }
 
-void QuadKeyCacheTest::invalidateByPair()
+void QuadKeyCacheTest::invalidateByFirstKey()
 {
     QuadKeyCache<DummyValue> cache;
     cache.insert(1, 1, QStringLiteral("X"), QStringLiteral("x"), new DummyValue{1});
     cache.insert(1, 1, QStringLiteral("Y"), QStringLiteral("y"), new DummyValue{2});
-    cache.insert(2, 2, QStringLiteral("X"), QStringLiteral("x"), new DummyValue{3});
+    cache.insert(1, 0, QStringLiteral("X"), QStringLiteral("x"), new DummyValue{3});
+    cache.insert(1, 2, QStringLiteral("X"), QStringLiteral("x"), new DummyValue{4});
+    cache.insert(2, 1, QStringLiteral("X"), QStringLiteral("x"), new DummyValue{5});
+    cache.insert(3, 2, QStringLiteral("X"), QStringLiteral("x"), new DummyValue{6});
 
-    QCOMPARE(cache.size(), 3);
-
-    cache.invalidate(1, 1);
+    cache.invalidateByFirstKey({1, 3});
 
     QCOMPARE(cache.size(), 1);
-    QVERIFY(cache.contains(2, 2, QStringLiteral("X"), QStringLiteral("x")));
-    QVERIFY(!cache.contains(1, 1, QStringLiteral("X"), QStringLiteral("x")));
-    QVERIFY(!cache.contains(1, 1, QStringLiteral("Y"), QStringLiteral("y")));
+    QVERIFY(cache.contains(2, 1, QStringLiteral("X"), QStringLiteral("x")));
 }
 
 void QuadKeyCacheTest::evictionFollowsCapacity()

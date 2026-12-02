@@ -1603,8 +1603,9 @@ void LogFormat::runQSLImport(QSLFrom fromService, const bool *canceled)
                                    + model.lastError().text());
                         return;
                     }
-                    Data::instance()->invalidateSetOfDXCCStatusCache(
-                                {previousDxcc, originalRecord.value("dxcc").toUInt()});
+                    Data::instance()->invalidateQSLDXCCStatusCache(
+                                {previousDxcc, originalRecord.value("dxcc").toUInt()},
+                                originalRecord.value("prop_mode").toString());
                     if ( newlyReceived )
                     {
                         stats.newQSLs.append(
@@ -1718,7 +1719,9 @@ void LogFormat::runQSLImport(QSLFrom fromService, const bool *canceled)
                 return;
             }
 
-            Data::instance()->invalidateDXCCStatusCache(originalRecord);
+            Data::instance()->invalidateQSLDXCCStatusCache(
+                        {originalRecord.value("dxcc").toUInt()},
+                        originalRecord.value("prop_mode").toString());
             if ( newlyReceived )
             {
                 stats.newQSLs.append(reportFormatter(start_time.toDateTime(),

@@ -105,11 +105,11 @@ DxccConfirmationResult DxccConfirmation::status(int dxcc,
     return result;
 }
 
-void DxccConfirmation::invalidate(int dxcc, int myDxcc)
+void DxccConfirmation::invalidate(const QSet<uint> &entities)
 {
     FCT_IDENTIFICATION;
 
-    cache.invalidate(dxcc, myDxcc);
+    cache.invalidateByFirstKey(entities);
 }
 
 void DxccConfirmation::clear()

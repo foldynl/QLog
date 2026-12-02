@@ -129,6 +129,8 @@ public:
                                                          qint32 newDxcc,
                                                          const QString &newPropMode);
     DxccStatus satelliteDxccStatus(int dxcc);
+    // QSL updates preserve the contact's propagation mode.
+    void invalidateQSLDXCCStatusCache(const QSet<uint> &entities, const QString &propMode);
     void setSatelliteDxccContext(bool satellite);
     bool isSatelliteDxccContext() const { return satelliteDxccContext; }
     QStringList contestList();
@@ -206,6 +208,8 @@ public slots:
     void clearDXCCStatusCache();
 
 private:
+    void invalidateTerrestrialDXCCStatusCaches(const QSet<uint> &entities);
+    void invalidateSatelliteDXCCStatusCache(const QSet<uint> &entities);
     void loadContests();
     void loadPropagationModes();
     void loadLegacyModes();

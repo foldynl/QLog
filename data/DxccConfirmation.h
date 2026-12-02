@@ -14,7 +14,7 @@ public:
                                   AlertDxccContext context,
                                   DxccConfirmationSources sources);
 
-    void invalidate(int dxcc, int myDxcc);
+    void invalidate(const QSet<uint> &entities);
     void clear();
 
     static QString confirmationCondition(DxccConfirmationSources sources,

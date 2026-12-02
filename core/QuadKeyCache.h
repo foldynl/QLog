@@ -4,7 +4,7 @@
 #include <QCache>
 #include <QString>
 #include <QPair>
-#include <QList>
+#include <QSet>
 
 template<typename Value>
 class QuadKeyCache : public QCache<QPair<QPair<int, int>, QPair<QString, QString>>, Value>
@@ -37,18 +37,13 @@ public:
         return QCache<Key, Value>::size();
     }
 
-    void invalidate(const int keyA, const int keyB)
+    void invalidateByFirstKey(const QSet<uint> &firstKeys)
     {
-        QList<Key> keysToRemove;
-
-        for( const Key& key : QCache<Key, Value>::keys() )
+        for ( const Key &key : QCache<Key, Value>::keys() )
         {
-            if (key.first.first == keyA && key.first.second == keyB)
-                keysToRemove.append(key);
+            if ( firstKeys.contains(static_cast<uint>(key.first.first)) )
+                QCache<Key, Value>::remove(key);
         }
-
-        for( const Key& key : keysToRemove )
-            QCache<Key, Value>::remove(key);
     }
 };
 
