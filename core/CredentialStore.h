@@ -89,6 +89,13 @@ private:
     static const QString IMPORT_PASSPHRASE_STORAGE_KEY;
     static const QString IMPORT_PASSPHRASE_USERNAME;
 
+    struct KeychainEntry
+    {
+        QString service;
+        QString key;
+    };
+
+    static KeychainEntry keychainEntry(const QString &storageKey, const QString &user);
     explicit CredentialStore(QObject *parent = nullptr);
 
     // Protected methods — accessible only from derived service classes.

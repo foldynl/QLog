@@ -555,7 +555,7 @@ QPair<QString, QString> DatabaseImportTest::credentialIdentity(const QString &st
 {
     const QString service = QCoreApplication::applicationName() + QLatin1Char(':') + storageKey;
 #ifdef Q_OS_WIN
-    return QKeychain::Job::credentialIdentity(service, service + QLatin1Char(':') + user);
+    return QKeychain::Job::credentialIdentity(QString(), service + QLatin1Char(':') + user);
 #else
     return QKeychain::Job::credentialIdentity(service, user);
 #endif

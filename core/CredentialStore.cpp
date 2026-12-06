@@ -51,6 +51,23 @@ CredentialStore::CredentialStore(QObject *parent) : QObject(parent)
     FCT_IDENTIFICATION;
 }
 
+CredentialStore::KeychainEntry CredentialStore::keychainEntry(const QString &storageKey, const QString &user)
+{
+    FCT_IDENTIFICATION;
+
+    const QString service = qApp->applicationName() + QLatin1Char(':') + storageKey;
+#ifdef Q_OS_WIN
+    // Older QtKeychain ignored the service when naming Windows credentials (issue #105),
+    // so QLog prefixed the user key with the service. QtKeychain 0.17 started appending
+    // a non-empty service to the target. An empty service preserves the original target.
+    // https://github.com/frankosterfeld/qtkeychain/issues/105
+    return {QString(), service + QLatin1Char(':') + user};
+#else
+    // Preserve the service encoding used for existing credentials.
+    return {service, user};
+#endif
+}
+
 int CredentialStore::savePassword(const QString &storage_key, const QString &user, const QString &pass)
 {
     FCT_IDENTIFICATION;
@@ -60,20 +77,14 @@ int CredentialStore::savePassword(const QString &storage_key, const QString &use
     if ( user.isEmpty() || storage_key.isEmpty() || pass.isEmpty() )
        return 1;
 
-    QString locStorageKey = qApp->applicationName() + ":" + storage_key;
-    QString locUser = user;
-    QString locPass = pass;
+    const KeychainEntry entry = keychainEntry(storage_key, user);
     QEventLoop loop;
 
     // write a password to Credential Storage
-    WritePasswordJob job(QLatin1String(locStorageKey.toStdString().c_str()));
+    WritePasswordJob job(entry.service);
     job.setAutoDelete(false);
-#ifdef Q_OS_WIN
-    // see more qtkeychain issue #105
-    locUser.prepend(locStorageKey + ":");
-#endif
-    job.setKey(locUser);
-    job.setTextData(locPass);
+    job.setKey(entry.key);
+    job.setTextData(pass);
 
     job.connect(&job, &WritePasswordJob::finished, &loop, &QEventLoop::quit);
 
@@ -105,26 +116,20 @@ QString CredentialStore::getPassword(const QString &storage_key, const QString &
     if ( user.isEmpty() || storage_key.isEmpty() )
         return QString();
 
-    QString locStorageKey = qApp->applicationName() + ":" + storage_key;
-    QString locUser = user;
-    QString pass;
+    const KeychainEntry entry = keychainEntry(storage_key, user);
     QEventLoop loop;
 
     // get a password from Credential Storage
-    ReadPasswordJob job(QLatin1String(locStorageKey.toStdString().c_str()));
+    ReadPasswordJob job(entry.service);
     job.setAutoDelete(false);
-#ifdef Q_OS_WIN
-    // see more qtkeychain issue #105
-    locUser.prepend(locStorageKey + ":");
-#endif
-    job.setKey(locUser);
+    job.setKey(entry.key);
 
     job.connect(&job, &ReadPasswordJob::finished, &loop, &QEventLoop::quit);
 
     job.start();
     loop.exec();
 
-    pass = job.textData();
+    const QString pass = job.textData();
 
     if ( job.error() && job.error() != EntryNotFound )
     {
@@ -150,18 +155,13 @@ bool CredentialStore::deletePassword(const QString &storage_key, const QString &
     if ( user.isEmpty() || storage_key.isEmpty() )
         return true;
 
-    QString locStorageKey = qApp->applicationName() + ":" + storage_key;
-    QString locUser = user;
+    const KeychainEntry entry = keychainEntry(storage_key, user);
     QEventLoop loop;
 
     // delete password from Secure Storage
-    DeletePasswordJob job(QLatin1String(locStorageKey.toStdString().c_str()));
+    DeletePasswordJob job(entry.service);
     job.setAutoDelete(false);
-#ifdef Q_OS_WIN
-    // see more qtkeychain issue #105
-    locUser.prepend(locStorageKey + ":");
-#endif
-    job.setKey(locUser);
+    job.setKey(entry.key);
 
     job.connect(&job, &DeletePasswordJob::finished, &loop, &QEventLoop::quit);
     job.start();

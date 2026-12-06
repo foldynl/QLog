@@ -14,7 +14,7 @@ QPair<QString, QString> credentialIdentity(const QString &storageKey, const QStr
 {
     const QString service = "CredentialStoreImportTest:" + storageKey;
 #ifdef Q_OS_WIN
-    return QKeychain::Job::credentialIdentity(service, service + ":" + user);
+    return QKeychain::Job::credentialIdentity(QString(), service + ":" + user);
 #else
     return QKeychain::Job::credentialIdentity(service, user);
 #endif
