@@ -189,6 +189,43 @@
   <url type="vcs-browser">https://github.com/foldynl/QLog</url>
   <url type="contribute">https://github.com/foldynl/QLog/blob/master/CONTRIBUTING.md</url>
   <releases>
+    <release version="0.55.0" date="2026-12-06">
+      <description>
+        <ul>
+          <li>[NEW] Added QSO Validation Checker</li>
+          <li>[NEW] Highlight hovered rows in DX Cluster, Alerts, WSJT-X, ON4KST and logbook</li>
+          <li>[NEW] BandMap - Added Editable Notes to spot</li>
+          <li>[NEW] BandMap - Emphasize hovered spots and their connectors</li>
+          <li>[NEW] BandMap - Added native drag panning and preserve navigation behavior</li>
+          <li>[NEW] DX Cluster - Added optional comment takeover for new QSOs</li>
+          <li>[NEW] DX Cluster - Keep DX Cluster spots stable on hover</li>
+          <li>[NEW] QSO Upload - Added upload monitoring</li>
+          <li>[NEW] Settings - Rig - Added Lead-In/Tail setting for CW Keyer</li>
+          <li>[NEW] CW and DXC Comments - Added new macros MYNOTES and COMMENTS</li>
+          <li>[NEW] Online Map - Added Grid Status layer (PR #1248 @ic8tem @foldynl)</li>
+          <li>[NEW] MCPBridge - Expose Band Map snapshots in live context</li>
+          <li>[NEW] MCPBridge - Expose Heard Me snapshots in live context</li>
+          <li>[CHANGED] - eQSL - Process uploads individually and preserve partial results</li>
+          <li>[CHANGED] - QSO Upload - Removed unnecessary Club Log dependency on LoTW</li>
+          <li>[CHANGED] - Club Log Realtime Upload - Disable realtime uploads after HTTP 403</li>
+          <li>[CHANGED] - Hamlib - Preserve spot frequency across FTDX-101D mode changes (issue #453 PR #1191 @oh2gba)</li>
+          <li>[CHANGED] - Import QSO - Changed QSL Sent Status default value from Disabled to Queued (issue #1240)</li>
+          <li>[CHANGED] - Settings - Reworked Dialog Layout</li>
+          <li>[CHANGED] - IBP - Refresh beacon status hourly</li>
+          <li>[CHANGED] - eQSL and LoTW download dates for QSO Since</li>
+          <li>Fixed Halt Button when F2-F7 are used (issue #1228)</li>
+          <li>Fixed Upload QSO dependencies overriding No status</li>
+          <li>Fixed Club Log callsign for station profile filter</li>
+          <li>Fixed Download QSLs - remembering All Log Callsigns for LoTW (issue #1218 @sq8bwm)</li>
+          <li>Fixed eQSL download fails to match SSB QSOs when one side omits SUBMODE (issue #1245)</li>
+          <li>Fixed Remove redundant keyword from desktop file (PR #1249 @hamarituc)</li>
+          <li>Fixed Statistics - worked and confirmed grid rendering</li>
+          <li>Fixed Translate strings from desktop and metainfo files (issue #770)</li>
+          <li>Fixed manual frequency offsets in OmniRig v1 and v2</li>
+          <li>Improved eQSL matching by resolving ambiguous QSOs within the same UTC minute</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.54.2" date="2026-11-06">
       <description>
         <ul>

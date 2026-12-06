@@ -65,6 +65,39 @@ INSTALL_ROOT=%{buildroot} make -f Makefile install
 %{_mandir}/man1/*
 
 %changelog
+* Sun Dec 6 2026 Ladislav Foldyna - 0.55.0-1
+- [NEW] Added QSO Validation Checker
+- [NEW] Highlight hovered rows in DX Cluster, Alerts, WSJT-X, ON4KST and logbook
+- [NEW] BandMap - Added Editable Notes to spot
+- [NEW] BandMap - Emphasize hovered spots and their connectors
+- [NEW] BandMap - Added native drag panning and preserve navigation behavior
+- [NEW] DX Cluster - Added optional comment takeover for new QSOs
+- [NEW] DX Cluster - Keep DX Cluster spots stable on hover
+- [NEW] QSO Upload - Added upload monitoring
+- [NEW] Settings - Rig - Added Lead-In/Tail setting for CW Keyer
+- [NEW] CW and DXC Comments - Added new macros MYNOTES and COMMENTS
+- [NEW] Online Map - Added Grid Status layer (PR #1248 @ic8tem @foldynl)
+- [NEW] MCPBridge - Expose Band Map snapshots in live context
+- [NEW] MCPBridge - Expose Heard Me snapshots in live context
+- [CHANGED] - eQSL - Process uploads individually and preserve partial results
+- [CHANGED] - QSO Upload - Removed unnecessary Club Log dependency on LoTW
+- [CHANGED] - Club Log Realtime Upload - Disable realtime uploads after HTTP 403
+- [CHANGED] - Hamlib - Preserve spot frequency across FTDX-101D mode changes (issue #453 PR #1191 @oh2gba)
+- [CHANGED] - Import QSO - Changed QSL Sent Status default value from Disabled to Queued (issue #1240)
+- [CHANGED] - Settings - Reworked Dialog Layout
+- [CHANGED] - IBP - Refresh beacon status hourly
+- [CHANGED] - eQSL and LoTW download dates for QSO Since
+- Fixed Halt Button when F2-F7 are used (issue #1228)
+- Fixed Upload QSO dependencies overriding No status
+- Fixed Club Log callsign for station profile filter
+- Fixed Download QSLs - remembering All Log Callsigns for LoTW (issue #1218 @sq8bwm)
+- Fixed eQSL download fails to match SSB QSOs when one side omits SUBMODE (issue #1245)
+- Fixed Remove redundant keyword from desktop file (PR #1249 @hamarituc)
+- Fixed Statistics - worked and confirmed grid rendering
+- Fixed Translate strings from desktop and metainfo files (issue #770)
+- Fixed manual frequency offsets in OmniRig v1 and v2
+- Improved eQSL matching by resolving ambiguous QSOs within the same UTC minute
+
 * Fri Nov 6 2026 Ladislav Foldyna - 0.54.2-1
 - Fixed inaccessible rig and rotator error dialogs. (PR #1237 @aa5sh)
 - Fixed ADX - Omit characters forbidden by XML during export
