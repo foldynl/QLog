@@ -14,10 +14,12 @@
 #include <QDir>
 #include <QXmlStreamReader>
 #include <QTimer>
+#include <QDateTime>
 #include "Lotw.h"
 #include "logformat/AdiFormat.h"
 #include "core/debug.h"
 #include "core/CredentialStore.h"
+#include "core/LogLocale.h"
 #include "core/LogParam.h"
 #include "data/Data.h"
 #include "service/NetworkReplyError.h"
@@ -575,6 +577,31 @@ void LotwQSLDownloader::processReply(QNetworkReply *reply)
         {
             reply->deleteLater();
             emit receiveQSLFailed(tr("QSL download canceled"), downloadStat);
+        }
+        else if ( replyStatusCode == 503 )
+        {
+            const QByteArray data = reply->readAll();
+            qCDebug(runtime) << "HTTP Response 503" << data;
+            if ( data.contains("Page Request Limit") )
+            {
+                fail(tr("LoTW is still preparing a previous report. Please wait before trying again."));
+                return;
+            }
+
+            QByteArray retryAfter = reply->rawHeader("Retry-After").trimmed();
+            const QDateTime now = QDateTime::currentDateTimeUtc();
+            // Some Qt versions require a numeric UTC offset in RFC 2822 dates.
+            const QDateTime retryAt = retryAfter.endsWith(" GMT") ? QDateTime::fromString(QString::fromLatin1(retryAfter.replace(" GMT", " +0000")), Qt::RFC2822Date)
+                                                                  : now.addSecs(retryAfter.toInt());
+
+            if ( retryAt.isValid() && retryAt > now )
+            {
+                const LogLocale locale;
+                const QString format = locale.formatDateShortWithYYYY() + " " + locale.formatTimeLongWithoutTZ();
+                fail(tr("LoTW is temporarily unavailable. Please try again after %1.").arg(locale.toString(retryAt.toLocalTime(), format)));
+            }
+            else
+                fail(tr("LoTW is temporarily unavailable. Please try again later."));
         }
         else if ( replyStatusCode == 0
                   || replyStatusCode >= 500
