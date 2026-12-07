@@ -385,7 +385,14 @@ void EQSLQSLDownloader::receiveQSL(const QDate &start_date, bool qso_since, cons
 {
     FCT_IDENTIFICATION;
 
-    qCDebug(function_parameters) << start_date << qso_since << qthNick;
+    receiveQSL(start_date, qso_since ? QDate::currentDate().addDays(1) : QDate(), qthNick);
+}
+
+void EQSLQSLDownloader::receiveQSL(const QDate &startDate, const QDate &endDate, const QString &qthNick)
+{
+    FCT_IDENTIFICATION;
+
+    qCDebug(function_parameters) << startDate << endDate << qthNick;
 
     aborted = false;
     QList<QPair<QString, QString>> params;
@@ -393,21 +400,15 @@ void EQSLQSLDownloader::receiveQSL(const QDate &start_date, bool qso_since, cons
     if ( !qthNick.isEmpty() )
         params.append(qMakePair(QString("QTHNickname"), qthNick));
 
-    if ( start_date.isValid() )
+    if ( startDate.isValid() )
     {
-        if ( qso_since )
+        if ( endDate.isValid() )
         {
-            const QString &start = start_date.toString("MM/dd/yyyy");
-            const QString &stop = QDate::currentDate().addDays(1).toString("MM/dd/yyyy");
-            params.append(qMakePair(QString("LimitDateLo"), start));
-            params.append(qMakePair(QString("LimitDateHi"), stop));
+            params.append(qMakePair(QString("LimitDateLo"), startDate.toString("MM/dd/yyyy")));
+            params.append(qMakePair(QString("LimitDateHi"), endDate.toString("MM/dd/yyyy")));
         }
         else
-        {
-            //qsl_since
-            const QString &start = start_date.toString("yyyyMMdd");
-            params.append(qMakePair(QString("RcvdSince"), start));
-        }
+            params.append(qMakePair(QString("RcvdSince"), startDate.toString("yyyyMMdd")));
     }
 
     get(params);

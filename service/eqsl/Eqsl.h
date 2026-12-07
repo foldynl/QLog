@@ -95,6 +95,7 @@ public:
     virtual ~EQSLQSLDownloader();
 
     virtual void receiveQSL(const QDate &, bool, const QString &) override;
+    void receiveQSL(const QDate &startDate, const QDate &endDate, const QString &qthNick);
     void getQSLImage(const QSqlRecord&);
 
 signals:

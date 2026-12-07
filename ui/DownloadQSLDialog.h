@@ -7,6 +7,10 @@
 #include "logformat/LogFormat.h"
 #include "service/GenericQSLDownloader.h"
 
+class QComboBox;
+class QDateEdit;
+class QGroupBox;
+class QLabel;
 class QProgressDialog;
 
 namespace Ui {
@@ -22,6 +26,10 @@ public:
     ~DownloadQSLDialog();
 
 private:
+    enum DateMode { QSLS_SINCE, QSOS_SINCE, QSO_DATE_RANGE };
+
+    void setupDateControls(QGroupBox *service, QComboBox *mode, QDateEdit *startDate, QDateEdit *endDate,
+                           QLabel *fromLabel, QLabel *toLabel, QLabel *hint, QLabel *error);
     QProgressDialog *prepareDownload(GenericQSLDownloader *service,
                                      const QString &serviceName,
                                      const std::function<void()> &downloadSucceeded);
