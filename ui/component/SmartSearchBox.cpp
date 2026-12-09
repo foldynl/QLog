@@ -337,6 +337,9 @@ void SmartSearchBox::refreshModel()
     {
         QString text = currentText();
         sqlModel->refresh();
+        // setCurrentText() searches only fetched rows; SQLite fetches lazily in batches
+        while ( sqlModel->canFetchMore() )
+            sqlModel->fetchMore();
         setCurrentText(text);
     }
 }
