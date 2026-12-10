@@ -14,10 +14,12 @@
 #include <QDir>
 #include <QXmlStreamReader>
 #include <QTimer>
+#include <QDateTime>
 #include "Lotw.h"
 #include "logformat/AdiFormat.h"
 #include "core/debug.h"
 #include "core/CredentialStore.h"
+#include "core/LogLocale.h"
 #include "core/LogParam.h"
 #include "data/Data.h"
 #include "service/NetworkReplyError.h"
@@ -460,10 +462,11 @@ void LotwQSLDownloader::receiveQSL(const QDate &start_date, bool qso_since, cons
 
 void LotwQSLDownloader::receiveQSLs(const QDate &start_date,
                                     bool qso_since,
-                                    const QStringList &stationCallsigns)
+                                    const QStringList &stationCallsigns,
+                                    const QDate &endDate)
 {
     FCT_IDENTIFICATION;
-    qCDebug(function_parameters) << start_date << " " << qso_since << stationCallsigns;
+    qCDebug(function_parameters) << start_date << qso_since << stationCallsigns << endDate;
 
     stationCallsignQueue.clear();
     for ( const QString &stationCallsign : stationCallsigns )
@@ -481,6 +484,7 @@ void LotwQSLDownloader::receiveQSLs(const QDate &start_date,
 
     continueOnCallsignError = stationCallsignQueue.size() > 1;
     startDate = start_date;
+    qsoEndDate = endDate;
     qsoSince = qso_since;
     downloadStat = {QStringList(), QStringList(), QStringList(), QStringList(), 0};
     aborted = false;
@@ -512,7 +516,15 @@ void LotwQSLDownloader::requestNextCallsign()
 
     const QString &start = startDate.toString("yyyy-MM-dd");
 
-    if ( qsoSince )
+    if ( qsoEndDate.isValid() )
+    {
+        params.append(qMakePair(QString("qso_qsl"), QString("yes")));
+        // Override LoTW's implicit cutoff from the last confirmation download.
+        params.append(qMakePair(QString("qso_qslsince"), QString("1900-01-01")));
+        params.append(qMakePair(QString("qso_startdate"), start));
+        params.append(qMakePair(QString("qso_enddate"), qsoEndDate.toString("yyyy-MM-dd")));
+    }
+    else if ( qsoSince )
     {
         params.append(qMakePair(QString("qso_qsl"), QString("no")));
         params.append(qMakePair(QString("qso_qsorxsince"), start));
@@ -575,6 +587,33 @@ void LotwQSLDownloader::processReply(QNetworkReply *reply)
         {
             reply->deleteLater();
             emit receiveQSLFailed(tr("QSL download canceled"), downloadStat);
+        }
+        else if ( replyStatusCode == 503 )
+        {
+            const QByteArray data = reply->readAll();
+            qCDebug(runtime) << "HTTP Response 503" << data;
+            const QString rangeHint = "\n\n" + tr("If a large download keeps failing, try a shorter QSO Date Range.");
+            if ( data.contains("Page Request Limit") )
+            {
+                fail(tr("LoTW is still preparing a previous report. Please wait before trying again.") + rangeHint);
+                return;
+            }
+
+            QByteArray retryAfter = reply->rawHeader("Retry-After").trimmed();
+            const QDateTime now = QDateTime::currentDateTimeUtc();
+            // Some Qt versions require a numeric UTC offset in RFC 2822 dates.
+            const QDateTime retryAt = retryAfter.endsWith(" GMT") ? QDateTime::fromString(QString::fromLatin1(retryAfter.replace(" GMT", " +0000")), Qt::RFC2822Date)
+                                                                  : now.addSecs(retryAfter.toInt());
+
+            if ( retryAt.isValid() && retryAt > now )
+            {
+                const LogLocale locale;
+                const QString format = locale.formatDateShortWithYYYY() + " " + locale.formatTimeLongWithoutTZ();
+                fail(tr("LoTW is temporarily unavailable. Please try again after %1.")
+                     .arg(locale.toString(retryAt.toLocalTime(), format)) + rangeHint);
+            }
+            else
+                fail(tr("LoTW is temporarily unavailable. Please try again later.") + rangeHint);
         }
         else if ( replyStatusCode == 0
                   || replyStatusCode >= 500

@@ -6,6 +6,9 @@
    <string>Download QSLs</string>
   </property>
   <layout class="QFormLayout" name="formLayout_3">
+   <property name="sizeConstraint">
+    <enum>QLayout::SetFixedSize</enum>
+   </property>
    <item row="0" column="0" colspan="2">
     <widget class="QGroupBox" name="eqslGroupBox">
      <property name="enabled">
@@ -17,45 +20,139 @@
      <property name="checkable">
       <bool>true</bool>
      </property>
-     <layout class="QFormLayout" name="formLayout_2">
-      <item row="1" column="0">
-       <widget class="QLabel" name="eqslQTHProfileLabel">
+     <layout class="QVBoxLayout" name="eqslLayout">
+      <item>
+       <layout class="QFormLayout" name="formLayout_2">
+        <item row="2" column="0">
+         <widget class="QLabel" name="eqslQTHProfileLabel">
+          <property name="text">
+           <string>eQSL QTH Profile</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QLineEdit" name="eqslQTHProfileEdit">
+          <property name="minimumSize">
+           <size>
+            <width>200</width>
+            <height>0</height>
+           </size>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="0" colspan="2">
+         <layout class="QHBoxLayout" name="eqslDateModeLayout">
+          <item>
+           <widget class="QRadioButton" name="eqslQslsSinceRadio">
+            <property name="text">
+             <string>QSLs Since</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+            <attribute name="buttonGroup">
+             <string notr="true">eqslDateModeGroup</string>
+            </attribute>
+           </widget>
+          </item>
+          <item>
+           <widget class="QRadioButton" name="eqslQsosSinceRadio">
+            <property name="text">
+             <string>QSOs Since</string>
+            </property>
+            <attribute name="buttonGroup">
+             <string notr="true">eqslDateModeGroup</string>
+            </attribute>
+           </widget>
+          </item>
+          <item>
+           <widget class="QRadioButton" name="eqslDateRangeRadio">
+            <property name="text">
+             <string>QSO Date Range</string>
+            </property>
+            <attribute name="buttonGroup">
+             <string notr="true">eqslDateModeGroup</string>
+            </attribute>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item row="1" column="0" colspan="2">
+         <layout class="QHBoxLayout" name="eqslDateLayout" stretch="0,0,0,0,1">
+          <item>
+           <widget class="QLabel" name="eqslDateFromLabel">
+            <property name="text">
+             <string>From</string>
+            </property>
+            <property name="buddy">
+             <cstring>eqslDateEdit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QDateEdit" name="eqslDateEdit">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="eqslDateToLabel">
+            <property name="text">
+             <string>To</string>
+            </property>
+            <property name="buddy">
+             <cstring>eqslEndDateEdit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QDateEdit" name="eqslEndDateEdit">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="eqslDateSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>0</width>
+              <height>0</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QLabel" name="eqslDateHint">
         <property name="text">
-         <string>eQSL QTH Profile</string>
+         <string>⚠ &lt;b&gt;This download may be large. Try a shorter QSO Date Range.&lt;/b&gt;</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
         </property>
        </widget>
       </item>
-      <item row="1" column="1">
-       <widget class="QLineEdit" name="eqslQTHProfileEdit">
-        <property name="minimumSize">
-         <size>
-          <width>200</width>
-          <height>0</height>
-         </size>
+      <item>
+       <widget class="QLabel" name="eqslDateError">
+        <property name="text">
+         <string>⚠ The end date must be on or after the start date.</string>
         </property>
-       </widget>
-      </item>
-      <item row="0" column="0">
-       <widget class="QComboBox" name="eqslDateTypeCombo">
-        <item>
-         <property name="text">
-          <string>QSLs Since</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>QSOs Since</string>
-         </property>
-        </item>
-       </widget>
-      </item>
-      <item row="0" column="1">
-       <widget class="QDateEdit" name="eqslDateEdit">
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
-          <horstretch>0</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
+        <property name="wordWrap">
+         <bool>true</bool>
         </property>
        </widget>
       </item>
@@ -70,38 +167,132 @@
      <property name="checkable">
       <bool>true</bool>
      </property>
-     <layout class="QFormLayout" name="formLayout">
-      <item row="1" column="0">
-       <widget class="QLabel" name="lotwMyCallsignLabel">
+     <layout class="QVBoxLayout" name="lotwLayout">
+      <item>
+       <layout class="QFormLayout" name="formLayout">
+        <item row="2" column="0">
+         <widget class="QLabel" name="lotwMyCallsignLabel">
+          <property name="text">
+           <string>My Callsign</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QComboBox" name="lotwMyCallsignCombo"/>
+        </item>
+        <item row="0" column="0" colspan="2">
+         <layout class="QHBoxLayout" name="lotwDateModeLayout">
+          <item>
+           <widget class="QRadioButton" name="lotwQslsSinceRadio">
+            <property name="text">
+             <string>QSLs Since</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+            <attribute name="buttonGroup">
+             <string notr="true">lotwDateModeGroup</string>
+            </attribute>
+           </widget>
+          </item>
+          <item>
+           <widget class="QRadioButton" name="lotwQsosSinceRadio">
+            <property name="text">
+             <string>QSOs Since</string>
+            </property>
+            <attribute name="buttonGroup">
+             <string notr="true">lotwDateModeGroup</string>
+            </attribute>
+           </widget>
+          </item>
+          <item>
+           <widget class="QRadioButton" name="lotwDateRangeRadio">
+            <property name="text">
+             <string>QSO Date Range</string>
+            </property>
+            <attribute name="buttonGroup">
+             <string notr="true">lotwDateModeGroup</string>
+            </attribute>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item row="1" column="0" colspan="2">
+         <layout class="QHBoxLayout" name="lotwDateLayout" stretch="0,0,0,0,1">
+          <item>
+           <widget class="QLabel" name="lotwDateFromLabel">
+            <property name="text">
+             <string>From</string>
+            </property>
+            <property name="buddy">
+             <cstring>lotwDateEdit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QDateEdit" name="lotwDateEdit">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lotwDateToLabel">
+            <property name="text">
+             <string>To</string>
+            </property>
+            <property name="buddy">
+             <cstring>lotwEndDateEdit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QDateEdit" name="lotwEndDateEdit">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="lotwDateSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>0</width>
+              <height>0</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QLabel" name="lotwDateHint">
         <property name="text">
-         <string>My Callsign</string>
+         <string>⚠ &lt;b&gt;This download may be large. Try a shorter QSO Date Range.&lt;/b&gt;</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
         </property>
        </widget>
       </item>
-      <item row="1" column="1">
-       <widget class="QComboBox" name="lotwMyCallsignCombo"/>
-      </item>
-      <item row="0" column="0">
-       <widget class="QComboBox" name="lotwDateTypeCombo">
-        <item>
-         <property name="text">
-          <string>QSLs Since</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>QSOs Since</string>
-         </property>
-        </item>
-       </widget>
-      </item>
-      <item row="0" column="1">
-       <widget class="QDateEdit" name="lotwDateEdit">
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
-          <horstretch>0</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
+      <item>
+       <widget class="QLabel" name="lotwDateError">
+        <property name="text">
+         <string>The end date must be on or after the start date.</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
         </property>
        </widget>
       </item>
@@ -122,12 +313,18 @@
  </widget>
  <tabstops>
   <tabstop>eqslGroupBox</tabstop>
-  <tabstop>eqslDateTypeCombo</tabstop>
+  <tabstop>eqslQslsSinceRadio</tabstop>
+  <tabstop>eqslQsosSinceRadio</tabstop>
+  <tabstop>eqslDateRangeRadio</tabstop>
   <tabstop>eqslDateEdit</tabstop>
+  <tabstop>eqslEndDateEdit</tabstop>
   <tabstop>eqslQTHProfileEdit</tabstop>
   <tabstop>lotwGroupBox</tabstop>
-  <tabstop>lotwDateTypeCombo</tabstop>
+  <tabstop>lotwQslsSinceRadio</tabstop>
+  <tabstop>lotwQsosSinceRadio</tabstop>
+  <tabstop>lotwDateRangeRadio</tabstop>
   <tabstop>lotwDateEdit</tabstop>
+  <tabstop>lotwEndDateEdit</tabstop>
   <tabstop>lotwMyCallsignCombo</tabstop>
  </tabstops>
  <resources/>
@@ -168,4 +365,8 @@
  <slots>
   <slot>downloadQSLs()</slot>
  </slots>
+ <buttongroups>
+  <buttongroup name="lotwDateModeGroup"/>
+  <buttongroup name="eqslDateModeGroup"/>
+ </buttongroups>
 </ui>

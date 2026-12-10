@@ -117,7 +117,8 @@ public:
     virtual ~LotwQSLDownloader();
 
     virtual void receiveQSL(const QDate &, bool, const QString &) override;
-    void receiveQSLs(const QDate &, bool, const QStringList &stationCallsigns);
+    void receiveQSLs(const QDate &startDate, bool qsoSince, const QStringList &stationCallsigns,
+                     const QDate &qsoEndDate = QDate());
 
 signals:
     void stationCallsignComplete(const QString &stationCallsign);
@@ -132,6 +133,7 @@ private:
     QStringList stationCallsignQueue;
     QString currentStationCallsign;
     QDate startDate;
+    QDate qsoEndDate;
     bool qsoSince;
     bool continueOnCallsignError;
     QSLMergeStat downloadStat;
