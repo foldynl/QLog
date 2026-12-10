@@ -4,7 +4,7 @@
 MODULE_IDENTIFICATION("qlog.core.loglocale");
 
 LogLocale::LogLocale() :
-    regexp(QRegularExpression(R"(, tttt|\(t\)|\(tttt\)|\[tttt\]|\btttt\b|\btt\b|\bt\b)")),
+    regexp(QRegularExpression(R"(^t{1,4}(?=[hH])|, tttt|\((?:tttt|t)\)|\[tttt\]|\b(?:tttt|tt|t)\b)")),
     is24hUsed(!timeFormat(QLocale::ShortFormat).contains("ap", Qt::CaseInsensitive)),
     isMetricUnitUsed(measurementSystem() == QLocale::MetricSystem)
 {
