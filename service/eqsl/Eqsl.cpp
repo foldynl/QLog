@@ -482,6 +482,7 @@ void EQSLQSLDownloader::processReply(QNetworkReply *reply)
     currentReply = nullptr;
 
     const int replyStatusCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+    const QString messageType = reply->property("messageType").toString();
 
     if ( reply->error() != QNetworkReply::NoError
          || replyStatusCode < 200
@@ -494,7 +495,11 @@ void EQSLQSLDownloader::processReply(QNetworkReply *reply)
         if ( reply->error() != QNetworkReply::OperationCanceledError )
         {
             const QString error = formatNetworkReplyError(reply, replyStatusCode);
-            emit receiveQSLFailed(error);
+            if ( replyStatusCode == 503 && (messageType == "getADIFFileName" || messageType == "getADIF") )
+                emit receiveQSLFailed(tr("eQSL is temporarily unavailable. Please try again later.\n\n"
+                                         "If a large download keeps failing, try a shorter QSO Date Range."));
+            else
+                emit receiveQSLFailed(error);
             emit QSLImageError(error);
         }
         else
@@ -502,8 +507,6 @@ void EQSLQSLDownloader::processReply(QNetworkReply *reply)
         reply->deleteLater();
         return;
     }
-
-    const QString &messageType = reply->property("messageType").toString();
 
     qCDebug(runtime) << "Received Message Type: " << messageType;
 

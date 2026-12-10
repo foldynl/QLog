@@ -592,9 +592,10 @@ void LotwQSLDownloader::processReply(QNetworkReply *reply)
         {
             const QByteArray data = reply->readAll();
             qCDebug(runtime) << "HTTP Response 503" << data;
+            const QString rangeHint = "\n\n" + tr("If a large download keeps failing, try a shorter QSO Date Range.");
             if ( data.contains("Page Request Limit") )
             {
-                fail(tr("LoTW is still preparing a previous report. Please wait before trying again."));
+                fail(tr("LoTW is still preparing a previous report. Please wait before trying again.") + rangeHint);
                 return;
             }
 
@@ -608,10 +609,11 @@ void LotwQSLDownloader::processReply(QNetworkReply *reply)
             {
                 const LogLocale locale;
                 const QString format = locale.formatDateShortWithYYYY() + " " + locale.formatTimeLongWithoutTZ();
-                fail(tr("LoTW is temporarily unavailable. Please try again after %1.").arg(locale.toString(retryAt.toLocalTime(), format)));
+                fail(tr("LoTW is temporarily unavailable. Please try again after %1.")
+                     .arg(locale.toString(retryAt.toLocalTime(), format)) + rangeHint);
             }
             else
-                fail(tr("LoTW is temporarily unavailable. Please try again later."));
+                fail(tr("LoTW is temporarily unavailable. Please try again later.") + rangeHint);
         }
         else if ( replyStatusCode == 0
                   || replyStatusCode >= 500
