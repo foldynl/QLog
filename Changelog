@@ -1,4 +1,5 @@
 TBC - 0.55.1
+- Fixed CredentialStore - Preserve Windows passwords across QtKeychain upgrades (#1260)
 
 2026/12/06 - 0.55.0
 - [NEW] Added QSO Validation Checker
