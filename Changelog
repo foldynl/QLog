@@ -1,7 +1,8 @@
 TBC - 0.55.1
 - [NEW] - Download QSL - Added Date Ranges for eQSL and LoTW (issue #1241)
 - Fixed Download QSL - Added detection of HTTP Response 503 - Service Unavailable
-- Fixed CredentialStore - Preserve Windows passwords across QtKeychain upgrades (#1260)
+- Fixed CredentialStore - Preserve Windows passwords across QtKeychain upgrades (issue #1260)
+- Fixed Logbook time columns show UTC offset glued to the time with Chinese/zh_CN locale (issue #1263)
 - Fixed Error when double click in Awards listing (issue #1264 PR #1265 @aa5sh)
 
 2026/12/06 - 0.55.0
