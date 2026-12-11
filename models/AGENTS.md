@@ -2,7 +2,9 @@
 
 These rules apply to `models/` and supplement the repository-root `AGENTS.md`.
 
-- Preserve Qt model/view contracts and existing role, index, and selection behavior.
+- Check what the inherited Qt model and existing proxies already provide before overriding methods or adding custom mapping, sorting, or filtering.
+- Keep presentation models focused on Qt roles and view interactions. Delegate domain rules, validation, and normalization to the same domain code used by other callers.
+- Preserve Qt model/view contracts and existing role, index, and selection behavior. Trace affected indexes through any proxies and verify that sorting and filtering keep actions and selection associated with the intended records.
 - Prefer targeted `dataChanged()` emissions over full model resets.
 - Use the matching begin/end insert, remove, move, and reset notifications, and keep their ranges exact.
 - Avoid `beginResetModel()` and `endResetModel()` unless the model genuinely cannot describe the change more narrowly.

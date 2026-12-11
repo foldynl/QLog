@@ -4,311 +4,196 @@ For structural codebase exploration, use the installed `codebase-memory` skill.
 
 # QLog Agent Instructions
 
-## Scope and Priorities
+## Working Agreement
 
-- These instructions apply to all work in this repository.
-- Keep repository-facing documentation, comments, identifiers, and developer messages in English.
-- Follow the established style in adjacent code unless this document defines a stricter rule.
-- Treat these rules as prospective. Do not rewrite unrelated legacy code merely to make it conform.
-- Prefer the smallest semantically complete change that solves the verified root cause and preserves existing behavior.
-- Correctness and data integrity are non-negotiable. Optimize performance and simplicity within those constraints.
-- Treat performance, maintainability, and readability as joint design constraints. A fast patch that is difficult to maintain, or a clean-looking patch that adds avoidable runtime cost, is not acceptable.
-- Directory-specific `AGENTS.md` files refine these rules for `ui/`, `models/`, `tests/`, and `res/sql/`. Rules not explicitly refined there continue to apply unchanged.
+QLog is a C++11 amateur radio logger built with qmake for Qt5 and Qt6 on Linux, Windows, and macOS.
+Protect correctness and data integrity first. Prefer simple, readable code with the fewest changes needed to meet the requirement. Keep the existing design when a local change solves the problem cleanly.
 
-## Project Context
+- Reviews, diagnoses, explanations, and designs are read-only unless the user also requests implementation. Approval of a plan alone does not authorize implementation in a later task.
+- When implementation is requested and clear, carry it through verification. Respect the exact scope, numbered selections, and user corrections. Revisit a rejected approach only with new evidence and a clear reason.
+- Preserve manual workflows, defaults, stored settings and data, public behavior, wire protocols, schemas, and persisted formats unless the request requires changing them.
+- Preserve user changes. If an unexpected change overlaps the files or behavior needed, stop and ask how to proceed. Leave unrelated work untouched.
+- Read-only Git inspection is allowed. Change Git state only when requested. Always use `git mv` to move or rename tracked files and directories. Never use destructive commands such as `git reset --hard` or `git checkout --` without an explicit request.
+- Leave user documentation, wiki, release notes, and changelogs alone unless requested.
+- Before choosing a solution, read the applicable rules in [ui/AGENTS.md](ui/AGENTS.md), [models/AGENTS.md](models/AGENTS.md), [tests/AGENTS.md](tests/AGENTS.md), and [res/sql/AGENTS.md](res/sql/AGENTS.md). Apply the UI rules to every QLog application `.ui` file, including forms outside `ui/`.
 
-- QLog is a HAM radio logging application written in C++11 with Qt5 and Qt6 support.
-- Supported platforms are Linux, Windows, and macOS.
-- The build system is qmake.
-- Operator build command: `cd build && qmake ../QLog.pro && make -j$(nproc)`.
-- Run build and check commands from `build/` so generated artifacts do not spill into the repository root.
-- Do not run a full compilation or the complete test suite unless the user explicitly asks. Report any verification that was not run.
-- Main directories:
-  - `core/`: application infrastructure and core logic.
-  - `data/`: domain data, profiles, and shared data services.
-  - `ui/`: dialogs, widgets, controllers, and Qt Designer forms.
-  - `models/`: Qt SQL and item models.
-  - `awards/`: award definitions and calculations.
-  - `rig/`, `rotator/`, `cwkey/`: hardware integration.
-  - `service/`: online services and network integrations.
-  - `logformat/`: import and export formats.
-  - `tests/`: Qt Test projects.
-  - `i18n/`: translations.
-  - `res/sql/`: database migrations.
+## Before the First Code Change
 
-## Working Rules
+Choose the depth of analysis by the impact of the change, even for a one-line edit.
 
-- When developing on Linux, keep production code, tests, and build scripts compatible with Windows and macOS even when those platforms cannot be tested locally. Review compiler/linker differences, dependency paths, file handling, and platform APIs; passing Linux checks alone does not establish portability.
-- A request to review, diagnose, explain, or design is read-only unless the user also requests implementation.
-- Approval of a design or deferred plan does not authorize implementation in a later task without an explicit request to continue.
-- For a non-trivial implementation, state a concise plan before editing, then implement it without unnecessary ceremony. For behavior changes, name the intended outcome, the main regression risk, and the focused check that will address it.
-- When implementation is explicitly requested and the scope is clear, make the change; do not stop at another proposal or ask questions that do not affect the result.
-- Implement exactly the requested or approved items. Do not silently broaden a numbered selection, a narrow fix, or a review into adjacent cleanup.
-- Treat user corrections and rejected approaches as design constraints. Do not reintroduce a rejected solution without new evidence and a clear reason.
-- Do not change wire protocols, database schemas, persisted formats, or public behavior unless the request requires it.
-- Preserve existing manual workflows, persisted settings, defaults, and backward-compatible behavior unless the requested change explicitly replaces them.
-- Preserve all user changes. Never revert or rewrite unrelated worktree changes.
-- If an unexpected change overlaps the files or behavior needed for the task, stop and ask how to proceed. If it is unrelated, preserve it and work around it.
-- Read-only Git inspection is allowed when useful. Do not perform state-changing Git operations unless the user requests them.
-- When moving or renaming a file or directory already tracked by Git, always use `git mv`; do not use a filesystem-only move followed by delete/add.
-- Do not use destructive commands such as `git reset --hard` or `git checkout --` unless explicitly requested.
-- Use `rg` and `rg --files` for text and file searches.
-- Preserve semantic diffs. Do not run broad formatters or create formatting-only churn in pre-existing code.
-- For comment-only or similarly trivial non-behavioral edits, inspect the text and diff directly; do not run builds, tests, linters, or formatters.
-- Do not update user documentation, the wiki, release notes, or changelogs for an ordinary code change unless the user explicitly requests documentation work.
-- Separate verified facts from inference. Do not present a suspected cause, platform behavior, or hardware behavior as confirmed without evidence that actually covers it.
+- **Local change with unchanged behavior.** Inspect the affected code, its immediate dependencies, and the local pattern. Stop there if the effect is clearly contained.
+- **Behavior change.** Trace the workflow from its entry point to the observable result. Identify the closest case that must remain unchanged.
+- **Shared or architectural change.** Also trace affected callers, ownership, and dependencies across components. Check compatibility, persistence, and event ordering where relevant.
 
-## Codebase Exploration
+Apply the relevant steps below before editing production code. Expand the investigation if evidence shows a wider impact.
 
-- Use the installed `codebase-memory` skill and its MCP tools for initial structural discovery and navigation. Use `rg` directly for literals, configuration, SQL, and `.ui` content.
-- Treat MCP results as potentially incomplete. Missing search results do not establish the absence of an implementation or dependency.
-- For structural exploration with MCP, check all evidence paths in one `check_index_coverage` call. Include the relevant scopes for absence or exhaustive claims. Read reported uncovered or stale source directly before relying on the results. A clean result means the index recorded no gap.
-- If MCP or its index is unavailable, continue with direct source inspection and `rg`. State any remaining verification gaps.
-- Before modifying code, read complete affected functions and related declarations. Inspect relevant callers, base and derived classes, and Qt signal/slot connections; read entire files when necessary to understand the behavior and lifecycle.
-- Verify material conclusions about references, dependencies, and change impact through direct source inspection and `rg`, especially absence or completeness claims and indirect Qt connections. Do not rely solely on MCP for code reviews, architectural analysis, or regression analysis.
-- Expand the investigation when concrete indirect dependencies or side effects are found. This does not authorize changes beyond the requested scope.
-- Prefer correctness and sufficient evidence over token savings. Scale investigation depth to the scope and risk of the change, and state unresolved coverage or verification limits.
+1. **Clarify the goal.** Distinguish the requested outcome, explicit technical constraints, and suggested approaches. Honor explicit requirements. Establish current and expected behavior through the normal entry point. Reproduce a bug when practical or trace the exact failure in source.
+2. **Find the cause and owner.** Read the affected functions in full, their declarations, relevant callers, base and derived implementations, and signal connections. Trace the data to the visible or persisted result. Locate the first divergence, the component responsible for the rule, and any later writes that could override it.
+3. **Find reusable behavior.** Check what the affected class and Qt already handle in the actual configuration. Before adding logic, look for it in nearby components, shared services, and analogous workflows. Search by purpose, domain terms, inputs, and outputs to find differently named or embedded logic.
+4. **Compare viable solutions.** First consider changing an existing condition, property, or call at the source. For non-trivial work, weigh realistic alternatives by correctness, reuse, affected components, new dependencies and state, readability, runtime cost, and regression risk. Choose the simplest complete option.
+5. **Challenge the design.** What concrete case would fail without each new mechanism? Omit any that lack a clear purpose. Check who owns each value, which input wins when another is missing or rejected, and when consumers see the result. Check direct and queued delivery when order matters.
+6. **Choose focused checks.** Define expected results for the requested case, a similar case that must stay unchanged, and relevant boundaries or failures such as cancellation or a failed write. When practical, confirm the original code fails the regression check for the expected reason. If it passes unexpectedly, revisit the diagnosis and the check.
 
-## Architecture Overview
+If a decision depends on uncertain behavior, use a small isolated probe or benchmark of the actual mechanism, such as Qt signal delivery or SQL on representative data.
 
-### Database
+For non-trivial work, briefly state what will change, where, what can be reused, the main regression risk, and the focused check before editing. Follow the closest working QLog pattern. If departing from it, identify the example and explain why it falls short. Proceed without routine confirmation.
 
-- `LogDatabase::instance()` owns the database lifecycle.
-- `DBSchemaMigration` manages schema versions through `res/sql/migration_NNN.sql` resources.
-- `LogParam` is a static persisted-settings interface backed by `log_param` and a local cache.
+## Source Discovery
 
-### Core Patterns
+- Use the installed `codebase-memory` skill and its MCP tools for initial structural discovery. Use `rg` and `rg --files` for text and file searches, including literals, configuration, SQL, and `.ui` content.
+- For structural exploration with MCP, check all evidence paths in one `check_index_coverage` call. Include relevant scopes for exhaustive or absence claims. Read uncovered or stale source directly. Clean coverage only means the index recorded no gap. Missing results do not prove absence.
+- Verify material conclusions about references, dependencies, and impact in source with `rg`, especially indirect Qt connections and apparent missing implementations. If MCP or the index is unavailable, continue with direct inspection and report remaining gaps.
+- Expand beyond related workflows only to follow a concrete dependency or resolve a question that could change the decision. Read whole files when needed. Stop once the cause, ownership, reuse options, and affected behavior are clear. Keep edits within scope.
 
-- Signals and slots are the primary UI/core boundary.
-- Qt SQL MVC is used throughout the application.
-- Online services share behavior through `GenericQSOUploader`, `GenericQSLDownloader`, and `GenericCallbook`.
-- Reuse existing data flow, QObject ownership, lifecycle, signals, and APIs before introducing a parallel mechanism.
+## Implementation and Reuse
 
-## Implementation Quality
+- Fix incorrect state at its source. Keep validation, normalization, and ranges in the component responsible for the data. Avoid coupling independent components, mirroring state, or compensating in consumers.
+- Reuse existing code when its behavior, side effects, and error handling fit. Extend it only within its responsibility. Avoid copying a rule that already has an owner.
+- Similarity alone does not justify a refactor. Extract shared logic only when it simplifies real callers or keeps a single rule consistent. Keep distinct behavior local. Avoid extra layers, caller-specific flags, and speculative extensions.
+- Derive values from existing state where practical. Reuse QObject ownership, notifications, and lifecycle before adding fields, signals, timers, event filters, or registries. A new class needs a distinct responsibility. Every branch, flag, enum value, and API must serve a concrete case.
+- Keep helpers private unless an existing caller needs wider access. Extract a helper to isolate a rule, remove meaningful duplication, or materially improve readability. Avoid hidden state or extra passes, allocations, copies, conversions, and queries.
+- Apply coding rules to new and changed code. Match adjacent code where these rules leave a choice. Keep the diff focused. Avoid unrelated cleanup, legacy rewrites, broad formatting, and incidental whitespace changes.
+- Write repository documentation, comments, identifiers, and developer messages in English. Explain non-obvious intent, invariants, or constraints in concise comments and keep them current. Omit narration of obvious code.
 
-- Start with the simplest design that is semantically complete.
-- Avoid new state, caches, timers, lifecycle management, signal fan-out, helper APIs, abstractions, defensive branches, or changed files unless a concrete behavior requires them.
-- Prefer a direct fix at the source of incorrect state or behavior over a compensating mechanism elsewhere.
-- Trace the complete data, signal, ownership, and lifecycle path before changing one layer. A local fix is incomplete if another layer still overrides, discards, duplicates, or tears down the state.
-- Treat ownership, shared access, and destruction order as one design decision. Before adding a registry, global pointer, or other lifecycle bridge, check whether existing framework ownership already provides the required lifetime, choose one authoritative owner, and encode the invariant in the API so construction order cannot silently change behavior.
-- Before choosing a design for a non-trivial behavior change, establish the expected before-and-after results for the requested operator scenario and for affected workflows with a material regression risk. Trace the normal entry points through to the operator-visible result or durable output.
-- For changes across components or threads, establish which component owns each relevant value, which input takes precedence when data is missing or rejected, and when the new value becomes visible to each consumer. Check synchronous and queued paths when event order can change a decision.
-- Helpers must have a clear purpose: eliminate meaningful duplication, isolate a coherent rule, or materially improve readability.
-- Do not introduce helpers that add redundant traversals, allocations, conversions, queries, copies, or hidden state.
-- Keep helpers private unless an existing external consumer requires a wider API.
-- Put validation, normalization, ranges, and other domain invariants in the authoritative domain type or shared path. Do not duplicate the same rule mechanically across callers.
-- Every new enum value, flag, signal, API, or state field must have a concrete consumer in the requested behavior. Do not add unused scaffolding for possible future work.
-- Performance is a first-class requirement. Consider CPU cost, memory use, allocations, database access, signal volume, startup cost, and UI responsiveness for every non-trivial change.
-- Avoid work that can perceptibly block the GUI thread. Reuse an existing worker or asynchronous lifecycle when one exists; do not add threading machinery for work that is demonstrably cheap.
-- For uncertain SQL, API, Qt behavior, event ordering, performance, or architecture decisions, use a short isolated probe or benchmark before editing production code. Exercise the mechanism that carries the risk, such as actual Qt signal delivery when ordering is in question.
-- Before handoff, perform a simplification pass. Challenge every added line and mechanism, remove anything not required, and re-check that the minimal patch still covers the root cause.
+### Performance
+
+- Consider how often the changed path runs and how cost scales with logbook or spot volume. Check CPU, memory, startup, database access, signal volume, and GUI responsiveness where relevant.
+- Avoid N+1 queries, repeated parsing, regular-expression construction in loops, repeated scans, unnecessary temporary containers, and avoidable deep copies. Batch database work, model notifications, and signals when semantics allow.
+- Keep blocking work off the GUI thread. Reuse an existing worker or asynchronous path. Avoid threading machinery for cheap operations.
+- Measure before adopting a more complex optimization. A cache or precomputed index requires a demonstrated need, measurable benefit, and clear invalidation rules. Prefer the simpler solution when gains are speculative or negligible.
+
+## Verification and Completion
+
+- For comments and similarly trivial non-behavioral edits, inspect the text and diff directly. Skip builds, tests, linters, and formatters.
+- Run the planned checks through normal entry points. Verify the final result, unchanged behavior, and data consistency after failures. For refactors, compare the same observable results before and after. Follow [tests/AGENTS.md](tests/AGENTS.md) for regression tests. Keep checks focused unless the user requests broader verification.
+- If a result is unexpected, check the setup and revisit the original assumption before adding another fix. If the design caused the problem, simplify or replace your own change at the source. Add a guard only for a verified case that still requires it.
+- When changing shared logic, check the existing callers as well as the new use. Verify that callers retain their own defaults, error handling, and side effects.
+- For non-trivial changes, review the finished diff separately against the original behavior. Recheck the requested and at-risk scenarios, failure handling, local conventions, and applicable integration rules. Remove unnecessary mechanisms and fix confirmed regressions. Repeat affected checks after edits.
+- Stop when the requirement is met, the identified workflows are preserved, and available checks reveal no outstanding issue in scope. Avoid further rewrites for equivalent alternatives or speculative gains.
+- Report the result, any departure from an established pattern, what each check established, and relevant limits. Distinguish source analysis, builds, isolated probes, and runtime evidence. State which relevant checks were skipped, including unverified platforms, interactive GUI, hardware, services, packaging, or signing.
+
+## Code Review Rules
+
+Report findings first, ordered by severity, with file and line references where available. Describe the triggering scenario and impact. Prioritize data loss, crashes, loops, failure paths, regressions, compatibility, and performance. Separate verified facts from hypotheses.
+
+## Repository and Build
+
+- You may run qmake, compile and launch QLog, and build and run focused tests as needed for verification without further confirmation. Run the complete test suite only when explicitly requested.
+- Run builds and checks from `build/`, using separate directories for different Qt versions and toolchains. Use isolated settings and test data when launching QLog for verification.
+- Rebuild stale binaries before relying on their results. If a rebuild is unavailable, check the source and report what remains untested.
+- The operator's build command is `cd build && qmake ../QLog.pro && make -j$(nproc)`.
+
+### Project Map
+
+- `core/` holds application infrastructure. `LogDatabase::instance()` owns database lifecycle, `DBSchemaMigration` manages `res/sql/migration_NNN.sql` resources, and `LogParam` caches settings backed by `log_param`.
+- `data/` holds domain types, profiles, and shared services. `awards/` contains award calculations and `logformat/` handles import and export.
+- `ui/` holds widgets, controllers, and Designer forms. Signals and slots connect UI and core. `models/` contains Qt SQL and item models.
+- `rig/`, `rotator/`, and `cwkey/` handle hardware. Online services in `service/` share `GenericQSOUploader`, `GenericQSLDownloader`, and `GenericCallbook`.
+- `tests/` contains Qt Test projects. `i18n/` contains translation catalogs.
 
 ## C++ and Qt Style
 
-- Classes, enums, and type aliases use `PascalCase`.
-- Methods, variables, parameters, and members use `camelCase`; do not use the `m_` prefix.
-- Constants and enum values use `UPPER_SNAKE_CASE`.
-- Keep code compatible with C++11. Do not introduce a later language feature without an explicitly requested project-wide standard change.
-- Prefer Qt types, containers, ownership facilities, and APIs over STL equivalents where Qt provides a practical solution:
-  - Prefer `QString`, `QByteArray`, `QList`, `QMap`, `QHash`, `QStringList`, `QPair`, `QFile`, and `QDir`.
-  - Avoid unnecessary conversion between Qt and STL types.
-  - Use STL when Qt has no suitable equivalent, an external API requires it, or the STL solution is clearly safer or more efficient.
-- Prefer explicit types when they make ownership or behavior clearer. Use `auto` when the type is already obvious, for lambdas, or when spelling the type would add noise or force a less efficient construct.
-- Pass non-trivial objects by `const &` unless ownership transfer or modification is intended.
-- Mark non-mutating methods `const`.
-- Prefer `const` locals when values do not change.
-- Prefer guard clauses and early returns over deep nesting.
-- Use range-for where appropriate; do not use `Q_FOREACH` or `std::for_each`.
-- Do not introduce anonymous namespaces. Prefer private class functions, private static members, or class-local constants.
-- Do not refactor an existing anonymous namespace unless it is part of the requested change.
+- Keep C++11 unless the user explicitly requests a project-wide standard change.
+- Use `PascalCase` for classes, enums, and type aliases. Use `camelCase` for methods, variables, parameters, and members without an `m_` prefix. Use `UPPER_SNAKE_CASE` for constants and enum values.
+- Prefer Qt APIs, ownership, and types such as `QString`, `QByteArray`, `QList`, `QMap`, `QHash`, `QStringList`, `QPair`, `QFile`, and `QDir`. Avoid unnecessary conversions. Use STL when Qt lacks a suitable equivalent, an external API requires it, or STL is clearly safer or more efficient.
+- Use explicit types. Do not introduce `auto` unless the user explicitly permits it.
+- Pass non-trivial objects by `const &` unless transferring ownership or modifying them. Mark non-mutating methods `const` and prefer `const` locals for values that do not change.
+- Prefer guard clauses and early returns. Use range-for where appropriate. Do not use `Q_FOREACH` or `std::for_each`.
+- Do not introduce anonymous namespaces. Prefer private member functions, private static members, or class-local constants. Leave existing anonymous namespaces alone unless in scope.
 
-## Formatting
+### Formatting
 
-- Use Allman braces.
-- Put spaces inside conditions and loop parentheses:
+Use Allman braces and spaces inside condition and loop parentheses. Omit braces for a single-statement body.
 
 ```cpp
 if ( condition )
 {
-    doSomething();
+    prepareData();
+    saveData();
 }
-```
 
-- Do not use braces for a single-statement body:
-
-```cpp
 if ( condition )
     doSomething();
 ```
 
-## Logging and Identification
+### Logging and Identification
 
-- Every new production `.cpp` file outside `models/` must place `MODULE_IDENTIFICATION` after its includes and before implementation code:
+- In each new production `.cpp` outside `models/`, place the module identifier after the includes and before implementation code.
 
 ```cpp
 MODULE_IDENTIFICATION("qlog.<folder>.<classname_lowercase>");
 ```
 
-- Every new or modified out-of-line production function outside `models/` must start with `FCT_IDENTIFICATION;` wherever the macro can be used meaningfully, including constructors, destructors, slots, and private helpers:
-
-```cpp
-FCT_IDENTIFICATION;
-```
-
-- Test and model files follow their adjacent conventions and are not required to add these macros unless explicitly requested.
-- Log diagnostically useful input parameters immediately after `FCT_IDENTIFICATION` when they help trace behavior:
+- Start every new or modified out-of-line production function with `FCT_IDENTIFICATION;` wherever meaningful, including constructors, destructors, slots, and private helpers. Test and model files follow adjacent conventions and need neither macro unless explicitly requested.
+- Log diagnostically useful input parameters immediately after the function identifier when they help trace behavior.
 
 ```cpp
 FCT_IDENTIFICATION;
 qCDebug(function_parameters) << parameter1 << parameter2;
 ```
 
-- Do not log secrets, credentials, large payloads, or high-frequency values without a concrete diagnostic need.
-- Use `qCDebug(runtime)` for useful runtime state, decisions, transitions, and diagnostics.
-- Runtime debug logging must be selective. Do not add routine noise, duplicate information, or logging in hot loops unless it is needed to diagnose that loop.
-- Use `qCWarning(runtime)` for recoverable warnings and categorized critical logging for serious failures.
-- Do not add uncategorized `qDebug()` or `qWarning()`, or use `std::cout` or `std::cerr` in production code.
+- Never log secrets or credentials. Avoid large payloads, high-frequency values, and hot-loop logging without a concrete diagnostic need.
+- Use `qCDebug(runtime)` selectively for useful state, decisions, and transitions. Avoid duplicate or routine noise.
+- Use `qCWarning(runtime)` for recoverable warnings and categorized critical logging for serious failures. Do not add uncategorized `qDebug()`, `qWarning()`, `std::cout`, or `std::cerr` in production.
 
-## Signals and Slots
+### Signals and Slots
 
-- Use new-style C++ connect syntax:
+Use typed C++ connections. Do not add `SIGNAL()` or `SLOT()` macro connections.
 
 ```cpp
 connect(source, &Source::signalName, target, &Target::slotName);
 ```
 
-- Do not add `SIGNAL()` or `SLOT()` macro connections.
-- Prefer a direct signal-to-slot connection over a lambda that only forwards the same call. Use a lambda when argument adaptation or real local behavior is required.
-- Avoid broad signal rewiring. Reuse an existing notification path when it already expresses the required lifecycle.
+Connect directly when forwarding unchanged arguments. Use lambdas for argument adaptation or local behavior. Prefer existing notification paths and avoid broad rewiring.
 
-## Internationalization
+### Ownership, Threads, and Reentrancy
 
-- QLog is a multilingual application. Every string that can be shown to the user must be translatable, regardless of which directory or application layer produces it.
-- Use `tr()` for every user-visible string in C++, including messages, errors, status text, model data, service responses, import/export feedback, and text passed later to GUI code. Do not limit this requirement to classes under `ui/`.
-- User-visible text in `.ui` files must remain translatable.
-- Do not update translation catalogs or edit `i18n/*.ts` files as part of ordinary feature, fix, or UI work.
-- Translation catalogs are updated manually as a dedicated release-stage task. Preserve existing `.ts` files unless the user explicitly requests translation maintenance.
+- Prefer QObject parent-child ownership. Keep parent and child in the same thread, including during moves. Do not manually delete parent-owned objects or duplicate Qt cleanup.
+- Raw pointers are acceptable for non-owning references. Use owning smart pointers only for explicit ownership where Qt parenting is unsuitable.
+- For shared access, establish one owner and check construction and destruction order. Encode lifetime requirements in the API before considering any global pointer or registry.
+- Do not introduce `QCoreApplication::processEvents()`, a nested `QEventLoop`, or `Qt::BlockingQueuedConnection` unless a verified requirement makes one unavoidable. Keep such use local and document the specific reentrancy or deadlock constraint.
 
-## Qt5 and Qt6 Compatibility
+### Internationalization
 
-- Evaluate every code and UI change against both Qt5 and Qt6, including the different supported minor versions used by QLog. Do not assume that an API available in the newest Qt6 is available in Qt5 or an older Qt6.
-- Prefer one API that works on both Qt5 and Qt6. Use `#if QT_VERSION` only when no common API is practical.
-- Keep version-specific branches small, local, and behaviorally equivalent. Do not duplicate whole implementations merely to handle an API difference.
-- Avoid or replace incompatible/deprecated APIs in new code:
-  - Use `QRegularExpression`, not `QRegExp`.
-  - Use `QString::asprintf()`, not `QString::sprintf()`.
-  - Use `QString()`, not `QString::null`.
-  - Use `QStringView` or `QString`, not `QStringRef`.
-  - Use `QList`, not `QLinkedList`.
-  - Use `QMultiHash`, not `QHash::insertMulti()`.
-  - Use `QMultiMap`, not `QMap::insertMulti()`.
-  - Use `QScreen` or `QApplication::primaryScreen()`, not `QDesktopWidget`.
-  - Use `QFontMetrics::horizontalAdvance()` with a compatibility guard where required, not `width()`.
-  - Use `QWheelEvent::angleDelta().y()`, not `delta()`.
-  - Use `QMouseEvent::position().toPoint()` with a Qt-version guard where required, not Qt6-sensitive `pos()` code.
-  - Use `Qt::MiddleButton`, not `Qt::MidButton`.
+- Use `tr()` for every user-visible C++ string in every layer, including errors, status text, model data, service responses, import/export feedback, and messages passed to the GUI. Keep user-visible `.ui` text translatable.
+- Translation catalogs are maintained manually at release time. Leave `i18n/*.ts` unchanged unless explicitly asked to maintain translations.
 
-## Memory Management
+### Portability
 
-- Prefer Qt parent-child ownership for QObject trees.
-- Qt requires a `QObject` and its parent to live in the same thread. Preserve this invariant when assigning a parent or moving an object between threads.
-- Do not manually delete a QObject owned by a parent.
-- Raw pointers are acceptable for non-owning references.
-- Use an owning smart pointer only when ownership is explicit and Qt parent ownership is not appropriate.
-- Avoid ownership wrappers or cleanup helpers that duplicate Qt lifecycle management.
+Check code, tests, build scripts, and UI against supported Qt5 and Qt6 minor versions on Linux, Windows, and macOS. Consider compiler and linker differences, dependency paths, file handling, and platform APIs. Prefer shared APIs. Use `#if QT_VERSION` only for small, local, behaviorally equivalent differences when required.
 
-## Event Loops and Reentrancy
-
-- Do not introduce `QCoreApplication::processEvents()`, a nested `QEventLoop`, or `Qt::BlockingQueuedConnection` unless a verified requirement makes it unavoidable.
-- When one of these mechanisms is necessary, keep it local and document the concrete reentrancy or deadlock constraint that justifies it.
+| Avoid in new code | Use |
+| --- | --- |
+| `QRegExp` | `QRegularExpression` |
+| `QString::sprintf()` | `QString::asprintf()` |
+| `QString::null` | `QString()` |
+| `QStringRef` | `QStringView` or `QString` |
+| `QLinkedList` | `QList` |
+| `QHash::insertMulti()` | `QMultiHash` |
+| `QMap::insertMulti()` | `QMultiMap` |
+| `QDesktopWidget` | `QScreen` or `QApplication::primaryScreen()` |
+| `QFontMetrics::width()` | `horizontalAdvance()` with a compatibility guard where required |
+| `QWheelEvent::delta()` | `angleDelta().y()` |
+| `QMouseEvent::pos()` | `position().toPoint()` with a Qt version guard where required |
+| `Qt::MidButton` | `Qt::MiddleButton` |
 
 ## SQL and Database Rules
 
-- Use prepared, parameterized queries and `bindValue()` for data values.
-- Never concatenate user-controlled or data values into SQL. SQL identifiers that cannot be bound must come from validated, controlled values.
-- Check `prepare()`, `exec()`, transaction, commit, rollback, and database-open results when their failure affects correctness.
-- Log SQL failures with `qCWarning(runtime)` and `query.lastError()`.
-- Propagate write failures to the caller when correctness depends on the write.
-- Roll back transactions after failed partial writes.
-- A `QSqlDatabase` connection and queries created from it may be accessed only from the thread that owns that connection. Do not share a connection or query object across threads; create a separate named connection in each thread that needs database access.
-- Every schema change must follow the complete migration chain defined in `res/sql/AGENTS.md`.
+- Use prepared queries and `bindValue()` for data. Never concatenate data or user input into SQL. Use only controlled, validated identifiers when binding is impossible.
+- Check database open, `prepare()`, `exec()`, transaction, commit, and rollback results when correctness depends on them. Log failures with `qCWarning(runtime)` and the relevant `query.lastError()` or database error.
+- Roll back failed partial writes and propagate write failures to callers that depend on the result.
+- Access each `QSqlDatabase` connection and its queries only in the owning thread. Create a separate named connection in each thread needing database access.
+- Follow [res/sql/AGENTS.md](res/sql/AGENTS.md) for every schema or data migration, including updates that only change stored values.
 
 ## Project Integration
 
-- Inspect an adjacent implementation before adding a new class or file so ownership, instrumentation, naming, and build integration follow the local pattern.
-- Register new production `.cpp`, `.h`, and `.ui` files in the appropriate `SOURCES`, `HEADERS`, and `FORMS` sections of `QLog.pro`.
-- Register new embedded resources in the appropriate `.qrc` file.
-- When renaming a class, method, slot, signal, widget, or resource, update declarations, definitions, `.ui` connections, build files, and all call sites consistently.
-- Do not leave unused declarations, enum values, signals, resources, compatibility branches, or partially wired feature paths.
-- When changing Activity, antenna, or station profiles, or rig or rotator status, review the corresponding `ActivityRuntimeProvider`, `AntennaRuntimeProvider`, `StationRuntimeProvider`, `RigRuntimeProvider`, or `RotatorRuntimeProvider`. Expose new fields relevant to LLM decisions through the existing bridge, and update existing getters and metadata when their meaning, availability, units, or relationships change. Keep LLM metadata in fixed English and preserve collection in the authoritative owner's thread. QLog defines the fields and metadata; the generic QLog-MCP client normally needs no change for additional fields.
-- Do not edit qmake, `uic`, `moc`, or `rcc` generated output such as `Makefile`, `ui_*.h`, `moc_*`, `qrc_*`, object files, or files under `build/`. Edit the authoritative source and regenerate output in the build directory.
-- Do not add a third-party library, bundled source tree, runtime executable, system service, or new package dependency without explicit approval.
-- Before adding an approved dependency, verify its Qt5/Qt6 compatibility, supported-platform availability, packaging impact, maintenance status, and license compatibility.
+- Register production `.cpp`, `.h`, and `.ui` files in `SOURCES`, `HEADERS`, and `FORMS` in `QLog.pro` and embedded resources in the appropriate `.qrc`.
+- When production dependencies change, check the standalone test projects that compile the affected sources as described in [tests/AGENTS.md](tests/AGENTS.md).
+- Update declarations, definitions, callers, `.ui` connections, resources, and build files consistently when renaming. Remove unused declarations, resources, branches, and incomplete wiring introduced by the change.
+- Edit authoritative sources. Never hand-edit generated files such as `Makefile`, `ui_*.h`, `moc_*`, `qrc_*`, object files, or output under `build/`. Regenerate in `build/`.
+- New third-party libraries, bundled sources, runtime executables, system services, and package dependencies require explicit approval. Verify Qt5/Qt6 support, platform availability, packaging impact, maintenance, and license compatibility before adding them.
 
-## Performance
+### Runtime Providers
 
-- Prefer algorithms whose cost scales predictably with logbook and spot volume.
-- Avoid N+1 database access, repeated parsing, repeated regular-expression construction, repeated container scans, unnecessary temporary containers, and avoidable deep copies.
-- Batch database work, model notifications, and signal emission where semantics allow.
-- Keep data close to its authoritative owner and avoid mirrored state that requires synchronization.
-- Do not add a cache or precomputed index without a demonstrated need, a measurable benefit, and a clear invalidation lifecycle.
-- Measure or use a focused probe before accepting a more complex optimization. Retain the simpler implementation when the performance benefit is speculative or negligible.
-- Optimize the actual hot path, but do not trade correctness or maintainability for speculative micro-optimization.
-
-## Comments and Documentation
-
-- Add comments where they preserve information that the code alone cannot express clearly: intent, invariants, non-obvious constraints, compatibility reasons, protocol requirements, or why a simpler-looking approach is incorrect.
-- Comments should explain why, not narrate what the next line does.
-- Keep comments concise and update or remove them when the underlying behavior changes.
-- Do not add comments to obvious code merely to increase comment coverage.
-- Code comments are part of maintainability; external user documentation is maintained manually and is out of scope unless explicitly requested.
-
-## Verification and Handoff
-
-- The operator normally performs compilation and full-suite verification.
-- For a behavior change, run only the focused checks justified by its risk unless the user asks for broader verification.
-- Before presenting a non-trivial patch for review, make a separate pass over the finished diff against the original behavior. Recheck the requested and at-risk scenarios identified before editing through their normal entry points. Fix confirmed regressions and repeat the affected checks before reporting the patch ready.
-- State exactly what each check proves. A successful build does not prove runtime behavior, an offscreen Linux test does not prove macOS or Windows behavior, and a simulator does not prove physical hardware behavior.
-- Report unverified platform, hardware, interactive GUI, signing, packaging, or external-service behavior explicitly rather than implying full validation.
-
-## Definition of Done
-
-A change is ready for handoff only when:
-
-- the requested behavior is complete through its full data, signal, ownership, persistence, and user-visible path where applicable;
-- the final simplification pass found no unnecessary state, helper, API, branch, dependency, changed file, or formatting churn;
-- new files and resources are integrated into qmake and resource manifests, and generated files were not edited;
-- existing behavior, stored data, manual workflows, backward compatibility, and unrelated worktree changes remain preserved unless the request explicitly changes them;
-- applicable Qt5/Qt6, performance, thread-affinity, SQL, i18n, and failure-path concerns were reviewed; and
-- focused validation was performed in proportion to risk, with every unrun or unverified check reported accurately.
-
-## Review Checklist
-
-Before handing off code, inspect the changed scope for:
-
-- missing `MODULE_IDENTIFICATION` or `FCT_IDENTIFICATION` where required;
-- useful `qCDebug(function_parameters)` coverage and excessive `qCDebug(runtime)` noise;
-- new anonymous namespaces or avoidable public helpers;
-- unnecessary STL use where a practical Qt type or API exists;
-- inefficient helpers, redundant passes, copies, allocations, queries, or hidden state;
-- avoidable GUI-thread work or performance that degrades with realistic logbook size;
-- incomplete end-to-end signal, ownership, state, or lifecycle handling;
-- regressions to existing manual workflows, persisted settings, defaults, or backward compatibility;
-- Qt5-only or Qt6-only APIs without a compatibility path;
-- a QObject parent/child relationship that crosses threads;
-- shared cross-thread `QSqlDatabase` connections or queries;
-- avoidable `processEvents()`, nested event loops, or blocking queued connections;
-- ignored SQL failures or incomplete rollback handling;
-- user-visible C++ strings from any application layer that do not use `tr()`, or user-visible `.ui` text that is not translatable;
-- old-style signal/slot connections in new code;
-- incidental `.ts` file changes;
-- missing comments for non-obvious constraints or comments that merely restate code;
-- new files missing from `QLog.pro` or resources missing from a `.qrc` file;
-- edits to generated files or unapproved new dependencies;
-- unused scaffolding or partially wired API, signal, enum, or state additions;
-- validation claims that exceed what the performed checks demonstrate;
-- behavior changes outside the requested scope;
-- unrelated formatting churn; and
-- mechanisms that can be removed during the final simplification pass.
-
-When the user asks for a review, report findings first, ordered by severity, with file and line references when available. Examine failure paths, data integrity, crashes, loops, compatibility, performance, and user-visible side effects before polishing the happy path.
+When changing Activity, antenna, or station profiles, or rig or rotator status, review the corresponding `ActivityRuntimeProvider`, `AntennaRuntimeProvider`, `StationRuntimeProvider`, `RigRuntimeProvider`, or `RotatorRuntimeProvider`.
+Expose fields relevant to LLM decisions through the existing bridge. Update getters and metadata when meaning, availability, units, or relationships change. Collect values in the authoritative owner's thread and keep metadata in fixed English. QLog defines these fields and metadata. The generic QLog-MCP client normally needs no change for additional fields.
