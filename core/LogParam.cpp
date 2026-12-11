@@ -304,6 +304,20 @@ bool LogParam::getBandmapCenterRX(const QString &widgetID)
     return getParam("bandmap/" + widgetID + "/centerrx", true).toBool();
 }
 
+bool LogParam::setBandmapFocusNotes(const QString &widgetID, bool enabled)
+{
+    FCT_IDENTIFICATION;
+
+    return setParam("bandmap/" + widgetID + "/focusnotes", enabled);
+}
+
+bool LogParam::getBandmapFocusNotes(const QString &widgetID)
+{
+    FCT_IDENTIFICATION;
+
+    return getParam("bandmap/" + widgetID + "/focusnotes", false).toBool();
+}
+
 bool LogParam::setBandmapShowEmergency(const QString &widgetID, bool show)
 {
     return setParam("bandmap/" + widgetID + "/showemergency", show);

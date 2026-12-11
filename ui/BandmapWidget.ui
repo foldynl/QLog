@@ -253,17 +253,6 @@
     </layout>
    </item>
   </layout>
-  <action name="focusNotesAction">
-   <property name="checkable">
-    <bool>true</bool>
-   </property>
-   <property name="text">
-    <string>Focus on Notes</string>
-   </property>
-   <property name="toolTip">
-    <string>Dim spots without notes. All spots remain visible.</string>
-   </property>
-  </action>
  </widget>
  <customwidgets>
   <customwidget>
@@ -276,12 +265,6 @@
   <include location="../res/icons/icons.qrc"/>
  </resources>
  <connections>
-  <connection>
-   <sender>focusNotesAction</sender>
-   <signal>toggled(bool)</signal>
-   <receiver>BandmapWidget</receiver>
-   <slot>updateStations()</slot>
-  </connection>
   <connection>
    <sender>graphicsView</sender>
    <signal>customContextMenuRequested(QPoint)</signal>
@@ -380,7 +363,6 @@
   </connection>
  </connections>
  <slots>
-  <slot>updateStations()</slot>
   <slot>clearSpots()</slot>
   <slot>spotAgingChanged(int)</slot>
   <slot>showContextMenu(QPoint)</slot>

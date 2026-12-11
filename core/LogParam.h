@@ -95,6 +95,8 @@ public:
     static int getBandmapAging(const QString& widgetID);
     static bool setBandmapCenterRX(const QString& widgetID, bool centerRX);
     static bool getBandmapCenterRX(const QString& widgetID);
+    static bool setBandmapFocusNotes(const QString &widgetID, bool enabled);
+    static bool getBandmapFocusNotes(const QString &widgetID);
     static bool setBandmapShowEmergency(const QString& widgetID, bool show);
     static bool getBandmapShowEmergency(const QString& widgetID);
     static bool setBandmapShowIBP(const QString& widgetID, bool show);

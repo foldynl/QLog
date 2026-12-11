@@ -292,6 +292,7 @@ BandmapWidget::BandmapWidget(const QString &widgetID,
     rxMark(nullptr),
     txMark(nullptr),
     keepRXCenter(true),
+    focusNotesEnabled(false),
     showEmergencyMarkers(true),
     showIBPMarkers(true),
     pendingSpots(0),
@@ -321,6 +322,7 @@ BandmapWidget::BandmapWidget(const QString &widgetID,
     const QString &submode = LogParam::getNewContactSubMode();
 
     keepRXCenter = LogParam::getBandmapCenterRX(objectName());
+    focusNotesEnabled = LogParam::getBandmapFocusNotes(objectName());
     showEmergencyMarkers = LogParam::getBandmapShowEmergency(objectName());
     showIBPMarkers = LogParam::getBandmapShowIBP(objectName());
 
@@ -566,7 +568,7 @@ void BandmapWidget::updateStations()
     QMap<double, DxSpot>::iterator upper = spots.upperBound(currentBand.end);
 
     const qreal DIMMED_SPOT_OPACITY = 0.35;
-    const bool focusNotes = ui->focusNotesAction->isChecked()
+    const bool focusNotes = focusNotesEnabled
                             && std::any_of(lower, upper, [](const DxSpot &spot)
     {
         return !spot.localNote.isEmpty();
@@ -608,7 +610,7 @@ void BandmapWidget::updateStations()
 
     BandmapLabelLayout::arrange(labels, anchorIndex);
     auto item = spotItems.cbegin();
-    for ( const BandmapLabelLayout::Label &label : labels )
+    for ( const BandmapLabelLayout::Label &label : static_cast<const QVector<BandmapLabelLayout::Label>>(labels) )
     {
         BandmapSpotItem *text = item.value();
         text->setPos(40, label.y - text->boundingRect().height() / 2);
@@ -1612,6 +1614,16 @@ void BandmapWidget::showContextMenu(const QPoint &point)
     BandmapSpotItem *spotItem = nullptr;
     for ( QGraphicsItem *parent = item; parent && !spotItem; parent = parent->parentItem() )
         spotItem = dynamic_cast<BandmapSpotItem *>(parent);
+    if ( item && !spotItem )
+        return;
+
+    QMenu contextMenu(this);
+    QAction *focusNotesAction = new QAction(tr("Focus on Notes"), &contextMenu);
+    focusNotesAction->setCheckable(true);
+    focusNotesAction->setChecked(focusNotesEnabled);
+    focusNotesAction->setToolTip(tr("Dim spots without notes. All spots remain visible."));
+    connect(focusNotesAction, &QAction::triggered, this, &BandmapWidget::focusNotesActionChecked);
+
     if ( spotItem )
     {
         const quint64 id = spotItem->id;
@@ -1619,7 +1631,6 @@ void BandmapWidget::showContextMenu(const QPoint &point)
         if ( spot == spots.end() )
             return;
 
-        QMenu contextMenu(this);
         QAction *editNote = contextMenu.addAction(spot.value().localNote.isEmpty()
                                                 ? tr("Add note") : tr("Edit note"));
         connect(editNote, &QAction::triggered, this, [this, id]() { editSpotNote(id); });
@@ -1629,16 +1640,11 @@ void BandmapWidget::showContextMenu(const QPoint &point)
             connect(removeNote, &QAction::triggered, this, [this, id]() { setSpotNote(id, QString()); });
         }
         contextMenu.addSeparator();
-        contextMenu.addAction(ui->focusNotesAction);
+        contextMenu.addAction(focusNotesAction);
         contextMenu.exec(ui->graphicsView->viewport()->mapToGlobal(point));
         return;
     }
-    if ( item )
-    {
-        return;
-    }
 
-    QMenu contextMenu(this);
     QMenu bandsMenu(tr("Show Band"), &contextMenu);
 
     for ( const Band &enabledBand : BandPlan::bandsList(false, true))
@@ -1718,7 +1724,7 @@ void BandmapWidget::showContextMenu(const QPoint &point)
 
     contextMenu.addMenu(&bandsMenu);
     contextMenu.addAction(centerRXAction);
-    contextMenu.addAction(ui->focusNotesAction);
+    contextMenu.addAction(focusNotesAction);
     contextMenu.addAction(emergencyAction);
     contextMenu.addAction(ibpAction);
     contextMenu.addSeparator();
@@ -2066,6 +2072,15 @@ void BandmapWidget::centerRXActionChecked(bool state)
 
     if ( keepRXCenter )
         scrollToFreq(rx_freq);
+}
+
+void BandmapWidget::focusNotesActionChecked(bool state)
+{
+    FCT_IDENTIFICATION;
+
+    focusNotesEnabled = state;
+    LogParam::setBandmapFocusNotes(objectName(), focusNotesEnabled);
+    updateStations();
 }
 
 void BandmapWidget::emergencyMarkersActionChecked(bool state)

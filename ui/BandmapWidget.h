@@ -173,6 +173,7 @@ private:
 
 private slots:
     void centerRXActionChecked(bool);
+    void focusNotesActionChecked(bool);
     void emergencyMarkersActionChecked(bool);
     void ibpMarkersActionChecked(bool);
     void editGuide();
@@ -209,6 +210,7 @@ private:
     QGraphicsPathItem* rxMark;
     QGraphicsPathItem* txMark;
     bool keepRXCenter;
+    bool focusNotesEnabled;
     bool showEmergencyMarkers;
     bool showIBPMarkers;
     LogLocale locale;
