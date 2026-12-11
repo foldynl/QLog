@@ -188,10 +188,14 @@ void QSOValidationInspector::setIssue(const QSqlRecord &record, const QSOValidat
     ui->callsignLabel->setText(record.value("callsign").toString());
     ui->qsoLabel->setText(qsoSummary(record));
     QString title = tr("Finding");
+    QStringList snapshotFields;
 
     for ( const auto &rule : QSOValidationEngine::rules() )
         if ( rule.id == issue.ruleId )
+        {
             title = rule.name;
+            snapshotFields = rule.snapshotColumns;
+        }
 
     ui->titleLabel->setText(title);
     ui->explanationLabel->setText(issue.messages.join("\n"));
@@ -260,6 +264,14 @@ void QSOValidationInspector::setIssue(const QSqlRecord &record, const QSOValidat
                     if ( !reviewFields.contains(related) )
                         reviewFields.append(related);
         }
+        // Rule context values are shown for review but stay unchanged unless the finding marks them.
+        QSet<QString> contextFields;
+        for ( const QString &field : static_cast<const QStringList &>(snapshotFields) )
+            if ( !reviewFields.contains(field) )
+            {
+                reviewFields.append(field);
+                contextFields.insert(field);
+            }
         int row = 1;
         for ( const QString &field : reviewFields )
         {
@@ -274,7 +286,7 @@ void QSOValidationInspector::setIssue(const QSqlRecord &record, const QSOValidat
             ui->fieldsLayout->addWidget(caption, row, 0, Qt::AlignTop);
             ui->fieldsLayout->addWidget(original, row, 1, Qt::AlignTop);
 
-            if ( types.contains(field) )
+            if ( types.contains(field) && !contextFields.contains(field) )
             {
                 QWidget *editor = createEditor(field, metadata, values.value(field, record.value(field)), bandChoices, modeChoices);
                 caption->setBuddy(editor);
@@ -725,6 +737,14 @@ QWidget *QSOValidationInspector::createEditor(const QString &field, const QSOVal
 
         if ( field == schema.fieldName(LogbookModel::COLUMN_CALL) )
             editor->setValidator(new QRegularExpressionValidator(Callsign::callsignRegEx(), editor));
+
+        if ( metadata.column == LogbookModel::COLUMN_COUNTY )
+        {
+            // County codes are enumerated per DXCC entity; offer only the QSO's entity, as the QSO editors do.
+            const int dxcc = current.value("dxcc").toInt();
+            if ( dxcc != 0 )
+                editor->setCompleter(Data::createCountyCompleter(dxcc, editor));
+        }
 
         connect(editor, &QLineEdit::textChanged, this, [this, field](const QString &text)
         {

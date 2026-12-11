@@ -76,14 +76,17 @@ bool QSOValidationContext::loadRuleData(const QList<QSharedPointer<QSOValidation
 
     bool needBands = false;
     bool needModes = false;
+    bool needSubdivisions = false;
     QSet<int> domains;
     for ( const QSharedPointer<QSOValidationRule> &rule : rules )
     {
         needBands |= rule->info.requiresBands;
         needModes |= rule->info.requiresModes;
+        needSubdivisions |= rule->info.requiresSecondarySubdivisions;
         domains.unite(rule->info.enumDomains);
     }
-    return (!needBands || loadBands()) && (!needModes || loadModes()) && loadEnums(domains);
+    return (!needBands || loadBands()) && (!needModes || loadModes())
+           && (!needSubdivisions || loadSecondarySubdivisions()) && loadEnums(domains);
 }
 
 bool QSOValidationContext::loadEnums(const QSet<int> &domains)
@@ -194,6 +197,38 @@ bool QSOValidationContext::loadModes()
         modes.clear();
         submodeParents.clear();
         result.error = QObject::tr("Cannot read the modes and submodes.");
+        return false;
+    }
+    return true;
+}
+
+bool QSOValidationContext::loadSecondarySubdivisions()
+{
+    FCT_IDENTIFICATION;
+
+    QSqlQuery query(database);
+    query.setForwardOnly(true);
+    if ( !query.exec("SELECT dxcc, code, primary_code FROM adif_enum_secondary_subdivision") )
+    {
+        qCWarning(runtime) << query.lastError();
+        result.error = QObject::tr("Cannot read the secondary subdivisions.");
+        return false;
+    }
+    while ( query.next() )
+    {
+        if ( cancelled && cancelled->loadRelaxed() )
+            return false;
+        // Japanese catalog entries prefix the prefecture with '#', unlike the STATE values.
+        QString primary = query.value(2).toString().trimmed().toUpper();
+        if ( primary.startsWith('#') )
+            primary.remove(0, 1);
+        secondarySubdivisions[query.value(0).toInt()].insert(query.value(1).toString().trimmed().toUpper(), primary);
+    }
+    if ( query.lastError().isValid() )
+    {
+        qCWarning(runtime) << query.lastError();
+        secondarySubdivisions.clear();
+        result.error = QObject::tr("Cannot finish reading the secondary subdivisions.");
         return false;
     }
     return true;
