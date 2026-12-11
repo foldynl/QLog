@@ -7,6 +7,7 @@
 #include "rules/QSOInvalidCharactersRule.h"
 #include "rules/QSOModeSubmodeRule.h"
 #include "rules/QSOSatelliteRule.h"
+#include "rules/QSOSecondarySubdivisionRule.h"
 #include "rules/QSOStationCallsignRule.h"
 #include "core/debug.h"
 
@@ -26,6 +27,7 @@ const QList<QSOValidationRegistry::Entry> &QSOValidationRegistry::entries()
         entry<QSOModeSubmodeRule>(),
         entry<QSOSatelliteRule>(),
         entry<QSOStationCallsignRule>(),
+        entry<QSOSecondarySubdivisionRule>(),
         entry<QSOInvalidCharactersRule>(),
         {
             [](const QSqlRecord &schema) { return QSOEnumValuesRule::metadata(schema); },

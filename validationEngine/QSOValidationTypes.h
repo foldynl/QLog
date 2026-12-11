@@ -52,6 +52,7 @@ struct QSOValidationRuleInfo
     bool enabledByDefault = true;
     bool requiresBands = false;
     bool requiresModes = false;
+    bool requiresSecondarySubdivisions = false;
     bool checkInDetail = true;
     QSet<int> enumDomains;
     QStringList columns;
