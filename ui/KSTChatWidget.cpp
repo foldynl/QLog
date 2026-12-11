@@ -47,12 +47,11 @@ KSTChatWidget::KSTChatWidget(int chatRoomIndex,
     proxyModel->setSourceModel(userListModel);
     proxyModel->setSortRole(Qt::UserRole);
     ui->usersTableView->setModel(proxyModel);
-    ui->usersTableView->setItemDelegate(new HoverRowDelegate<>(ui->usersTableView));
     ui->usersTableView->setSortingEnabled(true);
     ui->usersTableView->sortByColumn(0, Qt::AscendingOrder);
-    ui->usersTableView->setItemDelegateForColumn(2, new HoverRowDelegate<DistanceFormatDelegate>(ui->usersTableView, 1, 0.1));
-    ui->usersTableView->setItemDelegateForColumn(3, new HoverRowDelegate<UnitFormatDelegate>(ui->usersTableView, QString("°"), 0, 0.1));
-    ui->usersTableView->setItemDelegateForColumn(4, new HoverRowDelegate<HTMLDelegate>(ui->usersTableView));
+    ui->usersTableView->setItemDelegateForColumn(2, new DistanceFormatDelegate(1, 0.1, ui->usersTableView));
+    ui->usersTableView->setItemDelegateForColumn(3, new UnitFormatDelegate(QString("°"), 0, 0.1, ui->usersTableView));
+    ui->usersTableView->setItemDelegateForColumn(4, new HTMLDelegate(ui->usersTableView));
     ui->usersTableView->horizontalHeader()->setSectionsMovable(true);
     ui->usersTableView->addAction(ui->actionPrefillQSO);
     ui->usersTableView->addAction(ui->actionBeam);

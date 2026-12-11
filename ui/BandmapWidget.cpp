@@ -137,10 +137,8 @@ protected:
     bool sceneEvent(QEvent *event) override;
 
 private:
-    static constexpr qreal HOVER_LINE_WIDTH = 3.0;
-    static constexpr qreal TUNED_LINE_WIDTH = 4.0;
+    static constexpr qreal TUNED_LINE_WIDTH = 2.0;
     void updateAppearance();
-    const QFont normalFont;
     const QPen normalPen;
     qreal normalOpacity;
     BandmapNoteItem *noteButton;
@@ -153,7 +151,6 @@ const QColor BandmapSpotItem::RX_COLOR(30, 180, 30);
 BandmapSpotItem::BandmapSpotItem(const DxSpot &spot, const QString &text, QGraphicsLineItem *connection) :
     QGraphicsTextItem(connection),
     id(spot.localId),
-    normalFont(font()),
     normalPen(connection->pen()),
     normalOpacity(connection->opacity()),
     noteButton(nullptr)
@@ -162,7 +159,7 @@ BandmapSpotItem::BandmapSpotItem(const DxSpot &spot, const QString &text, QGraph
 
     document()->setDocumentMargin(0);
     const qreal MIN_NOTE_BUTTON_SIZE = 16.0;
-    const qreal buttonSize = qMax(MIN_NOTE_BUTTON_SIZE, QFontMetricsF(normalFont).height());
+    const qreal buttonSize = qMax(MIN_NOTE_BUTTON_SIZE, QFontMetricsF(font()).height());
     noteButton = new BandmapNoteItem(buttonSize, !spot.localNote.isEmpty(), id, this);
     setCursor(Qt::PointingHandCursor);
     setAcceptedMouseButtons(Qt::NoButton);
@@ -180,19 +177,14 @@ void BandmapSpotItem::updateSpot(const DxSpot &spot, const QString &text, qreal 
 
     if ( textWidth() < 0 || toPlainText() != text )
     {
-        // Measure unconstrained normal text even if this item is currently highlighted.
-        setFont(normalFont);
         setTextWidth(-1);
         setPlainText(text);
-        QFont boldFont = normalFont;
-        boldFont.setBold(true);
-        const qreal textWidth = qMax(boundingRect().width(),
-                                     qreal(qCeil(QFontMetricsF(boldFont).size(Qt::TextSingleLine, text).width())));
         const qreal NOTE_BUTTON_GAP = 4.0;
+        const qreal noteX = boundingRect().width() + NOTE_BUTTON_GAP;
 
-        // Reserve bold width and keep the button inside the hover area.
-        setTextWidth(textWidth + NOTE_BUTTON_GAP + noteButton->rect().height());
-        noteButton->setPos(textWidth + NOTE_BUTTON_GAP, (boundingRect().height() - noteButton->rect().height()) / 2.0);
+        // Keep the note button inside the hover area.
+        setTextWidth(noteX + noteButton->rect().width());
+        noteButton->setPos(noteX, (boundingRect().height() - noteButton->rect().height()) / 2.0);
         appearanceChanged = true;
     }
 
@@ -214,7 +206,7 @@ void BandmapSpotItem::updateSpot(const DxSpot &spot, const QString &text, qreal 
     {
         QString comment = spot.comment.toHtmlEscaped();
         comment.replace('\n', "<br/>");
-        const QFontMetrics metrics(normalFont);
+        const QFontMetrics metrics(font());
         const int commentWidth = metrics.averageCharWidth() * 38;
         if ( metrics.horizontalAdvance(spot.comment) > commentWidth )
             tooltip += QString("<table width='%1' cellspacing='0' cellpadding='0'><tr><td>%2</td></tr></table>")
@@ -268,12 +260,6 @@ void BandmapSpotItem::updateAppearance()
 {
     FCT_IDENTIFICATION;
 
-    const bool highlighted = hovered || tuned;
-    QFont textFont = normalFont;
-    if ( highlighted )
-        textFont.setBold(true);
-    setFont(textFont);
-
     QGraphicsLineItem *connection = static_cast<QGraphicsLineItem *>(parentItem());
     QPen pen = normalPen;
     if ( tuned )
@@ -281,10 +267,8 @@ void BandmapSpotItem::updateAppearance()
         pen.setWidthF(TUNED_LINE_WIDTH);
         pen.setColor(RX_COLOR);
     }
-    else if ( hovered )
-        pen.setWidthF(HOVER_LINE_WIDTH);
     connection->setPen(pen);
-    connection->setOpacity(highlighted ? 1.0 : normalOpacity);
+    connection->setOpacity((hovered || tuned) ? 1.0 : normalOpacity);
     noteButton->setVisible(noteButton->hasNote || hovered);
 }
 

@@ -9,7 +9,7 @@
 #include <QPersistentModelIndex>
 #include <QScrollBar>
 #include <QPainter>
-#include <QStyle>
+#include <QStyledItemDelegate>
 
 #ifdef Q_OS_WIN
 #include <Ws2tcpip.h>
@@ -35,7 +35,6 @@
 #include "data/WWVSpot.h"
 #include "data/ToAllSpot.h"
 #include "ui/ColumnSettingDialog.h"
-#include "ui/component/StyleItemDelegate.h"
 #include "core/CredentialStore.h"
 #include "ui/InputPasswordDialog.h"
 #include "ui/SpotCommentDialog.h"
@@ -52,10 +51,10 @@
 
 MODULE_IDENTIFICATION("qlog.ui.dxwidget");
 
-class DxSpotDelegate : public HoverRowDelegate<>
+class DxSpotDelegate : public QStyledItemDelegate
 {
 public:
-    explicit DxSpotDelegate(QTableView *table) : HoverRowDelegate<>(table) {}
+    using QStyledItemDelegate::QStyledItemDelegate;
 
     void shiftStripePattern(int rows)
     {
@@ -73,7 +72,7 @@ public:
     {
         if ( !invertStripes )
         {
-            HoverRowDelegate<>::paint(painter, option, index);
+            QStyledItemDelegate::paint(painter, option, index);
             return;
         }
 
@@ -84,7 +83,7 @@ public:
             adjusted.features.testFlag(QStyleOptionViewItem::Alternate) ? QPalette::AlternateBase : QPalette::Base));
         QStyle *style = adjusted.widget ? adjusted.widget->style() : QApplication::style();
         style->drawPrimitive(QStyle::PE_PanelItemViewRow, &adjusted, painter, adjusted.widget);
-        HoverRowDelegate<>::paint(painter, adjusted, index);
+        QStyledItemDelegate::paint(painter, adjusted, index);
     }
 
 private:
