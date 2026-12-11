@@ -229,7 +229,7 @@ signals:
     void filterCallsign(QString call);
     void userFrequencyChanged(VFOID, double, double, double);
     void userModeChanged(VFOID, const QString &, const QString &mode,
-                         const QString &subMode, qint32 width);
+                         const QString &subMode);
     void currentModeChanged(QString mode);
     void markQSO(DxSpot spot);
 
@@ -259,7 +259,7 @@ public slots:
     void changeSplit(VFOID, bool);
     void changeModeWithoutRigUpdate(const QString &mode, const QString &subMode);
     void changeModefromRig(VFOID, const QString &rawMode, const QString &mode,
-                    const QString &subMode, qint32 width);
+                           const QString &subMode, qint32 width);
     void changePower(VFOID, double power);
     void rigConnected();
     void rigDisconnected();
@@ -343,6 +343,7 @@ private:
     void writeWidgetSetting();
     void restoreBandSetting();
     void __modeChanged();
+    void updateTuningFallbackMode();
     void updateTXBand(double freq, bool reportChange = true);
     void updateTXBand(const Band &band, bool reportChange = true);
     void updateRXBand(double freq);
@@ -428,7 +429,6 @@ private:
     double QSOFreq;
     double QSOTxFreq;
     double prevQSOTxFreq;
-    qint32 bandwidthFilter;
     bool rigOnline;
     CallbookResponseData lastCallbookQueryData;
     SOTAEntity lastSOTA;

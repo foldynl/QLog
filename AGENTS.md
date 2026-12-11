@@ -41,7 +41,7 @@ For structural codebase exploration, use the installed `codebase-memory` skill.
 - When developing on Linux, keep production code, tests, and build scripts compatible with Windows and macOS even when those platforms cannot be tested locally. Review compiler/linker differences, dependency paths, file handling, and platform APIs; passing Linux checks alone does not establish portability.
 - A request to review, diagnose, explain, or design is read-only unless the user also requests implementation.
 - Approval of a design or deferred plan does not authorize implementation in a later task without an explicit request to continue.
-- For a non-trivial implementation, state a concise plan before editing, then implement it without unnecessary ceremony.
+- For a non-trivial implementation, state a concise plan before editing, then implement it without unnecessary ceremony. For behavior changes, name the intended outcome, the main regression risk, and the focused check that will address it.
 - When implementation is explicitly requested and the scope is clear, make the change; do not stop at another proposal or ask questions that do not affect the result.
 - Implement exactly the requested or approved items. Do not silently broaden a numbered selection, a narrow fix, or a review into adjacent cleanup.
 - Treat user corrections and rejected approaches as design constraints. Do not reintroduce a rejected solution without new evidence and a clear reason.
@@ -91,7 +91,8 @@ For structural codebase exploration, use the installed `codebase-memory` skill.
 - Prefer a direct fix at the source of incorrect state or behavior over a compensating mechanism elsewhere.
 - Trace the complete data, signal, ownership, and lifecycle path before changing one layer. A local fix is incomplete if another layer still overrides, discards, duplicates, or tears down the state.
 - Treat ownership, shared access, and destruction order as one design decision. Before adding a registry, global pointer, or other lifecycle bridge, check whether existing framework ownership already provides the required lifetime, choose one authoritative owner, and encode the invariant in the API so construction order cannot silently change behavior.
-- Evaluate the real operator workflow and durable output, not only an intermediate preview, isolated widget, or happy path.
+- Before choosing a design for a non-trivial behavior change, establish the expected before-and-after results for the requested operator scenario and for affected workflows with a material regression risk. Trace the normal entry points through to the operator-visible result or durable output.
+- For changes across components or threads, establish which component owns each relevant value, which input takes precedence when data is missing or rejected, and when the new value becomes visible to each consumer. Check synchronous and queued paths when event order can change a decision.
 - Helpers must have a clear purpose: eliminate meaningful duplication, isolate a coherent rule, or materially improve readability.
 - Do not introduce helpers that add redundant traversals, allocations, conversions, queries, copies, or hidden state.
 - Keep helpers private unless an existing external consumer requires a wider API.
@@ -99,7 +100,7 @@ For structural codebase exploration, use the installed `codebase-memory` skill.
 - Every new enum value, flag, signal, API, or state field must have a concrete consumer in the requested behavior. Do not add unused scaffolding for possible future work.
 - Performance is a first-class requirement. Consider CPU cost, memory use, allocations, database access, signal volume, startup cost, and UI responsiveness for every non-trivial change.
 - Avoid work that can perceptibly block the GUI thread. Reuse an existing worker or asynchronous lifecycle when one exists; do not add threading machinery for work that is demonstrably cheap.
-- For uncertain SQL, API, performance, or architecture decisions, use a short isolated probe or benchmark before editing production code.
+- For uncertain SQL, API, Qt behavior, event ordering, performance, or architecture decisions, use a short isolated probe or benchmark before editing production code. Exercise the mechanism that carries the risk, such as actual Qt signal delivery when ordering is in question.
 - Before handoff, perform a simplification pass. Challenge every added line and mechanism, remove anything not required, and re-check that the minimal patch still covers the root cause.
 
 ## C++ and Qt Style
@@ -266,6 +267,7 @@ connect(source, &Source::signalName, target, &Target::slotName);
 
 - The operator normally performs compilation and full-suite verification.
 - For a behavior change, run only the focused checks justified by its risk unless the user asks for broader verification.
+- Before presenting a non-trivial patch for review, make a separate pass over the finished diff against the original behavior. Recheck the requested and at-risk scenarios identified before editing through their normal entry points. Fix confirmed regressions and repeat the affected checks before reporting the patch ready.
 - State exactly what each check proves. A successful build does not prove runtime behavior, an offscreen Linux test does not prove macOS or Windows behavior, and a simulator does not prove physical hardware behavior.
 - Report unverified platform, hardware, interactive GUI, signing, packaging, or external-service behavior explicitly rather than implying full validation.
 

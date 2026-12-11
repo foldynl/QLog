@@ -86,8 +86,9 @@ public slots:
     void update();
     void setCurrentBand(const QString &bandName);
     void updateTunedFrequency(VFOID, double, double, double);
+    void updateRigFrequency(VFOID, double, double, double);
     void updateMode(VFOID, const QString &, const QString &mode,
-                    const QString &subMode, qint32 width);
+                    const QString &subMode);
     void addSpot(DxSpot spot);
     void spotAgingChanged(int);
     void clearSpots();
@@ -156,7 +157,8 @@ private:
     double ScenePos2Freq(const QPointF &point) const;
     DxSpot nearestSpot(const double) const;
     void updateNearestSpot(bool force = false);
-    void updateTunedSpot(const DxSpot &spot);
+    void updateTunedSpot();
+    void applyTunedFrequencies(double ritFreq, double xitFreq);
     static QMap<double, DxSpot>::iterator findSpotById(quint64 id);
     bool setSpotNote(quint64 id, const QString &note, SpotNoteTarget target = SpotNoteTarget::LOCAL_ONLY);
     void setBand(const Band &newBand, bool savePrevBandZoom = true);
@@ -193,7 +195,13 @@ private:
     static QMap<double, DxSpot> spots;
     static QList<BandmapWidget *> nonVfoWidgets;
     static BandmapWidget* vfoWidget;
-    static double lastSeenVFOFreq;
+    struct TunedFrequencies
+    {
+        double vfo;
+        double rx;
+        double tx;
+    };
+    static TunedFrequencies lastTunedFrequencies;
     QTimer *update_timer;
     QPropertyAnimation *scrollAnimation;
     QMap<double, BandmapSpotItem *> spotItems;

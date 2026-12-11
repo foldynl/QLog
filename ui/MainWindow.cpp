@@ -380,7 +380,7 @@ MainWindow::MainWindow(RuntimeContext &runtimeContext, QWidget *parent) :
     connect(Rig::instance(), &Rig::rigCWKeyOpenRequest, this, &MainWindow::cwKeyerConnectProfile);
     connect(Rig::instance(), &Rig::rigCWKeyCloseRequest, this, &MainWindow::cwKeyerDisconnectProfile);
     connect(Rig::instance(), &Rig::frequencyChanged, ui->onlineMapWidget, &OnlineMapWidget::setIBPBand);
-    connect(Rig::instance(), &Rig::frequencyChanged, ui->bandmapWidget , &BandmapWidget::updateTunedFrequency);
+    connect(Rig::instance(), &Rig::frequencyChanged, ui->bandmapWidget, &BandmapWidget::updateRigFrequency);
     connect(Rig::instance(), &Rig::frequencyChanged, ui->newContactWidget, &NewContactWidget::changeFrequency);
     connect(Rig::instance(), &Rig::frequencyChanged, ui->rigWidget, &RigWidget::updateFrequency);
     connect(Rig::instance(), &Rig::frequencyChanged, ui->dxWidget , &DxWidget::setTunedFrequency);
@@ -965,7 +965,7 @@ void MainWindow::openNonVfoBandmap(const QString &widgetID, const QString &bandN
 
     // connect selected signals as a common Bandmap widget
     connect(this, &MainWindow::themeChanged, bandmap, &BandmapWidget::update);
-    connect(Rig::instance(), &Rig::frequencyChanged, bandmap, &BandmapWidget::updateTunedFrequency);
+    connect(Rig::instance(), &Rig::frequencyChanged, bandmap, &BandmapWidget::updateRigFrequency);
     connect(Rig::instance(), &Rig::modeChanged, bandmap, &BandmapWidget::updateMode);
     connect(ui->wsjtxWidget, &WsjtxWidget::frequencyChanged, bandmap, &BandmapWidget::updateTunedFrequency);
     connect(ui->newContactWidget, &NewContactWidget::userFrequencyChanged, bandmap, &BandmapWidget::updateTunedFrequency);

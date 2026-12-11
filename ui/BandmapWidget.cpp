@@ -292,7 +292,7 @@ void BandmapSpotItem::updateAppearance()
 
 QMap<double, DxSpot> BandmapWidget::spots;
 QList<BandmapWidget *> BandmapWidget::nonVfoWidgets;
-double BandmapWidget::lastSeenVFOFreq = 0.0;
+BandmapWidget::TunedFrequencies BandmapWidget::lastTunedFrequencies{};
 BandmapWidget *BandmapWidget::vfoWidget = nullptr;
 
 BandmapWidget::BandmapWidget(const QString &widgetID,
@@ -323,10 +323,16 @@ BandmapWidget::BandmapWidget(const QString &widgetID,
     scrollAnimation->setDuration(300);
     setObjectName((isNonVfo) ? widgetID : MAIN_WIDGET_OBJECT_NAME);
 
-    double newContactFreq = (lastSeenVFOFreq == 0.0 ) ? LogParam::getNewContactFreq()
-                                                      : lastSeenVFOFreq;
-    double ritFreq = newContactFreq + RigProfilesManager::instance()->getCurProfile1().ritOffset;
-    double xitFreq = newContactFreq + RigProfilesManager::instance()->getCurProfile1().xitOffset;
+    if ( lastTunedFrequencies.vfo == 0.0 )
+        lastTunedFrequencies = {LogParam::getNewContactFreq(), 0.0, 0.0};
+
+    TunedFrequencies initialFrequencies = lastTunedFrequencies;
+    if ( initialFrequencies.rx == 0.0 )
+    {
+        const RigProfile &profile = RigProfilesManager::instance()->getCurProfile1();
+        initialFrequencies.rx = initialFrequencies.vfo + profile.ritOffset;
+        initialFrequencies.tx = initialFrequencies.vfo + profile.xitOffset;
+    }
     const QString &mode = LogParam::getNewContactMode();
     const QString &submode = LogParam::getNewContactSubMode();
 
@@ -345,9 +351,12 @@ BandmapWidget::BandmapWidget(const QString &widgetID,
         vfoWidget = this;
         ui->clearSpotOlderSpin->setValue(LogParam::getBandmapAging(objectName()));
         statusProvider = createBandmapRuntimeProvider(this);
+        connect(Rig::instance(), &Rig::rigDisconnected, this, []() {
+            lastTunedFrequencies = {lastTunedFrequencies.vfo, 0.0, 0.0};
+        });
     }
 
-    setBand((widgetBand == Band()) ? BandPlan::freq2Band(ritFreq)
+    setBand((widgetBand == Band()) ? BandPlan::freq2Band(initialFrequencies.rx)
                                    : widgetBand,
             false);
 
@@ -369,8 +378,9 @@ BandmapWidget::BandmapWidget(const QString &widgetID,
     connect(update_timer, &QTimer::timeout, this, &BandmapWidget::updateStationTimer);
     update_timer->start(BANDMAP_MAX_REFRESH_TIME);
 
-    updateMode(VFO1, QString(), mode, submode, 0);
-    updateTunedFrequency(VFO1, newContactFreq, ritFreq, xitFreq);
+    connect(Rig::instance(), &Rig::tuningToleranceChanged, this, &BandmapWidget::updateTunedSpot);
+    updateMode(VFO1, QString(), mode, submode);
+    applyTunedFrequencies(initialFrequencies.rx, initialFrequencies.tx);
 
     ui->zoomSlider->setSliderPosition(zoom);
 }
@@ -1093,15 +1103,13 @@ void BandmapWidget::updateNearestSpot(bool force)
 {
     FCT_IDENTIFICATION;
 
-    DxSpot currNearestSpot;
-    if ( !isNonVfo || isActive )
-        currNearestSpot = nearestSpot(rx_freq);
-    updateTunedSpot(currNearestSpot);
+    updateTunedSpot();
 
     // Only the main bandmap supplies the nearest-spot suggestion.
     if ( isNonVfo )
         return;
 
+    const DxSpot currNearestSpot = nearestSpot(rx_freq);
     // Notes and comments can change without changing the nearest callsign.
     if ( force || currNearestSpot.callsign != lastNearestSpot.callsign
          || currNearestSpot.localId != lastNearestSpot.localId
@@ -1115,17 +1123,34 @@ void BandmapWidget::updateNearestSpot(bool force)
     }
 }
 
-void BandmapWidget::updateTunedSpot(const DxSpot &spot)
+void BandmapWidget::updateTunedSpot()
 {
     FCT_IDENTIFICATION;
 
     BandmapSpotItem *newTunedSpot = nullptr;
-    if ( isActive && currentBand.contains(rx_freq) && !spot.callsign.isEmpty() )
+    if ( isActive && currentBand.contains(rx_freq) )
     {
-        newTunedSpot = spotItems.value(spot.freq, nullptr);
-        // A pending redraw may still display the previous callsign at this frequency.
-        if ( newTunedSpot && newTunedSpot->toPlainText().section(QLatin1Char(' '), 0, 0) != spot.callsign )
-            newTunedSpot = nullptr;
+        const qint64 rxHz = MHz2Hz(rx_freq);
+        // Include keys that round into the range when converted from MHz to whole Hz.
+        qint64 nearestOffsetHz = Rig::instance()->getTuningToleranceHz() + 1;
+        const QMap<double, BandmapSpotItem *> &items = spotItems;
+        QMap<double, BandmapSpotItem *>::const_iterator item = items.lowerBound(Hz2MHz(rxHz - nearestOffsetHz));
+        for ( ; item != items.cend(); ++item )
+        {
+            const qint64 offsetHz = MHz2Hz(item.key()) - rxHz;
+            if ( offsetHz >= nearestOffsetHz )
+                break;
+            if ( -offsetHz >= nearestOffsetHz )
+                continue;
+
+            // A pending redraw may still display the previous spot at this frequency.
+            const QMap<double, DxSpot>::const_iterator spot = spots.constFind(item.key());
+            if ( spot != spots.cend() && spot->localId == item.value()->id && !spot->callsign.isEmpty() )
+            {
+                newTunedSpot = item.value();
+                nearestOffsetHz = qAbs(offsetHz);
+            }
+        }
     }
     if ( newTunedSpot == tunedSpot )
         return;
@@ -1726,7 +1751,29 @@ void BandmapWidget::updateTunedFrequency(VFOID vfoid, double vfoFreq, double rit
     if ( vfoid == VFO2 )
         return;
 
-    lastSeenVFOFreq = vfoFreq;
+    // Opening another map uses the profile offsets unless the latest tuning came from CAT.
+    if ( !isNonVfo )
+        lastTunedFrequencies = {vfoFreq, 0.0, 0.0};
+    applyTunedFrequencies(ritFreq, xitFreq);
+}
+
+void BandmapWidget::updateRigFrequency(VFOID vfoid, double vfoFreq, double ritFreq, double xitFreq)
+{
+    FCT_IDENTIFICATION;
+
+    qCDebug(function_parameters) << vfoid << vfoFreq << ritFreq << xitFreq;
+
+    if ( vfoid == VFO2 )
+        return;
+
+    if ( !isNonVfo )
+        lastTunedFrequencies = {vfoFreq, ritFreq, xitFreq};
+    applyTunedFrequencies(ritFreq, xitFreq);
+}
+
+void BandmapWidget::applyTunedFrequencies(double ritFreq, double xitFreq)
+{
+    FCT_IDENTIFICATION;
 
     isActive = currentBand.contains(ritFreq);
 
@@ -1866,11 +1913,11 @@ void BandmapWidget::drawMarkers(double frequency)
     scrollToFreq(frequency);
 }
 void BandmapWidget::updateMode(VFOID, const QString &, const QString &mode,
-                               const QString &subMode, qint32 width)
+                               const QString &subMode)
 {
     FCT_IDENTIFICATION;
 
-    qCDebug(function_parameters) << mode << subMode << width;
+    qCDebug(function_parameters) << mode << subMode;
 
     const QString &newMode = BandPlan::modeToModeGroup(mode);
 

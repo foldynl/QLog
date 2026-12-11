@@ -2,7 +2,9 @@
 #include "RigctldManager.h"
 #include "RigRuntimeProvider.h"
 #include "core/debug.h"
+#include "rig/macros.h"
 
+#include <QCoreApplication>
 #include <QSemaphore>
 #include <QSharedPointer>
 #include <QThread>
@@ -65,6 +67,7 @@ Rig::Rig(QObject *parent)
                                          nullptr);
 
     connect(heartBeatTimer, &QTimer::timeout, this, &Rig::sendHeartBeat);
+    setTuningMode(QString(), QString(), BANDWIDTH_UNKNOWN);
 }
 
 RuntimeProvider *Rig::getRuntimeProvider() const
@@ -98,6 +101,14 @@ qint32 Rig::getNormalBandwidth(const QString &mode, const QString &)
         return 12500;
 
     return 6000;
+}
+
+qint32 Rig::getTuningToleranceHz() const
+{
+    FCT_IDENTIFICATION;
+
+    Q_ASSERT( QThread::currentThread() == QCoreApplication::instance()->thread() );
+    return tuningToleranceHz;
 }
 
 const QList<QPair<int, QString>> Rig::getModelList(const DriverID &id) const
@@ -710,6 +721,31 @@ void Rig::setFrequencyAndModeImpl(double frequency, const QString &mode,
 
     if ( rigDriver )
         rigDriver->setFrequencyAndMode(frequency, mode, subMode, digiVariant);
+}
+
+void Rig::setTuningFallbackMode(const QString &mode, const QString &subMode)
+{
+    FCT_IDENTIFICATION;
+
+    Q_ASSERT( QThread::currentThread() == QCoreApplication::instance()->thread() );
+    setTuningMode(mode, subMode, reportedTuningBandwidthHz);
+}
+
+void Rig::setTuningMode(const QString &mode, const QString &subMode, qint32 bandwidth)
+{
+    FCT_IDENTIFICATION;
+    qCDebug(function_parameters) << mode << subMode << bandwidth;
+
+    Q_ASSERT( QThread::currentThread() == QCoreApplication::instance()->thread() );
+    reportedTuningBandwidthHz = bandwidth;
+    const qint32 effectiveBandwidth = (bandwidth > BANDWIDTH_UNKNOWN)
+                                      ? bandwidth : getNormalBandwidth(mode, subMode);
+    // The QSY Wipe threshold was determined experimentally. Offsets are compared in whole Hz.
+    const qint32 toleranceHz = static_cast<qint32>(effectiveBandwidth / 1.5);
+    if ( tuningToleranceHz == toleranceHz )
+        return;
+    tuningToleranceHz = toleranceHz;
+    emit tuningToleranceChanged();
 }
 
 void Rig::setPTT(bool active)

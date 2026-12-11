@@ -55,7 +55,6 @@ NewContactWidget::NewContactWidget(QWidget *parent) :
     QSOFreq(0.0),
     QSOTxFreq(0.0),
     prevQSOTxFreq(0.0),
-    bandwidthFilter(BANDWIDTH_UNKNOWN),
     rigOnline(false),
     isManualEnterMode(false),
     rigSplitEnabled(false),
@@ -436,6 +435,7 @@ void NewContactWidget::readGlobalSettings()
     /* Refresh mode combobox */
     /*************************/
     modeController->reloadModel();
+    updateTuningFallbackMode();
 
     /********************/
     /* Reload Callbooks */
@@ -1143,6 +1143,14 @@ void NewContactWidget::__modeChanged()
     emit currentModeChanged(ui->modeEdit->currentText());
 }
 
+void NewContactWidget::updateTuningFallbackMode()
+{
+    FCT_IDENTIFICATION;
+
+    if ( !isManualEnterMode )
+        rig->setTuningFallbackMode(ui->modeEdit->currentText(), ui->submodeEdit->currentText());
+}
+
 /* Mode is changed from GUI */
 void NewContactWidget::changeMode()
 {
@@ -1152,14 +1160,14 @@ void NewContactWidget::changeMode()
         return;
 
     __modeChanged();
+    updateTuningFallbackMode();
 
     // if manual mode is not enabled then change the mode
     if ( !isManualEnterMode )
     {
         rig->setMode(ui->modeEdit->currentText(), ui->submodeEdit->currentText());
         emit userModeChanged(VFO1, QString(),
-                             ui->modeEdit->currentText(), ui->submodeEdit->currentText(),
-                             bandwidthFilter);
+                             ui->modeEdit->currentText(), ui->submodeEdit->currentText());
     }
 }
 
@@ -1178,15 +1186,15 @@ void NewContactWidget::changeModefromRig(VFOID, const QString &, const QString &
         return;
     }
 
-    bandwidthFilter = width;
-
     changeModeWithoutRigUpdate(mode, subMode);
+    rig->setTuningMode(ui->modeEdit->currentText(), ui->submodeEdit->currentText(), width);
 }
 
 void NewContactWidget::subModeChanged()
 {
     FCT_IDENTIFICATION;
 
+    updateTuningFallbackMode();
     if ( isManualEnterMode )
     {
         qCDebug(runtime) << "Manual mode enabled - ignore event";
@@ -1195,8 +1203,7 @@ void NewContactWidget::subModeChanged()
 
     rig->setMode(ui->modeEdit->currentText(), ui->submodeEdit->currentText());
     emit userModeChanged(VFO1, QString(),
-                         ui->modeEdit->currentText(), ui->submodeEdit->currentText(),
-                         bandwidthFilter);
+                         ui->modeEdit->currentText(), ui->submodeEdit->currentText());
 }
 
 void NewContactWidget::updateTXBand(double freq, bool reportChange)
@@ -1823,35 +1830,25 @@ void NewContactWidget::QSYContactWiping(double newFreq)
 
     qCDebug(function_parameters) << newFreq;
 
-    qint32 QSYWipingWidth = bandwidthFilter;
-
     if ( isManualEnterMode )
     {
         qCDebug(runtime) << "Manual mode enabled - ignore event";
         return;
     }
 
-    if ( QSYWipingWidth <= BANDWIDTH_UNKNOWN )
-    {
-        QSYWipingWidth = Rig::getNormalBandwidth(ui->modeEdit->currentText(),
-                                                ui->submodeEdit->currentText());
-        qCDebug(runtime) << "Passband is not defined - derived value " << QSYWipingWidth;
-    }
-
+    const qint32 tuningToleranceHz = rig->getTuningToleranceHz();
     qCDebug(runtime) << "Rig online: " << rigOnline << " "
                      << "QSO Freq: " << QSOFreq << " "
                      << "QSO TX Freq: " << QSOTxFreq << " "
                      << "QSO prev TX Freq: " << prevQSOTxFreq << " "
                      << "QSO Time: " << isQSOTimeStarted() << " "
                      << "Mode/submode: " << ui->modeEdit->currentText() << ui->submodeEdit->currentText()
-                     << "RIG Filter width: " << bandwidthFilter
-                     << "QSYWipingWidth: " << QSYWipingWidth << QSTRING_FREQ(Hz2MHz(QSYWipingWidth))
+                     << "QSY Wipe threshold (Hz): " << tuningToleranceHz
                      << "Diff RX: " << qAbs(QSOFreq - newFreq)
                      << "Diff TX: " << qAbs(QSOTxFreq - newFreq)
                      << "Diff prevTX: " << qAbs(prevQSOTxFreq - newFreq)
                      << "Rig Profile QSO Wiping: " << RigProfilesManager::instance()->getCurProfile1().QSYWiping;
 
-    const double thresholdHz = QSYWipingWidth / 1.5; //1.5 is a magic constant - determined experimentally
     const qint64 newFrequencyHz = MHz2Hz(newFreq);
 
     // Wipe only if the new freq is far from ALL known frequencies (RX, TX, and previous TX).
@@ -1862,10 +1859,9 @@ void NewContactWidget::QSYContactWiping(double newFreq)
          && rigOnline            // only if Rig is connected
          && QSOFreq > 0.0        // it means that Form is "dirty" and contain freq when it got dirty
          && !isQSOTimeStarted()  // operator is not in QSO
-         && QSYWipingWidth != BANDWIDTH_UNKNOWN
-         && qAbs(MHz2Hz(QSOFreq) - newFrequencyHz) > thresholdHz
-         && ( QSOTxFreq <= 0.0 || qAbs(MHz2Hz(QSOTxFreq) - newFrequencyHz) > thresholdHz )
-         && ( prevQSOTxFreq <= 0.0 || qAbs(MHz2Hz(prevQSOTxFreq) - newFrequencyHz) > thresholdHz ) )
+         && qAbs(MHz2Hz(QSOFreq) - newFrequencyHz) > tuningToleranceHz
+         && ( QSOTxFreq <= 0.0 || qAbs(MHz2Hz(QSOTxFreq) - newFrequencyHz) > tuningToleranceHz )
+         && ( prevQSOTxFreq <= 0.0 || qAbs(MHz2Hz(prevQSOTxFreq) - newFrequencyHz) > tuningToleranceHz ) )
     {
         resetContact();
     }
@@ -3226,6 +3222,9 @@ void NewContactWidget::exitManualMode()
     ui->dateEdit->setFocusPolicy(Qt::ClickFocus);
     ui->qsoDurationEdit->setFocusPolicy(Qt::ClickFocus);
 
+    // Live entry again uses the selected mode if the rig cannot report its filter width.
+    updateTuningFallbackMode();
+
     //rig connected/disconnected
     if ( rig->isRigConnected() )
     {
@@ -3553,6 +3552,7 @@ void NewContactWidget::tuneDx(const DxSpot &spot)
             // therefore change the UI mode without a rig update and then set the
             // final mode
             changeModeWithoutRigUpdate(mode, subMode);
+            updateTuningFallbackMode();
             if (BandPlan::isFTxBandMode(spot.bandPlanMode)
                 || spot.bandPlanMode ==  BandPlan::BAND_MODE_DIGITAL )
             {
@@ -3565,7 +3565,7 @@ void NewContactWidget::tuneDx(const DxSpot &spot)
             {
                 rig->setFrequencyAndMode(MHz2Hz(vfoFreq), ui->modeEdit->currentText(), ui->submodeEdit->currentText());
             }
-            emit userModeChanged(VFO1, QString(), mode, subMode, bandwidthFilter);
+            emit userModeChanged(VFO1, QString(), mode, subMode);
         }
         else if ( ritFreq != previousFrequency )
             rig->setFrequency(MHz2Hz(vfoFreq));

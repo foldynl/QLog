@@ -90,6 +90,11 @@ public:
 
     RuntimeProvider *getRuntimeProvider() const;
 
+    // Tuning tolerance is read and updated in the GUI thread.
+    qint32 getTuningToleranceHz() const;
+    void setTuningFallbackMode(const QString &mode, const QString &subMode);
+    void setTuningMode(const QString &mode, const QString &subMode, qint32 bandwidth);
+
     bool isRigConnected();
     bool isMorseOverCatSupported();
     const QStringList getAvailableRawModes();
@@ -124,6 +129,7 @@ signals:
     void frequencyChanged(VFOID, double, double, double);
     void splitChanged(VFOID, bool);
     void modeChanged(VFOID, QString, QString, QString, qint32);
+    void tuningToleranceChanged();
     void powerChanged(VFOID, double);
     void keySpeedChanged(VFOID, unsigned int);
     void vfoChanged(VFOID, QString);
@@ -204,6 +210,10 @@ private:
     QTimer *heartBeatTimer;
     const quint16 HEARTBEATPERIOD = 1000; // in ms
     RigctldManager *rigctldManager = nullptr;
+
+    // Keep the last report until a mode report replaces it, including across reconnects.
+    qint32 reportedTuningBandwidthHz = 0;
+    qint32 tuningToleranceHz = 0;
 };
 
 Q_DECLARE_METATYPE(Rig::Status);
