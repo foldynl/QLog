@@ -628,7 +628,10 @@ void BandmapWidget::updateStations()
     // Keep the visible frequency range fixed even when the mouse anchor makes
     // labels grow above the scene origin or expired spots shrink its bounds.
     if ( preserveView )
-        sceneRect = sceneRect.united(visibleRect);
+    {
+        sceneRect.setTop(qMin(sceneRect.top(), visibleRect.top()));
+        sceneRect.setBottom(qMax(sceneRect.bottom(), visibleRect.bottom()));
+    }
     QScrollBar *horizontal = ui->graphicsView->horizontalScrollBar();
     const bool atLeftEdge = horizontal->value() == (isRightToLeft() ? horizontal->maximum() : horizontal->minimum());
     bandmapScene->setSceneRect(sceneRect);
