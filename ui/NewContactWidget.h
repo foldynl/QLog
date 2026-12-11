@@ -343,7 +343,6 @@ private:
     void writeWidgetSetting();
     void restoreBandSetting();
     void __modeChanged();
-    void updateTuningFallbackMode();
     void updateTXBand(double freq, bool reportChange = true);
     void updateTXBand(const Band &band, bool reportChange = true);
     void updateRXBand(double freq);
@@ -429,6 +428,7 @@ private:
     double QSOFreq;
     double QSOTxFreq;
     double prevQSOTxFreq;
+    qint32 reportedFilterBandwidthHz;
     bool rigOnline;
     CallbookResponseData lastCallbookQueryData;
     SOTAEntity lastSOTA;

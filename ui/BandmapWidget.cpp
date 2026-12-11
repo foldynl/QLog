@@ -364,7 +364,6 @@ BandmapWidget::BandmapWidget(const QString &widgetID,
     connect(update_timer, &QTimer::timeout, this, &BandmapWidget::updateStationTimer);
     update_timer->start(BANDMAP_MAX_REFRESH_TIME);
 
-    connect(Rig::instance(), &Rig::tuningToleranceChanged, this, &BandmapWidget::updateTunedSpot);
     updateMode(VFO1, QString(), mode, submode);
     applyTunedFrequencies(initialFrequencies.rx, initialFrequencies.tx);
 
@@ -1092,13 +1091,13 @@ void BandmapWidget::updateNearestSpot(bool force)
 {
     FCT_IDENTIFICATION;
 
-    updateTunedSpot();
+    const DxSpot currNearestSpot = (!isNonVfo || isActive) ? nearestSpot(rx_freq) : DxSpot();
+    updateTunedSpot(currNearestSpot);
 
     // Only the main bandmap supplies the nearest-spot suggestion.
     if ( isNonVfo )
         return;
 
-    const DxSpot currNearestSpot = nearestSpot(rx_freq);
     // Notes and comments can change without changing the nearest callsign.
     if ( force || currNearestSpot.callsign != lastNearestSpot.callsign
          || currNearestSpot.localId != lastNearestSpot.localId
@@ -1112,34 +1111,17 @@ void BandmapWidget::updateNearestSpot(bool force)
     }
 }
 
-void BandmapWidget::updateTunedSpot()
+void BandmapWidget::updateTunedSpot(const DxSpot &spot)
 {
     FCT_IDENTIFICATION;
 
     BandmapSpotItem *newTunedSpot = nullptr;
-    if ( isActive && currentBand.contains(rx_freq) )
+    if ( isActive && currentBand.contains(rx_freq) && !spot.callsign.isEmpty() )
     {
-        const qint64 rxHz = MHz2Hz(rx_freq);
-        // Include keys that round into the range when converted from MHz to whole Hz.
-        qint64 nearestOffsetHz = Rig::instance()->getTuningToleranceHz() + 1;
-        const QMap<double, BandmapSpotItem *> &items = spotItems;
-        QMap<double, BandmapSpotItem *>::const_iterator item = items.lowerBound(Hz2MHz(rxHz - nearestOffsetHz));
-        for ( ; item != items.cend(); ++item )
-        {
-            const qint64 offsetHz = MHz2Hz(item.key()) - rxHz;
-            if ( offsetHz >= nearestOffsetHz )
-                break;
-            if ( -offsetHz >= nearestOffsetHz )
-                continue;
-
-            // A pending redraw may still display the previous spot at this frequency.
-            const QMap<double, DxSpot>::const_iterator spot = spots.constFind(item.key());
-            if ( spot != spots.cend() && spot->localId == item.value()->id && !spot->callsign.isEmpty() )
-            {
-                newTunedSpot = item.value();
-                nearestOffsetHz = qAbs(offsetHz);
-            }
-        }
+        newTunedSpot = spotItems.value(spot.freq, nullptr);
+        // A pending redraw may still display the previous spot at this frequency.
+        if ( newTunedSpot && newTunedSpot->id != spot.localId )
+            newTunedSpot = nullptr;
     }
     if ( newTunedSpot == tunedSpot )
         return;

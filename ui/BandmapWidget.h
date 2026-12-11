@@ -157,7 +157,7 @@ private:
     double ScenePos2Freq(const QPointF &point) const;
     DxSpot nearestSpot(const double) const;
     void updateNearestSpot(bool force = false);
-    void updateTunedSpot();
+    void updateTunedSpot(const DxSpot &spot);
     void applyTunedFrequencies(double ritFreq, double xitFreq);
     static QMap<double, DxSpot>::iterator findSpotById(quint64 id);
     bool setSpotNote(quint64 id, const QString &note, SpotNoteTarget target = SpotNoteTarget::LOCAL_ONLY);

@@ -55,6 +55,7 @@ NewContactWidget::NewContactWidget(QWidget *parent) :
     QSOFreq(0.0),
     QSOTxFreq(0.0),
     prevQSOTxFreq(0.0),
+    reportedFilterBandwidthHz(BANDWIDTH_UNKNOWN),
     rigOnline(false),
     isManualEnterMode(false),
     rigSplitEnabled(false),
@@ -435,7 +436,6 @@ void NewContactWidget::readGlobalSettings()
     /* Refresh mode combobox */
     /*************************/
     modeController->reloadModel();
-    updateTuningFallbackMode();
 
     /********************/
     /* Reload Callbooks */
@@ -1143,14 +1143,6 @@ void NewContactWidget::__modeChanged()
     emit currentModeChanged(ui->modeEdit->currentText());
 }
 
-void NewContactWidget::updateTuningFallbackMode()
-{
-    FCT_IDENTIFICATION;
-
-    if ( !isManualEnterMode )
-        rig->setTuningFallbackMode(ui->modeEdit->currentText(), ui->submodeEdit->currentText());
-}
-
 /* Mode is changed from GUI */
 void NewContactWidget::changeMode()
 {
@@ -1160,7 +1152,6 @@ void NewContactWidget::changeMode()
         return;
 
     __modeChanged();
-    updateTuningFallbackMode();
 
     // if manual mode is not enabled then change the mode
     if ( !isManualEnterMode )
@@ -1187,14 +1178,13 @@ void NewContactWidget::changeModefromRig(VFOID, const QString &, const QString &
     }
 
     changeModeWithoutRigUpdate(mode, subMode);
-    rig->setTuningMode(ui->modeEdit->currentText(), ui->submodeEdit->currentText(), width);
+    reportedFilterBandwidthHz = width;
 }
 
 void NewContactWidget::subModeChanged()
 {
     FCT_IDENTIFICATION;
 
-    updateTuningFallbackMode();
     if ( isManualEnterMode )
     {
         qCDebug(runtime) << "Manual mode enabled - ignore event";
@@ -1836,7 +1826,11 @@ void NewContactWidget::QSYContactWiping(double newFreq)
         return;
     }
 
-    const qint32 tuningToleranceHz = rig->getTuningToleranceHz();
+    const qint32 effectiveBandwidthHz = (reportedFilterBandwidthHz > BANDWIDTH_UNKNOWN)
+                                        ? reportedFilterBandwidthHz
+                                        : Rig::getNormalBandwidth(ui->modeEdit->currentText(), ui->submodeEdit->currentText());
+    // The QSY Wipe threshold was determined experimentally. Offsets are compared in whole Hz.
+    const qint32 tuningToleranceHz = static_cast<qint32>(effectiveBandwidthHz / 1.5);
     qCDebug(runtime) << "Rig online: " << rigOnline << " "
                      << "QSO Freq: " << QSOFreq << " "
                      << "QSO TX Freq: " << QSOTxFreq << " "
@@ -3222,9 +3216,6 @@ void NewContactWidget::exitManualMode()
     ui->dateEdit->setFocusPolicy(Qt::ClickFocus);
     ui->qsoDurationEdit->setFocusPolicy(Qt::ClickFocus);
 
-    // Live entry again uses the selected mode if the rig cannot report its filter width.
-    updateTuningFallbackMode();
-
     //rig connected/disconnected
     if ( rig->isRigConnected() )
     {
@@ -3552,7 +3543,6 @@ void NewContactWidget::tuneDx(const DxSpot &spot)
             // therefore change the UI mode without a rig update and then set the
             // final mode
             changeModeWithoutRigUpdate(mode, subMode);
-            updateTuningFallbackMode();
             if (BandPlan::isFTxBandMode(spot.bandPlanMode)
                 || spot.bandPlanMode ==  BandPlan::BAND_MODE_DIGITAL )
             {
