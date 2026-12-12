@@ -353,7 +353,7 @@ void DownloadQSLDialog::downloadQSLs()
             const QString username = EQSLBase::getUsername();
             const QString qthProfile = ui->eqslQTHProfileEdit->text();
             const QDate startDate = ui->eqslDateEdit->date();
-            const QDate nextStartDate = qslSinceActive ? QDateTime::currentDateTimeUtc().date() : startDate;
+            const QDate nextStartDate = QDateTime::currentDateTimeUtc().date();
             prepareDownload(eqsl, "eQSL",
                             [username, qthProfile, qslSinceActive, nextStartDate, eqslEndDate]
             {
