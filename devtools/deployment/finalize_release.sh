@@ -14,12 +14,25 @@ ROOTDIR=.
 CHANGELOG="${ROOTDIR}/Changelog"
 QLOG_PRO="${ROOTDIR}/QLog.pro"
 
-if [ ! -f "${QLOG_PRO}" ]; then
-    echo "ERROR: QLog.pro not found. Run this script from the QLog root directory."
+if [[ ! -f "${QLOG_PRO}" || ! "${ROOTDIR}" -ef "$(git rev-parse --show-toplevel 2>/dev/null)" ]]; then
+    echo "ERROR: Run this script from the QLog root directory." >&2
     exit 1
 fi
 
 # --- Checks ---
+
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+if [[ "${BRANCH}" != testing_* ]]; then
+    echo "ERROR: Run this script on a testing_* branch." >&2
+    exit 1
+fi
+
+GIT_STATUS=$(git status --porcelain=v1 --untracked-files=normal)
+if [[ -n "${GIT_STATUS}" ]]; then
+    echo "ERROR: The working tree and index must be clean." >&2
+    echo "${GIT_STATUS}" >&2
+    exit 1
+fi
 
 DEB_CHANGELOG="${ROOTDIR}/debian/changelog"
 RPM_SPEC="${ROOTDIR}/packaging/rpm/qlog.spec"
@@ -45,7 +58,11 @@ RELEASE_DATE_DEB=$(date "+%a, %-d %b %Y %T %z")
 RELEASE_DATE_RPM=$(date "+%a %b %-d %Y")
 
 # Changelog entries: lines from 2nd line until first empty line
-ENTRIES=$(sed -n '2,/^$/{ /^$/d; p }' "${CHANGELOG}")
+ENTRIES=$(sed -n '1d; /^[[:space:]]*$/q; p' "${CHANGELOG}")
+if [[ -z "${ENTRIES}" ]]; then
+    echo "ERROR: Changelog has no entries for this release." >&2
+    exit 1
+fi
 
 echo "Preparing release ${QLOG_VERSION} (${RELEASE_DATE_ISO})"
 
@@ -138,7 +155,6 @@ echo "Changes committed."
 
 # --- Push, merge to master ---
 
-BRANCH=$(git rev-parse --abbrev-ref HEAD)
 echo ""
 echo "Pushing ${BRANCH}..."
 git push origin "${BRANCH}"
@@ -152,8 +168,6 @@ git merge "${BRANCH}"
 
 TAG="v${QLOG_VERSION}"
 
-echo ""
-echo "Wait for GitHub Actions to pass, then confirm."
 echo ""
 read -r -p "Tag and push ${TAG}? [y/N] " confirm
 if [[ ! "${confirm}" =~ ^[Yy]$ ]]; then
