@@ -1404,67 +1404,67 @@
         <translation>Aktuelles Band löschen</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.ui" line="261"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1603"/>
         <source>Focus on Notes</source>
         <translation type="unfinished">Spots mit Notizen hervorheben</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.ui" line="264"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1606"/>
         <source>Dim spots without notes. All spots remain visible.</source>
         <translation type="unfinished">Spots ohne Notizen gedimmt anzeigen. Alle Spots bleiben sichtbar.</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="209"/>
+        <location filename="../ui/BandmapWidget.cpp" line="201"/>
         <source>&lt;b&gt;%1&lt;/b&gt; de %2</source>
         <translation type="unfinished">&lt;b&gt;%1&lt;/b&gt; de %2</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="227"/>
+        <location filename="../ui/BandmapWidget.cpp" line="219"/>
         <source>My note (Band Map only)</source>
         <translation type="unfinished">Meine Notiz (nur Bandmap)</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="229"/>
+        <location filename="../ui/BandmapWidget.cpp" line="221"/>
         <source>My note (copy to My Notes)</source>
         <translation type="unfinished">Meine Notiz (in „Meine Notizen“ kopieren)</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="231"/>
+        <location filename="../ui/BandmapWidget.cpp" line="223"/>
         <source>My note (copy to Comment)</source>
         <translation type="unfinished">Meine Notiz (in „Kommentar“ kopieren)</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="238"/>
+        <location filename="../ui/BandmapWidget.cpp" line="230"/>
         <source>Add a note</source>
         <translation type="unfinished">Notiz hinzufügen</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1191"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1187"/>
         <source>Spot Note</source>
         <translation type="unfinished">Spot-Notiz</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1192"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1188"/>
         <source>The note was saved, but the default for new notes could not be saved.</source>
         <translation type="unfinished">Die Notiz wurde gespeichert, die Voreinstellung für neue Notizen konnte jedoch nicht gespeichert werden.</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1262"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1258"/>
         <source>Bandmap</source>
         <translation>Bandplan</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1612"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1617"/>
         <source>Add note</source>
         <translation type="unfinished">Notiz hinzufügen</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1612"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1617"/>
         <source>Edit note</source>
         <translation type="unfinished">Notiz bearbeiten</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1616"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1621"/>
         <source>Remove note</source>
         <translation type="unfinished">Notiz entfernen</translation>
     </message>
@@ -1509,12 +1509,12 @@
         <translation type="unfinished">Guide bearbeiten</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1802"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1824"/>
         <source>SOS</source>
         <translation>SOS</translation>
     </message>
     <message>
-        <location filename="../ui/BandmapWidget.cpp" line="1826"/>
+        <location filename="../ui/BandmapWidget.cpp" line="1848"/>
         <source>IBP</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2770,7 +2770,7 @@
 <context>
     <name>CallbookManager</name>
     <message>
-        <location filename="../core/CallbookManager.cpp" line="107"/>
+        <location filename="../core/CallbookManager.cpp" line="122"/>
         <source>&lt;p&gt;The secondary callbook will be used&lt;/p&gt;</source>
         <translation>&lt;p&gt;Das sekundäre Callbook wird verwendet&lt;/p&gt;</translation>
     </message>
@@ -2811,12 +2811,12 @@
 <context>
     <name>CheckBoxDelegate</name>
     <message>
-        <location filename="../ui/component/StyleItemDelegate.h" line="424"/>
+        <location filename="../ui/component/StyleItemDelegate.h" line="390"/>
         <source>Enabled</source>
         <translation>Aktiv</translation>
     </message>
     <message>
-        <location filename="../ui/component/StyleItemDelegate.h" line="425"/>
+        <location filename="../ui/component/StyleItemDelegate.h" line="391"/>
         <source>Disabled</source>
         <translation>Inaktiv</translation>
     </message>
@@ -5910,7 +5910,7 @@ Die Datenbankkopie und die bisherigen Sicherungen bleiben erhalten.</translation
 <context>
     <name>DateFormatDelegate</name>
     <message>
-        <location filename="../ui/component/StyleItemDelegate.h" line="95"/>
+        <location filename="../ui/component/StyleItemDelegate.h" line="61"/>
         <source>Blank</source>
         <translation>Leer</translation>
     </message>
@@ -6257,95 +6257,129 @@ Example:
         <translation>QSLs herunterladen</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.ui" line="15"/>
+        <location filename="../ui/DownloadQSLDialog.ui" line="18"/>
         <source>eQSL</source>
         <translation>eQSL</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.ui" line="24"/>
+        <location filename="../ui/DownloadQSLDialog.ui" line="29"/>
         <source>eQSL QTH Profile</source>
         <translation>eQSL QTH Profil</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.ui" line="42"/>
-        <location filename="../ui/DownloadQSLDialog.ui" line="88"/>
+        <location filename="../ui/DownloadQSLDialog.ui" line="48"/>
+        <location filename="../ui/DownloadQSLDialog.ui" line="188"/>
         <source>QSLs Since</source>
         <translation>QSLs seit</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.ui" line="47"/>
-        <location filename="../ui/DownloadQSLDialog.ui" line="93"/>
+        <location filename="../ui/DownloadQSLDialog.ui" line="61"/>
+        <location filename="../ui/DownloadQSLDialog.ui" line="201"/>
         <source>QSOs Since</source>
         <translation>QSO seit</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.ui" line="68"/>
+        <location filename="../ui/DownloadQSLDialog.ui" line="71"/>
+        <location filename="../ui/DownloadQSLDialog.ui" line="211"/>
+        <source>QSO Date Range</source>
+        <translation type="unfinished">QSO-Zeitraum</translation>
+    </message>
+    <message>
+        <location filename="../ui/DownloadQSLDialog.ui" line="85"/>
+        <location filename="../ui/DownloadQSLDialog.ui" line="225"/>
+        <source>From</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/DownloadQSLDialog.ui" line="105"/>
+        <location filename="../ui/DownloadQSLDialog.ui" line="245"/>
+        <source>To</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/DownloadQSLDialog.ui" line="142"/>
+        <location filename="../ui/DownloadQSLDialog.ui" line="282"/>
+        <source>⚠ &lt;b&gt;This download may be large. Try a shorter QSO Date Range.&lt;/b&gt;</source>
+        <translation type="unfinished">⚠ &lt;b&gt;Dieser Download kann sehr groß ausfallen. Wähle einen kürzeren QSO-Zeitraum.&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="../ui/DownloadQSLDialog.ui" line="152"/>
+        <source>⚠ The end date must be on or after the start date.</source>
+        <translation type="unfinished">⚠ Das Enddatum darf nicht vor dem Startdatum liegen.</translation>
+    </message>
+    <message>
+        <location filename="../ui/DownloadQSLDialog.ui" line="165"/>
         <source>LoTW</source>
         <translation>LoTW</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.ui" line="77"/>
+        <location filename="../ui/DownloadQSLDialog.ui" line="176"/>
         <source>My Callsign</source>
         <translation>Eigenes Rufzeichen</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="33"/>
+        <location filename="../ui/DownloadQSLDialog.ui" line="292"/>
+        <source>The end date must be on or after the start date.</source>
+        <translation type="unfinished">Das Enddatum darf nicht vor dem Startdatum liegen.</translation>
+    </message>
+    <message>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="34"/>
         <source>All Log Callsigns</source>
         <translation>Alle Rufzeichen</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="40"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="39"/>
         <source>&amp;Download</source>
         <translation>&amp;Herunterladen</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="74"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="69"/>
         <source>LoTW is not configured properly.&lt;p&gt; Please, use &lt;b&gt;Settings&lt;/b&gt; dialog to configure it.&lt;/p&gt;</source>
         <translation>LoTW ist nicht richtig eingerichtet.&lt;p&gt; Bitte verwende den &lt;b&gt;Einstellungen&lt;/b&gt; Dialog, um es einzurichten.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="81"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="76"/>
         <source>eQSL is not configured properly.&lt;p&gt; Please, use &lt;b&gt;Settings&lt;/b&gt; dialog to configure it.&lt;/p&gt;</source>
         <translation>eQSL ist nicht richtig eingerichtet.&lt;p&gt; Bitte verwende den &lt;b&gt;Einstellungen&lt;/b&gt; Dialog, um es einzurichten.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="204"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="264"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="205"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="265"/>
         <source>QSL Download Progress</source>
         <translation>Fortschritt des QSL-Downloads</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="212"/>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="319"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="272"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="387"/>
         <source>Downloading from %1</source>
         <translation>Herunterladen von %1</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="220"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="280"/>
         <source>Processing %1 QSLs</source>
         <translation>Verarbeite %1 QSLs</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="249"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="309"/>
         <source>QLog Error</source>
         <translation>QLog Fehler</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="249"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="309"/>
         <source>%1 update failed: </source>
         <translation>Aktualisierung von %1 fehlgeschlagen: </translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="329"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="397"/>
         <source>QLog Information</source>
         <translation>QLog Information</translation>
     </message>
     <message>
-        <location filename="../ui/DownloadQSLDialog.cpp" line="329"/>
+        <location filename="../ui/DownloadQSLDialog.cpp" line="397"/>
         <source>No service selected</source>
         <translation>Kein Dienst ausgewählt</translation>
     </message>
@@ -7544,47 +7578,56 @@ Beispiel: %3</translation>
 <context>
     <name>EQSLQSLDownloader</name>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="500"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="499"/>
+        <source>eQSL is temporarily unavailable. Please try again later.
+
+If a large download keeps failing, try a shorter QSO Date Range.</source>
+        <translation type="unfinished">eQSL ist vorübergehend nicht verfügbar. Bitte versuche es später erneut.
+
+Wenn ein großer Download wiederholt fehlschlägt, wähle einen kürzeren QSO-Zeitraum.</translation>
+    </message>
+    <message>
+        <location filename="../service/eqsl/Eqsl.cpp" line="506"/>
         <source>QSL download canceled</source>
         <translation type="unfinished">QSL-Download abgebrochen</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="523"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="527"/>
         <source>Incorrect Password or QTHProfile Id</source>
         <translation>Falsches Passwort oder QTHProfil-Id</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="542"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="546"/>
         <source>ADIF file not found in eQSL response</source>
         <translation>Keine ADIF-Datei in der eQSL-Antwort gefunden</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="558"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="562"/>
         <source>Incorrect Username or password</source>
         <translation>Falscher Benutzername oder Passwort</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="594"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="598"/>
         <source>Unknown Error</source>
         <translation>Unbekannter Fehler</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="614"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="618"/>
         <source>eQSL returned an invalid or incomplete ADIF response</source>
         <translation type="unfinished">eQSL hat eine ungültige oder unvollständige ADIF-Antwort zurückgegeben</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="628"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="632"/>
         <source>Cannot open temporary file: %1</source>
         <translation type="unfinished">Kann temporäre Datei nicht öffnen: %1</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="637"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="641"/>
         <source>Cannot save eQSL response to temporary file: %1</source>
         <translation type="unfinished">eQSL-Antwort kann nicht in der temporären Datei gespeichert werden: %1</translation>
     </message>
     <message>
-        <location filename="../service/eqsl/Eqsl.cpp" line="689"/>
+        <location filename="../service/eqsl/Eqsl.cpp" line="693"/>
         <source>Cannot save the image to file</source>
         <translation>Kann das Bild nicht in die Datei speichern</translation>
     </message>
@@ -8199,7 +8242,7 @@ Dieses Passwort wird später benötigt, um sie wiederherzustellen.</translation>
 <context>
     <name>HamQTHCallbook</name>
     <message>
-        <location filename="../service/hamqth/HamQTH.cpp" line="80"/>
+        <location filename="../service/hamqth/HamQTH.cpp" line="75"/>
         <source>HamQTH</source>
         <translation>HamQTH</translation>
     </message>
@@ -8841,7 +8884,7 @@ Dieses Passwort wird später benötigt, um sie wiederherzustellen.</translation>
         <translation>Alle Nachrichten im Fenster löschen</translation>
     </message>
     <message>
-        <location filename="../ui/KSTChatWidget.cpp" line="188"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="187"/>
         <source>You</source>
         <translation>Du</translation>
     </message>
@@ -8970,7 +9013,7 @@ Dieses Passwort wird später benötigt, um sie wiederherzustellen.</translation>
 <context>
     <name>KeySequenceEdit</name>
     <message>
-        <location filename="../ui/component/StyleItemDelegate.h" line="490"/>
+        <location filename="../ui/component/StyleItemDelegate.h" line="456"/>
         <source>Clear</source>
         <translation>Löschen</translation>
     </message>
@@ -9216,7 +9259,7 @@ Dieses Passwort wird später benötigt, um sie wiederherzustellen.</translation>
     </message>
     <message>
         <location filename="../logformat/LogFormat.cpp" line="1262"/>
-        <location filename="../logformat/LogFormat.cpp" line="1754"/>
+        <location filename="../logformat/LogFormat.cpp" line="1757"/>
         <source>QSL import canceled</source>
         <translation type="unfinished">QSL-Import abgebrochen</translation>
     </message>
@@ -9240,8 +9283,8 @@ Dieses Passwort wird später benötigt, um sie wiederherzustellen.</translation>
     <message>
         <location filename="../logformat/LogFormat.cpp" line="1595"/>
         <location filename="../logformat/LogFormat.cpp" line="1602"/>
-        <location filename="../logformat/LogFormat.cpp" line="1709"/>
-        <location filename="../logformat/LogFormat.cpp" line="1716"/>
+        <location filename="../logformat/LogFormat.cpp" line="1710"/>
+        <location filename="../logformat/LogFormat.cpp" line="1717"/>
         <source>Cannot update QSO in logbook: </source>
         <translation>QSO im Logbuch kann nicht aktualisiert werden: </translation>
     </message>
@@ -9251,17 +9294,17 @@ Dieses Passwort wird später benötigt, um sie wiederherzustellen.</translation>
         <translation>DXCC Status:</translation>
     </message>
     <message>
-        <location filename="../logformat/LogFormat.cpp" line="1760"/>
+        <location filename="../logformat/LogFormat.cpp" line="1763"/>
         <source>Cannot commit QSL updates: </source>
         <translation>QSL-Aktualisierungen können nicht übernommen werden: </translation>
     </message>
     <message>
-        <location filename="../logformat/LogFormat.cpp" line="1877"/>
+        <location filename="../logformat/LogFormat.cpp" line="1880"/>
         <source>Error</source>
         <translation>Fehler</translation>
     </message>
     <message>
-        <location filename="../logformat/LogFormat.cpp" line="1880"/>
+        <location filename="../logformat/LogFormat.cpp" line="1883"/>
         <source>Warning</source>
         <translation>Warnung</translation>
     </message>
@@ -10224,15 +10267,15 @@ Submode: %2</source>
     <name>LogbookWidget</name>
     <message>
         <location filename="../ui/LogbookWidget.ui" line="194"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1509"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1555"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1508"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1554"/>
         <source>Filter parameters</source>
         <translation>Filterparameter</translation>
     </message>
     <message>
         <location filename="../ui/LogbookWidget.ui" line="276"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1015"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1035"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1014"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1034"/>
         <source>Delete</source>
         <translation>Löschen</translation>
     </message>
@@ -10324,73 +10367,73 @@ Submode: %2</source>
     </message>
     <message>
         <location filename="../ui/LogbookWidget.ui" line="385"/>
-        <location filename="../ui/LogbookWidget.cpp" line="679"/>
+        <location filename="../ui/LogbookWidget.cpp" line="678"/>
         <source>Callsign</source>
         <translation>Rufzeichen</translation>
     </message>
     <message>
         <location filename="../ui/LogbookWidget.ui" line="393"/>
-        <location filename="../ui/LogbookWidget.cpp" line="690"/>
+        <location filename="../ui/LogbookWidget.cpp" line="689"/>
         <source>Gridsquare</source>
         <translation>Gitterfeld</translation>
     </message>
     <message>
         <location filename="../ui/LogbookWidget.ui" line="401"/>
-        <location filename="../ui/LogbookWidget.cpp" line="698"/>
+        <location filename="../ui/LogbookWidget.cpp" line="697"/>
         <source>POTA</source>
         <translation>POTA</translation>
     </message>
     <message>
         <location filename="../ui/LogbookWidget.ui" line="409"/>
-        <location filename="../ui/LogbookWidget.cpp" line="706"/>
+        <location filename="../ui/LogbookWidget.cpp" line="705"/>
         <source>SOTA</source>
         <translation>SOTA</translation>
     </message>
     <message>
         <location filename="../ui/LogbookWidget.ui" line="417"/>
-        <location filename="../ui/LogbookWidget.cpp" line="714"/>
+        <location filename="../ui/LogbookWidget.cpp" line="713"/>
         <source>WWFF</source>
         <translation>WWFF</translation>
     </message>
     <message>
         <location filename="../ui/LogbookWidget.ui" line="425"/>
-        <location filename="../ui/LogbookWidget.cpp" line="722"/>
+        <location filename="../ui/LogbookWidget.cpp" line="721"/>
         <source>SIG</source>
         <translation>SIG</translation>
     </message>
     <message>
         <location filename="../ui/LogbookWidget.ui" line="433"/>
-        <location filename="../ui/LogbookWidget.cpp" line="730"/>
+        <location filename="../ui/LogbookWidget.cpp" line="729"/>
         <source>IOTA</source>
         <translation>IOTA</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1015"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1014"/>
         <source>Delete the selected contacts?</source>
         <translation>Die ausgewählten Kontakte löschen?</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1036"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1035"/>
         <source>Clublog&apos;s &lt;b&gt;Immediately Send&lt;/b&gt; supports only one-by-one deletion&lt;br&gt;&lt;br&gt;Do you want to continue despite the fact&lt;br&gt;that the DELETE operation will not be sent to Clublog?</source>
         <translation>Clublog &lt;b&gt;Sofort Upload&lt;/b&gt; unterstützt nur das Löschen eines Datensatzes nach dem anderen.&lt;br&gt;&lt;br&gt;Möchten Sie fortfahren, obwohl&lt;br&gt;der DELETE-Vorgang nicht an Clublog gesendet wird?</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1054"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1053"/>
         <source>Deleting QSOs</source>
         <translation>QSOs Löschen</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1136"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1135"/>
         <source>Update</source>
         <translation>Aktualisieren</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1137"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1136"/>
         <source>By updating, all selected rows will be affected.&lt;br&gt;The value currently edited in the column will be applied to all selected rows.&lt;br&gt;&lt;br&gt;Do you want to edit them?</source>
         <translation>Durch die Aktualisierung werden alle ausgewählten Zeilen beeinflusst.&lt;br&gt;Der aktuell bearbeitete Wert in der Spalte wird auf alle ausgewählten Zeilen angewendet.&lt;br&gt;Möchten Sie fortfahren?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/LogbookWidget.cpp" line="1187"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1186"/>
         <source>Count: %n</source>
         <translation>
             <numerusform>Anzahl: %n</numerusform>
@@ -10398,92 +10441,92 @@ Submode: %2</source>
         </translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1302"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1301"/>
         <source>Downloading eQSL Image</source>
         <translation>eQSL-Bild herunterladen</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="413"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1055"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1302"/>
+        <location filename="../ui/LogbookWidget.cpp" line="412"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1054"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1301"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="301"/>
+        <location filename="../ui/LogbookWidget.cpp" line="300"/>
         <source>All Bands</source>
         <translation>Alle Bänder</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="309"/>
+        <location filename="../ui/LogbookWidget.cpp" line="308"/>
         <source>All Modes</source>
         <translation>Alle Betriebsarten</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="319"/>
+        <location filename="../ui/LogbookWidget.cpp" line="318"/>
         <source>All Countries</source>
         <translation>Alle Länder</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="330"/>
+        <location filename="../ui/LogbookWidget.cpp" line="329"/>
         <source>No User Filter</source>
         <translation>Kein Benutzerfilter</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="408"/>
+        <location filename="../ui/LogbookWidget.cpp" line="407"/>
         <source>QLog Warning</source>
         <translation>QLog Warnung</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="408"/>
+        <location filename="../ui/LogbookWidget.cpp" line="407"/>
         <source>Each batch supports up to 100 QSOs.</source>
         <translation>Jeder Stapel unterstützt bis zu 100 QSOs.</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="412"/>
-        <location filename="../ui/LogbookWidget.cpp" line="416"/>
+        <location filename="../ui/LogbookWidget.cpp" line="411"/>
+        <location filename="../ui/LogbookWidget.cpp" line="415"/>
         <source>QSOs Update Progress</source>
         <translation>QSOs Update Fortschritt</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="663"/>
-        <location filename="../ui/LogbookWidget.cpp" line="671"/>
-        <location filename="../ui/LogbookWidget.cpp" line="1321"/>
+        <location filename="../ui/LogbookWidget.cpp" line="662"/>
+        <location filename="../ui/LogbookWidget.cpp" line="670"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1320"/>
         <source>QLog Error</source>
         <translation>QLog Fehler</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="663"/>
+        <location filename="../ui/LogbookWidget.cpp" line="662"/>
         <source>Callbook login failed</source>
         <translation>Callbook-Anmeldung fehlgeschlagen</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="671"/>
+        <location filename="../ui/LogbookWidget.cpp" line="670"/>
         <source>Callbook error: </source>
         <translation>Callbook-Fehler: </translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="918"/>
+        <location filename="../ui/LogbookWidget.cpp" line="917"/>
         <source>All Clubs</source>
         <translation>Alle Clubs</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1059"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1058"/>
         <source>Delete QSOs Progress</source>
         <translation>Fortschritt beim Löschen von QSOs</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1303"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1302"/>
         <source>eQSL Image Download</source>
         <translation>eQSL-Bild herunterladen</translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1321"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1320"/>
         <source>eQSL Download Image failed: </source>
         <translation>eQSL-Bild download fehlgeschlagen: </translation>
     </message>
     <message>
-        <location filename="../ui/LogbookWidget.cpp" line="1555"/>
+        <location filename="../ui/LogbookWidget.cpp" line="1554"/>
         <source>Filter parameters (temporary values)</source>
         <translation>Filterparameter (temporäre Werte)</translation>
     </message>
@@ -10491,29 +10534,29 @@ Submode: %2</source>
 <context>
     <name>LotwDXCCCreditDownloader</name>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="831"/>
+        <location filename="../service/lotw/Lotw.cpp" line="878"/>
         <source>Cannot open test LoTW DXCC credit file</source>
         <translation>LoTW-DXCC-Test-Credit-Datei kann nicht geöffnet werden</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="847"/>
-        <location filename="../service/lotw/Lotw.cpp" line="970"/>
+        <location filename="../service/lotw/Lotw.cpp" line="894"/>
+        <location filename="../service/lotw/Lotw.cpp" line="1017"/>
         <source>Incomplete LoTW DXCC credit response</source>
         <translation>Unvollständige LoTW-DXCC-Credit-Antwort</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="854"/>
-        <location filename="../service/lotw/Lotw.cpp" line="978"/>
+        <location filename="../service/lotw/Lotw.cpp" line="901"/>
+        <location filename="../service/lotw/Lotw.cpp" line="1025"/>
         <source>Cannot open temporary file</source>
         <translation>Kann temporäre Datei nicht öffnen</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="892"/>
+        <location filename="../service/lotw/Lotw.cpp" line="939"/>
         <source>LoTW is not configured properly</source>
         <translation>LoTW ist nicht richtig konfiguriert</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="958"/>
+        <location filename="../service/lotw/Lotw.cpp" line="1005"/>
         <source>Incorrect login or password</source>
         <translation>Falscher Benutzername oder falsches Passwort</translation>
     </message>
@@ -10521,49 +10564,79 @@ Submode: %2</source>
 <context>
     <name>LotwQSLDownloader</name>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="478"/>
+        <location filename="../service/lotw/Lotw.cpp" line="481"/>
         <source>No station callsigns found in the log</source>
         <translation>Keine Stationsrufzeichen im Log gefunden</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="577"/>
-        <location filename="../service/lotw/Lotw.cpp" line="730"/>
-        <location filename="../service/lotw/Lotw.cpp" line="746"/>
+        <location filename="../service/lotw/Lotw.cpp" line="589"/>
+        <location filename="../service/lotw/Lotw.cpp" line="777"/>
+        <location filename="../service/lotw/Lotw.cpp" line="793"/>
         <source>QSL download canceled</source>
         <translation type="unfinished">QSL-Download abgebrochen</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="608"/>
+        <location filename="../service/lotw/Lotw.cpp" line="598"/>
+        <source>Download failed for %1.</source>
+        <translation type="unfinished">Download für %1 fehlgeschlagen.</translation>
+    </message>
+    <message>
+        <location filename="../service/lotw/Lotw.cpp" line="600"/>
+        <source>No request was sent for %1.</source>
+        <translation type="unfinished">Für %1 wurde keine Anfrage gesendet.</translation>
+    </message>
+    <message>
+        <location filename="../service/lotw/Lotw.cpp" line="602"/>
+        <source>If a large download keeps failing, try a shorter QSO Date Range.</source>
+        <translation type="unfinished">Wenn ein großer Download wiederholt fehlschlägt, wähle einen kürzeren QSO-Zeitraum.</translation>
+    </message>
+    <message>
+        <location filename="../service/lotw/Lotw.cpp" line="606"/>
+        <source>LoTW is still preparing a previous report. Please wait before trying again.</source>
+        <translation type="unfinished">LoTW erstellt noch einen zuvor angeforderten Bericht. Bitte warte, bevor du es erneut versuchst.</translation>
+    </message>
+    <message>
+        <location filename="../service/lotw/Lotw.cpp" line="620"/>
+        <source>LoTW is temporarily unavailable. Please try again after %1.</source>
+        <translation type="unfinished">LoTW ist vorübergehend nicht verfügbar. Bitte versuche es nach %1 erneut.</translation>
+    </message>
+    <message>
+        <location filename="../service/lotw/Lotw.cpp" line="624"/>
+        <source>LoTW is temporarily unavailable. Please try again later.</source>
+        <translation type="unfinished">LoTW ist vorübergehend nicht verfügbar. Bitte versuche es später erneut.</translation>
+    </message>
+    <message>
+        <location filename="../service/lotw/Lotw.cpp" line="655"/>
         <source>LoTW returned a non-ADIF response</source>
         <translation>LoTW hat eine Nicht-ADIF-Antwort zurückgegeben</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="617"/>
+        <location filename="../service/lotw/Lotw.cpp" line="664"/>
         <source>LoTW returned an incomplete response</source>
         <translation>LoTW hat eine unvollständige Antwort zurückgegeben</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="620"/>
+        <location filename="../service/lotw/Lotw.cpp" line="667"/>
         <source>Incomplete LoTW response</source>
         <translation>Unvollständige LoTW-Antwort</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="633"/>
+        <location filename="../service/lotw/Lotw.cpp" line="680"/>
         <source>Cannot open temporary file</source>
         <translation>Kann temporäre Datei nicht öffnen</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="639"/>
+        <location filename="../service/lotw/Lotw.cpp" line="686"/>
         <source>Cannot write LoTW response to temporary file</source>
         <translation>LoTW-Antwort kann nicht in die temporäre Datei geschrieben werden</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="700"/>
+        <location filename="../service/lotw/Lotw.cpp" line="747"/>
         <source>Station Callsign:</source>
         <translation>Logging Station Rufzeichen:</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="602"/>
+        <location filename="../service/lotw/Lotw.cpp" line="649"/>
         <source>Incorrect login or password</source>
         <translation>Falscher Benutzername oder falsches Passwort</translation>
     </message>
@@ -10571,73 +10644,73 @@ Submode: %2</source>
 <context>
     <name>LotwUploader</name>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="339"/>
+        <location filename="../service/lotw/Lotw.cpp" line="341"/>
         <source>Upload cancelled by user</source>
         <translation>Upload vom Benutzer abgebrochen</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="343"/>
+        <location filename="../service/lotw/Lotw.cpp" line="345"/>
         <source>Upload rejected by LoTW</source>
         <translation>Upload durch LoTW abgelehnt</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="347"/>
+        <location filename="../service/lotw/Lotw.cpp" line="349"/>
         <source>Unexpected response from TQSL server</source>
         <translation>Unerwartete Antwort vom TQSL-Server</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="351"/>
+        <location filename="../service/lotw/Lotw.cpp" line="353"/>
         <source>TQSL utility error</source>
         <translation>TQSL-Utility Fehler</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="355"/>
+        <location filename="../service/lotw/Lotw.cpp" line="357"/>
         <source>TQSLlib error</source>
         <translation>TQSLib Fehler</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="359"/>
+        <location filename="../service/lotw/Lotw.cpp" line="361"/>
         <source>Unable to open input file</source>
         <translation>Kann Eingabedatei nicht öffnen</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="363"/>
+        <location filename="../service/lotw/Lotw.cpp" line="365"/>
         <source>Unable to open output file</source>
         <translation>Kann Ausgabedatei nicht öffnen</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="367"/>
+        <location filename="../service/lotw/Lotw.cpp" line="369"/>
         <source>All QSOs were duplicates or out of date range</source>
         <translation>Alle QSOs waren Duplikate oder außerhalb des Datumsbereichs</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="371"/>
+        <location filename="../service/lotw/Lotw.cpp" line="373"/>
         <source>Some QSOs were duplicates or out of date range</source>
         <translation>Einige QSOs waren Duplikate oder außerhalb des Datumsbereichs</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="375"/>
+        <location filename="../service/lotw/Lotw.cpp" line="377"/>
         <source>Command syntax error</source>
         <translation>Befehls-Syntaxfehler</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="379"/>
+        <location filename="../service/lotw/Lotw.cpp" line="381"/>
         <source>LoTW Connection error (no network or LoTW is unreachable)</source>
         <translation>LoTW Verbindungsfehler (kein Netzwerk oder LoTW nicht erreichbar)</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="383"/>
-        <location filename="../service/lotw/Lotw.cpp" line="403"/>
+        <location filename="../service/lotw/Lotw.cpp" line="385"/>
+        <location filename="../service/lotw/Lotw.cpp" line="405"/>
         <source>Unexpected Error from TQSL</source>
         <translation>Unerwarteter Fehler von TQSL</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="396"/>
+        <location filename="../service/lotw/Lotw.cpp" line="398"/>
         <source>TQSL not found</source>
         <translation>TQSL nicht gefunden</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="400"/>
+        <location filename="../service/lotw/Lotw.cpp" line="402"/>
         <source>TQSL crashed</source>
         <translation>TQSL abgestürzt</translation>
     </message>
@@ -11726,7 +11799,7 @@ Starten Sie QLog neu und schließen Sie die Passwortwiederherstellung ab oder w�
         <translation>Startzeit</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4906"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4896"/>
         <source> W</source>
         <translation></translation>
     </message>
@@ -11761,7 +11834,7 @@ Starten Sie QLog neu und schließen Sie die Passwortwiederherstellung ab oder w�
         <translation>&amp;Details</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4837"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4827"/>
         <source>the contacted station&apos;s DARC DOK (District Location Code) (ex. A01)</source>
         <translation>DARC-DOK (Ortsverbandkenner) der kontaktierten Station (z.B. A01)</translation>
     </message>
@@ -11801,7 +11874,7 @@ Starten Sie QLog neu und schließen Sie die Passwortwiederherstellung ab oder w�
         <translation>Dauer</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4857"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4847"/>
         <source>World Wide Flora &amp; Fauna</source>
         <translation></translation>
     </message>
@@ -11854,7 +11927,7 @@ Starten Sie QLog neu und schließen Sie die Passwortwiederherstellung ab oder w�
         <translation>&lt;b&gt;Stationsstatistik&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4905"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4895"/>
         <source>Blank</source>
         <translation>Leer</translation>
     </message>
@@ -11965,8 +12038,8 @@ Starten Sie QLog neu und schließen Sie die Passwortwiederherstellung ab oder w�
     </message>
     <message>
         <location filename="../ui/NewContactWidget.cpp" line="239"/>
-        <location filename="../ui/NewContactWidget.cpp" line="2037"/>
-        <location filename="../ui/NewContactWidget.cpp" line="2044"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2027"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2034"/>
         <source>QLog Error</source>
         <translation>QLog Fehler</translation>
     </message>
@@ -11987,87 +12060,87 @@ Starten Sie QLog neu und schließen Sie die Passwortwiederherstellung ab oder w�
         <translation>nicht angegeben</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2725"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2715"/>
         <source>LP</source>
         <translation>LP</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2788"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2778"/>
         <source>New Entity!</source>
         <translation>Neuer Eintrag!</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2791"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2781"/>
         <source>New Band!</source>
         <translation>Neues Band!</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2794"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2784"/>
         <source>New Mode!</source>
         <translation>Neue Betriebsart!</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2797"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2787"/>
         <source>New Band &amp; Mode!</source>
         <translation>Neues Band &amp; Betriebsart!</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2800"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2790"/>
         <source>New Slot!</source>
         <translation>Neuer Slot!</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2803"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2793"/>
         <source>Worked</source>
         <translation>Gearbeitet</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2806"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2796"/>
         <source>Confirmed</source>
         <translation>Bestätigt</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="3832"/>
+        <location filename="../ui/NewContactWidget.cpp" line="3822"/>
         <source>GE</source>
         <translation>GA</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="3842"/>
+        <location filename="../ui/NewContactWidget.cpp" line="3832"/>
         <source>GM</source>
         <translation>GM</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="3848"/>
+        <location filename="../ui/NewContactWidget.cpp" line="3838"/>
         <source>GA</source>
         <translation>GT</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4176"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4166"/>
         <source> m</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4632"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4622"/>
         <source>Callbook search is active</source>
         <translation>Callbook-Suche ist aktiv</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4710"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4700"/>
         <source>Contest ID must be filled in to activate</source>
         <translation>Zur Aktivierung muss die Contest-ID ausgefüllt werden</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4893"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4883"/>
         <source>It is not the name of the contest but it is an assigned&lt;br&gt;Contest ID (ex. CQ-WW-CW for CQ WW DX Contest (CW)) </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4908"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4898"/>
         <source>Description of the contacted station&apos;s equipment</source>
         <translation>Beschreibung der Ausrüstung der kontaktierten Station</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4627"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4617"/>
         <source>Callbook search is inactive</source>
         <translation>Callbook-Suche ist inaktiv</translation>
     </message>
@@ -12107,37 +12180,37 @@ Starten Sie QLog neu und schließen Sie die Passwortwiederherstellung ab oder w�
         <translation>Das externe QSO wurde ohne Daten aus dem Stationsprofil gespeichert: Die empfangene Station %1 / %2 stimmt nicht mit dem aktiven Stationsprofil &quot;%3&quot; (%4 / %5) überein.</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2038"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2028"/>
         <source>TX Frequency or Band must be filled</source>
         <translation>TX-Frequenz oder -Band muss ausgefüllt sein</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2045"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2035"/>
         <source>RX Frequency or Band must be filled</source>
         <translation>RX-Frequenz oder Band muss angegeben werden</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2646"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2636"/>
         <source>QLog Warning</source>
         <translation>QLog Warnung</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2647"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2637"/>
         <source>An exact RX frequency is required to add a Bandmap mark</source>
         <translation>Zum Hinzufügen einer Markierung zur Bandmap ist eine genaue RX-Frequenz erforderlich</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4834"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4824"/>
         <source>two or four adjacent Maidenhead grid locators, each four characters long, (ex. EN98,FM08,EM97,FM07)</source>
         <translation>zwei oder vier nebeneinander liegende, jeweils vier Zeichen lange Gitterfelder (z. B. EN98,FM08,EM97,FM07)</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4861"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4851"/>
         <source>Special Activity Group</source>
         <translation>Spezielle Aktivitätsgruppe</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="4865"/>
+        <location filename="../ui/NewContactWidget.cpp" line="4855"/>
         <source>Special Activity Group Information</source>
         <translation></translation>
     </message>
@@ -12413,8 +12486,8 @@ Sie können Felder leer lassen und später in den Einstellungen konfigurieren.</
     <message>
         <location filename="../core/main.cpp" line="606"/>
         <location filename="../ui/AlertRuleDetail.cpp" line="327"/>
-        <location filename="../ui/KSTChatWidget.cpp" line="312"/>
-        <location filename="../ui/NewContactWidget.cpp" line="2023"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="311"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2013"/>
         <location filename="../ui/QSOFilterDetail.cpp" line="501"/>
         <location filename="../ui/SettingsDialog.cpp" line="1003"/>
         <location filename="../ui/SettingsDialog.cpp" line="1012"/>
@@ -12436,7 +12509,7 @@ Sie können Felder leer lassen und später in den Einstellungen konfigurieren.</
         <location filename="../ui/MainWindow.cpp" line="873"/>
         <location filename="../ui/MainWindow.cpp" line="886"/>
         <location filename="../ui/MainWindow.cpp" line="896"/>
-        <location filename="../ui/NewContactWidget.cpp" line="1740"/>
+        <location filename="../ui/NewContactWidget.cpp" line="1737"/>
         <location filename="../ui/SettingsDialog.cpp" line="813"/>
         <location filename="../ui/SettingsDialog.cpp" line="838"/>
         <location filename="../ui/SettingsDialog.cpp" line="847"/>
@@ -12469,19 +12542,19 @@ Sie können Felder leer lassen und später in den Einstellungen konfigurieren.</
         <translation>Aktualisierung der Clubliste fehlgeschlagen. Kann keine neuen Downloads durchführen</translation>
     </message>
     <message>
-        <location filename="../core/CredentialStore.cpp" line="85"/>
-        <location filename="../core/CredentialStore.cpp" line="133"/>
+        <location filename="../core/CredentialStore.cpp" line="96"/>
+        <location filename="../core/CredentialStore.cpp" line="138"/>
         <location filename="../core/MembershipQE.cpp" line="324"/>
         <source>QLog Critical</source>
         <translation>QLog kritischer Fehler</translation>
     </message>
     <message>
-        <location filename="../core/CredentialStore.cpp" line="86"/>
+        <location filename="../core/CredentialStore.cpp" line="97"/>
         <source>Cannot save a password for %1 to the Credential Store</source>
         <translation>Das Passwort für %1 kann nicht im Passwort Speicher gespeichert werden</translation>
     </message>
     <message>
-        <location filename="../core/CredentialStore.cpp" line="134"/>
+        <location filename="../core/CredentialStore.cpp" line="139"/>
         <source>Cannot get a password for %1 from the Credential Store</source>
         <translation>Es kann kein Passwort für %1 aus dem Passwort Speicher abgerufen werden</translation>
     </message>
@@ -12526,12 +12599,12 @@ Sie können Felder leer lassen und später in den Einstellungen konfigurieren.</
         <translation>DXC Server Verbindungsfehler</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="1741"/>
+        <location filename="../ui/NewContactWidget.cpp" line="1738"/>
         <source>The fields &lt;b&gt;%0&lt;/b&gt; will not be saved because the &lt;b&gt;%1&lt;/b&gt; is not filled.</source>
         <translation>Die Felder &lt;b&gt;%0&lt;/b&gt; werden nicht gespeichert, da &lt;b&gt;%1&lt;/b&gt; nicht ausgefüllt ist.</translation>
     </message>
     <message>
-        <location filename="../ui/NewContactWidget.cpp" line="2024"/>
+        <location filename="../ui/NewContactWidget.cpp" line="2014"/>
         <source>Your callsign is empty. Please, set your Station Profile</source>
         <translation>Ihr Rufzeichen ist nicht angegeben. Bitte richten Sie Ihr Stationsprofil ein</translation>
     </message>
@@ -12692,7 +12765,7 @@ Sie können Felder leer lassen und später in den Einstellungen konfigurieren.</
         </translation>
     </message>
     <message>
-        <location filename="../ui/KSTChatWidget.cpp" line="313"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="312"/>
         <source>Chat Error: </source>
         <translation>Chat Fehler: </translation>
     </message>
@@ -13746,7 +13819,7 @@ Der Import ist abgeschlossen. Starten Sie QLog neu, um die Bereinigung erneut zu
         <translation>Ungültige Guide-Datei: Titel fehlt</translation>
     </message>
     <message>
-        <location filename="../service/lotw/Lotw.cpp" line="44"/>
+        <location filename="../service/lotw/Lotw.cpp" line="46"/>
         <source>LoTW returned a non-ADIF response</source>
         <translation>LoTW hat eine Nicht-ADIF-Antwort zurückgegeben</translation>
     </message>
@@ -13837,7 +13910,7 @@ Der Import ist abgeschlossen. Starten Sie QLog neu, um die Bereinigung erneut zu
 <context>
     <name>QRZCallbook</name>
     <message>
-        <location filename="../service/qrzcom/QRZ.cpp" line="133"/>
+        <location filename="../service/qrzcom/QRZ.cpp" line="128"/>
         <source>QRZ.com</source>
         <translation>QRZ.com</translation>
     </message>
@@ -13845,7 +13918,7 @@ Der Import ist abgeschlossen. Starten Sie QLog neu, um die Bereinigung erneut zu
 <context>
     <name>QRZUploader</name>
     <message>
-        <location filename="../service/qrzcom/QRZ.cpp" line="554"/>
+        <location filename="../service/qrzcom/QRZ.cpp" line="540"/>
         <source>General Error</source>
         <translation>Allgemeiner Fehler</translation>
     </message>
@@ -20212,7 +20285,7 @@ Bitte installieren Sie TQSL oder geben Sie den Pfad manuell an.</translation>
 <context>
     <name>TimestampFormatDelegate</name>
     <message>
-        <location filename="../ui/component/StyleItemDelegate.h" line="153"/>
+        <location filename="../ui/component/StyleItemDelegate.h" line="119"/>
         <source>Blank</source>
         <translation>Leer</translation>
     </message>
@@ -20668,12 +20741,12 @@ Bitte installieren Sie TQSL oder geben Sie den Pfad manuell an.</translation>
 <context>
     <name>UpperCaseUniqueDelegate</name>
     <message>
-        <location filename="../ui/component/StyleItemDelegate.h" line="641"/>
+        <location filename="../ui/component/StyleItemDelegate.h" line="607"/>
         <source>Duplicate value</source>
         <translation type="unfinished">Doppelter Wert</translation>
     </message>
     <message>
-        <location filename="../ui/component/StyleItemDelegate.h" line="641"/>
+        <location filename="../ui/component/StyleItemDelegate.h" line="607"/>
         <source>The value must be unique.</source>
         <translation type="unfinished">Der Wert muss eindeutig sein.</translation>
     </message>
@@ -20681,27 +20754,27 @@ Bitte installieren Sie TQSL oder geben Sie den Pfad manuell an.</translation>
 <context>
     <name>UserListModel</name>
     <message>
-        <location filename="../ui/KSTChatWidget.cpp" line="746"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="745"/>
         <source>Callsign</source>
         <translation>Rufzeichen</translation>
     </message>
     <message>
-        <location filename="../ui/KSTChatWidget.cpp" line="747"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="746"/>
         <source>Gridsquare</source>
         <translation>Gitterfeld</translation>
     </message>
     <message>
-        <location filename="../ui/KSTChatWidget.cpp" line="748"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="747"/>
         <source>Distance</source>
         <translation>Entfernung</translation>
     </message>
     <message>
-        <location filename="../ui/KSTChatWidget.cpp" line="749"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="748"/>
         <source>Azimuth</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../ui/KSTChatWidget.cpp" line="750"/>
+        <location filename="../ui/KSTChatWidget.cpp" line="749"/>
         <source>Comment</source>
         <translation>Kommentar</translation>
     </message>
