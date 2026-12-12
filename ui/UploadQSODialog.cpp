@@ -85,7 +85,7 @@ UploadQSODialog::UploadQSODialog(QWidget *parent) :
                                          "hrdlog_qso_upload_date",
                                          ui->hrdlogCheckbox,
                                          ui->hrdlogNumberLabel,
-                                         !HRDLogBase::getRegisteredCallsign().isEmpty()));
+                                         HRDLogBase::isConfigured()));
 
     onlineServices.insert(ServiceID::QRZCOMID, UploadTask(ServiceID::QRZCOMID,
                                          tr("QRZ.com"),
