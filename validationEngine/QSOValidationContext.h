@@ -20,6 +20,8 @@ public:
     QSet<QString> modes;
     QHash<QString, QString> submodeParents;
     QHash<int, QSet<QString>> enumValues;
+    // DXCC -> upper-case secondary subdivision code -> its primary subdivision code.
+    QHash<int, QHash<QString, QString>> secondarySubdivisions;
     const QAtomicInt *cancelled = nullptr;
     bool scanning = false;
     QSOValidationResult result;
@@ -28,6 +30,7 @@ public:
     static QSqlRecord summaryRecord(const QSqlRecord &record);
     bool loadBands();
     bool loadModes();
+    bool loadSecondarySubdivisions();
     bool loadRuleData(const QList<QSharedPointer<QSOValidationRule>> &rules);
     bool loadEnums(const QSet<int> &domains);
 };

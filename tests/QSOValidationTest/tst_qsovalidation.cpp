@@ -60,6 +60,8 @@ private slots:
     void ruleMetadataTranslations();
     void enumValues();
     void referenceValues();
+    void secondarySubdivisions_data();
+    void secondarySubdivisions();
     void sotaAltitudeRepair_data();
     void sotaAltitudeRepair();
     void sotaAltitudeLookupFailure();
@@ -209,6 +211,10 @@ void QSOValidationTest::initTestCase()
     columns[LogbookModel::COLUMN_MY_ITU_ZONE] = "my_itu_zone INTEGER DEFAULT 28";
     columns[LogbookModel::COLUMN_MY_COUNTRY] = "my_country TEXT DEFAULT 'Czech Republic'";
     columns[LogbookModel::COLUMN_MY_COUNTRY_INTL] = "my_country_intl TEXT DEFAULT 'Czech Republic'";
+    columns[LogbookModel::COLUMN_DXCC] = "dxcc INTEGER";
+    columns[LogbookModel::COLUMN_COUNTRY] = "country TEXT";
+    columns[LogbookModel::COLUMN_STATE] = "state TEXT";
+    columns[LogbookModel::COLUMN_COUNTY] = "cnty TEXT";
     columns[LogbookModel::COLUMN_GRID] = "gridsquare TEXT";
     columns[LogbookModel::COLUMN_MY_GRIDSQUARE] = "my_gridsquare TEXT";
     columns[LogbookModel::COLUMN_VUCC_GRIDS] = "vucc_grids TEXT";
@@ -270,6 +276,10 @@ void QSOValidationTest::initTestCase()
     QVERIFY(query.exec("CREATE TABLE sota_summits(summit_code TEXT PRIMARY KEY,summit_name TEXT,altm INTEGER)"));
     QVERIFY(query.exec("CREATE TABLE wwff_directory(reference TEXT)"));
     QVERIFY(query.exec("CREATE TABLE iota(iotaid TEXT)"));
+    QVERIFY(query.exec("CREATE TABLE adif_enum_secondary_subdivision(dxcc INTEGER NOT NULL, code TEXT NOT NULL, "
+                       "subdivision_name TEXT NOT NULL, primary_code TEXT, aux TEXT, PRIMARY KEY (dxcc, code))"));
+    QVERIFY(query.exec("INSERT INTO adif_enum_secondary_subdivision VALUES"
+                       "(291,'NV,Clark','Clark','NV',''),(339,'01001','Sapporo','#01',''),(281,'31001','Abaurregaina',NULL,'')"));
     QFile enums(QFINDTESTDATA("../../res/sql/migration_016.sql"));
     QVERIFY(enums.open(QIODevice::ReadOnly));
     // Reuse the real small enum catalogs, stopping before the contacts migration.
@@ -334,13 +344,14 @@ QSOValidationChange QSOValidationTest::deletionRequest(qint64 id, qint64 keeper)
 
 void QSOValidationTest::rulesAndPreferences()
 {
-    QCOMPARE(QSOValidationEngine::rules().size(), 10);
+    QCOMPARE(QSOValidationEngine::rules().size(), 11);
     QVERIFY(QSOValidationEngine::enabledRules().contains("satellite_consistency"));
     QVERIFY(QSOValidationEngine::enabledRules().contains("invalid_gridsquare"));
     QVERIFY(QSOValidationEngine::enabledRules().contains("missing_station_callsign"));
     QVERIFY(QSOValidationEngine::enabledRules().contains("invalid_mode_submode"));
     for ( const QSOValidationRuleInfo &rule : QSOValidationEngine::rules() )
-        QCOMPARE(rule.checkInDetail, rule.id != "xml_invalid_characters" && rule.id != "invalid_enum_values" && rule.id != "unknown_reference");
+        QCOMPARE(rule.checkInDetail, rule.id != "xml_invalid_characters" && rule.id != "invalid_enum_values"
+                                     && rule.id != "unknown_reference" && rule.id != "invalid_secondary_subdivision");
     QVERIFY(QSOValidationEngine::enabledRules().contains("possible_duplicate"));
     QVERIFY(QSOValidationEngine::setRuleEnabled("possible_duplicate", false));
     QVERIFY(!QSOValidationEngine::enabledRules().contains("possible_duplicate"));
@@ -436,6 +447,46 @@ void QSOValidationTest::referenceValues()
     QVERIFY(query.exec("ALTER TABLE pota_directory RENAME TO saved_pota"));
     QVERIFY(!QSOValidationEngine::validateQSO(qso, db, {"unknown_reference"}).error.isEmpty());
     QVERIFY(query.exec("ALTER TABLE saved_pota RENAME TO pota_directory"));
+}
+
+void QSOValidationTest::secondarySubdivisions_data()
+{
+    QTest::addColumn<int>("dxcc");
+    QTest::addColumn<QString>("state");
+    QTest::addColumn<QString>("county");
+    QTest::addColumn<QStringList>("affectedFields");
+    QTest::newRow("empty-county") << 291 << QString("NV") << QString(" ") << QStringList();
+    QTest::newRow("known") << 291 << QString("NV") << QString("NV,Clark") << QStringList();
+    QTest::newRow("case-whitespace") << 291 << QString(" nv ") << QString(" nv,clark ") << QStringList();
+    QTest::newRow("empty-state") << 291 << QString() << QString("NV,Clark") << QStringList();
+    QTest::newRow("unknown") << 291 << QString("NV") << QString("Clark") << QStringList{"cnty"};
+    QTest::newRow("other-entity-code") << 291 << QString() << QString("01001") << QStringList{"cnty"};
+    QTest::newRow("unlisted-entity") << 503 << QString() << QString("Praha") << QStringList();
+    QTest::newRow("state-mismatch") << 291 << QString("CT") << QString("NV,Clark") << QStringList{"cnty", "state"};
+    QTest::newRow("japan-prefix") << 339 << QString("01") << QString("01001") << QStringList();
+    QTest::newRow("japan-mismatch") << 339 << QString("02") << QString("01001") << QStringList{"cnty", "state"};
+    QTest::newRow("no-primary") << 281 << QString("NA") << QString("31001") << QStringList();
+}
+
+void QSOValidationTest::secondarySubdivisions()
+{
+    QFETCH(int, dxcc);
+    QFETCH(QString, state);
+    QFETCH(QString, county);
+    QFETCH(QStringList, affectedFields);
+    QSqlRecord qso = record();
+    qso.setValue("dxcc", dxcc);
+    qso.setValue("state", state);
+    qso.setValue("cnty", county);
+    const QSOValidationResult result = QSOValidationEngine::validateQSO(qso, db, {"invalid_secondary_subdivision"});
+    QVERIFY2(result.error.isEmpty(), qPrintable(result.error));
+    QCOMPARE(result.items.size(), affectedFields.isEmpty() ? 0 : 1);
+    if ( affectedFields.isEmpty() )
+        return;
+    const QSOValidationFinding &finding = result.items.first().findings.first();
+    QCOMPARE(finding.severity, QSOValidationRuleInfo::QLOG_SEVERITY_WARNING);
+    QCOMPARE(finding.fields, affectedFields);
+    QCOMPARE(result.items.first().record.value("dxcc").toInt(), dxcc);
 }
 
 void QSOValidationTest::sotaAltitudeRepair_data()
