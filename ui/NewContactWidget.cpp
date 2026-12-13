@@ -3756,14 +3756,19 @@ MacroExpander::Context NewContactWidget::getMacroContext() const
 {
     FCT_IDENTIFICATION;
 
+    const StationProfile &profile = StationProfilesManager::instance()->getCurProfile1();
+
     return {
         {"callsign", getCallsign()}, {"name_intl", getName()},
         {"rst_sent", getRST()}, {"greeting", getGreeting()},
-        {"qth_intl", getQTH()}, {"station_callsign", getMyCallsign()},
+        {"qth_intl", getQTH()}, {"state", uiDynamic->stateEdit->text()},
+        {"station_callsign", getMyCallsign()},
         {"my_name_intl", getMyName()}, {"my_city_intl", getMyQTH()},
+        {"my_state", MacroExpander::stateFromCounty(profile.county, profile.dxcc)},
         {"my_gridsquare", getMyLocator()}, {"my_sig_intl", getMySIG()},
         {"my_sig_info_intl", getMySIGInfo()}, {"my_iota", getMyIOTA()},
-        {"my_sota_ref", getMySOTA()}, {"my_wwff_ref", getMyWWFT()},
+        {"my_sota_ref", getMySOTA()}, {"my_pota_ref", getMyPOTA()},
+        {"my_wwff_ref", getMyWWFT()},
         {"my_vucc_grids", getMyVUCC()}, {"tx_pwr", getMyPWR()},
         {"stx_string", getSentExch()}, {"stx", getSentNr()},
         {"gridsquare", getLocator()}, {"mode", getMode()},
