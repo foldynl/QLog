@@ -189,6 +189,20 @@
   <url type="vcs-browser">https://github.com/foldynl/QLog</url>
   <url type="contribute">https://github.com/foldynl/QLog/blob/master/CONTRIBUTING.md</url>
   <releases>
+    <release version="0.55.1" date="2026-12-13">
+      <description>
+        <ul>
+          <li>[NEW] - Download QSL - Added Date Ranges for eQSL and LoTW (issue #1241)</li>
+          <li>[CHANGED] - Removed Highlight hovered rows in DX Cluster, Alerts, WSJT-X, ON4KST and logbook (issue #1268)</li>
+          <li>Fixed Download QSL - Added detection of HTTP Response 503 - Service Unavailable</li>
+          <li>Fixed CredentialStore - Preserve Windows passwords across QtKeychain upgrades (issue #1260)</li>
+          <li>Fixed Logbook time columns show UTC offset glued to the time with Chinese/zh_CN locale (issue #1263)</li>
+          <li>Fixed Error when double click in Awards listing (issue #1264 PR #1265 @aa5sh)</li>
+          <li>Fixed Bandmap Horizontal scrollbar flicker on spot refresh (issue #1268)</li>
+          <li>Fixed Bandmap - Persist Focus on Notes per window</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.55.0" date="2026-12-06">
       <description>
         <ul>

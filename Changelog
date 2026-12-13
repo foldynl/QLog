@@ -1,4 +1,4 @@
-TBC - 0.55.1
+2026/12/13 - 0.55.1
 - [NEW] - Download QSL - Added Date Ranges for eQSL and LoTW (issue #1241)
 - [CHANGED] - Removed Highlight hovered rows in DX Cluster, Alerts, WSJT-X, ON4KST and logbook (issue #1268)
 - Fixed Download QSL - Added detection of HTTP Response 503 - Service Unavailable

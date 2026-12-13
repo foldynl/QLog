@@ -65,6 +65,16 @@ INSTALL_ROOT=%{buildroot} make -f Makefile install
 %{_mandir}/man1/*
 
 %changelog
+* Sun Dec 13 2026 Ladislav Foldyna - 0.55.1-1
+- [NEW] - Download QSL - Added Date Ranges for eQSL and LoTW (issue #1241)
+- [CHANGED] - Removed Highlight hovered rows in DX Cluster, Alerts, WSJT-X, ON4KST and logbook (issue #1268)
+- Fixed Download QSL - Added detection of HTTP Response 503 - Service Unavailable
+- Fixed CredentialStore - Preserve Windows passwords across QtKeychain upgrades (issue #1260)
+- Fixed Logbook time columns show UTC offset glued to the time with Chinese/zh_CN locale (issue #1263)
+- Fixed Error when double click in Awards listing (issue #1264 PR #1265 @aa5sh)
+- Fixed Bandmap Horizontal scrollbar flicker on spot refresh (issue #1268)
+- Fixed Bandmap - Persist Focus on Notes per window
+
 * Sun Dec 6 2026 Ladislav Foldyna - 0.55.0-1
 - [NEW] Added QSO Validation Checker
 - [NEW] Highlight hovered rows in DX Cluster, Alerts, WSJT-X, ON4KST and logbook
