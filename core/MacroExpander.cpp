@@ -15,17 +15,20 @@ const QList<MacroExpander::Definition> &MacroExpander::definitions()
         {"RSTN", "rst_sent", REPORT_N, QT_TR_NOOP("Sent Report (9 → N)")},
         {"GREETING", "greeting", UPPER_CASE, QT_TR_NOOP("Greeting GM/GA/GE (current QSO only)")},
         {"QTH", "qth_intl", UNCHANGED, QT_TR_NOOP("DX QTH")},
+        {"DXSTATE", "state", UPPER_CASE, QT_TR_NOOP("DX State/Province")},
         {"COMMENT", "comment_intl", SINGLE_LINE, QT_TR_NOOP("QSO Comment")},
         {"MYNOTES", "notes_intl", SINGLE_LINE, QT_TR_NOOP("My Notes")},
         {"MYCALL", "station_callsign", UPPER_CASE, QT_TR_NOOP("My Callsign")},
         {"MYNAME", "my_name_intl", UPPER_CASE, QT_TR_NOOP("My Name")},
         {"MYQTH", "my_city_intl", UPPER_CASE, QT_TR_NOOP("My QTH")},
+        {"MYSTATE", "my_state", UPPER_CASE, QT_TR_NOOP("My State (US: from My County)")},
         {"MYLOCATOR", "my_gridsquare", UPPER_CASE, QT_TR_NOOP("My Gridsquare")},
         {"MYGRID", "my_gridsquare", UPPER_CASE, QT_TR_NOOP("My Gridsquare")},
         {"MYSIG", "my_sig_intl", UPPER_CASE, QT_TR_NOOP("My SIG")},
         {"MYSIGINFO", "my_sig_info_intl", UPPER_CASE, QT_TR_NOOP("My SIG Information")},
         {"MYIOTA", "my_iota", UPPER_CASE, QT_TR_NOOP("My IOTA")},
         {"MYSOTA", "my_sota_ref", UPPER_CASE, QT_TR_NOOP("My SOTA")},
+        {"MYPOTA", "my_pota_ref", UPPER_CASE, QT_TR_NOOP("My POTA")},
         {"MYWWFT", "my_wwff_ref", UPPER_CASE, QT_TR_NOOP("My WWFF")},
         {"MYVUCC", "my_vucc_grids", UPPER_CASE, QT_TR_NOOP("My VUCC Gridsquares")},
         {"MYPWR", "tx_pwr", UPPER_CASE, QT_TR_NOOP("My Power in W")},
@@ -136,7 +139,27 @@ MacroExpander::Context MacroExpander::fromQSO(const QSqlRecord &qso)
         }
         context.insert(field, value);
     }
+
+    if ( context.value(QStringLiteral("my_state")).isEmpty() )
+        context.insert(QStringLiteral("my_state"),
+                       stateFromCounty(qso.value(QStringLiteral("my_cnty")).toString(),
+                                       qso.value(QStringLiteral("my_dxcc")).toInt()));
     return context;
+}
+
+QString MacroExpander::stateFromCounty(const QString &county, int dxcc)
+{
+    FCT_IDENTIFICATION;
+
+    qCDebug(function_parameters) << county << dxcc;
+
+    // ADIF CNTY encodes the state only for U.S. counties ("MA,Middlesex");
+    // other entities use unrelated subdivision codes.
+    if ( dxcc != 291 && dxcc != 6 && dxcc != 110 )
+        return QString();
+
+    const int separator = county.indexOf(QLatin1Char(','));
+    return ( separator > 0 ) ? county.left(separator).trimmed() : QString();
 }
 
 QString MacroExpander::helpText()

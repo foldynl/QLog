@@ -22,6 +22,7 @@ public:
     static Result expand(const QString &text, const Context &context);
     static Result expandSpotComment(const QString &text, const Context &context);
     static Context fromQSO(const QSqlRecord &qso);
+    static QString stateFromCounty(const QString &county, int dxcc);
     static QString helpText();
 
 private:

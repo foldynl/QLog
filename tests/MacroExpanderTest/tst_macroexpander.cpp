@@ -17,6 +17,7 @@ private slots:
     void currentAndSavedQSOStaySeparate();
     void commentAndMyNote();
     void missingCommentAndMyNote();
+    void myStateFromCounty();
 };
 
 void MacroExpanderTest::initTestCase()
@@ -32,15 +33,16 @@ void MacroExpanderTest::existingCWMacros()
         {"my_name_intl", "Petr"}, {"my_city_intl", "Praha"}, {"my_gridsquare", "jo70aa"},
         {"my_sig_intl", "pota"}, {"my_sig_info_intl", "cz-0001"}, {"my_iota", "eu-001"},
         {"my_sota_ref", "ok/st-001"}, {"my_wwff_ref", "okff-0001"},
+        {"state", "on"}, {"my_pota_ref", "ca-0001"},
         {"my_vucc_grids", "jo70,jo80"}, {"tx_pwr", "0.5"}, {"stx_string", "test"}, {"stx", "9"}
     };
     const auto result = MacroExpander::expand(
         "<DXCALL>|<NAME>|<RST>|<RSTN>|<GREETING>|<QTH>|<MYCALL>|<MYNAME>|<MYQTH>|"
         "<MYLOCATOR>|<MYGRID>|<MYSIG>|<MYSIGINFO>|<MYIOTA>|<MYSOTA>|<MYWWFT>|<MYVUCC>|"
-        "<MYPWR>|<EXCHSTR>|<EXCHNR>|<EXCHNRN>", context);
+        "<MYPWR>|<EXCHSTR>|<EXCHNR>|<EXCHNRN>|<DXSTATE>|<MYPOTA>", context);
     QCOMPARE(result.text, QString("DL1ABC|HANS|599|5NN|GM|Munich|OK1ABC|PETR|PRAHA|"
                                   "JO70AA|JO70AA|POTA|CZ-0001|EU-001|OK/ST-001|OKFF-0001|"
-                                  "JO70,JO80|0.5|TEST|009|TTN"));
+                                  "JO70,JO80|0.5|TEST|009|TTN|ON|CA-0001"));
     QVERIFY(result.missingMacros.isEmpty());
     QCOMPARE(MacroExpander::expand("<EXCHNR> <EXCHNRN>", MacroExpander::Context()).text,
              QString("000 TTT"));
@@ -168,6 +170,31 @@ void MacroExpanderTest::missingCommentAndMyNote()
     const MacroExpander::Result result = MacroExpander::expandSpotComment("<COMMENT><MYNOTES><MYNOTES>", {});
     QVERIFY(result.text.isEmpty());
     QCOMPARE(result.missingMacros, QStringList({"<COMMENT>", "<MYNOTES>"}));
+}
+
+void MacroExpanderTest::myStateFromCounty()
+{
+    QCOMPARE(MacroExpander::stateFromCounty("TX,Travis", 291), QString("TX"));
+    QCOMPARE(MacroExpander::stateFromCounty("AK,Anchorage", 6), QString("AK"));
+    QCOMPARE(MacroExpander::stateFromCounty("Travis", 291), QString());
+    QCOMPARE(MacroExpander::stateFromCounty("AB-01", 15), QString());
+    QCOMPARE(MacroExpander::stateFromCounty("TX,Travis", 1), QString());
+
+    QSqlRecord qso;
+    const QStringList fields = {"my_state", "my_cnty", "my_dxcc"};
+    for ( const QString &name : fields )
+    {
+        QSqlField field;
+        field.setName(name);
+        qso.append(field);
+    }
+    qso.setValue("my_cnty", "tx,Travis");
+    qso.setValue("my_dxcc", 291);
+    QCOMPARE(MacroExpander::expand("<MYSTATE>", MacroExpander::fromQSO(qso)).text, QString("TX"));
+    qso.setValue("my_state", "ON");
+    qso.setValue("my_dxcc", 1);
+    QCOMPARE(MacroExpander::expand("<MYSTATE>", MacroExpander::fromQSO(qso)).text, QString("ON"));
+    QVERIFY(MacroExpander::helpText().contains("<MYSTATE>"));
 }
 
 QTEST_APPLESS_MAIN(MacroExpanderTest)
