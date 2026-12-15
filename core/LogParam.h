@@ -600,6 +600,7 @@ public:
 private:
     static QCache<QString, QVariant> localCache;
     static QMutex cacheMutex;
+    static const QString CLOUDLOG_API_ENDPOINT_KEY;
 
     static bool setParam(const QString&, const QVariant &);
     static bool setParam(const QString&, const QStringList &);
@@ -611,6 +612,7 @@ private:
     static QString unescapeString(const QString &input, QChar escapeChar = '\\');
     static QString serializeStringList(const QStringList &list, QChar delimiter = ',', QChar escapeChar = '\\');
     static QStringList deserializeStringList(const QString &input, QChar delimiter = ',', QChar escapeChar = '\\');
+    static const QVariant &paramValueForLog(const QString &name, const QVariant &value);
 };
 
 #endif // QLOG_CORE_LOGPARAM_H

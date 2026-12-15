@@ -7,6 +7,8 @@
 Q_DECLARE_LOGGING_CATEGORY(logGraphics)
 Q_DECLARE_LOGGING_CATEGORY(logPlugin)
 
+constexpr char LOG_CREDENTIAL_MASK[] = "***MASKED***";
+
 #define MODULE_IDENTIFICATION(m) static const char *mod_name = m; \
                                  static const QLoggingCategory function_parameters(m".function.parameters"); \
                                  static const QLoggingCategory runtime(m".runtime"); \

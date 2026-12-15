@@ -106,10 +106,10 @@ void CloudlogUploader::sendStationInfoReq()
 {
     FCT_IDENTIFICATION;
 
-    QUrl url(LogParam::getCloudlogAPIEndpoint() + "/api/station_info/" + getLogbookAPIKey());
-    QNetworkRequest request(url);
+    const QString stationUrl = LogParam::getCloudlogAPIEndpoint() + "/api/station_info/";
+    const QNetworkRequest request(QUrl(stationUrl + getLogbookAPIKey()));
 
-    //qCDebug(runtime) << url;
+    qCDebug(runtime) << "Requesting station profiles";
     QNetworkReply *reply = getNetworkAccessManager()->get(request); // do not use currentReply
     reply->setProperty("messageType", QVariant("getStationID"));
 }
@@ -133,17 +133,17 @@ void CloudlogUploader::uploadAdif(const QByteArray &data, uint stationID)
     request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
     request.setRawHeader("Accept", "application/json");
 
+    const QString apiKey = getLogbookAPIKey();
     QJsonObject json;
-    json["key"] = getLogbookAPIKey();
+    json["key"] = apiKey;
     json["station_profile_id"] = (qint64)stationID;
     json["type"] = "adif";
     json["string"] = QString::fromUtf8(data);
 
-    QJsonDocument doc(json);
-    qCDebug(runtime) << "Request Json:" << doc.toJson();
-
-    currentReply = getNetworkAccessManager()->post(request, doc.toJson());
+    qCDebug(runtime) << "Uploading QSO to station profile" << stationID;
+    currentReply = getNetworkAccessManager()->post(request, QJsonDocument(json).toJson());
     currentReply->setProperty("messageType", QVariant("uploadADIF"));
+    currentReply->setProperty("apiKey", apiKey);
 }
 
 void CloudlogUploader::uploadQSOList(const QList<QSqlRecord> &qsos, const QVariantMap &addlParams)
@@ -187,14 +187,15 @@ void CloudlogUploader::processReply(QNetworkReply *reply)
 
     qCDebug(runtime) << "Received Message Type: " << messageType
                      << "HTTP Code" << replyStatusCode
-                     << "Cloudlog URL" << reply->request().url().toString();
-    qCDebug(runtime) << "Response:" << response;
+                     << "Network error" << reply->error();
 
     /*************/
     /* uploadQSO */
     /*************/
     if ( messageType == "uploadADIF" )
     {
+        QString reason;
+        bool success = false;
         switch (replyStatusCode)
         {
             case 201: // Created
@@ -203,8 +204,9 @@ void CloudlogUploader::processReply(QNetworkReply *reply)
                 const QVariantMap &resp = parseResponse(response);
                 const QString &status = resp.value("status").toString();
                 const QStringList &messages = resp.value("messages").toStringList();
-                QString reason = messages.isEmpty() ? QString() : messages.first();
-                reason = (reason.isEmpty() && messages.size() >= 2) ? messages.at(1) : reason;
+                reason = messages.value(0);
+                if ( reason.isEmpty() )
+                    reason = messages.value(1);
 
                 /* The idea behind this was that QLog would submit all new and modified QSOs
                  * to Wavelog even though Wavelog rejects duplicates. The goal was that once
@@ -213,46 +215,53 @@ void CloudlogUploader::processReply(QNetworkReply *reply)
                  * text is translated into multiple languages. As a result, QLog cannot reliably
                  * distinguish an actual error from a duplicate. Therefore, I am removing this check,
                  * and it is necessary to ensure that QLog sends only new QSOs to Cloudlog/Wavelog. */
-                bool success = (status == "created");
-                               //|| (status == "abort" && reason.contains("Duplicate for"));
-
-
-                if (success)
-                {
-                    emit uploadedQSO(reply->property("contactID").toULongLong());
-
-                    if (queuedContacts4Upload.isEmpty())
-                    {
-                        cancelUpload = false;
-                        emit uploadFinished();
-                    }
-                    else if (!cancelUpload)
-                    {
-                        uploadContact(queuedContacts4Upload.first(), stationID);
-                        queuedContacts4Upload.removeFirst();
-                    }
-                }
-                else
-                {
-                    cancelUpload = false;
-                    queuedContacts4Upload.clear();
-                    emit uploadError(reason.isEmpty() ? reply->errorString() : reason);
-                }
+                success = (status == "created");
+                          //|| (status == "abort" && reason.contains("Duplicate for"));
                 break;
             }
 
             case 401: // Unauthorized
-                cancelUpload = false;
-                queuedContacts4Upload.clear();
-                emit uploadError(tr("Invalid API Key"));
+                reason = tr("Invalid API Key");
                 break;
 
             default:
-                qCWarning(runtime) << "Unexpected HTTP status code:" << replyStatusCode;
-                cancelUpload = false;
-                queuedContacts4Upload.clear();
-                emit uploadError(reply->errorString());
                 break;
+        }
+
+        if ( success )
+        {
+            emit uploadedQSO(reply->property("contactID").toULongLong());
+
+            if ( queuedContacts4Upload.isEmpty() )
+            {
+                cancelUpload = false;
+                emit uploadFinished();
+            }
+            else if ( !cancelUpload )
+            {
+                uploadContact(queuedContacts4Upload.first(), stationID);
+                queuedContacts4Upload.removeFirst();
+            }
+        }
+        else
+        {
+            cancelUpload = false;
+            queuedContacts4Upload.clear();
+
+            if ( reason.isEmpty() )
+                reason = reply->errorString();
+
+            if ( replyStatusCode != 401 )
+            {
+                // The server may echo the key in the message shown to the operator.
+                const QString apiKey = reply->property("apiKey").toString();
+                if ( !apiKey.trimmed().isEmpty() )
+                    reason.replace(apiKey, LOG_CREDENTIAL_MASK);
+            }
+
+            qCWarning(runtime) << "QSO upload failed" << "HTTP Code" << replyStatusCode
+                               << "Network error" << reply->error();
+            emit uploadError(reason);
         }
     }
     /*************/

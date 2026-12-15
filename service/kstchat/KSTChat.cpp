@@ -328,9 +328,11 @@ void KSTChat::sendCommand(const Command &cmd, const QString &msg)
 {
     FCT_IDENTIFICATION;
 
+    const QString logMessage = msg == password ? LOG_CREDENTIAL_MASK : msg;
+
     if ( currCommand != NO_CMD )
     {
-        qCDebug(runtime) << "Storing: " << msg;
+        qCDebug(runtime) << "Storing: " << logMessage;
         commandQueue << QPair<Command, QString>(cmd, msg);
         return;
     }
@@ -342,7 +344,7 @@ void KSTChat::sendCommand(const Command &cmd, const QString &msg)
         QByteArray data;
         data.append(msg.toLatin1());
         data.append("\r\n");
-        qCDebug(runtime) << "Sending: " << msg;
+        qCDebug(runtime) << "Sending: " << logMessage;
         socket->write(data);
     }
 }

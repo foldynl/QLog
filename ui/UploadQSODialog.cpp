@@ -476,7 +476,9 @@ void UploadQSODialog::processNextUploader()
 
     connect(uploader, &GenericQSOUploader::uploadError, dialog, [this, dialog, uploader](const QString &msg)
     {
-        qCWarning(runtime) << currentTask.getServiceName() << "Upload error:" << msg;
+        // The Wavelog uploader logs its HTTP and network error codes directly.
+        if ( currentTask.getServiceID() != ServiceID::WAVELOGID )
+            qCWarning(runtime) << currentTask.getServiceName() << "Upload error:" << msg;
         uploadErrors.append(tr("%1: %2").arg(currentTask.getServiceName(), msg));
         disconnect(uploader, nullptr, dialog, nullptr);
         dialog->done(QDialog::Accepted);

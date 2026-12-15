@@ -1225,13 +1225,13 @@ QString Data::safeQueryString(const QUrlQuery &query)
     QUrlQuery safe;
     const QList<QPair<QString, QString>> &items = query.queryItems(QUrl::FullyDecoded);
 
-    for ( const auto &item : items )
+    for ( const QPair<QString, QString> &item : items )
     {
-        if ( item.first.compare("password", Qt::CaseInsensitive) == 0
-             || item.first.compare("code", Qt::CaseInsensitive) == 0)
-            safe.addQueryItem(item.first, "***MASKED***");
-        else
-            safe.addQueryItem(item.first, item.second);
+        const bool sensitive = item.first.compare("password", Qt::CaseInsensitive) == 0
+                               || item.first.compare("code", Qt::CaseInsensitive) == 0
+                               || item.first.compare("key", Qt::CaseInsensitive) == 0
+                               || item.first.compare("api", Qt::CaseInsensitive) == 0;
+        safe.addQueryItem(item.first, sensitive && !item.second.isEmpty() ? LOG_CREDENTIAL_MASK : item.second);
     }
 
     return safe.query(QUrl::FullyEncoded);

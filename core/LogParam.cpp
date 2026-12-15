@@ -794,12 +794,12 @@ void LogParam::setQRZCOMAPICallsignsList(const QStringList &list)
 
 QString LogParam::getCloudlogAPIEndpoint()
 {
-    return getParam("services/cloudlog/logbook/endpoint", "http://localhost").toString();
+    return getParam(CLOUDLOG_API_ENDPOINT_KEY, "http://localhost").toString();
 }
 
 void LogParam::setCloudlogAPIEndpoint(const QString &endpoint)
 {
-    setParam("services/cloudlog/logbook/endpoint", endpoint);
+    setParam(CLOUDLOG_API_ENDPOINT_KEY, endpoint);
 }
 
 uint LogParam::getCloudlogStationID()
@@ -2394,7 +2394,7 @@ bool LogParam::setParam(const QString &name, const QVariant &value)
 {
     FCT_IDENTIFICATION;
 
-    qCDebug(function_parameters) << name << value;
+    qCDebug(function_parameters) << name << paramValueForLog(name, value);
 
     QSqlQuery query;
 
@@ -2418,7 +2418,7 @@ bool LogParam::setParam(const QString &name, const QVariant &value)
 
     localCache.remove(name);
 
-    qCDebug(runtime) << "SET:" << name << "value" << value;
+    qCDebug(runtime) << "SET:" << name << "value" << paramValueForLog(name, value);
     return true;
 }
 
@@ -2461,7 +2461,7 @@ QVariant LogParam::getParam(const QString &name, const QVariant &defaultValue)
 
     if ( valueCached )
     {
-        qCDebug(runtime) << "GET:" << name << "Cached value: " << *valueCached;
+        qCDebug(runtime) << "GET:" << name << "Cached value: " << paramValueForLog(name, *valueCached);
         return *valueCached;
     }
 
@@ -2477,7 +2477,8 @@ QVariant LogParam::getParam(const QString &name, const QVariant &defaultValue)
 
     if ( ! query.exec() )
     {
-        qWarning() << "GET - Cannot execute GetParam Select for" << name << "using default" << defaultValue;
+        qWarning() << "GET - Cannot execute GetParam Select for" << name << "using default"
+                   << paramValueForLog(name, defaultValue);
         return defaultValue;
     }
 
@@ -2487,13 +2488,15 @@ QVariant LogParam::getParam(const QString &name, const QVariant &defaultValue)
         {
             QVariant dbValue = query.value(0);
             localCache.insert(name, new QVariant(dbValue));
-            qCDebug(runtime) << "GET:" << name << "DB value: " << dbValue;
+            qCDebug(runtime) << "GET:" << name << "DB value: " << paramValueForLog(name, dbValue);
             return dbValue;
         }
-        qCDebug(runtime) << "GET:" << name << "NULL value in DB - using default " << defaultValue;
+        qCDebug(runtime) << "GET:" << name << "NULL value in DB - using default "
+                         << paramValueForLog(name, defaultValue);
     }
     else
-        qCDebug(runtime) << "GET:" << name << "Key not found in DB - using default " << defaultValue;
+        qCDebug(runtime) << "GET:" << name << "Key not found in DB - using default "
+                         << paramValueForLog(name, defaultValue);
 
     //localCache.insert(name, new QVariant(defaultValue)); // Do not insert default value here because
                                                            // in some use cases — for example, DXC and station_profile
@@ -2665,5 +2668,18 @@ QStringList LogParam::deserializeStringList(const QString &input, QChar delimite
 QCache<QString, QVariant> LogParam::localCache(300);
 
 QMutex LogParam::cacheMutex;
+
+const QString LogParam::CLOUDLOG_API_ENDPOINT_KEY = QStringLiteral("services/cloudlog/logbook/endpoint");
+
+const QVariant &LogParam::paramValueForLog(const QString &name, const QVariant &value)
+{
+    static const QStringList maskerParamKeys
+    {
+        CLOUDLOG_API_ENDPOINT_KEY
+    };
+
+    static const QVariant maskedValue(LOG_CREDENTIAL_MASK);
+    return maskerParamKeys.contains(name) ? maskedValue : value;
+}
 
 #undef PARAMMUTEXLOCKER
