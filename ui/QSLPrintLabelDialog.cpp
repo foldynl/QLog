@@ -21,6 +21,9 @@
 #include <QSignalBlocker>
 #include <QSqlError>
 #include <QSqlQuery>
+#include <QStringList>
+#include <QCompleter>
+#include <QListWidgetItem>
 #include <QScroller>
 #include <QWheelEvent>
 
@@ -80,6 +83,25 @@ QSLPrintLabelDialog::QSLPrintLabelDialog(QWidget *parent) :
                                                        ui->myCallsignComboBox));
     ui->myCallsignComboBox->setCurrentText(StationProfilesManager::instance()->getCurProfile1().callsign.toUpper());
 
+    /* Callsign filter: free-text line edit with a suggestions completer.
+     * A plain line edit keeps the typed text on focus loss, unlike an editable
+     * combobox whose model would reset the edit when focus moves away. */
+    QStringList contactCallsigns;
+    {
+        QSqlQuery callsignQuery;
+        callsignQuery.prepare("SELECT DISTINCT UPPER(callsign) FROM contacts ORDER BY callsign COLLATE NOCASE");
+        if ( callsignQuery.exec() )
+        {
+            while ( callsignQuery.next() )
+                contactCallsigns << callsignQuery.value(0).toString();
+        }
+    }
+
+    QCompleter *callsignCompleter = new QCompleter(contactCallsigns, ui->callsignLineEdit);
+    callsignCompleter->setCaseSensitivity(Qt::CaseInsensitive);
+    callsignCompleter->setFilterMode(Qt::MatchContains);
+    ui->callsignLineEdit->setCompleter(callsignCompleter);
+
     /* Populate station profile combo */
     ui->stationProfileComboBox->addItems(StationProfilesManager::instance()->profileNameList());
     const StationProfile &profile = StationProfilesManager::instance()->getCurProfile1();
@@ -106,9 +128,14 @@ QSLPrintLabelDialog::QSLPrintLabelDialog(QWidget *parent) :
     ui->endDateEdit->setDate(QDate::currentDate());
 
     setupCollapsibleSection(ui->filterSectionButton, ui->filterSectionContent);
+    setupCollapsibleSection(ui->qsoSectionButton, ui->qsoSectionContent);
     setupCollapsibleSection(ui->templateSectionButton, ui->templateSectionContent);
     setupCollapsibleSection(ui->cardSectionButton, ui->cardSectionContent);
     setupCollapsibleSection(ui->printOptionsSectionButton, ui->printOptionsSectionContent);
+
+    connect(ui->qsoListWidget, &QListWidget::itemChanged, this, &QSLPrintLabelDialog::qsoListItemChanged);
+    connect(ui->qsoSelectAllButton, &QPushButton::clicked, this, &QSLPrintLabelDialog::selectAllQsos);
+    connect(ui->qsoSelectNoneButton, &QPushButton::clicked, this, &QSLPrintLabelDialog::selectNoQsos);
 
     /* Child signals stay blocked while persisted settings are restored. */
     loadSettings();
@@ -618,6 +645,7 @@ void QSLPrintLabelDialog::updateFilterUi()
     ui->stationProfileComboBox->setEnabled(stationProfileEnabled);
     ui->qslSentComboBox->setEnabled(ui->qslSentCheckBox->isChecked());
     ui->userFilterComboBox->setEnabled(ui->userFilterCheckBox->isChecked());
+    ui->callsignLineEdit->setEnabled(ui->callsignCheckBox->isChecked());
 
     if ( stationProfileEnabled )
     {
@@ -930,6 +958,20 @@ QSLPrintLabelDialog::ContactFilter QSLPrintLabelDialog::currentFilter() const
             where << filterClause;
     }
 
+    const QString callsign = ui->callsignLineEdit->text().trimmed();
+    if ( ui->callsignCheckBox->isChecked() && !callsign.isEmpty() )
+    {
+        QString likePattern = callsign;
+        likePattern.replace("\\", "\\\\");
+        likePattern.replace("%", "\\%");
+        likePattern.replace("_", "\\_");
+        likePattern.prepend('%');
+        likePattern.append('%');
+
+        where << "upper(callsign) LIKE upper(:callsign) ESCAPE '\\'";
+        filter.bindings.insert(":callsign", likePattern);
+    }
+
     filter.whereClause = where.join(" AND ");
     return filter;
 }
@@ -945,7 +987,7 @@ void QSLPrintLabelDialog::loadData()
     const QString extraColSelect = extraCol.isEmpty() ? QString()
                                                       : QString(", \"%1\"").arg(extraCol);
 
-    const QString sql = QString("SELECT start_time, callsign, band, mode, submode, "
+    const QString sql = QString("SELECT id, start_time, callsign, band, mode, submode, "
                           "qsl_rcvd, lotw_qsl_rcvd, eqsl_qsl_rcvd, dcl_qsl_rcvd, "
                           "qsl_via, dxcc, pfx%1 "
                           "FROM contacts "
@@ -970,22 +1012,25 @@ void QSLPrintLabelDialog::loadData()
         return;
     }
 
-    QVector<QSLSourceQso> sourceQsos;
+    availableQsos.clear();
 
     while ( query.next() )
     {
-        QSLSourceQso source;
-        source.startTime = query.value(0).toDateTime().toUTC();
-        source.callsign = query.value(1).toString().toUpper();
-        source.row.time = source.startTime.toString("HH:mm");
-        source.row.band = query.value(2).toString().toUpper();
-        source.row.extra = extraCol.isEmpty() ? QString() : query.value(12).toString();
-        source.qslVia = query.value(9).toString().trimmed().toUpper();
-        source.dxcc = query.value(10).toInt();
-        source.prefix = query.value(11).toString().trimmed().toUpper();
+        SelectedQso selected;
+        selected.id = query.value(0).toInt();
 
-        const QString mode = query.value(3).toString().toUpper();
-        const QString submode = query.value(4).toString().toUpper();
+        QSLSourceQso &source = selected.source;
+        source.startTime = query.value(1).toDateTime().toUTC();
+        source.callsign = query.value(2).toString().toUpper();
+        source.row.time = source.startTime.toString("HH:mm");
+        source.row.band = query.value(3).toString().toUpper();
+        source.row.extra = extraCol.isEmpty() ? QString() : query.value(13).toString();
+        source.qslVia = query.value(10).toString().trimmed().toUpper();
+        source.dxcc = query.value(11).toInt();
+        source.prefix = query.value(12).toString().trimmed().toUpper();
+
+        const QString mode = query.value(4).toString().toUpper();
+        const QString submode = query.value(5).toString().toUpper();
 
         if ( mode == "SSB" && ( submode == "USB" || submode == "LSB" ) )
             source.row.mode = "SSB";
@@ -994,17 +1039,158 @@ void QSLPrintLabelDialog::loadData()
         else
             source.row.mode = mode;
 
-        const bool qslReceived = query.value(5).toString().compare("Y", Qt::CaseInsensitive) == 0
-                                 || query.value(6).toString().compare("Y", Qt::CaseInsensitive) == 0
+        const bool qslReceived = query.value(6).toString().compare("Y", Qt::CaseInsensitive) == 0
                                  || query.value(7).toString().compare("Y", Qt::CaseInsensitive) == 0
-                                 || query.value(8).toString().compare("Y", Qt::CaseInsensitive) == 0;
+                                 || query.value(8).toString().compare("Y", Qt::CaseInsensitive) == 0
+                                 || query.value(9).toString().compare("Y", Qt::CaseInsensitive) == 0;
 
         source.row.qsl = qslReceived ? "TNX" : "PSE";
 
-        sourceQsos.append(source);
+        availableQsos.append(selected);
     }
 
-    labelBuilder->setSourceQsos(std::move(sourceQsos));
+    /* Drop unchecked ids that no longer match the filter. */
+    for ( const int id : uncheckedQsoIds )
+    {
+        bool stillPresent = false;
+        for ( const SelectedQso &selected : availableQsos )
+        {
+            if ( selected.id == id )
+            {
+                stillPresent = true;
+                break;
+            }
+        }
+        if ( !stillPresent )
+            uncheckedQsoIds.remove(id);
+    }
+
+    populateQsoList();
+    applySelectedSources();
+}
+
+void QSLPrintLabelDialog::populateQsoList()
+{
+    FCT_IDENTIFICATION;
+
+    const QSignalBlocker blocker(ui->qsoListWidget);
+    ui->qsoListWidget->clear();
+
+    for ( const SelectedQso &selected : availableQsos )
+    {
+        const QSLSourceQso &source = selected.source;
+
+        auto *item = new QListWidgetItem(ui->qsoListWidget);
+        item->setFlags(Qt::ItemIsUserCheckable | Qt::ItemIsEnabled);
+        item->setData(Qt::UserRole, selected.id);
+        item->setText(QString("%1  %2  %3 / %4")
+                          .arg(source.callsign,
+                               source.startTime.toString("yyyy-MM-dd HH:mm"),
+                               source.row.band,
+                               source.row.mode));
+        item->setCheckState(uncheckedQsoIds.contains(selected.id) ? Qt::Unchecked : Qt::Checked);
+    }
+
+    updateQsoCountLabel();
+}
+
+void QSLPrintLabelDialog::applySelectedSources()
+{
+    FCT_IDENTIFICATION;
+
+    QVector<QSLSourceQso> selectedSources;
+    selectedSources.reserve(availableQsos.size());
+
+    for ( int i = 0; i < availableQsos.size(); ++i )
+    {
+        const QListWidgetItem *item = ui->qsoListWidget->item(i);
+        if ( item && item->checkState() == Qt::Checked )
+            selectedSources.append(availableQsos.at(i).source);
+    }
+
+    labelBuilder->setSourceQsos(std::move(selectedSources));
+}
+
+QList<int> QSLPrintLabelDialog::checkedQsoIds() const
+{
+    QList<int> ids;
+
+    for ( int i = 0; i < ui->qsoListWidget->count(); ++i )
+    {
+        const QListWidgetItem *item = ui->qsoListWidget->item(i);
+        if ( item && item->checkState() == Qt::Checked )
+            ids.append(item->data(Qt::UserRole).toInt());
+    }
+
+    return ids;
+}
+
+void QSLPrintLabelDialog::updateQsoCountLabel()
+{
+    FCT_IDENTIFICATION;
+
+    const int total = ui->qsoListWidget->count();
+    int checked = 0;
+
+    for ( int i = 0; i < total; ++i )
+    {
+        if ( ui->qsoListWidget->item(i)->checkState() == Qt::Checked )
+            ++checked;
+    }
+
+    ui->qsoCountLabel->setText(tr("%1 of %2").arg(checked).arg(total));
+}
+
+void QSLPrintLabelDialog::qsoListItemChanged(QListWidgetItem *item)
+{
+    FCT_IDENTIFICATION;
+
+    if ( !item )
+        return;
+
+    const int id = item->data(Qt::UserRole).toInt();
+
+    if ( item->checkState() == Qt::Unchecked )
+        uncheckedQsoIds.insert(id);
+    else
+        uncheckedQsoIds.remove(id);
+
+    applySelectedSources();
+    updateQsoCountLabel();
+    refreshLabels();
+}
+
+void QSLPrintLabelDialog::selectAllQsos()
+{
+    FCT_IDENTIFICATION;
+
+    const QSignalBlocker blocker(ui->qsoListWidget);
+    uncheckedQsoIds.clear();
+
+    for ( int i = 0; i < ui->qsoListWidget->count(); ++i )
+        ui->qsoListWidget->item(i)->setCheckState(Qt::Checked);
+
+    applySelectedSources();
+    updateQsoCountLabel();
+    refreshLabels();
+}
+
+void QSLPrintLabelDialog::selectNoQsos()
+{
+    FCT_IDENTIFICATION;
+
+    const QSignalBlocker blocker(ui->qsoListWidget);
+
+    for ( int i = 0; i < ui->qsoListWidget->count(); ++i )
+    {
+        QListWidgetItem *item = ui->qsoListWidget->item(i);
+        item->setCheckState(Qt::Unchecked);
+        uncheckedQsoIds.insert(item->data(Qt::UserRole).toInt());
+    }
+
+    applySelectedSources();
+    updateQsoCountLabel();
+    refreshLabels();
 }
 
 void QSLPrintLabelDialog::rebuildLabels()
@@ -1400,11 +1586,28 @@ void QSLPrintLabelDialog::askAndMarkQslSent()
     if ( answer != QMessageBox::Yes )
         return;
 
-    const ContactFilter filter = currentFilter();
+    ContactFilter filter = currentFilter();
+
+    /* Restrict the mark-sent update to the QSOs actually checked/printed. */
+    const QList<int> selectedIds = checkedQsoIds();
+    QString whereClause = filter.whereClause;
+
+    if ( !selectedIds.isEmpty() )
+    {
+        QStringList placeholders;
+        for ( int i = 0; i < selectedIds.size(); ++i )
+        {
+            const QString placeholder = QString(":ms_id_%1").arg(i);
+            placeholders << placeholder;
+            filter.bindings.insert(placeholder, selectedIds.at(i));
+        }
+        whereClause += " AND id IN (" + placeholders.join(", ") + ")";
+    }
+
     const QString sql = QString("UPDATE contacts "
                                 "SET qsl_sent = 'Y', "
                                 "qsl_sdate = strftime('%Y-%m-%d', DATETIME('now', 'utc')) "
-                                "WHERE %1").arg(filter.whereClause);
+                                "WHERE %1").arg(whereClause);
 
     QSqlQuery query;
 
