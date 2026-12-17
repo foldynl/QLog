@@ -47,7 +47,14 @@ SmartSearchBox::SmartSearchBox(QWidget *parent)
         popup->move(mapToGlobal(QPoint(0, height())));
         popup->show();
         adjustPopupSize();
-        searchField->setFocus();
+        // A Qt::Popup top-level is not activated by default; on Windows the
+        // IME (TSF) does not attach to a non-active popup, so Chinese
+        // composition does not reach the search field. Activate the popup and
+        // focus the field with an active-window reason so the input method
+        // mounts correctly.
+        popup->activateWindow();
+        searchField->activateWindow();
+        searchField->setFocus(Qt::ActiveWindowFocusReason);
     });
 
     QVBoxLayout *mainLayout = new QVBoxLayout(this);
@@ -125,6 +132,12 @@ bool SmartSearchBox::eventFilter(QObject *obj, QEvent *event)
         searchField->clear();
         popup->hide();
         return QWidget::eventFilter(obj, event);
+    }
+
+    if ( obj == searchField && event->type() == QEvent::FocusIn )
+    {
+        popup->activateWindow();
+        searchField->activateWindow();
     }
 
     if ( event->type() != QEvent::KeyPress )
