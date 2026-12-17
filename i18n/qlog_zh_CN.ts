@@ -14158,6 +14158,36 @@ The import is complete. Restart to retry cleanup.</source>
         <translation>用户过滤器</translation>
     </message>
     <message>
+        <location filename="../ui/QSLPrintLabelDialog.ui" line="224"/>
+        <source>Callsign</source>
+        <translation>呼号</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSLPrintLabelDialog.ui" line="227"/>
+        <source>Match contacted callsigns containing the entered text</source>
+        <translation>匹配呼号中包含所输入文字的通联 QSL</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSLPrintLabelDialog.ui" line="256"/>
+        <source>Selected QSOs</source>
+        <translation>已选 QSO</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSLPrintLabelDialog.ui" line="300"/>
+        <source>Select All</source>
+        <translation>选择全部</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSLPrintLabelDialog.ui" line="309"/>
+        <source>Select None</source>
+        <translation>全部不选</translation>
+    </message>
+    <message>
+        <location filename="../ui/QSLPrintLabelDialog.cpp" line="1200"/>
+        <source>%1 of %2</source>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
         <location filename="../ui/QSLPrintLabelDialog.ui" line="648"/>
         <source>Label Template</source>
         <translation>标签模板</translation>
