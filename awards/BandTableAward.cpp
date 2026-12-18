@@ -150,6 +150,10 @@ void BandTableAward::updateData(const AwardFilterParams &params)
     if ( !havingConditions.isEmpty() )
         havingClause = QString("HAVING %1").arg(havingConditions.join(" OR "));
 
+    const QString uniqueCredits = QStringLiteral("     SELECT DISTINCT %1"
+                                                 "     FROM detail_table e"
+                                                 "      WHERE %2").arg(totalKeyColumn());
+
     QString finalSQL(QString(
               "WITH "
               "   %1, "
@@ -158,14 +162,8 @@ void BandTableAward::updateData(const AwardFilterParams &params)
               "     %4"
               "     WHERE 1=1 %5"
               "     GROUP BY  1,2), "
-              "   unique_worked AS ("
-              "     SELECT DISTINCT col1"
-              "     FROM detail_table e"
-              "      WHERE %6), "
-              "   unique_confirmed AS ("
-              "     SELECT DISTINCT col1"
-              "     FROM detail_table e"
-              "      WHERE %7) "
+              "   unique_worked AS (%6), "
+              "   unique_confirmed AS (%7) "
               "SELECT * FROM ( "
               "     SELECT 0 column_idx, '%8', COUNT(*), %9"
               "     FROM unique_worked"
@@ -191,8 +189,8 @@ void BandTableAward::updateData(const AwardFilterParams &params)
                                                            stmt_max_part.join(","), // 3
                                                            sqlDetailTable(entity), // 4
                                                            additionalWhere(entity), // 5
-                                                           stmt_total_band_condition_work.join(" OR "), // 6
-                                                           stmt_total_band_condition_confirmed.join(" OR "), // 7
+                                                           uniqueCredits.arg(stmt_total_band_condition_work.join(" OR ")), // 6
+                                                           uniqueCredits.arg(stmt_total_band_condition_confirmed.join(" OR ")), // 7
                                                            QObject::tr("TOTAL Worked"), // 8
                                                            stmt_total_padding.join(",") // 9
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 14, 0))

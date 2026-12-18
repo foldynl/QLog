@@ -75,8 +75,7 @@ protected:
     /* SQL fragment for the SELECT clause that defines the two label columns.
      *
      * Must return exactly two expressions aliased as "col1" and "col2".
-     * col1 is the primary identifier (displayed in the first column).
-     * col2 is a secondary label (displayed in the second column), or NULL.
+     * col1 and col2 are the first and second display columns. col2 may be NULL.
      *
      * The expressions can reference:
      *   - "d" — the directory/reference table (if using a CTE or lookup table)
@@ -143,6 +142,9 @@ protected:
     //  OPTIONAL — override only when the default behavior is not enough
     // ===================================================================
 
+    /* Column identifying one distinct credit across all bands for both totals. */
+    virtual QString totalKeyColumn() const { return QStringLiteral("col1"); }
+
     /* Return additional CTEs to prepend before source_contacts.
      *
      * Override this when the award needs a reference table that doesn't exist
@@ -181,8 +183,7 @@ protected:
      * Called when the user double-clicks a detail row. The returned string is
      * combined with entity filter and band into a complete WHERE clause.
      *
-     * col1Value - value from column 1 (the primary identifier)
-     * col2Value - value from column 2 (the secondary label)
+     * col1Value and col2Value are the two labels returned by headersColumns().
      *
      * Examples:
      *   "cqz = '15'"                     — WAZ: filter by CQ zone
