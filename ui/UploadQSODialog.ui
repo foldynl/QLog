@@ -307,6 +307,72 @@
         </item>
        </layout>
       </item>
+      <item row="3" column="0">
+       <widget class="QCheckBox" name="dateRangeCheckBox">
+        <property name="toolTip">
+         <string>The date range applies to manual uploads only. Upload monitoring ignores it.</string>
+        </property>
+        <property name="text">
+         <string>Date Range</string>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="1">
+       <layout class="QHBoxLayout" name="dateRangeLayout">
+        <item>
+         <widget class="QDateEdit" name="startDateEdit">
+          <property name="enabled">
+           <bool>false</bool>
+          </property>
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="calendarPopup">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="dateRangeSeparator">
+          <property name="text">
+           <string>–</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QDateEdit" name="endDateEdit">
+          <property name="enabled">
+           <bool>false</bool>
+          </property>
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="calendarPopup">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item row="4" column="0" colspan="2">
+       <widget class="QLabel" name="dateRangeError">
+        <property name="visible">
+         <bool>false</bool>
+        </property>
+        <property name="text">
+         <string>⚠ The end date must be on or after the start date.</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
      </layout>
     </widget>
    </item>
@@ -736,6 +802,9 @@
   <tabstop>myGridCombo</tabstop>
   <tabstop>includeStatusNoCheckbox</tabstop>
   <tabstop>includeIgnoreCheckbox</tabstop>
+  <tabstop>dateRangeCheckBox</tabstop>
+  <tabstop>startDateEdit</tabstop>
+  <tabstop>endDateEdit</tabstop>
   <tabstop>eqslQTHProfileEdit</tabstop>
   <tabstop>eqslQSLNone</tabstop>
   <tabstop>eqslQSLMessage</tabstop>
@@ -901,6 +970,86 @@
     <hint type="sourcelabel">
      <x>249</x>
      <y>145</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>285</x>
+     <y>267</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>dateRangeCheckBox</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>startDateEdit</receiver>
+   <slot>setEnabled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>86</x>
+     <y>196</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>208</x>
+     <y>194</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>dateRangeCheckBox</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>endDateEdit</receiver>
+   <slot>setEnabled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>86</x>
+     <y>196</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>397</x>
+     <y>194</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>dateRangeCheckBox</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>UploadQSODialog</receiver>
+   <slot>executeQuery()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>86</x>
+     <y>196</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>285</x>
+     <y>267</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>startDateEdit</sender>
+   <signal>dateChanged(QDate)</signal>
+   <receiver>UploadQSODialog</receiver>
+   <slot>executeQuery()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>208</x>
+     <y>194</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>285</x>
+     <y>267</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>endDateEdit</sender>
+   <signal>dateChanged(QDate)</signal>
+   <receiver>UploadQSODialog</receiver>
+   <slot>executeQuery()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>397</x>
+     <y>194</y>
     </hint>
     <hint type="destinationlabel">
      <x>285</x>

@@ -4,6 +4,10 @@
 #include <QWidgetAction>
 #include <QTimer>
 #include <QStyle>
+#include <QDate>
+#include <QDateEdit>
+#include <QDateTime>
+#include <QTimeZone>
 #include "UploadQSODialog.h"
 #include "ui_UploadQSODialog.h"
 #include "core/debug.h"
@@ -144,6 +148,14 @@ UploadQSODialog::UploadQSODialog(QWidget *parent) :
 
     loadDialogState();
     getWavelogStationID();
+
+    // QLog stores QSO times in UTC - keep the date range defaults and bounds in UTC as well.
+    const QDate todayUtc = QDateTime::currentDateTimeUtc().date();
+    ui->startDateEdit->setDisplayFormat(locale.formatDateShortWithYYYY());
+    ui->startDateEdit->setDate(todayUtc.addYears(-1));
+    ui->endDateEdit->setDisplayFormat(locale.formatDateShortWithYYYY());
+    ui->endDateEdit->setDate(todayUtc);
+
     ui->myCallsignCombo->blockSignals(false);
     ui->myGridCombo->blockSignals(false);
     executeQueryEnabled = true;
@@ -626,6 +638,14 @@ void UploadQSODialog::startUploadQueue()
 {
     FCT_IDENTIFICATION;
 
+    if ( ui->dateRangeCheckBox->isChecked()
+         && ui->startDateEdit->date() > ui->endDateEdit->date() )
+    {
+        ui->dateRangeError->setVisible(true);
+        QMessageBox::warning(this, tr("QLog Warning"), tr("The end date must be on or after the start date."));
+        return;
+    }
+
     saveDialogState();
     uploadErrors.clear();
 
@@ -740,10 +760,17 @@ void UploadQSODialog::executeQuery()
         ui->myStationProfileCombo->setToolTip(toolTip);
     }
 
-    if ( serviceSelectConditions.isEmpty() )
+    const bool dateRangeEnabled = ui->dateRangeCheckBox->isChecked();
+    const QDate startDate = ui->startDateEdit->date();
+    const QDate endDate = ui->endDateEdit->date();
+    const bool dateRangeInvalid = dateRangeEnabled && startDate > endDate;
+
+    ui->dateRangeError->setVisible(dateRangeInvalid);
+
+    if ( serviceSelectConditions.isEmpty() || dateRangeInvalid )
     {
         updateQSONumbers();
-        qCDebug(runtime) << "No service checked";
+        qCDebug(runtime) << "No service checked or invalid date range";
         ui->detailQSOView->setModel(nullptr);
         return;
     }
@@ -752,6 +779,9 @@ void UploadQSODialog::executeQuery()
     QStringList whereParts;
 
     whereParts << "(" + serviceSelectConditions.join(" OR ") + ")";
+
+    if ( dateRangeEnabled )
+        whereParts << "(datetime(start_time) BETWEEN datetime(:start_date) AND datetime(:end_date))";
 
     // Prepare Upload QSO Query
     QSqlQuery uploadQSOQuery;
@@ -791,6 +821,13 @@ void UploadQSODialog::executeQuery()
             return;
         }
         uploadQSOQuery.bindValue(":profile_name", selectedStationProfile.profileName);
+    }
+
+    if ( dateRangeEnabled )
+    {
+        // start_time is stored in UTC - compare the boundaries in UTC as well.
+        uploadQSOQuery.bindValue(":start_date", startDate.startOfDay(QTimeZone::utc()));
+        uploadQSOQuery.bindValue(":end_date", endDate.endOfDay(QTimeZone::utc()));
     }
 
     qCDebug(runtime) << selectStatement << uploadQSOQuery.boundValues();
