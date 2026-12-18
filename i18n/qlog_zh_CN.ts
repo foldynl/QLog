@@ -20335,6 +20335,11 @@ Please install TQSL or specify the path manually.</source>
         <translation>过滤器</translation>
     </message>
     <message>
+        <location filename="../ui/UploadQSODialog.ui" line="311"/>
+        <source>Date Range</source>
+        <translation>日期范围</translation>
+    </message>
+    <message>
         <location filename="../ui/UploadQSODialog.ui" line="216"/>
         <source>Station Profile</source>
         <translation>台站配置</translation>
