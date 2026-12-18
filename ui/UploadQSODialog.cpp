@@ -4,6 +4,8 @@
 #include <QWidgetAction>
 #include <QTimer>
 #include <QStyle>
+#include <QDate>
+#include <QDateEdit>
 #include "UploadQSODialog.h"
 #include "ui_UploadQSODialog.h"
 #include "core/debug.h"
@@ -144,6 +146,18 @@ UploadQSODialog::UploadQSODialog(QWidget *parent) :
 
     loadDialogState();
     getWavelogStationID();
+
+    ui->startDateEdit->setDisplayFormat(locale.formatDateShortWithYYYY());
+    ui->startDateEdit->setDate(QDate::currentDate().addYears(-1));
+    ui->endDateEdit->setDisplayFormat(locale.formatDateShortWithYYYY());
+    ui->endDateEdit->setDate(QDate::currentDate());
+
+    connect(ui->dateRangeCheckBox, &QCheckBox::toggled, ui->startDateEdit, &QDateEdit::setEnabled);
+    connect(ui->dateRangeCheckBox, &QCheckBox::toggled, ui->endDateEdit, &QDateEdit::setEnabled);
+    connect(ui->dateRangeCheckBox, &QCheckBox::toggled, this, [this](bool) { executeQuery(); });
+    connect(ui->startDateEdit, &QDateEdit::dateChanged, this, [this](const QDate &) { executeQuery(); });
+    connect(ui->endDateEdit, &QDateEdit::dateChanged, this, [this](const QDate &) { executeQuery(); });
+
     ui->myCallsignCombo->blockSignals(false);
     ui->myGridCombo->blockSignals(false);
     executeQueryEnabled = true;
@@ -753,6 +767,10 @@ void UploadQSODialog::executeQuery()
 
     whereParts << "(" + serviceSelectConditions.join(" OR ") + ")";
 
+    const bool dateRangeEnabled = ui->dateRangeCheckBox->isChecked();
+    if ( dateRangeEnabled )
+        whereParts << "(datetime(start_time) BETWEEN datetime(:start_date) AND datetime(:end_date))";
+
     // Prepare Upload QSO Query
     QSqlQuery uploadQSOQuery;
 
@@ -791,6 +809,14 @@ void UploadQSODialog::executeQuery()
             return;
         }
         uploadQSOQuery.bindValue(":profile_name", selectedStationProfile.profileName);
+    }
+
+    if ( dateRangeEnabled )
+    {
+        const QDate startDate = ui->startDateEdit->date();
+        const QDate endDate = ui->endDateEdit->date();
+        uploadQSOQuery.bindValue(":start_date", startDate.startOfDay());
+        uploadQSOQuery.bindValue(":end_date", endDate.endOfDay());
     }
 
     qCDebug(runtime) << selectStatement << uploadQSOQuery.boundValues();
