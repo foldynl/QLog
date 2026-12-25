@@ -5295,13 +5295,30 @@
               </widget>
              </item>
              <item row="2" column="0">
+              <widget class="QLabel" name="wsjtExtraPortsLabel">
+               <property name="text">
+                <string>Additional Ports</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="1">
+              <widget class="QLineEdit" name="wsjtExtraPortsEdit">
+               <property name="toolTip">
+                <string>&lt;p&gt;Other ports where QLog listens to WSJT-X and compatible programs at the same time.&lt;/p&gt;The ports are separated by a space. The multicast settings apply to all ports.</string>
+               </property>
+               <property name="placeholderText">
+                <string>ex. 2238 2239</string>
+               </property>
+              </widget>
+             </item>
+             <item row="3" column="0">
               <widget class="QLabel" name="wsjtMulticastAddressLabel">
                <property name="text">
                 <string>Multicast Address</string>
                </property>
               </widget>
              </item>
-             <item row="2" column="1">
+             <item row="3" column="1">
               <layout class="QHBoxLayout" name="horizontalLayout_14">
                <item>
                 <widget class="QLineEdit" name="wsjtMulticastAddressEdit">
@@ -5347,7 +5364,7 @@
                </item>
               </layout>
              </item>
-             <item row="3" column="1">
+             <item row="4" column="1">
               <layout class="QHBoxLayout" name="horizontalLayout_3">
                <property name="bottomMargin">
                 <number>0</number>
@@ -5433,6 +5450,23 @@
                </property>
                <property name="value">
                 <number>9876</number>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="fldigiUDPExtraPortsLabel">
+               <property name="text">
+                <string>Additional Ports</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QLineEdit" name="fldigiUDPExtraPortsEdit">
+               <property name="toolTip">
+                <string>&lt;p&gt;Other ports where QLog listens for incoming ADIF records at the same time.&lt;/p&gt;The ports are separated by a space.</string>
+               </property>
+               <property name="placeholderText">
+                <string>ex. 9877 9878</string>
                </property>
               </widget>
              </item>
@@ -6421,11 +6455,13 @@
   <tabstop>modeTableView</tabstop>
   <tabstop>wsjtForwardEdit</tabstop>
   <tabstop>wsjtPortSpin</tabstop>
+  <tabstop>wsjtExtraPortsEdit</tabstop>
   <tabstop>wsjtMulticastCheckbox</tabstop>
   <tabstop>wsjtColorCqSpotsCheckbox</tabstop>
   <tabstop>wsjtMulticastAddressEdit</tabstop>
   <tabstop>wsjtMulticastTTLSpin</tabstop>
   <tabstop>fldigiUDPPortSpin</tabstop>
+  <tabstop>fldigiUDPExtraPortsEdit</tabstop>
   <tabstop>notifLogIDEdit</tabstop>
   <tabstop>notifDXSpotsEdit</tabstop>
   <tabstop>notifSpotAlertEdit</tabstop>

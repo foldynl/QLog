@@ -22,6 +22,8 @@ class HostsPortString : public QObject
     Q_OBJECT
 public:
     static const QRegularExpression hostsPortRegEx();
+    // Space-separated list of ports. Invalid and repeated ports are skipped.
+    static QList<quint16> portList(const QString &);
 
     explicit HostsPortString(const QString &, QObject *parent=nullptr);
     bool hasLocalIPWithPort(int port) const;

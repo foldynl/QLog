@@ -20,6 +20,8 @@ private slots:
     void hasLocalIPWithPort();
     void hostPortAddress_basic();
     void hostPortAddress_equality();
+    void portList_data();
+    void portList();
 };
 
 void HostsPortStringTest::initTestCase()
@@ -137,6 +139,32 @@ void HostsPortStringTest::hostPortAddress_equality()
     QVERIFY(addr1 == addr2);
     QVERIFY(!(addr1 == addrDifferentPort));
     QVERIFY(!(addr1 == addrDifferentHost));
+}
+
+void HostsPortStringTest::portList_data()
+{
+    QTest::addColumn<QString>("input");
+    QTest::addColumn<QString>("expected");
+
+    QTest::newRow("empty") << "" << "";
+    QTest::newRow("single") << "2237" << "2237";
+    QTest::newRow("extra_spaces") << "  2237   2238 " << "2237 2238";
+    QTest::newRow("repeated") << "2237 2238 2237" << "2237 2238";
+    QTest::newRow("limits") << "0 1 65535 65536" << "1 65535";
+    QTest::newRow("not_a_number") << "2237 abc" << "2237";
+}
+
+void HostsPortStringTest::portList()
+{
+    QFETCH(QString, input);
+    QFETCH(QString, expected);
+
+    QStringList actual;
+    const QList<quint16> ports = HostsPortString::portList(input);
+    for ( quint16 port : ports )
+        actual << QString::number(port);
+
+    QCOMPARE(actual.join(' '), expected);
 }
 
 QTEST_APPLESS_MAIN(HostsPortStringTest)

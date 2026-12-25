@@ -7,6 +7,7 @@
 #include <QDateTime>
 #include <QHostAddress>
 #include <QNetworkInterface>
+#include <QPointer>
 #include <QSqlField>
 
 #include "WsjtxUDPReceiver.h"
@@ -24,34 +25,58 @@ MODULE_IDENTIFICATION("qlog.core.wsjtx");
 
 WsjtxUDPReceiver::WsjtxUDPReceiver(QObject *parent) :
     QObject(parent),
-    socket(new QUdpSocket(this)),
     isOutputColorCQSpotEnabled(false)
 {
     FCT_IDENTIFICATION;
 
     reloadSetting();
-
-    connect(socket, &QUdpSocket::readyRead, this, &WsjtxUDPReceiver::readPendingDatagrams);
 }
 
-void WsjtxUDPReceiver::openPort()
+void WsjtxUDPReceiver::openPorts()
 {
     FCT_IDENTIFICATION;
 
+    const QList<quint16> ports = HostsPortString::portList(QString::number(getConfigPort())
+                                                           + ' ' + getConfigExtraPorts());
+    qCDebug(runtime) << "Listen ports" << ports;
 
-    if ( ! socket )
+    const QList<quint16> openedPorts = sockets.keys();
+    for ( quint16 port : openedPorts )
     {
-        return;
+        if ( ports.contains(port) )
+            continue;
+
+        QUdpSocket *socket = sockets.take(port);
+        socket->close();
+        socket->deleteLater();
     }
+
+    for ( quint16 port : ports )
+    {
+        QUdpSocket *socket = sockets.value(port);
+        if ( !socket )
+        {
+            socket = new QUdpSocket(this);
+            connect(socket, &QUdpSocket::readyRead, this, [this, port]()
+            {
+                readPendingDatagrams(port);
+            });
+            sockets.insert(port, socket);
+        }
+        bindSocket(socket, port);
+    }
+}
+
+void WsjtxUDPReceiver::bindSocket(QUdpSocket *socket, quint16 port)
+{
+    FCT_IDENTIFICATION;
+
+    qCDebug(function_parameters) << port;
 
     if( socket->state() == QAbstractSocket::BoundState)
     {
         socket->close();
     }
-
-    int newPort = getConfigPort();
-
-    qCDebug(runtime) << "Listen port"<< newPort;
 
     bool multicastEnabled = getConfigMulticastJoin();
 
@@ -59,9 +84,9 @@ void WsjtxUDPReceiver::openPort()
 
     if ( multicastEnabled )
     {
-        if ( ! socket->bind(QHostAddress::AnyIPv4, newPort, QUdpSocket::ShareAddress|QUdpSocket::ReuseAddressHint) )
+        if ( ! socket->bind(QHostAddress::AnyIPv4, port, QUdpSocket::ShareAddress|QUdpSocket::ReuseAddressHint) )
         {
-            qWarning() << "Cannot bind the Port for WSJTX";
+            qWarning() << "Cannot bind the Port for WSJTX" << port;
         }
         else
         {
@@ -92,9 +117,9 @@ void WsjtxUDPReceiver::openPort()
     }
     else
     {
-        if ( ! socket->bind(QHostAddress::Any, newPort) )
+        if ( ! socket->bind(QHostAddress::Any, port) )
         {
-            qWarning() << "Cannot bind the Port for WSJTX";
+            qWarning() << "Cannot bind the Port for WSJTX" << port;
         }
         else
         {
@@ -175,6 +200,20 @@ void WsjtxUDPReceiver::saveConfigPort(quint16 port)
     LogParam::setNetworkNotifRigStateAddrs(port);
 }
 
+QString WsjtxUDPReceiver::getConfigExtraPorts()
+{
+    FCT_IDENTIFICATION;
+
+    return LogParam::getNetworkWsjtxListenerExtraPorts();
+}
+
+void WsjtxUDPReceiver::saveConfigExtraPorts(const QString &ports)
+{
+    FCT_IDENTIFICATION;
+
+    LogParam::setNetworkWsjtxListenerExtraPorts(ports);
+}
+
 QString WsjtxUDPReceiver::getConfigForwardAddresses()
 {
     FCT_IDENTIFICATION;
@@ -241,11 +280,14 @@ void WsjtxUDPReceiver::saveConfigOutputColorCQSpot(bool status)
     LogParam::setWsjtxOutputColorCQSpot(status);
 }
 
-void WsjtxUDPReceiver::readPendingDatagrams()
+void WsjtxUDPReceiver::readPendingDatagrams(quint16 localPort)
 {
     FCT_IDENTIFICATION;
 
-    while (socket->hasPendingDatagrams()) {
+    // a settings reload during the processing can remove the socket
+    const QPointer<QUdpSocket> socket = sockets.value(localPort);
+
+    while (socket && socket->hasPendingDatagrams()) {
         QNetworkDatagram datagram = socket->receiveDatagram();
 
         qCDebug(runtime) << "Received from" << datagram.senderAddress();
@@ -277,7 +319,7 @@ void WsjtxUDPReceiver::readPendingDatagrams()
             Q_UNUSED(version)
             Q_UNUSED(revision)
 
-            rememberClientEndpoint(QString(id), datagram);
+            rememberClientEndpoint(QString(id), datagram, localPort);
             break;
         }
         /* WSJTX Status message */
@@ -304,7 +346,7 @@ void WsjtxUDPReceiver::readPendingDatagrams()
             status.conf_name = QString(conf_name);
             status.tx_message = QString(tx_message);
 
-            rememberClientEndpoint(status.id, datagram);
+            rememberClientEndpoint(status.id, datagram, localPort);
             qCDebug(runtime)<<status;
 
             emit statusReceived(status);
@@ -322,7 +364,7 @@ void WsjtxUDPReceiver::readPendingDatagrams()
             decode.mode = QString(mode);
             decode.message = QString(message);
 
-            rememberClientEndpoint(decode.id, datagram);
+            rememberClientEndpoint(decode.id, datagram, localPort);
 
 #if 0
             if ( isJTDXId(decode.id) )
@@ -354,7 +396,7 @@ void WsjtxUDPReceiver::readPendingDatagrams()
             if ( clientId.isEmpty() )
                 break;
 
-            rememberClientEndpoint(clientId, datagram);
+            rememberClientEndpoint(clientId, datagram, localPort);
             emit decodesCleared(clientId);
             break;
         }
@@ -384,7 +426,7 @@ void WsjtxUDPReceiver::readPendingDatagrams()
             log.exch_rcvd = QString(exch_rcvd);
             log.prop_mode = QString(prop_mode).trimmed().toUpper();
 
-            rememberClientEndpoint(log.id, datagram);
+            rememberClientEndpoint(log.id, datagram, localPort);
 
             if ( isJTDXId(log.id) )
             {
@@ -413,7 +455,7 @@ void WsjtxUDPReceiver::readPendingDatagrams()
             if ( clientId.isEmpty() )
                 break;
 
-            rememberClientEndpoint(clientId, datagram);
+            rememberClientEndpoint(clientId, datagram, localPort);
             emit decodesCleared(clientId);
             emit clientClosed(clientId);
             clientEndpoints.remove(clientId);
@@ -441,7 +483,7 @@ void WsjtxUDPReceiver::readPendingDatagrams()
             log.id = QString(id);
             log.log_adif = QString(adif_text);
 
-            rememberClientEndpoint(log.id, datagram);
+            rememberClientEndpoint(log.id, datagram, localPort);
             insertContact(log);
             break;
         }
@@ -450,7 +492,8 @@ void WsjtxUDPReceiver::readPendingDatagrams()
 }
 
 void WsjtxUDPReceiver::rememberClientEndpoint(const QString &id,
-                                               const QNetworkDatagram &datagram)
+                                               const QNetworkDatagram &datagram,
+                                               quint16 localPort)
 {
     FCT_IDENTIFICATION;
 
@@ -459,7 +502,8 @@ void WsjtxUDPReceiver::rememberClientEndpoint(const QString &id,
 
     const ClientEndpoint endpoint = {
         datagram.senderAddress(),
-        static_cast<quint16>(datagram.senderPort())
+        static_cast<quint16>(datagram.senderPort()),
+        localPort
     };
     const auto existing = clientEndpoints.constFind(id);
 
@@ -478,13 +522,18 @@ void WsjtxUDPReceiver::sendDatagram(const QByteArray &data, const QString &id)
 {
     FCT_IDENTIFICATION;
 
-    if ( !socket )
-        return;
-
     const auto endpoint = clientEndpoints.constFind(id);
     if ( endpoint == clientEndpoints.constEnd() )
     {
         qCWarning(runtime) << "No endpoint for WSJT-X client" << id;
+        return;
+    }
+
+    // reply through the port on which the client is received
+    QUdpSocket *socket = sockets.value(endpoint->localPort);
+    if ( !socket )
+    {
+        qCWarning(runtime) << "Port is closed for WSJT-X client" << id << endpoint->localPort;
         return;
     }
 
@@ -782,8 +831,6 @@ void WsjtxUDPReceiver::sendHighlightCallsignColor(const WsjtxEntry &entry,
 {
     FCT_IDENTIFICATION;
 
-    if ( !socket ) return;
-
     if ( !isOutputColorCQSpotEnabled )
     {
         qCDebug(runtime) << "HighlightCallsign is disabled";
@@ -849,6 +896,6 @@ void WsjtxUDPReceiver::sendHighlightCallsignColor(const WsjtxEntry &entry,
 void WsjtxUDPReceiver::reloadSetting()
 {
     FCT_IDENTIFICATION;
-    openPort();
+    openPorts();
     isOutputColorCQSpotEnabled = getConfigOutputColorCQSpot();
 }

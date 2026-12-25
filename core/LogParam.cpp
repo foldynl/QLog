@@ -1008,6 +1008,16 @@ void LogParam::setNetworkFldigiUDPListenerPort(int port)
     setParam("network/listener/fldigi/udp/port", port);
 }
 
+QString LogParam::getNetworkFldigiUDPListenerExtraPorts()
+{
+    return getParam("network/listener/fldigi/udp/extraports").toString();
+}
+
+void LogParam::setNetworkFldigiUDPListenerExtraPorts(const QString &ports)
+{
+    setParam("network/listener/fldigi/udp/extraports", ports);
+}
+
 int LogParam::getNetworkWsjtxListenerPort(int defaultPort)
 {
     return getParam("network/listener/wsjtx/port", defaultPort).toInt();
@@ -1016,6 +1026,16 @@ int LogParam::getNetworkWsjtxListenerPort(int defaultPort)
 void LogParam::setNetworkNotifRigStateAddrs(int port)
 {
     setParam("network/listener/wsjtx/port", port);
+}
+
+QString LogParam::getNetworkWsjtxListenerExtraPorts()
+{
+    return getParam("network/listener/wsjtx/extraports").toString();
+}
+
+void LogParam::setNetworkWsjtxListenerExtraPorts(const QString &ports)
+{
+    setParam("network/listener/wsjtx/extraports", ports);
 }
 
 QString LogParam::getNetworkWsjtxForwardAddrs()

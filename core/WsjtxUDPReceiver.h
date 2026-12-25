@@ -27,6 +27,8 @@ public:
 
     static quint16 getConfigPort();
     static void saveConfigPort(quint16);
+    static QString getConfigExtraPorts();
+    static void saveConfigExtraPorts(const QString &);
     static QString getConfigForwardAddresses();
     static void saveConfigForwardAddresses(const QString &);
     static void saveConfigMulticastJoin(bool);
@@ -67,7 +69,6 @@ public slots:
     void reloadSetting();
 
 private slots:
-    void readPendingDatagrams();
     void insertContact(WsjtxLog log);
     void contactReady(QSqlRecord record);
     void insertContact(WsjtxLogADIF log);
@@ -77,9 +78,10 @@ private:
     {
         QHostAddress address;
         quint16 port;
+        quint16 localPort;
     };
 
-    QUdpSocket* socket;
+    QHash<quint16, QUdpSocket *> sockets; // listening port -> socket
     QHash<QString, ClientEndpoint> clientEndpoints;
     bool isOutputColorCQSpotEnabled;
     QHash<QString, UpdatableSQLRecord *> wsjtSQLRecords;
@@ -93,9 +95,11 @@ private:
         HIGHLIGHT_CALLSIGN_CMD = quint32(13),
     };
 
-    void openPort();
+    void openPorts();
+    void bindSocket(QUdpSocket *socket, quint16 port);
+    void readPendingDatagrams(quint16 localPort);
     void forwardDatagram(const QNetworkDatagram &);
-    void rememberClientEndpoint(const QString &id, const QNetworkDatagram &datagram);
+    void rememberClientEndpoint(const QString &id, const QNetworkDatagram &datagram, quint16 localPort);
     void sendDatagram(const QByteArray &data, const QString &id);
     UpdatableSQLRecord *sqlRecord(const QString &id);
     void sendHighlightCallsignColor(const WsjtxEntry &entry,

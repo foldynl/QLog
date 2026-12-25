@@ -10,6 +10,27 @@ const QRegularExpression HostsPortString::hostsPortRegEx()
     return QRegularExpression("^((((25[0-5]|(2[0-4]|1[0-9]|[1-9]|)[0-9])\\.?\\b){4}):[0-9]{1,5}\\s*)+$");
 }
 
+QList<quint16> HostsPortString::portList(const QString &portsString)
+{
+    FCT_IDENTIFICATION;
+
+    qCDebug(function_parameters) << portsString;
+
+    QList<quint16> ports;
+    const QStringList portTokens = portsString.simplified().split(' ');
+
+    for ( const QString &portToken : portTokens )
+    {
+        bool isPortOK = false;
+        const quint16 port = portToken.toUShort(&isPortOK);
+
+        if ( isPortOK && port > 0 && !ports.contains(port) )
+            ports << port;
+    }
+
+    return ports;
+}
+
 HostsPortString::HostsPortString(const QString &addressesString, QObject *parent) :
     QObject(parent)
 {
