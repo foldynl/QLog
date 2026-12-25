@@ -1,6 +1,8 @@
 #include <QApplication>
 #include <QMessageBox>
 #include <QPushButton>
+#include <QInputDialog>
+#include <QLocale>
 #include <QResource>
 #include <QDebug>
 #include <QTime>
@@ -23,6 +25,8 @@
 #include "rotator/Rotator.h"
 #include "cwkey/CWKeyer.h"
 #include "AppGuard.h"
+#include "core/AppPaths.h"
+#include "core/PortableMode.h"
 #include "3rdparty/bertoldvdb/zonedetect/library/zonedetect.h"
 #include "ui/SplashScreen.h"
 #include "ui/QLogFileDialog.h"
@@ -168,12 +172,84 @@ static void setupTranslator(QApplication* app,
 static void createDataDirectory() {
     FCT_IDENTIFICATION;
 
-    QDir dataDir(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation));
+    QDir dataDir(AppPaths::dataDirectory());
     qCDebug(runtime) << dataDir.path();
 
     if (!dataDir.exists()) {
         dataDir.mkpath(dataDir.path());
     }
+}
+
+// Returns an empty string when the selection is canceled.
+static QString selectImportProfile(const QStringList &profiles, const QString &databaseName, QWidget *parent)
+{
+    FCT_IDENTIFICATION;
+
+    if ( profiles == QStringList(QCoreApplication::applicationName()) )
+        return profiles.first();
+
+    QStringList items;
+    for ( const QString &profile : profiles )
+    {
+        const QDir directory(PortableMode::profileDirectory(profile));
+        const QDateTime lastChange = qMax(QFileInfo(directory.filePath(databaseName)).lastModified(),
+                                          QFileInfo(directory.filePath(databaseName + "-wal")).lastModified());
+        items << QObject::tr("%1 (last change %2)").arg(profile, QLocale().toString(lastChange, QLocale::ShortFormat));
+    }
+
+    bool accepted = false;
+    const QString item = QInputDialog::getItem(parent, QObject::tr("Portable QLog"),
+                                               QObject::tr("Select the profile to import.\nPasswords belong to the profile name. They must be entered again if you import a profile other than %1.")
+                                               .arg(QCoreApplication::applicationName()),
+                                               items, 0, false, &accepted);
+    return accepted ? profiles.value(items.indexOf(item)) : QString();
+}
+
+// Returns false when QLog must exit.
+static bool offerProfileImport(SplashScreen &splash)
+{
+    FCT_IDENTIFICATION;
+
+    const QString databaseName = QFileInfo(LogDatabase::dbFilename()).fileName();
+
+    const QStringList profiles = PortableMode::importableProfiles(databaseName);
+
+    if ( LogDatabase::hasPendingImport() || profiles.isEmpty() )
+        return true;
+
+    QMessageBox message(QMessageBox::Question, QObject::tr("Portable QLog"),
+                        QObject::tr("The portable QLog has no logbook yet. Do you want to import the logbook and settings from your user profile?"),
+                        QMessageBox::NoButton, &splash);
+    message.setTextFormat(Qt::PlainText);
+    message.setInformativeText(QObject::tr("The logbook is copied from %1. The original is not changed and the two logbooks will not be synchronized.")
+                               .arg(QDir::toNativeSeparators(profiles.size() == 1
+                                                             ? PortableMode::profileDirectory(profiles.first())
+                                                             : QFileInfo(AppPaths::profileDirectory()).path())));
+    QPushButton *importButton = message.addButton(QObject::tr("Import"), QMessageBox::AcceptRole);
+    QPushButton *emptyButton = message.addButton(QObject::tr("Start with Empty Logbook"), QMessageBox::DestructiveRole);
+    QPushButton *exitButton = message.addButton(QObject::tr("Exit QLog"), QMessageBox::RejectRole);
+    message.setDefaultButton(importButton);
+    message.setEscapeButton(exitButton);
+    message.exec();
+
+    if ( message.clickedButton() == emptyButton )
+        return true;
+    if ( message.clickedButton() != importButton )
+        return false;
+
+    const QString profile = selectImportProfile(profiles, databaseName, &splash);
+    if ( profile.isEmpty() )
+        return offerProfileImport(splash);
+
+    splash.showMessage(QObject::tr("Importing Database"), Qt::AlignBottom|Qt::AlignCenter);
+    QCoreApplication::processEvents();
+
+    QString error;
+    if ( PortableMode::importProfile(profile, databaseName, &error) )
+        return true;
+
+    QMessageBox::critical(&splash, QObject::tr("QLog Error"), error);
+    return false;
 }
 
 static void startRigThread(RuntimeContext &runtimeContext)
@@ -563,6 +639,9 @@ int main(int argc, char* argv[])
     app.setOrganizationName("hamradio");
     app.setApplicationName("QLog" + ((environment.isEmpty()) ? "" : environment.prepend("-")));
 
+    QString portableError;
+    const bool isPortableReady = PortableMode::initialize(&portableError);
+
     /* If the Style parameter is not present then use a default - Fusion style */
     if ( !stylePresent )
     {
@@ -589,6 +668,12 @@ int main(int argc, char* argv[])
                                        // environment variable QT_LOGGING_RULES (project setting/debug)
 
     setupTranslator(&app, lang, translation_file);
+
+    if ( !isPortableReady )
+    {
+        QMessageBox::critical(nullptr, QMessageBox::tr("QLog Error"), portableError);
+        return 1;
+    }
 
     /* Application Singleton
      *
@@ -619,6 +704,8 @@ int main(int argc, char* argv[])
     splash.ensureFirstPaint();
 
     createDataDirectory();
+    if ( !offerProfileImport(splash) )
+        return 0;
     QString backupSnapshot;
 
     splash.showMessage(LogDatabase::hasPendingImport() ? QObject::tr("Importing Database")

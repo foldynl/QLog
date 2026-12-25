@@ -10,6 +10,7 @@
 #include <QJsonArray>
 #include <QDomDocument>
 #include "PropConditions.h"
+#include "core/AppPaths.h"
 #include "debug.h"
 #include "data/Data.h"
 
@@ -497,6 +498,6 @@ QString PropConditions::solarSummaryFile()
 {
     FCT_IDENTIFICATION;
 
-    QDir dir(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation));
+    QDir dir(AppPaths::dataDirectory());
     return dir.filePath("solar101vhf.gif");
 }

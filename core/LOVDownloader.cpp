@@ -7,6 +7,7 @@
 #include <QSqlError>
 #include <QTimer>
 #include "LOVDownloader.h"
+#include "core/AppPaths.h"
 #include "LOVDatabase.h"
 #include "LogParam.h"
 #include "service/clublog/ClubLog.h"
@@ -105,7 +106,7 @@ LOVDownloader::SourceDefinition LOVDownloader::sourceDefinition(SourceType type)
 QString LOVDownloader::directory()
 {
     FCT_IDENTIFICATION;
-    return QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
+    return AppPaths::dataDirectory();
 }
 
 bool LOVDownloader::isSourceAvailable(SourceType type)
