@@ -1,5 +1,6 @@
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QSettings>
 #include <QTemporaryFile>
 
@@ -64,22 +65,47 @@ QString PortableMode::configuredRoot(const QString &iniFile)
     return QDir::cleanPath(applicationDir.absoluteFilePath(path));
 }
 
-bool PortableMode::canImportProfile(const QString &databaseName)
+QStringList PortableMode::importableProfiles(const QString &databaseName)
 {
     FCT_IDENTIFICATION;
 
-    return AppPaths::isPortable()
-           && !QFile::exists(QDir(AppPaths::dataDirectory()).filePath(databaseName))
-           && QFile::exists(QDir(AppPaths::profileDirectory()).filePath(databaseName));
+    QStringList profiles;
+
+    if ( !AppPaths::isPortable()
+         || QFile::exists(QDir(AppPaths::dataDirectory()).filePath(databaseName)) )
+        return profiles;
+
+    // Every namespace (parameter -n) has its own directory next to the default one
+    const QStringList names = QFileInfo(AppPaths::profileDirectory()).dir()
+                              .entryList({"QLog", "QLog-*"}, QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
+    for ( const QString &name : names )
+    {
+        if ( !QFile::exists(QDir(profileDirectory(name)).filePath(databaseName)) )
+            continue;
+
+        if ( name == QCoreApplication::applicationName() )
+            profiles.prepend(name);
+        else
+            profiles.append(name);
+    }
+
+    return profiles;
 }
 
-bool PortableMode::importProfile(const QString &databaseName, QString *error)
+QString PortableMode::profileDirectory(const QString &profile)
 {
     FCT_IDENTIFICATION;
 
-    qCDebug(function_parameters) << databaseName;
+    return QFileInfo(AppPaths::profileDirectory()).dir().filePath(profile);
+}
 
-    const QDir source(AppPaths::profileDirectory());
+bool PortableMode::importProfile(const QString &profile, const QString &databaseName, QString *error)
+{
+    FCT_IDENTIFICATION;
+
+    qCDebug(function_parameters) << profile << databaseName;
+
+    const QDir source(profileDirectory(profile));
     const QDir target(AppPaths::dataDirectory());
     const QString importSuffix = QStringLiteral(".import");
 
@@ -104,7 +130,7 @@ bool PortableMode::importProfile(const QString &databaseName, QString *error)
         }
     }
 
-    if ( imported && !importSettings() )
+    if ( imported && !importSettings(profile) )
     {
         *error = tr("Cannot save the imported settings.");
         imported = false;
@@ -138,12 +164,12 @@ bool PortableMode::importProfile(const QString &databaseName, QString *error)
     return imported;
 }
 
-bool PortableMode::importSettings()
+bool PortableMode::importSettings(const QString &profile)
 {
     FCT_IDENTIFICATION;
 
     QSettings source(QSettings::NativeFormat, QSettings::UserScope,
-                     QCoreApplication::organizationName(), QCoreApplication::applicationName());
+                     QCoreApplication::organizationName(), profile);
     source.setFallbacksEnabled(false);
     QSettings target;
 

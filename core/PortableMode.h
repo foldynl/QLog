@@ -3,6 +3,7 @@
 
 #include <QCoreApplication>
 #include <QString>
+#include <QStringList>
 
 // Portable mode is enabled by the portable.ini file next to the QLog executable.
 // The database and settings are then stored in the "data" subdirectory or in
@@ -16,12 +17,15 @@ public:
     // Call after the organization and application names are set and before the first use of QSettings
     static bool initialize(QString *error);
 
-    static bool canImportProfile(const QString &databaseName);
-    static bool importProfile(const QString &databaseName, QString *error);
+    // Names of the profiles whose logbook can be copied to the empty portable directory.
+    // The profile with the current application name is the first one.
+    static QStringList importableProfiles(const QString &databaseName);
+    static QString profileDirectory(const QString &profile);
+    static bool importProfile(const QString &profile, const QString &databaseName, QString *error);
 
 private:
     static QString configuredRoot(const QString &iniFile);
-    static bool importSettings();
+    static bool importSettings(const QString &profile);
 };
 
 #endif // QLOG_CORE_PORTABLEMODE_H
