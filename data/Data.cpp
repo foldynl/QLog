@@ -9,6 +9,7 @@
 #include <QGuiApplication>
 #include <QPalette>
 #include "Data.h"
+#include "core/AppPaths.h"
 #include "QSOFieldEnums.h"
 #include "data/Callsign.h"
 #include "core/debug.h"
@@ -961,7 +962,7 @@ QString Data::satelliteDxccStatusToText(const DxccStatus &status)
 
 QString Data::debugFilename()
 {
-    QDir dir(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation));
+    QDir dir(AppPaths::dataDirectory());
     const QString debugFilename = "qlog_debug_" + QDateTime::currentDateTime().toString("yyyyMMddhhmmss") + ".log";
     return dir.filePath(debugFilename);
 }

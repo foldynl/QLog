@@ -15,6 +15,7 @@
 #include <QSet>
 
 #include "LogDatabase.h"
+#include "core/AppPaths.h"
 #include "core/debug.h"
 #include "core/Migration.h"
 #include "core/DatabaseBackup.h"
@@ -44,7 +45,7 @@ const QStringList LogDatabase::IMPORT_PHASE_NAMES =
 
 QDir LogDatabase::dbDirectory()
 {
-    return QDir(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation));
+    return QDir(AppPaths::dataDirectory());
 }
 
 QString LogDatabase::dbFilename()

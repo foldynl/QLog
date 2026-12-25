@@ -92,6 +92,7 @@ SOURCES += \
         core/AlertEvaluator.cpp \
         core/AdifRecovery.cpp \
         core/AppGuard.cpp \
+        core/PortableMode.cpp \
         core/CallbookManager.cpp \
         core/CredentialStore.cpp \
         core/FileCompressor.cpp \
@@ -346,6 +347,8 @@ HEADERS += \
         core/AlertEvaluator.h \
         core/AdifRecovery.h \
         core/AppGuard.h \
+        core/AppPaths.h \
+        core/PortableMode.h \
         core/CallbookManager.h \
         core/CredentialStore.h \
         core/FileCompressor.h \

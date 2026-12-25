@@ -14,6 +14,7 @@
 #include "service/hrdlog/HRDLog.h"
 #include "core/DatabaseBackup.h"
 #include "core/LogDatabase.h"
+#include "core/AppPaths.h"
 
 MODULE_IDENTIFICATION("qlog.core.migration");
 
@@ -566,7 +567,7 @@ bool DBSchemaMigration::importQSLCards2DB()
     // QLog will download it again
     static QRegularExpression re("^[0-9]{8}_([0-9]+)_.*_qsl_(.*)", QRegularExpression::CaseInsensitiveOption);
 
-    QString qslFolder = settings.value("paperqsl/qslfolder", QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation)).toString();
+    QString qslFolder = settings.value("paperqsl/qslfolder", AppPaths::dataDirectory()).toString();
     QDir dir(qslFolder);
     const QFileInfoList &file_list = dir.entryInfoList(QStringList("????????_*_*_qsl_*.*"),
                                                 QDir::Files,
