@@ -279,8 +279,12 @@ public:
     static void setNetworkNotifRigStateAddrs(const QString &addrs);
     static int getNetworkFldigiUDPListenerPort(int defaultPort);
     static void setNetworkFldigiUDPListenerPort(int port);
+    static QString getNetworkFldigiUDPListenerExtraPorts();
+    static void setNetworkFldigiUDPListenerExtraPorts(const QString &ports);
     static int getNetworkWsjtxListenerPort(int defaultPort);
     static void setNetworkNotifRigStateAddrs(int port);
+    static QString getNetworkWsjtxListenerExtraPorts();
+    static void setNetworkWsjtxListenerExtraPorts(const QString &ports);
     static QString getNetworkWsjtxForwardAddrs();
     static void setNetworkWsjtxForwardAddrs(const QString &addrs);
     static bool getNetworkWsjtxListenerJoinMulticast();

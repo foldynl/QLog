@@ -2,6 +2,7 @@
 #define QLOG_CORE_FLDIGIUDPRECEIVER_H
 
 #include <QByteArray>
+#include <QHash>
 #include <QObject>
 #include <QSqlRecord>
 
@@ -16,6 +17,8 @@ public:
 
     static quint16 getConfigPort();
     static void saveConfigPort(quint16 port);
+    static QString getConfigExtraPorts();
+    static void saveConfigExtraPorts(const QString &ports);
 
 signals:
     void addContact(QSqlRecord);
@@ -24,14 +27,13 @@ signals:
 public slots:
     void reloadSetting();
 
-private slots:
-    void readPendingDatagrams();
-
 private:
-    void openPort();
+    void openPorts();
+    void bindSocket(QUdpSocket *socket, quint16 port);
+    void readPendingDatagrams(quint16 localPort);
     void processDatagram(QByteArray data);
 
-    QUdpSocket *socket;
+    QHash<quint16, QUdpSocket *> sockets; // listening port -> socket
 
     static const int DEFAULT_PORT = 9876;
 };

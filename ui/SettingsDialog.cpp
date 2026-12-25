@@ -610,6 +610,10 @@ SettingsDialog::SettingsDialog(MainWindow *parent) :
     for ( QLineEdit *edit : hostsPortEdits )
         edit->setValidator(new QRegularExpressionValidator(hostsPortRe, edit));
 
+    static const QRegularExpression portsRe("^[0-9 ]*$");
+    ui->wsjtExtraPortsEdit->setValidator(new QRegularExpressionValidator(portsRe, ui->wsjtExtraPortsEdit));
+    ui->fldigiUDPExtraPortsEdit->setValidator(new QRegularExpressionValidator(portsRe, ui->fldigiUDPExtraPortsEdit));
+
     iotaCompleter = new QCompleter(Data::instance()->iotaIDList(), ui->stationIOTAEdit);
     iotaCompleter->setCaseSensitivity(Qt::CaseInsensitive);
     iotaCompleter->setFilterMode(Qt::MatchContains);
@@ -849,11 +853,27 @@ void SettingsDialog::save()
         return;
     }
 
+    const QString wsjtPorts = QString::number(ui->wsjtPortSpin->value()) + ' ' + ui->wsjtExtraPortsEdit->text();
+    const QString fldigiPorts = QString::number(ui->fldigiUDPPortSpin->value()) + ' ' + ui->fldigiUDPExtraPortsEdit->text();
+    const QString allPorts = (wsjtPorts + ' ' + fldigiPorts).simplified();
+
+    if ( HostsPortString::portList(allPorts).size() != allPorts.split(' ').size() )
+    {
+        ui->tabWidget->setCurrentIndex(8);
+        QMessageBox::warning(this, QMessageBox::tr("QLog Warning"),
+                             QMessageBox::tr("Each WSJT-X and FLDigi UDP port must be a number from 1 to 65535 and can be used only once."));
+        return;
+    }
+
     if ( !ui->wsjtForwardEdit->text().isEmpty() )
     {
         HostsPortString list(ui->wsjtForwardEdit->text());
-        if ( list.hasLocalIPWithPort(ui->wsjtPortSpin->value()) )
+        const QList<quint16> wsjtPortList = HostsPortString::portList(wsjtPorts);
+        for ( quint16 port : wsjtPortList )
         {
+            if ( !list.hasLocalIPWithPort(port) )
+                continue;
+
             ui->tabWidget->setCurrentIndex(8);
             QMessageBox::warning(this, QMessageBox::tr("QLog Warning"),
                                  QMessageBox::tr("Loop detected. Raw UDP forward uses the same port as the WSJT-X receiving port."));
@@ -3128,6 +3148,8 @@ void SettingsDialog::readSettings()
 
     ui->fldigiUDPPortSpin->setValue(FldigiUDPReceiver::getConfigPort());
     ui->wsjtPortSpin->setValue(WsjtxUDPReceiver::getConfigPort());
+    ui->fldigiUDPExtraPortsEdit->setText(FldigiUDPReceiver::getConfigExtraPorts());
+    ui->wsjtExtraPortsEdit->setText(WsjtxUDPReceiver::getConfigExtraPorts());
     ui->wsjtForwardEdit->setText(WsjtxUDPReceiver::getConfigForwardAddresses());
     ui->wsjtMulticastCheckbox->setChecked(WsjtxUDPReceiver::getConfigMulticastJoin());
     ui->wsjtMulticastAddressEdit->setText(WsjtxUDPReceiver::getConfigMulticastAddress());
@@ -3318,6 +3340,8 @@ void SettingsDialog::writeSettings()
     /***********/
     FldigiUDPReceiver::saveConfigPort(ui->fldigiUDPPortSpin->value());
     WsjtxUDPReceiver::saveConfigPort(ui->wsjtPortSpin->value());
+    FldigiUDPReceiver::saveConfigExtraPorts(ui->fldigiUDPExtraPortsEdit->text().simplified());
+    WsjtxUDPReceiver::saveConfigExtraPorts(ui->wsjtExtraPortsEdit->text().simplified());
     WsjtxUDPReceiver::saveConfigForwardAddresses(ui->wsjtForwardEdit->text());
     WsjtxUDPReceiver::saveConfigMulticastJoin(ui->wsjtMulticastCheckbox->isChecked());
     WsjtxUDPReceiver::saveConfigMulticastAddress(ui->wsjtMulticastAddressEdit->text());
