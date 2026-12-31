@@ -321,7 +321,7 @@ void CWWinKey::tryAsyncWrite()
     qCDebug(runtime) << "WBuffer Size: " << writeBuffer.size()
                      << "; XOFF: " << xoff;
 
-    if ( writeBuffer.isEmpty() || xoff || paddleBreakIn || pendingEchoes >= 2 )
+    if ( writeBuffer.isEmpty() || xoff || paddleBreakIn )
     {
         writeBufferMutex.unlock();
         qCDebug(runtime) << "Skipping write call";
@@ -339,7 +339,6 @@ void CWWinKey::tryAsyncWrite()
     }
     if ( size > 0 ) {
         writeBuffer.remove(0, size);
-        if (length == 1) ++pendingEchoes;
     }
     writeBufferMutex.unlock();
 }
@@ -372,6 +371,7 @@ void CWWinKey::handleReadyRead()
     {
         qCDebug(runtime) << "\tStatus Information Message:";
         // WK2 pushbutton reports reuse bit 1 for button 2.
+        bool notifyBreakIn = false;
         if ( !(version >= 20 && (rcvByte & 0x08)) )
         {
             QMutexLocker locker(&writeBufferMutex);
@@ -381,12 +381,12 @@ void CWWinKey::handleReadyRead()
                 qCDebug(runtime) << "Paddle break-in, discarding queued CW bytes"
                                  << writeBuffer.size();
                 writeBuffer.clear();
+                notifyBreakIn = true;
             }
-            // Some keyers repeat C6 before C0. Preserve newly queued text.
-            if (interrupted || rcvByte == 0xC0) pendingEchoes = 0;
             paddleBreakIn = interrupted;
             xoff = (rcvByte & 0x01) != 0;
         }
+        if ( notifyBreakIn ) emit keyPaddleBreakIn();
 
         if ( rcvByte == 0xC0 ) qCDebug(runtime) << "\t\tIdle";
         else
@@ -440,10 +440,6 @@ void CWWinKey::handleReadyRead()
     else
     {
         qCDebug(runtime) << "\tEcho Char";
-        {
-            QMutexLocker locker(&writeBufferMutex);
-            if (pendingEchoes > 0) --pendingEchoes;
-        }
         emit keyEchoText(QString(char(rcvByte)));
     }
 
@@ -555,7 +551,6 @@ bool CWWinKey::__immediatelyStop()
     writeBufferMutex.lock();
     qCDebug(runtime) << "Clearing Buffer";
     writeBuffer.clear();
-    pendingEchoes = 0;
     writeBufferMutex.unlock();
 
     QByteArray cmd;
@@ -585,7 +580,6 @@ void CWWinKey::__close()
     writeBufferMutex.lock();
     qCDebug(runtime) << "Clearing Buffer";
     writeBuffer.clear();
-    pendingEchoes = 0;
     writeBufferMutex.unlock();
 
     if ( serial.isOpen() )

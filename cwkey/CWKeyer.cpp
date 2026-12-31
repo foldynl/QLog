@@ -318,6 +318,7 @@ void CWKeyer::__openCWKey(const CWKeyProfile &newProfile, CWKey::CWKeyOutputID c
     connect(cwKey, &CWKey::keyError, this, &CWKeyer::keyErrorHandler);
     connect(cwKey, &CWKey::keyChangedWPMSpeed, this, &CWKeyer::cwKeyWPMChangedHandler);
     connect(cwKey, &CWKey::keyEchoText, this, &CWKeyer::cwKeyEchoTextHandler);
+    connect(cwKey, &CWKey::keyPaddleBreakIn, this, &CWKeyer::cwKeyPaddleBreakIn);
     connect(cwKey, &CWKey::keyHWButton1Pressed, this, &CWKeyer::cwKeyHWButton1PressedHandler);
     connect(cwKey, &CWKey::keyHWButton2Pressed, this, &CWKeyer::cwKeyHWButton2PressedHandler);
     connect(cwKey, &CWKey::keyHWButton3Pressed, this, &CWKeyer::cwKeyHWButton3PressedHandler);

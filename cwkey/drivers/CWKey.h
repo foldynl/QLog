@@ -91,6 +91,7 @@ signals:
     void keyError(QString, QString);
     void keyChangedWPMSpeed(qint32);
     void keyEchoText(QString);
+    void keyPaddleBreakIn();
     void keyHWButton1Pressed();
     void keyHWButton2Pressed();
     void keyHWButton3Pressed();
