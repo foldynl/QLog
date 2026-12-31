@@ -4,15 +4,19 @@
 #include <QColor>
 #include <QDialog>
 #include <QImage>
+#include <QList>
 #include <QPixmap>
 #include <QScopedPointer>
+#include <QSet>
 #include <QTimer>
 #include <QVariantMap>
+#include <QVector>
 
 #include "core/LogLocale.h"
 #include "core/QSLLabelBuilder.h"
 #include "core/QSLPrintLabelRenderer.h"
 
+class QListWidgetItem;
 class QSqlQuery;
 class QToolButton;
 
@@ -49,6 +53,9 @@ private slots:
     void selectCardLabelBackgroundColor();
     void selectCardBackgroundImage();
     void clearCardBackgroundImage();
+    void qsoListItemChanged(QListWidgetItem *item);
+    void selectAllQsos();
+    void selectNoQsos();
 
 protected:
     void resizeEvent(QResizeEvent* event) override;
@@ -71,12 +78,20 @@ private:
         void bind(QSqlQuery &query) const;
     };
 
+    struct SelectedQso
+    {
+        int id = 0;
+        QSLSourceQso source;
+    };
+
     Ui::QSLPrintLabelDialog *ui;
     QScopedPointer<QSLLabelBuilder> labelBuilder;
     LogLocale locale;
     QSLPrintLabelRenderer renderer;
     QList<QSLLabelData> labelsData;
     QImage cardBackgroundImageData;
+    QVector<SelectedQso> availableQsos;
+    QSet<int> uncheckedQsoIds;
     QPixmap previewPagePixmap;
     QColor labelTextColor;
     QColor cardLabelBackgroundColor;
@@ -94,6 +109,10 @@ private:
     void scalePreview();
     void refreshPreviewFromFirstPage();
     ContactFilter currentFilter() const;
+    void populateQsoList();
+    void applySelectedSources();
+    void updateQsoCountLabel();
+    QList<int> checkedQsoIds() const;
     void askAndMarkQslSent();
     void updatePageNavigation();
     void saveSettings();
