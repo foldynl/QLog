@@ -24,6 +24,7 @@ signals:
     void cwKeyDisconnected();
     void cwKeyWPMChanged(qint32);
     void cwKeyEchoText(QString);
+    void cwKeyPaddleBreakIn();
     void cwKeyHWButton(int);
     void cwKeyHWHaltPressed();
 

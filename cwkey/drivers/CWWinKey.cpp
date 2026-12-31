@@ -321,23 +321,26 @@ void CWWinKey::tryAsyncWrite()
     qCDebug(runtime) << "WBuffer Size: " << writeBuffer.size()
                      << "; XOFF: " << xoff;
 
-    if ( writeBuffer.isEmpty() || xoff )
+    if ( writeBuffer.isEmpty() || xoff || paddleBreakIn )
     {
         writeBufferMutex.unlock();
         qCDebug(runtime) << "Skipping write call";
         return;
     }
 
-    qint64 size = writeAsyncData(QByteArray(writeBuffer.constData(),1));
-    if ( size != 1 )
+    // Keep a buffered speed command together with its argument if a
+    // paddle interrupt discards the rest of the text between writes.
+    const int length = (writeBuffer.at(0) == 0x1C && writeBuffer.size() >= 2) ? 2 : 1;
+    qint64 size = writeAsyncData(QByteArray(writeBuffer.constData(), length));
+    if ( size != length )
     {
         qWarning() << "Unexpected size of write response or communication error";
         qCDebug(runtime) << lastError();
     }
-    writeBuffer.remove(0, size);
+    if ( size > 0 ) {
+        writeBuffer.remove(0, size);
+    }
     writeBufferMutex.unlock();
-
-    QCoreApplication::processEvents();
 }
 
 void CWWinKey::handleBytesWritten(qint64 bytes)
@@ -358,15 +361,32 @@ void CWWinKey::handleReadyRead()
     qCDebug(runtime) << "Waiting for Port Mutex";
     portMutex.lock();
     qCDebug(runtime) << "Reading from Port";
-    serial.read((char*)&rcvByte,1);
+    const qint64 bytesRead = serial.read((char*)&rcvByte,1);
     portMutex.unlock();
+    if ( bytesRead != 1 ) return;
 
     qCDebug(runtime) << "\t>>>>>> RCV Async:" << QByteArray::fromRawData((char*)(&rcvByte),1);
 
     if ( (rcvByte & 0xC0) == 0xC0 )
     {
         qCDebug(runtime) << "\tStatus Information Message:";
-        xoff = false;
+        // WK2 pushbutton reports reuse bit 1 for button 2.
+        bool notifyBreakIn = false;
+        if ( !(version >= 20 && (rcvByte & 0x08)) )
+        {
+            QMutexLocker locker(&writeBufferMutex);
+            const bool interrupted = (rcvByte & 0x02) != 0;
+            if ( interrupted && !paddleBreakIn )
+            {
+                qCDebug(runtime) << "Paddle break-in, discarding queued CW bytes"
+                                 << writeBuffer.size();
+                writeBuffer.clear();
+                notifyBreakIn = true;
+            }
+            paddleBreakIn = interrupted;
+            xoff = (rcvByte & 0x01) != 0;
+        }
+        if ( notifyBreakIn ) emit keyPaddleBreakIn();
 
         if ( rcvByte == 0xC0 ) qCDebug(runtime) << "\t\tIdle";
         else
@@ -402,7 +422,6 @@ void CWWinKey::handleReadyRead()
                 if ( rcvByte & 0x01 )
                 {
                     qCDebug(runtime) << "\t\tBuffer 2/3 full";
-                    xoff = true; //slow down in sending Write Buffer - to block tryAsyncWrite
                 }
                 if ( rcvByte & 0x02 ) qCDebug(runtime) << "\t\tBrk-in";
                 if ( rcvByte & 0x04 ) qCDebug(runtime) << "\t\tKey Busy";
@@ -622,6 +641,7 @@ void CWWinKey::__close()
 
     isInHostMode = false;
     xoff = false;
+    paddleBreakIn = false;
     version = 0;
     lastLogicalError = QString();
 }

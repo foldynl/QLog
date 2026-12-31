@@ -39,6 +39,7 @@ private:
 
     bool isInHostMode;
     bool xoff;
+    bool paddleBreakIn = false;
     bool paddleSwap;
     bool paddleOnlySidetone;
     qint32 sidetoneFrequency;
